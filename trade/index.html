@@ -219,8 +219,8 @@ figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-al
 .port{margin:0;font-size:.82rem;font-weight:500;color:var(--mute)}
 /* mode sombre forcé du navigateur (Samsung Internet) : il éclaircit les dessins ; on applique juste après l'opération inverse (mesurée sur le téléphone) pour retrouver les vraies teintes */
 html.fd svg:not(svg svg):not(.gfdef){filter:url(#bt-gf)}
-/* Aros : sur Samsung en mode sombre forcé, les dégradés ne sont pas éclaircis mais seraient corrigés : on utilise des dégradés précalculés (couleurs d'avant correction) */
-html.fd .ar3 .blk{fill:url(#ar3kbf)}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:url(#ar3kwf)}html.fd .ar3 .eyeY{fill:url(#ar3kef)}
+/* Aros : sur Samsung en mode sombre forcé, les dégradés ne sont pas éclaircis mais seraient corrigés : on utilise des couleurs unies et on coupe les filtres */
+html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:#F4F0FF}html.fd .ar3 .eyeY{fill:#FFD21F}html.fd .ar3 *{filter:none!important}
 /* Léah : avatar + bulle de dialogue */
 .ma{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .ma .mav{flex:none;width:68px;border-radius:16px;background:var(--accbg);overflow:hidden}
@@ -1620,7 +1620,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 16";
+const APP_VERSION="28/11/2026 · 17";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme==="auto"&&FORCEDARK?"dark":P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2439,7 +2439,8 @@ function ar3Svg(outfit,mood,o){
  var vb=o.vb||(o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295");
  var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
  var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
- return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+ var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
+ return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
 }
 (function(){
  if(typeof document==="undefined")return;
@@ -2458,7 +2459,7 @@ function ar3Svg(outfit,mood,o){
 /* guide chat : Aros, chat tuxedo semi-3D animé, sans coiffe ; 4 expressions (hello, joy, oops, think) avec réactions animées (saut de joie, tête baissée, point d'interrogation) */
 function maSvgAros(mood,o){
  o=o||{};
- return ar3Svg("trade",mood,{logo:o.logo,body:o.body,vb:o.logo?"62 30 156 160":null,inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:L("Aros, le chat","Aros, the cat")});
+ return ar3Svg("trade",mood,{frame:o.inline?null:"#E6ECF6",logo:o.logo,body:o.body,vb:o.logo?"62 30 156 160":null,inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:L("Aros, le chat","Aros, the cat")});
 }
 
 const AVN={leah:"Léah",pierrick:"Pierrick",aros:"Aros"};

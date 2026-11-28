@@ -72,7 +72,7 @@ a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 #bg3{right:3vw;top:3vh;height:34vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(-8deg)}
 @media (max-width:700px){#bg1{left:-22vw;height:60vh}#bg2{right:-22vw;height:48vh}#bg3{right:-6vw;top:1vh;height:28vh}}
 html.fd svg:not(svg svg):not(.gfdef){filter:url(#bt-gf)}
-html.fd .ar3 .blk{fill:url(#ar3kbf)}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:url(#ar3kwf)}html.fd .ar3 .eyeY{fill:url(#ar3kef)}
+html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:#F4F0FF}html.fd .ar3 .eyeY{fill:#FFD21F}html.fd .ar3 *{filter:none!important}
 </style>
 <script>/* Samsung Internet : mode sombre forcé (même correction que dans l'application) */
 try{if(/SamsungBrowser/i.test(navigator.userAgent)){var th="auto";try{var o=JSON.parse(localStorage.getItem("bougies-v2-prefs")||"{}");if(o.theme)th=o.theme}catch(e){}if(th!=="light")document.documentElement.classList.add("fd")}}catch(e){}</script></head>
@@ -139,7 +139,8 @@ function ar3Svg(outfit,mood,o){
  var vb=o.vb||(o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295");
  var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
  var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
- return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+ var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
+ return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
 }
 (function(){
  if(typeof document==="undefined")return;
