@@ -1432,15 +1432,26 @@ function lineSvg(o){
  const ex=(o.hl||[]).map(h=>h.v).concat((o.marks||[]).map(k=>o.ser[k.s||0].v[k.i]));
  const all=o.ser.flatMap(s=>s.v).concat(ex),hi=Math.max(...all),lo=Math.min(...all),pad=(hi-lo)*.12||1;
  const X=i=>Lm+i*(AW-Lm-m-4)/(n-1),Y=v=>top+(hi+pad-v)/(hi-lo+2*pad)*(H-top),tOf=i=>.04+.7*i/(n-1);
+ const PT=o.ser.map(se=>se.v.map((v,i)=>[X(i),Y(v)])),HY=(o.hl||[]).map(h=>Y(h.v)),PLC=[];
+ /* placement des étiquettes : on teste plusieurs positions et on garde celle qui croise le moins de courbes, de traits pointillés et d'autres étiquettes */
+ if(o.xlab){const w0=String(o.xlab[0]).length*5.8,w1=String(o.xlab[1]).length*5.8;PLC.push([Lm,Lm+w0,AH-47,AH-33],[AW-m-w1,AW-m,AH-47,AH-33])}
+ const hit=(x0,x1,y0,y1,own)=>{let c=0;if(x0<2||x1>AW-2||y0<16||y1>AH-30)c+=50;
+  PT.forEach(pp=>{for(let i=1;i<pp.length;i++){const a=pp[i-1],b=pp[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]),st=Math.max(1,Math.ceil(len/3));for(let k=0;k<=st;k++){const px=a[0]+(b[0]-a[0])*k/st,py=a[1]+(b[1]-a[1])*k/st;if(px>=x0-2&&px<=x1+2&&py>=y0-1&&py<=y1+1)c++}}});
+  HY.forEach(hy=>{if(hy!==own&&hy>=y0-1&&hy<=y1+1)c+=40});
+  PLC.forEach(r=>{if(x0<r[1]&&x1>r[0]&&y0<r[3]&&y1>r[2])c+=60});return c};
+ const put=(cands,txt,own)=>{const w=String(txt).length*6.9+4;let best=null;cands.forEach((c,i)=>{const x0=c[2]==="end"?c[0]-w:c[0],y0=c[1]-10,y1=c[1]+3,sc=hit(x0,x0+w,y0,y1,own)+i*.01;if(!best||sc<best.sc)best={sc,c,x0,x1:x0+w,y0,y1}});PLC.push([best.x0,best.x1,best.y0,best.y1]);return best.c};
  let s=aOpen(o.title)+aTitle(o.title);
- (o.hl||[]).forEach(h=>{const yy=Y(h.v).toFixed(1);s+=`<g opacity="1">${h.at!=null?aShow(tOf(h.at),D):""}<line x1="${Lm}" x2="${AW-m}" y1="${yy}" y2="${yy}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:var(--mute)"/>${h.fr?`<text x="${Lm+2}" y="${(+yy-4).toFixed(1)}" style="font-size:11px;font-weight:700;fill:var(--ink);">${L(h.fr,h.en)}</text>`:""}</g>`});
+ (o.hl||[]).forEach(h=>{const yy=Y(h.v).toFixed(1);s+=`<g opacity="1">${h.at!=null?aShow(tOf(h.at),D):""}<line x1="${Lm}" x2="${AW-m}" y1="${yy}" y2="${yy}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:var(--mute)"/>${h.fr?(()=>{const Y0=+yy,W=AW-Lm-m,pc=put([[Lm+2,Y0-4,"start"],[AW-m-2,Y0-4,"end"],[Lm+2,Y0+13,"start"],[AW-m-2,Y0+13,"end"],[Lm+W*.3,Y0-4,"start"],[Lm+W*.5,Y0-4,"start"],[Lm+W*.7,Y0-4,"start"],[Lm+W*.3,Y0+13,"start"],[Lm+W*.5,Y0+13,"start"],[Lm+W*.7,Y0+13,"start"]],L(h.fr,h.en),Y(h.v));return `<text x="${pc[0].toFixed(1)}" y="${pc[1].toFixed(1)}" text-anchor="${pc[2]}" style="font-size:11px;font-weight:700;fill:var(--ink);">${L(h.fr,h.en)}</text>`})():""}</g>`});
  o.ser.forEach(se=>{
   const d=se.v.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ");
   s+=`<path d="${d}" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" style="stroke:${se.c||"var(--acc)"}"${se.dash?` stroke-dasharray="0.03 0.02"`:""}><animate attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;.04;.74;1" dur="${D}s" repeatCount="indefinite"/></path>`;
  });
  (o.marks||[]).forEach(k=>{
   const v=o.ser[k.s||0].v[k.i],x=X(k.i),yy=Y(v),right=x>AW*.62,lab=k.fr?L(k.fr,k.en):"";
-  s+=`<g opacity="1">${aShow(tOf(k.i),D)}<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="4" style="fill:var(--ink)"/>${lab?`<text x="${(x+(right?-7:7)).toFixed(1)}" y="${(yy+(k.up===false?16:-8)).toFixed(1)}" text-anchor="${right?"end":"start"}" style="font-size:11px;font-weight:600;fill:var(--ink);">${lab}</text>`:""}</g>`});
+  const dy=k.up===false?16:-8,dx=right?-7:7,an=right?"end":"start",an2=right?"start":"end",fl=dy<0?16:-8;
+  const OFF=dy<0?[-8,16,-20,28,-32,40]:[16,-8,28,-20,40,-32],cd=[];OFF.forEach(o2=>{cd.push([x+dx,yy+o2,an])});OFF.forEach(o2=>{cd.push([x-dx,yy+o2,an2])});
+  const pc=lab?put(cd,lab,null):null;
+  s+=`<g opacity="1">${aShow(tOf(k.i),D)}<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="4" style="fill:var(--ink)"/>${lab?`<text x="${pc[0].toFixed(1)}" y="${pc[1].toFixed(1)}" text-anchor="${pc[2]}" style="font-size:11px;font-weight:600;fill:var(--ink);">${lab}</text>`:""}</g>`});
  if(o.xlab)s+=`<text x="${Lm}" y="${AH-36}" style="font-size:10.5px;fill:var(--mute)">${o.xlab[0]}</text><text x="${AW-m}" y="${AH-36}" text-anchor="end" style="font-size:10.5px;fill:var(--mute)">${o.xlab[1]}</text>`;
  const steps=(o.steps||[]).map(([r,fr,en])=>[aRt(r,tOf),fr,en]);
  return s+aCaps(steps,D)+"</svg>";
@@ -1618,7 +1629,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 25";
+const APP_VERSION="28/11/2026 · 26";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
