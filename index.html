@@ -4,7 +4,15 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0A1524">
 <title>Choisis ton module</title>
-<meta name="description" content="Entraîne-toi pas à pas : choisis ton module d'entraînement.">
+<meta name="description" content="Entraîne-toi pas à pas avec Léah, Pierrick et Aros. Premier module : apprendre à lire la bourse.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Entraîne-toi pas à pas, avec Aros">
+<meta property="og:description" content="Premier module : apprendre à lire la bourse. Les niveaux 1 à 4 sont gratuits, sans compte.">
+<meta property="og:image" content="https://pierrickhenautph-max.github.io/bigoud-trade/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pierrickhenautph-max.github.io/bigoud-trade/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>
@@ -24,7 +32,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)
 .eyebrow{font:600 .75rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 h1{font:800 clamp(1.7rem,5vw,2.4rem)/1.1 var(--f-head);margin:0 0 10px;text-wrap:balance}
 .lead{margin:0 0 28px;color:var(--mute);max-width:46ch;text-wrap:pretty}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:719px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{display:flex;flex-direction:column;gap:10px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none}
 .card h2{font:700 1.25rem/1.2 var(--f-head);margin:0}
 .card p{margin:0;color:var(--mute);font-size:.95rem}
@@ -38,6 +47,19 @@ a.card.live:hover,a.card.live:focus-visible{transform:translateY(-2px);box-shado
 a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .go{margin-top:auto;padding-top:6px;font-weight:600;color:var(--acc)}
 .card.soon h2{color:var(--mute)}
+.card.soon .pic{height:150px}
+.card.big{grid-column:1/-1}
+.sub{font-size:.85rem;color:var(--mute)}
+.card.big .go{display:inline-block;align-self:flex-start;margin-top:6px;padding:12px 22px;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:600}
+@media (min-width:720px){
+ .card.big{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);column-gap:30px;row-gap:10px;align-content:center;padding:22px}
+ .card.big .pic{grid-column:1;grid-row:1/span 5;height:310px}
+ .card.big>:not(.pic){grid-column:2}
+ .card.big .tag{justify-self:start}
+ .card.big h2{font-size:2.1rem}
+ .card.big p{font-size:1.05rem}
+ .card.big .go{justify-self:start;margin-top:8px}
+}
 .card.soon .pic svg{opacity:.85}
 .note{margin:26px 0 0;font-size:.85rem;color:var(--mute);max-width:60ch}
 @media (prefers-reduced-motion:reduce){a.card.live{transition:none}a.card.live:hover{transform:none}}
@@ -57,12 +79,13 @@ a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
  <h1 id="h1"></h1>
  <p class="lead" id="lead"></p>
  <div class="grid">
-  <a class="card live" href="trade/">
+  <a class="card live big" href="trade/">
    <div class="pic" id="pic-trade" role="img"></div>
    <span class="tag on" id="t-on"></span>
    <h2>Trade</h2>
    <p id="d-trade"></p>
    <span class="go" id="go"></span>
+   <span class="sub" id="sub"></span>
   </a>
   <div class="card soon" aria-disabled="true">
    <div class="pic" id="pic-doc" role="img"></div>
@@ -149,15 +172,15 @@ arosScene();
 (function(){
 var en=/^en/i.test(navigator.language||"");
 var T=en?{
- eyebrow:"Training",h1:"Choose your module",lead:"One account, one place. Pick where you want to practise.",
- on:"Available",soon:"Coming soon",go:"Open Trade →",
+ eyebrow:"Training",h1:"Choose your module",lead:"Train step by step, with Léah, Pierrick and Aros. Choose your module.",
+ on:"Available",soon:"Coming soon",go:"Play for free →",sub:"No account needed, right in your browser.",
  trade:"Learn to read the stock market: trends, Japanese candlesticks, limits… Levels 1 to 4 are free.",
  doc:"For high-school students who want a head start on medical studies.",stu:"To prepare for the baccalauréat (French high-school exam).",
  note:"Educational content only. Nothing here is investment advice, and past patterns do not guarantee future results.",title:"Choose your module",
  aTrade:"Aros the cat in a suit, red tie and candlestick pin",aDoc:"Aros the cat in a white coat with a stethoscope",aStu:"Aros the cat in a graduation cap and round glasses"
 }:{
- eyebrow:"Entraînement",h1:"Choisis ton module",lead:"Un seul compte, un seul endroit. Choisis ce que tu veux travailler.",
- on:"Disponible",soon:"Bientôt",go:"Ouvrir Trade →",
+ eyebrow:"Entraînement",h1:"Choisis ton module",lead:"Entraîne-toi pas à pas, avec Léah, Pierrick et Aros. Choisis ton module.",
+ on:"Disponible",soon:"Bientôt",go:"Jouer gratuitement →",sub:"Sans compte, directement dans ton navigateur.",
  trade:"Apprends à lire la bourse : les tendances, les bougies japonaises, les limites… Les niveaux 1 à 4 sont gratuits.",
  doc:"Pour les lycéens qui souhaitent prendre de l'avance en vue des études de médecine.",stu:"Pour préparer le baccalauréat.",
  note:"Contenu éducatif uniquement. Rien ici n'est un conseil en investissement, et les figures passées ne garantissent pas les résultats futurs.",title:"Choisis ton module",
@@ -167,7 +190,7 @@ function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
 function pic(id,outfit,label){var e=document.getElementById(id);if(e){e.innerHTML=arosSvg(outfit);e.setAttribute("aria-label",label)}}
 document.documentElement.lang=en?"en":"fr";document.title=T.title;
 set("eyebrow",T.eyebrow);set("h1",T.h1);set("lead",T.lead);set("t-on",T.on);set("t-doc",T.soon);set("t-stu",T.soon);
-set("go",T.go);set("d-trade",T.trade);set("d-doc",T.doc);set("d-stu",T.stu);set("note",T.note);
+set("go",T.go);set("sub",T.sub);set("d-trade",T.trade);set("d-doc",T.doc);set("d-stu",T.stu);set("note",T.note);
 pic("pic-trade","trade",T.aTrade);pic("pic-doc","doc",T.aDoc);pic("pic-stu","student",T.aStu);
 })();
 </script>
