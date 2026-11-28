@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Bigoud Trade">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Entraîne-toi à lire les bougies japonaises, les pourcentages et le levier, avec Léah, Pierrick et Aros.">
+<meta name="description" content="Entraîne-toi à lire les bougies japonaises, les pourcentages et le levier, avec Aros.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Apprends à lire la bourse, pas à pas">
@@ -1607,14 +1607,18 @@ let SB=fresh();                      /* progression de base */
 try{const r=localStorage.getItem(KEY);if(r)SB=Object.assign(SB,JSON.parse(r))}catch(e){}
 SB.course=SB.course&&typeof SB.course==="object"?SB.course:{};
 SB.lp=SB.lp&&typeof SB.lp==="object"?SB.lp:{};
+/* GUIDES : interrupteur du choix du guide. false = Aros est le seul guide (plus d'écran de choix, ni réglage, ni choix pour le certificat) ; le code de Léah et de Pierrick (dessins, réactions, voix) reste en place. Pour les rendre à nouveau choisissables, passer à true. */
+const GUIDES_CHOICE=false;
+const GUIDE_LIST=GUIDES_CHOICE?["leah","pierrick","aros"]:["aros"];
 let P={lang:"fr",cb:false,admin:false,voice:"airy",av:null,rx:true,theme:"auto"};   /* préférences ; le mode admin n'est jamais conservé */
 try{const r=localStorage.getItem(PKEY);if(r){const o=JSON.parse(r);P.lang=o.lang==="en"?"en":"fr";P.cb=!!o.cb;if(["buttery","airy","glassy","rounded"].includes(o.voice))P.voice=o.voice;P.rx=o.rx!==false;if(o.theme==="light"||o.theme==="dark")P.theme=o.theme;if(o.av==="yann"){P.av="pierrick";P.voice="buttery"}else if(["leah","pierrick","aros"].includes(o.av))P.av=o.av}}catch(e){}
+if(!GUIDES_CHOICE){P.av="aros";P.voice="glassy"}
 let S=SB;                            /* état courant : base, ou bac à sable admin */
 const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB))}catch(e){}try{cloudPush()}catch(e){}};
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 12";
+const APP_VERSION="28/11/2026 · 13";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme==="auto"&&FORCEDARK?"dark":P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2081,9 +2085,9 @@ let DL=null;
 if(!(window.claude&&window.claude.use))DL={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:"saved"}}};
 try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{DL=d||null;if(DL&&tab==="dash")render(false)}).catch(()=>{})}catch(e){}
 const CERT={name:"",av:""};
-try{const r=localStorage.getItem("bougies-v2-cert");if(r){const o=JSON.parse(r);CERT.name=String(o.name||"").slice(0,40);CERT.av=["leah","pierrick","aros"].includes(o.av)?o.av:""}}catch(e){}
+try{const r=localStorage.getItem("bougies-v2-cert");if(r){const o=JSON.parse(r);CERT.name=String(o.name||"").slice(0,40);CERT.av=GUIDE_LIST.includes(o.av)?o.av:""}}catch(e){}
 const saveCert=()=>{try{localStorage.setItem("bougies-v2-cert",JSON.stringify(CERT))}catch(e){}try{cloudPush()}catch(e){}};
-const certAv=()=>CERT.av||P.av||"leah";
+const certAv=()=>GUIDES_CHOICE?(CERT.av||P.av||"leah"):"aros";
 
 /* pose du certificat : le guide tient le diplôme, confettis, sans cadre */
 function poseSvg(av){
@@ -2135,9 +2139,9 @@ ${av2}<defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0"
 }
 function certHtml(){
  const av=certAv(),ok=certOk();
- return `<div class="card" style="margin-top:12px"><p class="sub">${L("Certificat de niveau","Level certificate")}</p><p class="mute small">${L("Ton guide certifie les niveaux que tu as obtenus. Choisis ton nom et le guide, puis télécharge l’image.","Your guide certifies the levels you have earned. Pick your name and a guide, then download the image.")}</p>
+ return `<div class="card" style="margin-top:12px"><p class="sub">${L("Certificat de niveau","Level certificate")}</p><p class="mute small">${GUIDES_CHOICE?L("Ton guide certifie les niveaux que tu as obtenus. Choisis ton nom et le guide, puis télécharge l’image.","Your guide certifies the levels you have earned. Pick your name and a guide, then download the image."):L("Aros certifie les niveaux que tu as obtenus. Choisis ton nom, puis télécharge l’image.","Aros certifies the levels you have earned. Pick your name, then download the image.")}</p>
 <div class="row2" style="margin:8px 0"><input type="text" id="certname" maxlength="40" placeholder="${L("Ton nom ou pseudo","Your name or nickname")}" value="${esc(CERT.name)}" aria-label="${L("Nom sur le certificat","Name on the certificate")}"></div>
-<div class="frow"><span class="lab">${L("Certifié par","Certified by")}</span>${["leah","pierrick","aros"].map(a=>`<button class="chip" data-cav="${a}" aria-pressed="${av===a}">${AVN[a]}</button>`).join("")}</div>
+${GUIDES_CHOICE?`<div class="frow"><span class="lab">${L("Certifié par","Certified by")}</span>${["leah","pierrick","aros"].map(a=>`<button class="chip" data-cav="${a}" aria-pressed="${av===a}">${AVN[a]}</button>`).join("")}</div>`:""}
 <div id="certprev" class="certprev">${certSvg()}</div>
 <div class="row2" style="margin-top:10px">${DL?`<button class="btn" data-cdl="pdf" ${ok?"":"disabled"}>${L("Télécharger en PDF","Download as PDF")}</button><button class="btn sec" data-cdl="png" ${ok?"":"disabled"}>${L("Image (PNG)","Image (PNG)")}</button>`:""}<span class="mute small" id="certmsg">${!ok?L("Réponds à au moins une question pour obtenir ton certificat.","Answer at least one question to earn your certificate."):DL?"":L("Téléchargement indisponible ici : fais une capture d’écran de l’aperçu.","Download unavailable here: take a screenshot of the preview.")}</span></div></div>`;
 }
@@ -2268,7 +2272,7 @@ function courseView(){
 /* ----- onglet Paramètres ----- */
 function settings(){
  let h=`<div class="set"><section class="card"><h2>${L("Langue","Language")}</h2><div class="row2"><button class="chip" data-lang="fr" aria-pressed="${!EN_()}">Français</button><button class="chip" data-lang="en" aria-pressed="${EN_()}">English</button></div><p class="mute small">${L("Changer de langue met fin à la session en cours.","Changing language ends the current session.")}</p></section>`;
- h+=`<section class="card"><h2>${L("Guide","Guide")}</h2>${guidePick(true)}<p class="mute small">${L("Change aussi la voix par défaut.","Also changes the default voice.")}</p></section>`;
+ if(GUIDES_CHOICE)h+=`<section class="card"><h2>${L("Guide","Guide")}</h2>${guidePick(true)}<p class="mute small">${L("Change aussi la voix par défaut.","Also changes the default voice.")}</p></section>`;
  if(TTS)h+=`<section class="card"><h2>${L("Voix","Voice")}</h2><div class="row2">${["airy","buttery","glassy","rounded"].map((v,i)=>`<button class="chip" data-voice="${v}" aria-pressed="${P.voice===v}">${L("Voix","Voice")} ${i+1}</button>`).join("")}</div><p class="mute small">${L("Touche une voix pour l’écouter et la choisir. Elle sert à ton guide et aux cours.","Tap a voice to hear it and select it. It is used by your guide and the courses.")}</p></section>`;
  if(TTS)h+=`<section class="card"><h2>${L("Explication à voix haute","Explanation read aloud")}</h2><div class="row2"><button class="chip" data-rx="1" aria-pressed="${P.rx}">${L("Lire l’explication après une erreur","Read the explanation after a mistake")} : ${P.rx?L("activé","on"):L("désactivé","off")}</button></div><p class="mute small">${L("Après une mauvaise réponse, ton guide explique à voix haute pourquoi.","After a wrong answer, your guide explains out loud why.")}</p></section>`;
  h+=`<section class="card"><h2>${L("Apparence","Appearance")}</h2><div class="row2">${[["auto",L("Auto","Auto")],["light",L("Clair","Light")],["dark",L("Sombre","Dark")]].map(a=>`<button class="chip" data-th="${a[0]}" aria-pressed="${P.theme===a[0]}">${a[1]}</button>`).join("")}</div><p class="mute small">${FORCEDARK?L("Auto utilise ici le thème sombre de l’appli, pour éviter que le navigateur n’assombrisse lui‑même les images et les personnages.","Auto uses the app’s dark theme here, so the browser does not darken images and characters on its own."):L("Auto suit le réglage de ton téléphone. Choisis Clair ou Sombre pour forcer l’un des deux.","Auto follows your phone setting. Pick Light or Dark to force one.")}</p></section>`;
@@ -2616,7 +2620,7 @@ document.addEventListener("click",e=>{
  else if(d.a!==undefined){answer(+d.a)}
  else if(d.next!==undefined){nextQ();render(true)}
  else if(d.back!==undefined){G=null;render(true)}
- else if(d.cav){CERT.av=["leah","pierrick","aros"].includes(d.cav)?d.cav:"";saveCert();render(false)}
+ else if(d.cav){CERT.av=GUIDE_LIST.includes(d.cav)?d.cav:"";saveCert();render(false)}
  else if(d.cdl!==undefined){certDownload(d.cdl)}
  else if(d.fiche){
   const f=FB[d.fiche];if(f){F.sig=F.nb=F.ctx=F.lv="tous";F.q=fn(f);tab="lex";render(true);
@@ -2626,7 +2630,7 @@ document.addEventListener("click",e=>{
  else if(d.g){F[d.g]=d.v;lexUpdate()}
  else if(d.lang){if(d.lang!==P.lang){P.lang=d.lang==="en"?"en":"fr";G=null;savePrefs()}render(false)}
  else if(d.avvoice){try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+(AVN[d.avvoice]||"Léah")+". Voici ma voix.","Hello, I’m "+(AVN[d.avvoice]||"Léah")+". This is my voice."),language:EN_()?"en":"fr",voice:AVV[d.avvoice]||"airy"}]).catch(()=>{})}catch(err){}}
- else if(d.av){P.av=["leah","pierrick","aros"].includes(d.av)?d.av:"leah";P.voice=AVV[P.av];savePrefs();render(tab!=="set")}
+ else if(d.av){P.av=GUIDE_LIST.includes(d.av)?d.av:GUIDE_LIST[0];P.voice=AVV[P.av];savePrefs();render(tab!=="set")}
  else if(d.voice){P.voice=d.voice;savePrefs();render(false);try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+MAN()+". Voici ma voix.","Hello, I’m "+MAN()+". This is my voice."),language:EN_()?"en":"fr",voice:P.voice}]).catch(()=>{})}catch(err){}}
  else if(d.th){P.theme=["light","dark"].includes(d.th)?d.th:"auto";applyTheme();savePrefs();render(false)}
  else if(d.cb){P.cb=!P.cb;savePrefs();render(false)}
@@ -2675,10 +2679,10 @@ async function cloudPull(){
    if(!P.admin)S=SB;
    const p=data.prefs||{};
    if((p.theme==="light"||p.theme==="dark")&&P.theme==="auto"){P.theme=p.theme;applyTheme()}
-   if(!P.av&&["leah","pierrick","aros"].includes(p.av)){P.av=p.av;if(["buttery","airy","glassy","rounded"].includes(p.voice))P.voice=p.voice}
+   if(!P.av&&GUIDE_LIST.includes(p.av)){P.av=p.av;if(["buttery","airy","glassy","rounded"].includes(p.voice))P.voice=p.voice}
    const c=data.cert||{};
    if(!CERT.name&&c.name)CERT.name=String(c.name).slice(0,40);
-   if(!CERT.av&&["leah","pierrick","aros"].includes(c.av))CERT.av=c.av;
+   if(!CERT.av&&GUIDE_LIST.includes(c.av))CERT.av=c.av;
    try{localStorage.setItem(KEY,JSON.stringify(SB));localStorage.setItem("bougies-v2-cert",JSON.stringify(CERT))}catch(e){}
    savePrefsLocal();
   }
