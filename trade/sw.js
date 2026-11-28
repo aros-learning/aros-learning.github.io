@@ -1,5 +1,5 @@
 /* Bigoud Trade : copie hors ligne de l'appli (la page est toujours rechargée en priorité depuis le réseau) */
-const CACHE = "bigoud-trade-v12";
+const CACHE = "bigoud-trade-v13";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

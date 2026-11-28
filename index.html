@@ -105,6 +105,7 @@ try{if(/SamsungBrowser/i.test(navigator.userAgent)){var th="auto";try{var o=JSON
   </div>
  </div>
  <p class="note" id="note"></p>
+ <p class="note" id="legal" style="margin-top:8px"></p>
 </div>
 <script>
 
@@ -184,7 +185,7 @@ function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
 function pic(id,outfit,label){var e=document.getElementById(id);if(e){e.innerHTML=arosSvg(outfit);e.setAttribute("aria-label",label)}}
 document.documentElement.lang=en?"en":"fr";document.title=T.title;
 set("eyebrow",T.eyebrow);set("h1",T.h1);set("lead",T.lead);set("t-on",T.on);set("t-doc",T.soon);set("t-stu",T.soon);
-set("go",T.go);set("sub",T.sub);set("d-trade",T.trade);set("d-doc",T.doc);set("d-stu",T.stu);set("note",T.note);
+set("go",T.go);(function(){var l=document.getElementById("legal");if(l)l.innerHTML='<a href="legal/mentions-legales.html">'+(en?"Legal notice":"Mentions légales")+'</a> · <a href="legal/cgv.html">'+(en?"Terms of sale (French)":"Conditions de vente")+'</a> · <a href="legal/confidentialite.html">'+(en?"Privacy (French)":"Confidentialité")+"</a>"})();set("sub",T.sub);set("d-trade",T.trade);set("d-doc",T.doc);set("d-stu",T.stu);set("note",T.note);
 pic("pic-trade","trade",T.aTrade);pic("pic-doc","doc",T.aDoc);pic("pic-stu","student",T.aStu);
 })();
 </script>

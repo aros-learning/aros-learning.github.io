@@ -1618,7 +1618,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 22";
+const APP_VERSION="28/11/2026 · 23";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1915,7 +1915,7 @@ function unlock(n){
 const pct=t=>t&&t.s?Math.round(t.ok/t.s*100):null;
 /* ===== Achat unique : niveaux 5 à 10 (paiement par Stripe, jamais de carte dans l'appli) ===== */
 const FREE_MAX=4,PRICE="10 €";
-const PAY={busy:false,msg:"",ok:false,wait:false};
+const PAY={busy:false,msg:"",ok:false,wait:false,waive:false};
 const isPrem=()=>!!(P.admin||CL.premium);
 function gate(){
  if(P.admin)return;
@@ -1923,7 +1923,7 @@ function gate(){
 }
 function paywallCard(){
  const sg=!!CL.user;
- return `<section class="card lv locked paywall"><div><span class="tag gold">${L("Achat unique","One-time purchase")} · ${PRICE}</span></div><h2>${L("Partie 2 · niveaux 5 à 10","Part 2 · levels 5 to 10")}</h2><p class="small mute">${L(`Les niveaux 1 à 4 restent gratuits. Un seul paiement de ${PRICE} ouvre pour toujours l’accès aux niveaux 5 à 10 (marchés, levier, risque), sur tous tes appareils. Pas d’abonnement. Tu les débloques ensuite avec tes crédits, comme les niveaux précédents.`,`Levels 1 to 4 stay free. One single payment of ${PRICE} gives you access to levels 5 to 10 (markets, leverage, risk) for good, on all your devices. No subscription. You then unlock them with your credits, like the earlier levels.`)}</p><p class="small">${sg?L("Paiement sécurisé par Stripe : l’application ne voit jamais ta carte.","Secure payment by Stripe: the app never sees your card."):L("Il faut d’abord un compte gratuit pour relier l’achat à ton profil.","You first need a free account to link the purchase to your profile.")}</p><div class="act"><button class="btn" data-buy="1" ${PAY.busy?"disabled":""}>${sg?L(`Débloquer pour ${PRICE}`,`Unlock for ${PRICE}`):L("Créer un compte ou me connecter","Sign up or sign in")}</button></div>${PAY.msg?`<p class="small ${PAY.ok?"":"mute"}" role="status">${PAY.msg}</p>`:""}</section>`;
+ return `<section class="card lv locked paywall"><div><span class="tag gold">${L("Achat unique","One-time purchase")} · ${PRICE}</span></div><h2>${L("Partie 2 · niveaux 5 à 10","Part 2 · levels 5 to 10")}</h2><p class="small mute">${L(`Les niveaux 1 à 4 restent gratuits. Un seul paiement de ${PRICE} ouvre pour toujours l’accès aux niveaux 5 à 10 (marchés, levier, risque), sur tous tes appareils. Pas d’abonnement. Tu les débloques ensuite avec tes crédits, comme les niveaux précédents.`,`Levels 1 to 4 stay free. One single payment of ${PRICE} gives you access to levels 5 to 10 (markets, leverage, risk) for good, on all your devices. No subscription. You then unlock them with your credits, like the earlier levels.`)}</p><p class="small">${sg?L("Paiement sécurisé par Stripe : l’application ne voit jamais ta carte.","Secure payment by Stripe: the app never sees your card."):L("Il faut d’abord un compte gratuit pour relier l’achat à ton profil.","You first need a free account to link the purchase to your profile.")}</p>${sg?`<label class="small" style="display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input type="checkbox" data-waive="1" ${PAY.waive?"checked":""} style="margin-top:4px"><span>${L("Je demande l’accès immédiat au contenu numérique et je reconnais que je perds mon droit de rétractation de 14 jours. J’ai lu les <a href=\"../legal/cgv.html\" target=\"_blank\" rel=\"noopener\">conditions de vente</a>.","I ask for immediate access to the digital content and acknowledge that I lose my 14-day right of withdrawal. I have read the <a href=\"../legal/cgv.html\" target=\"_blank\" rel=\"noopener\">terms of sale</a> (in French).")}</span></label>`:""}<div class="act"><button class="btn" data-buy="1" ${PAY.busy?"disabled":""}>${sg?L(`Débloquer pour ${PRICE}`,`Unlock for ${PRICE}`):L("Créer un compte ou me connecter","Sign up or sign in")}</button></div>${PAY.msg?`<p class="small ${PAY.ok?"":"mute"}" role="status">${PAY.msg}</p>`:""}</section>`;
 }
 async function premiumPull(){
  if(!CL.c||!CL.user)return null;
@@ -1942,10 +1942,12 @@ async function payWatch(){
  else{PAY.msg=L("Paiement en cours de validation. Recharge la page dans une minute.","Payment is being confirmed. Reload the page in a minute.");PAY.ok=false}
  gate();render(false);
 }
+document.addEventListener("change",e=>{const c=e.target&&e.target.closest&&e.target.closest("[data-waive]");if(c)PAY.waive=!!c.checked});
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-buy]");if(!b||b.disabled)return;
  if(!CL.c){PAY.msg=L("Achat indisponible ici.","Purchase unavailable here.");PAY.ok=false;render(false);return}
  if(!CL.user){CL.mode="up";CL.modal=true;modalRender();return}
+ if(!PAY.waive){PAY.msg=L("Coche d’abord la case ci-dessus pour confirmer l’accès immédiat.","Please tick the box above first to confirm immediate access.");PAY.ok=false;render(false);return}
  PAY.busy=true;PAY.msg=L("Ouverture du paiement sécurisé…","Opening secure payment…");PAY.ok=false;render(false);
  try{
   const{data,error}=await CL.c.functions.invoke("create-checkout",{body:{}});
@@ -2284,7 +2286,7 @@ function settings(){
  h+=`</section><section class="card"><h2>${L("Mode Admin","Admin mode")}</h2>`;
  if(P.admin)h+=`<p>${L("Mode Admin actif : tous les niveaux sont débloqués. Ta progression de base est conservée.","Admin mode is on: every level is unlocked. Your base progress is kept.")}</p><button class="btn" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button>`;
  else h+=`<p class="mute small">${L("Saisis le code pour tout débloquer sans toucher à ta progression.","Enter the code to unlock everything without touching your progress.")}</p><div class="row2"><input id="code" type="password" autocomplete="off" aria-label="${L("Code admin","Admin code")}" placeholder="${L("Code","Code")}"><button class="btn" data-adm="enter">${L("Valider","Confirm")}</button></div>${codeErr?`<p class="fb">✗ ${L("Code incorrect.","Wrong code.")}</p>`:""}`;
- V.innerHTML=h+`</section><p class="mute small" style="text-align:center;margin-top:12px">Trade · version ${APP_VERSION}</p></div>`;
+ V.innerHTML=h+`</section><p class="mute small" style="text-align:center;margin-top:12px">Trade · version ${APP_VERSION}<br><a href="../legal/mentions-legales.html" target="_blank" rel="noopener">${L("Mentions légales","Legal notice")}</a> · <a href="../legal/cgv.html" target="_blank" rel="noopener">${L("Conditions de vente","Terms of sale")}</a> · <a href="../legal/confidentialite.html" target="_blank" rel="noopener">${L("Confidentialité","Privacy")}</a></p></div>`;
 }
 
 /* ===== Aros : guide, réactions et évaluation ===== */
@@ -2579,7 +2581,7 @@ function authForm(mode,withId){
  const up=mode==="up";
  return `<div class="acc" data-acc="1">${up?`<input name="pseudo" type="text" maxlength="20" autocomplete="nickname" placeholder="${L("Pseudo (2 à 20 caractères)","Nickname (2–20 characters)")}" value="${esc(CL.pseudo||"")}" aria-label="${L("Pseudo","Nickname")}">`:""}<input name="email" type="email" autocomplete="email" placeholder="${L("Adresse e‑mail","Email address")}" value="${esc(CL.email||"")}" aria-label="${L("Adresse e‑mail","Email address")}"><input name="pw" type="password" autocomplete="${up?"new-password":"current-password"}" placeholder="${L("Mot de passe (8 caractères min.)","Password (8+ characters)")}" aria-label="${L("Mot de passe","Password")}"></div>`;
 }
-const privNote=()=>`<p class="mute small">${L("En créant un compte, tu acceptes que ton e‑mail, ton pseudo et ta progression soient enregistrés (hébergement Supabase, Union européenne) uniquement pour faire fonctionner l’application. Réservé aux personnes de 15 ans et plus. Tu peux supprimer ton compte à tout moment.","By creating an account you agree that your email, nickname and progress are stored (Supabase hosting, European Union) only to run the app. For people aged 15 and over. You can delete your account at any time.")}</p>`;
+const privNote=()=>`<p class="mute small">${L("En créant un compte, tu acceptes que ton e‑mail, ton pseudo et ta progression soient enregistrés (hébergement Supabase, Union européenne) uniquement pour faire fonctionner l’application. Réservé aux personnes de 15 ans et plus. Tu peux supprimer ton compte à tout moment. <a href=\"../legal/confidentialite.html\" target=\"_blank\" rel=\"noopener\">Politique de confidentialité</a>.","By creating an account you agree that your email, nickname and progress are stored (Supabase hosting, European Union) only to run the app. For people aged 15 and over. You can delete your account at any time. <a href=\"../legal/confidentialite.html\" target=\"_blank\" rel=\"noopener\">Privacy policy</a> (in French).")}</p>`;
 function accountCard(){
  let h=`<section class="card"><h2>${L("Mon compte","My account")}</h2>`;
  if(!CL.c)return h+`<p class="mute small">${L("Compte indisponible ici : ta progression reste sur cet appareil.","Account unavailable here: your progress stays on this device.")}</p></section>`;
