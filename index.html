@@ -71,7 +71,7 @@ a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 #bg2{right:-3vw;bottom:-5vh;height:58vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(6deg)}
 #bg3{right:3vw;top:3vh;height:34vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(-8deg)}
 @media (max-width:700px){#bg1{left:-22vw;height:60vh}#bg2{right:-22vw;height:48vh}#bg3{right:-6vw;top:1vh;height:28vh}}
-html.fd svg:has(.ar3):not(svg svg){filter:url(#bt-gf)}
+html.fd svg.ar3r{filter:url(#bt-gf)}
 html.fd .ar3 .blk{fill:#1C1C1C}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:#F4F0FF}html.fd .ar3 .eyeY{fill:#FFD21F}html.fd .ar3 *{filter:none!important}
 .ar3:not(.still) .blk{stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
 </style>
@@ -141,7 +141,7 @@ function ar3Svg(outfit,mood,o){
  var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
  var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
  var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
- return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+ return '<svg class="ar3r" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
 }
 (function(){
  if(typeof document==="undefined")return;

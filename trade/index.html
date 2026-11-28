@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0A1524">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Bigoud Trade">
+<meta name="apple-mobile-web-app-title" content="Trade">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Entraîne-toi à lire les bougies japonaises, les pourcentages et le levier, avec Aros.">
 <meta property="og:type" content="website">
@@ -21,12 +21,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.addEventListener("error",function(e){try{if(!e.message)return;var d=document.getElementById("errbox");if(!d){d=document.createElement("pre");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2000;margin:0;padding:10px;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+="Erreur : "+e.message+" (ligne "+(e.lineno||"?")+")\n"}catch(x){}});</script>
-<noscript><p style="padding:20px;font:16px sans-serif">Bigoud Trade a besoin de JavaScript pour fonctionner.</p></noscript>
-<title>Bigoud Trade</title>
+<noscript><p style="padding:20px;font:16px sans-serif">Trade a besoin de JavaScript pour fonctionner.</p></noscript>
+<title>Trade</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:wght@500;600;800&display=swap">
 <style>
 /* Mise en page : en-tête avec solde de crédits, trois onglets (Jouer, Lexique, Progression), cartes de niveaux puis sessions de 10 questions */
-:root{--bg:#ECF1F6;--card:#fff;--ink:#0E2342;--mute:#566780;--line:#CDD7E3;--up:#12906a;--dn:#d3443c;--acc:#16396E;--onacc:#fff;--accbg:rgba(22,57,110,.10);--ok:#dff3ea;--ko:#fbe4e2;--gold:#8a5300;--goldbg:rgba(242,183,5,.18);--ajonc:#F2B705;--hd:#0E2342;--hdink:#F4F7FB;--f-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-head:"Bricolage Grotesque",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root{--bg:#ECF1F6;--card:#fff;--ink:#0E2342;--mute:#566780;--line:#CDD7E3;--up:#12906a;--dn:#d3443c;--acc:#16396E;--onacc:#fff;--accbg:rgba(22,57,110,.10);--ok:#dff3ea;--ko:#fbe4e2;--gold:#8a5300;--goldbg:rgba(242,183,5,.18);--sun:#F2B705;--hd:#0E2342;--hdink:#F4F7FB;--f-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-head:"Bricolage Grotesque",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1524;--card:#112239;--ink:#E8EEF6;--mute:#9AABC0;--line:#243852;--up:#2fcf9b;--dn:#ff6e66;--acc:#F2C23A;--onacc:#0A1524;--accbg:rgba(242,194,58,.14);--ok:#10392d;--ko:#40201f;--gold:#F2C23A;--goldbg:rgba(242,194,58,.14);--hd:#06101D;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0A1524;--card:#112239;--ink:#E8EEF6;--mute:#9AABC0;--line:#243852;--up:#2fcf9b;--dn:#ff6e66;--acc:#F2C23A;--onacc:#0A1524;--accbg:rgba(242,194,58,.14);--ok:#10392d;--ko:#40201f;--gold:#F2C23A;--goldbg:rgba(242,194,58,.14);--hd:#06101D;color-scheme:dark}
 *{box-sizing:border-box}
@@ -103,7 +103,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .end .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 #t-dash .sm{display:none}
 @media (max-width:640px){#t-dash .lg{display:none}#t-dash .sm{display:inline}}
-.note{margin:6px 0 26px;padding:16px 16px 16px 18px;border-radius:14px;background:rgba(242,183,5,.14);color:var(--ink);border:1px solid rgba(242,183,5,.55);border-left:5px solid var(--ajonc);position:relative}
+.note{margin:6px 0 26px;padding:16px 16px 16px 18px;border-radius:14px;background:rgba(242,183,5,.14);color:var(--ink);border:1px solid rgba(242,183,5,.55);border-left:5px solid var(--sun);position:relative}
 .note .k{font:700 .72rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;opacity:.85}
 .note p{margin:0;color:var(--ink)}.note .t{font:600 1.02rem/1.45 var(--f-head)}
 .note.sm2{margin:12px 0 4px}
@@ -201,29 +201,29 @@ figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-al
 .cnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
 .animgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 
-/* ===== Bigoud Trade : thème breton (marine, blanc de coiffe, ajonc) ===== */
+/* ===== Trade : thème marine et jaune ===== */
 .top{display:block;margin:0 0 16px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 0 0;background:var(--hd);color:var(--hdink)}
-.top::after{content:"";display:block;height:9px;background:linear-gradient(180deg,#F4F7FB 0 3px,transparent 3px 6px,#F4F7FB 6px 9px)}
+.top::after{content:"";display:block;height:3px;background:var(--sun)}
 .topin{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding-block:10px 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
-.logo{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ajonc);overflow:hidden}
+.logo{flex:none;width:46px;height:46px;border-radius:50%;background:var(--sun);overflow:hidden}
 .logo svg,.logo img,.logo canvas{display:block;width:100%;height:100%}
 .top h1{font:800 1.4rem/1.05 var(--f-head);letter-spacing:-.01em;color:var(--hdink)}
 .tagline{margin:3px 0 0;font-size:.78rem;line-height:1.2;color:rgba(244,247,251,.75)}
-.top .cr{background:var(--ajonc);color:#0E2342;border:0}
+.top .cr{background:var(--sun);color:#0E2342;border:0}
 .top .gear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
-.top .gear[aria-pressed="true"]{background:var(--ajonc);border-color:var(--ajonc);color:#0E2342}
+.top .gear[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#0E2342}
 .top .adm{background:var(--dn);color:#fff}
-.top button:focus-visible{outline:2px solid var(--ajonc);outline-offset:2px}
+.top button:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
 .wrap{padding-top:0}
 .port{margin:0;font-size:.82rem;font-weight:500;color:var(--mute)}
 /* mode sombre forcé du navigateur (Samsung Internet) : il éclaircit les dessins ; on applique juste après l'opération inverse (mesurée sur le téléphone) pour retrouver les vraies teintes */
-html.fd svg:has(.ar3):not(svg svg){filter:url(#bt-gf)}
+html.fd svg.ar3r{filter:url(#bt-gf)}
 /* Aros : sur Samsung en mode sombre forcé, les dégradés ne sont pas éclaircis mais seraient corrigés : on utilise des couleurs unies et on coupe les filtres */
 html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:#F4F0FF}html.fd .ar3 .eyeY{fill:#FFD21F}html.fd .ar3 *{filter:none!important}
 /* Aros : fin contour blanc autour des pièces sombres, pour qu'il ressorte sur fond sombre (choix E de l'utilisateur) */
 .ar3:not(.still) .blk{stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
-/* Léah : avatar + bulle de dialogue */
+/* Aros : avatar + bulle de dialogue */
 .ma{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .ma .mav{flex:none;width:68px;border-radius:16px;background:var(--accbg);overflow:hidden}
 .ma .mav svg,.ma .mav img,.ma .mav canvas{display:block;width:100%;height:auto}
@@ -245,8 +245,6 @@ html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 
  .nextb{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
  .top h1{font-size:1.25rem}
 }
-.bub .br{font-style:italic;font-weight:700;color:var(--acc)}
-.bub .tr{font-size:.86em;color:var(--mute)}
 .bub .mark{display:none}
 .pick h2{margin-bottom:6px}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -274,7 +272,7 @@ html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 
 .nearg .nearc b{display:block;font-size:.82rem;margin-top:4px;text-align:center}
 </style>
 </head><body><svg class="gfdef" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="bt-gf" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.9864 1.5049 -0.0063 0 -2.4283  0.6772 2.6168 0.1216 0 -2.3846  0.7255 1.4917 1.2272 0 -2.4038  0 0 0 1 0"/></filter></defs></svg>
-<header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Bigoud Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
+<header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
 <div class="wrap">
 <nav role="tablist" id="nav" aria-label="Sections">
 <button role="tab" id="t-play" data-tab="play" aria-selected="true">Jouer</button>
@@ -1611,9 +1609,9 @@ let SB=fresh();                      /* progression de base */
 try{const r=localStorage.getItem(KEY);if(r)SB=Object.assign(SB,JSON.parse(r))}catch(e){}
 SB.course=SB.course&&typeof SB.course==="object"?SB.course:{};
 SB.lp=SB.lp&&typeof SB.lp==="object"?SB.lp:{};
-/* GUIDES : interrupteur du choix du guide. false = Aros est le seul guide (plus d'écran de choix, ni réglage, ni choix pour le certificat) ; le code de Léah et de Pierrick (dessins, réactions, voix) reste en place. Pour les rendre à nouveau choisissables, passer à true. */
+/* GUIDES : interrupteur du choix du guide. false = Aros est le seul guide (plus d'écran de choix, ni réglage, ni choix pour le certificat) ; */
 const GUIDES_CHOICE=false;
-const GUIDE_LIST=GUIDES_CHOICE?["leah","pierrick","aros"]:["aros"];
+const GUIDE_LIST=["aros"];
 let P={lang:"fr",cb:false,admin:false,voice:"airy",av:null,rx:true,theme:"auto"};   /* préférences ; le mode admin n'est jamais conservé */
 try{const r=localStorage.getItem(PKEY);if(r){const o=JSON.parse(r);P.lang=o.lang==="en"?"en":"fr";P.cb=!!o.cb;if(["buttery","airy","glassy","rounded"].includes(o.voice))P.voice=o.voice;P.rx=o.rx!==false;if(o.theme==="light"||o.theme==="dark")P.theme=o.theme;if(o.av==="yann"){P.av="pierrick";P.voice="buttery"}else if(["leah","pierrick","aros"].includes(o.av))P.av=o.av}}catch(e){}
 if(!GUIDES_CHOICE){P.av="aros";P.voice="glassy"}
@@ -1622,7 +1620,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 20";
+const APP_VERSION="28/11/2026 · 21";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1966,14 +1964,14 @@ function home(){
  for(let n=1;n<=NLEV;n++){
   if(n===5)h+=`</div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 10)","Part 2 · Markets, leverage and risk (levels 5 to 10)")}</h2><div class="lvs">`;
   const L_=LEVELS[n],p=pct(S.lv[n]);
-  if(n>FREE_MAX&&!isPrem()){h+=n===FREE_MAX+1?paywallCard():`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><p class="port">${port(n)}</p><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L("Inclus dans l’achat unique.","Included in the one-time purchase.")}</p></section>`;continue}
+  if(n>FREE_MAX&&!isPrem()){h+=n===FREE_MAX+1?paywallCard():`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L("Inclus dans l’achat unique.","Included in the one-time purchase.")}</p></section>`;continue}
   if(n<=U){
-   h+=`<section class="card lv"><div><span class="tag haussier">${L("Débloqué","Unlocked")}</span></div><p class="port">${port(n)}</p><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><p class="small">${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p><div class="act"><button class="btn" data-play="${n}">${L("Jouer le niveau","Play level")} ${n}</button><button class="btn sec" data-copen="${n}">${L("Lire le cours","Read the course")}</button></div></section>`;
+   h+=`<section class="card lv"><div><span class="tag haussier">${L("Débloqué","Unlocked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><p class="small">${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p><div class="act"><button class="btn" data-play="${n}">${L("Jouer le niveau","Play level")} ${n}</button><button class="btn sec" data-copen="${n}">${L("Lire le cours","Read the course")}</button></div></section>`;
   }else if(n===U+1){
    const miss=Math.max(0,L_.cost-S.cr),w=Math.min(100,Math.round(S.cr/L_.cost*100));
-   h+=`<section class="card lv locked"><div><span class="tag gold">${L("À débloquer","To unlock")} · ${L_.cost} ${L("crédits","credits")}</span></div><p class="port">${port(n)}</p><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><div class="bar gold" role="img" aria-label="${w} %"><i style="width:${w}%"></i></div><p class="small">${miss?L(`Il manque ${miss} crédits`,`${miss} credits missing`):L("Tu as assez de crédits","You have enough credits")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer","Unlock")} (${L_.cost} ${L("crédits","credits")})</button></div></section>`;
+   h+=`<section class="card lv locked"><div><span class="tag gold">${L("À débloquer","To unlock")} · ${L_.cost} ${L("crédits","credits")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><div class="bar gold" role="img" aria-label="${w} %"><i style="width:${w}%"></i></div><p class="small">${miss?L(`Il manque ${miss} crédits`,`${miss} credits missing`):L("Tu as assez de crédits","You have enough credits")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer","Unlock")} (${L_.cost} ${L("crédits","credits")})</button></div></section>`;
   }else{
-   h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><p class="port">${port(n)}</p><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</p></section>`;
+   h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</p></section>`;
   }
  }
  h+=`</div><section class="card lv" style="margin-top:12px"><h2>${L("Mode ALL","ALL mode")}</h2><p class="small mute">${L("Se tester sur tous les niveaux débloqués","Test yourself on every unlocked level")}${U>1?L(` (1 à ${U})`,` (1 to ${U})`):""}${L(", mélangés.",", mixed.")}</p><div class="act"><button class="btn sec" data-play="all" ${U<2?"disabled":""}>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Jouer en mode ALL","Play ALL mode")}</button></div></section>`;
@@ -2076,11 +2074,11 @@ const ANATIT=()=>[{name:L("Lire une bougie : repérer un point","Reading a candl
 function dashItems(n){return n>=5?TOPICS[n].map(x=>({name:L(x.n[0],x.n[1]),k:"t:"+x.id})):n===4?SCEN.map(x=>({name:L("Scénario ","Scenario ")+x.id.slice(1),k:"sc:"+x.id})):FIGS.filter(f=>f.lv===n).map(f=>({name:fn(f),k:f.id})).concat(n===1?ANATIT():[])}
 function dashMsg(s,p){
  const a=P.av;
- if(!s)return{mood:"hello",text:L("Ton tableau de bord est vide pour l’instant. Joue une session : il se remplira tout seul.","Your dashboard is empty for now. Play a session and it will fill itself in.")+(a==="aros"?L(" (Je garde ta place au chaud.)"," (I will keep your seat warm.)"):a==="pierrick"?L(" Le cap est dégagé."," The way ahead is clear."):L(" Pas de panique, ma coiffe ne juge personne."," No panic, my coif judges no one."))};
- const j=a==="aros"?L("Je surveille ça de très près, surtout quand il y a de la ficelle.","I keep a close eye on it, especially when there is string involved."):a==="pierrick"?L("Je garde le cap et la casquette.","I keep my heading and my cap."):L("Je garde un œil dessus entre deux crêpes.","I keep an eye on it between two crêpes.");
+ if(!s)return{mood:"hello",text:L("Ton tableau de bord est vide pour l’instant. Joue une session : il se remplira tout seul.","Your dashboard is empty for now. Play a session and it will fill itself in.")+L(" (Je garde ta place au chaud.)"," (I will keep your seat warm.)")};
+ const j=L("Je surveille ça de très près, surtout quand il y a de la ficelle.","I keep a close eye on it, especially when there is string involved.");
  return{mood:p>=70?"joy":p>=50?"hello":"oops",text:L(`Voici ton bilan : ${p} % de réussite sur ${s} questions. `,`Here is your overview: ${p}% correct over ${s} questions. `)+j};
 }
-function noteBox(sm){return `<div class="note${sm?" sm2":""}"><p class="k">${L("Une application sérieuse, mais pas ennuyeuse","A serious app, but never dull")}</p><p class="t">${L("Ici, les erreurs ne coûtent rien et les progrès valent de l’or : entraîne-toi à lire les marchés en t’amusant, et laisse Bigoud Trade te guider jusqu’au prochain port.","Here, mistakes cost nothing and progress is worth its weight in gold: train to read the markets while having fun, and let Bigoud Trade guide you to the next port.")}</p></div>`}
+function noteBox(sm){return `<div class="note${sm?" sm2":""}"><p class="k">${L("Une application sérieuse, mais pas ennuyeuse","A serious app, but never dull")}</p><p class="t">${L("Ici, les erreurs ne coûtent rien et les progrès valent de l’or : entraîne-toi à lire les marchés en t’amusant, et laisse Aros te guider jusqu’au prochain niveau.","Here, mistakes cost nothing and progress is worth its weight in gold: train to read the markets while having fun, and let Aros guide you to the next level.")}</p></div>`}
 /* progression = éléments maîtrisés (réussis à 80 % ou plus après au moins 2 questions) ; réussite = part de bonnes réponses */
 const masteredIn=n=>{const it=dashItems(n);return{m:it.filter(x=>{const t=S.st[x.k];return t&&t.s>=2&&t.ok/t.s>=.8}).length,t:it.length}};
 
@@ -2091,7 +2089,7 @@ try{if(window.claude&&window.claude.use)window.claude.use("downloads").then(d=>{
 const CERT={name:"",av:""};
 try{const r=localStorage.getItem("bougies-v2-cert");if(r){const o=JSON.parse(r);CERT.name=String(o.name||"").slice(0,40);CERT.av=GUIDE_LIST.includes(o.av)?o.av:""}}catch(e){}
 const saveCert=()=>{try{localStorage.setItem("bougies-v2-cert",JSON.stringify(CERT))}catch(e){}try{cloudPush()}catch(e){}};
-const certAv=()=>GUIDES_CHOICE?(CERT.av||P.av||"leah"):"aros";
+const certAv=()=>"aros";
 
 /* pose du certificat : le guide tient le diplôme, confettis, sans cadre */
 function poseSvg(av){
@@ -2105,13 +2103,13 @@ function poseSvg(av){
   const paw=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="17" ry="14" fill="#fff" stroke="#BFB8CC" stroke-width="3"/>`;
   return `<svg viewBox="30 -16 276 360">${conf([[44,10,gold,20],[262,0,red,-30],[34,120,blue,50],[286,110,gold,10],[60,60,red,-20],[250,70,blue,35]])}<ellipse cx="140" cy="338" rx="95" ry="10" fill="rgba(14,35,66,.16)"/>${inner}${scroll(80,254,120,-4)}${paw(92,272)}${paw(190,268)}${star(52,200,9,gold)}${star(274,190,8,gold)}${star(270,40,7,gold)}</svg>`;
  }
- const jk=av==="pierrick"?"#17151F":"#1A2540",sk=av==="pierrick"?"#E3B58C":"#F2C8A8";
+ const jk="#1A2540",sk="#F2C8A8";
  const hand=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${sk}" stroke="#7A4B3A" stroke-width="2"/>`;
  return `<svg viewBox="-20 -16 314 440">${conf([[-4,60,red,20],[262,30,gold,-30],[2,150,blue,50],[272,150,red,10],[34,34,blue,-20],[228,-6,red,35],[-10,230,gold,-10],[280,240,blue,25],[22,100,gold,15],[250,110,blue,-25]])}<path d="M52 300L48 420H226L222 300Z" fill="${jk}" stroke="${ink}" stroke-width="2"/>${inner}${arm([[88,252],[62,308],[76,322]],jk)}${arm([[186,252],[212,308],[198,322]],jk)}${scroll(64,306,146,-6)}${hand(74,324)}${hand(200,320)}${star(36,290,9,gold)}${star(240,280,9,gold)}${star(252,214,7,gold)}</svg>`;
 }
 
 function certSvg(){
- const av=certAv(),U=Math.min(S.unlocked,NLEV),nm=CERT.name.trim()||L("Apprenti de Bigoud Trade","Bigoud Trade apprentice");
+ const av=certAv(),U=Math.min(S.unlocked,NLEV),nm=CERT.name.trim()||L("Apprenti Trade","Trade apprentice");
  const navy="#0E2342",gold="#F2B705",mute="#566780",serif="Georgia,'Times New Roman',serif",sans="Inter,Arial,sans-serif";
  const date=new Date().toLocaleDateString(EN_()?"en-GB":"fr-FR",{day:"numeric",month:"long",year:"numeric"});
  let rows="";
@@ -2119,14 +2117,13 @@ function certSvg(){
   const y=580+(n-1)*38,q=pct(S.lv[n]);
   rows+=`<circle cx="142" cy="${y-9}" r="13" fill="#12906a"/><path d="M135 ${y-9}l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="170" y="${y}" font-family="${sans}" font-size="26" fill="${navy}">${L("Niveau","Level")} ${n} · ${esc(lt(n))}</text><text x="780" y="${y}" text-anchor="end" font-family="${sans}" font-size="26" font-weight="700" fill="${mute}">${q===null?"":q+" %"}</text>`;
  }
- let stripes="";for(let i=0;i<40;i++)stripes+=`<rect x="${28+i*38.6}" y="86" width="19" height="6" fill="#F4F7FB"/>`;
  const wide=av==="aros",av2=poseSvg(av).replace("<svg ",wide?'<svg x="1030" y="452" width="440" height="574" ':'<svg x="1030" y="440" width="428" height="600" ');
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1130" width="1600" height="1130" role="img" aria-label="${L("Certificat de niveau","Level certificate")}">
 <rect width="1600" height="1130" fill="#FBF7EC"/>
 <rect x="28" y="28" width="1544" height="1074" fill="none" stroke="${navy}" stroke-width="10"/>
 <rect x="56" y="118" width="1488" height="956" fill="none" stroke="${gold}" stroke-width="3"/>
-<rect x="28" y="28" width="1544" height="64" fill="${navy}"/>${stripes}
-<text x="800" y="73" text-anchor="middle" font-family="${sans}" font-size="30" font-weight="700" letter-spacing="8" fill="#F4F7FB">BIGOUD TRADE</text>
+<rect x="28" y="28" width="1544" height="64" fill="${navy}"/>
+<text x="800" y="73" text-anchor="middle" font-family="${sans}" font-size="30" font-weight="700" letter-spacing="8" fill="#F4F7FB">TRADE · ENTRAÎNEMENT</text>
 <text x="800" y="215" text-anchor="middle" font-family="${serif}" font-size="82" font-weight="700" fill="${navy}">${L("CERTIFICAT DE NIVEAU","LEVEL CERTIFICATE")}</text>
 <text x="800" y="278" text-anchor="middle" font-family="${serif}" font-size="32" font-style="italic" fill="${mute}">${L("décerné à","awarded to")}</text>
 <text x="800" y="372" text-anchor="middle" font-family="${serif}" font-size="${nm.length>26?64:92}" font-style="italic" font-weight="700" fill="${navy}">${esc(nm)}</text>
@@ -2134,9 +2131,9 @@ function certSvg(){
 <text x="800" y="462" text-anchor="middle" font-family="${sans}" font-size="38" fill="${navy}">${L("a atteint le niveau","has reached level")} <tspan font-weight="700">${U} · ${esc(lt(U))}</tspan></text>
 <text x="130" y="530" font-family="${serif}" font-size="32" font-weight="700" fill="${navy}">${L("Niveaux obtenus (taux de réussite moyen)","Levels earned (average success rate)")}</text>
 ${rows}
-${av==="aros"?`<g transform="rotate(-12 880 850)"><circle cx="880" cy="850" r="74" fill="none" stroke="${gold}" stroke-width="6"/><circle cx="880" cy="850" r="62" fill="rgba(242,183,5,.18)" stroke="${gold}" stroke-width="2"/><g fill="${navy}"><ellipse cx="880" cy="860" rx="25" ry="20"/><ellipse cx="846" cy="838" rx="9" ry="12" transform="rotate(-25 846 838)"/><ellipse cx="866" cy="818" rx="9" ry="13" transform="rotate(-8 866 818)"/><ellipse cx="894" cy="818" rx="9" ry="13" transform="rotate(8 894 818)"/><ellipse cx="914" cy="838" rx="9" ry="12" transform="rotate(25 914 838)"/></g><text x="880" y="894" text-anchor="middle" font-family="${sans}" font-size="13" font-weight="800" letter-spacing="1.5" fill="${navy}">BIGOUD TRADE</text></g>`:`<g transform="rotate(-12 880 850)"><circle cx="880" cy="850" r="74" fill="none" stroke="${gold}" stroke-width="6"/><circle cx="880" cy="850" r="62" fill="rgba(242,183,5,.18)" stroke="${gold}" stroke-width="2"/><text x="880" y="846" text-anchor="middle" font-family="${sans}" font-size="24" font-weight="800" fill="${navy}">BIGOUD</text><text x="880" y="874" text-anchor="middle" font-family="${sans}" font-size="24" font-weight="800" fill="${navy}">TRADE</text></g>`}
+${av==="aros"?`<g transform="rotate(-12 880 850)"><circle cx="880" cy="850" r="74" fill="none" stroke="${gold}" stroke-width="6"/><circle cx="880" cy="850" r="62" fill="rgba(242,183,5,.18)" stroke="${gold}" stroke-width="2"/><g fill="${navy}"><ellipse cx="880" cy="860" rx="25" ry="20"/><ellipse cx="846" cy="838" rx="9" ry="12" transform="rotate(-25 846 838)"/><ellipse cx="866" cy="818" rx="9" ry="13" transform="rotate(-8 866 818)"/><ellipse cx="894" cy="818" rx="9" ry="13" transform="rotate(8 894 818)"/><ellipse cx="914" cy="838" rx="9" ry="12" transform="rotate(25 914 838)"/></g><text x="880" y="894" text-anchor="middle" font-family="${sans}" font-size="13" font-weight="800" letter-spacing="1.5" fill="${navy}">TRADE · ENTRAÎNEMENT</text></g>`:`<g transform="rotate(-12 880 850)"><circle cx="880" cy="850" r="74" fill="none" stroke="${gold}" stroke-width="6"/><circle cx="880" cy="850" r="62" fill="rgba(242,183,5,.18)" stroke="${gold}" stroke-width="2"/><text x="880" y="846" text-anchor="middle" font-family="${sans}" font-size="24" font-weight="800" fill="${navy}">BIGOUD</text><text x="880" y="874" text-anchor="middle" font-family="${sans}" font-size="24" font-weight="800" fill="${navy}">TRADE</text></g>`}
 ${av2}<defs><linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7EC" stop-opacity="0"/><stop offset="1" stop-color="#FBF7EC"/></linearGradient></defs>${wide?"":`<rect x="1000" y="985" width="480" height="60" fill="url(#fd)"/>`}
-<text x="130" y="1030" font-family="${serif}" font-size="32" font-weight="700" fill="${navy}">${L("Certifié par","Certified by")} ${esc(AVN[av])} <tspan font-family="${sans}" font-size="24" font-weight="400" fill="${mute}">· ${L("guide de Bigoud Trade","guide at Bigoud Trade")}</tspan></text>
+<text x="130" y="1030" font-family="${serif}" font-size="32" font-weight="700" fill="${navy}">${L("Certifié par","Certified by")} ${esc(AVN[av])} <tspan font-family="${sans}" font-size="24" font-weight="400" fill="${mute}">· ${L("guide de Trade","guide at Trade")}</tspan></text>
 <text x="130" y="990" font-family="${sans}" font-size="28" fill="${navy}">${L("Délivré le","Issued on")} ${esc(date)}</text>
 <text x="130" y="1062" font-family="${sans}" font-size="18" fill="${mute}">${L("Certificat ludique d’entraînement, sans valeur officielle. Outil pédagogique, pas un conseil financier.","Playful training certificate, with no official value. Educational tool, not financial advice.")}</text>
 </svg>`;
@@ -2145,7 +2142,7 @@ function certHtml(){
  const av=certAv(),ok=certOk();
  return `<div class="card" style="margin-top:12px"><p class="sub">${L("Certificat de niveau","Level certificate")}</p><p class="mute small">${GUIDES_CHOICE?L("Ton guide certifie les niveaux que tu as obtenus. Choisis ton nom et le guide, puis télécharge l’image.","Your guide certifies the levels you have earned. Pick your name and a guide, then download the image."):L("Aros certifie les niveaux que tu as obtenus. Choisis ton nom, puis télécharge l’image.","Aros certifies the levels you have earned. Pick your name, then download the image.")}</p>
 <div class="row2" style="margin:8px 0"><input type="text" id="certname" maxlength="40" placeholder="${L("Ton nom ou pseudo","Your name or nickname")}" value="${esc(CERT.name)}" aria-label="${L("Nom sur le certificat","Name on the certificate")}"></div>
-${GUIDES_CHOICE?`<div class="frow"><span class="lab">${L("Certifié par","Certified by")}</span>${["leah","pierrick","aros"].map(a=>`<button class="chip" data-cav="${a}" aria-pressed="${av===a}">${AVN[a]}</button>`).join("")}</div>`:""}
+
 <div id="certprev" class="certprev">${certSvg()}</div>
 <div class="row2" style="margin-top:10px">${DL?`<button class="btn" data-cdl="pdf" ${ok?"":"disabled"}>${L("Télécharger en PDF","Download as PDF")}</button><button class="btn sec" data-cdl="png" ${ok?"":"disabled"}>${L("Image (PNG)","Image (PNG)")}</button>`:""}<span class="mute small" id="certmsg">${!ok?L("Réponds à au moins une question pour obtenir ton certificat.","Answer at least one question to earn your certificate."):DL?"":L("Téléchargement indisponible ici : fais une capture d’écran de l’aperçu.","Download unavailable here: take a screenshot of the preview.")}</span></div></div>`;
 }
@@ -2177,9 +2174,9 @@ async function certDownload(fmt){
   const c=await certCanvas(),lv=Math.min(S.unlocked,NLEV);let name,data;
   if(fmt==="pdf"){
    const jb=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));if(!jb)throw new Error("jpg");
-   data=new Blob([pdfFromJpeg(new Uint8Array(await jb.arrayBuffer()),1600,1130)],{type:"application/pdf"});name="certificat-bigoud-trade-niveau-"+lv+".pdf";
+   data=new Blob([pdfFromJpeg(new Uint8Array(await jb.arrayBuffer()),1600,1130)],{type:"application/pdf"});name="certificat-trade-niveau-"+lv+".pdf";
   }else{
-   data=await new Promise(r=>c.toBlob(r,"image/png"));if(!data)throw new Error("png");name="certificat-bigoud-trade-niveau-"+lv+".png";
+   data=await new Promise(r=>c.toBlob(r,"image/png"));if(!data)throw new Error("png");name="certificat-trade-niveau-"+lv+".png";
   }
   const r=await DL.save({filename:name,data});
   say(r&&r.status==="saved"?L("Certificat enregistré.","Certificate saved."):"");
@@ -2289,128 +2286,13 @@ function settings(){
  h+=`</section><section class="card"><h2>${L("Mode Admin","Admin mode")}</h2>`;
  if(P.admin)h+=`<p>${L("Mode Admin actif : tous les niveaux sont débloqués. Ta progression de base est conservée.","Admin mode is on: every level is unlocked. Your base progress is kept.")}</p><button class="btn" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button>`;
  else h+=`<p class="mute small">${L("Saisis le code pour tout débloquer sans toucher à ta progression.","Enter the code to unlock everything without touching your progress.")}</p><div class="row2"><input id="code" type="password" autocomplete="off" aria-label="${L("Code admin","Admin code")}" placeholder="${L("Code","Code")}"><button class="btn" data-adm="enter">${L("Valider","Confirm")}</button></div>${codeErr?`<p class="fb">✗ ${L("Code incorrect.","Wrong code.")}</p>`:""}`;
- V.innerHTML=h+`</section><p class="mute small" style="text-align:center;margin-top:12px">Bigoud Trade · version ${APP_VERSION}</p></div>`;
+ V.innerHTML=h+`</section><p class="mute small" style="text-align:center;margin-top:12px">Trade · version ${APP_VERSION}</p></div>`;
 }
 
-/* ===== Léah, la bigoudène : guide, réactions et évaluation ===== */
-/* escales : un port du pays bigouden par niveau */
-const PORTS=["","Pont-l’Abbé","Loctudy","Lesconil","Le Guilvinec","Kérity","Saint-Guénolé","Pointe de la Torche","Phare d’Eckmühl","Pors-Poulhan","Penhors"];
-const port=n=>L("Escale","Port of call")+" · "+PORTS[n];
-let MA={say:""};   /* dernier texte affiché par Léah, lu par le bouton « Écouter » */
+/* ===== Aros : guide, réactions et évaluation ===== */
+let MA={say:""};   /* dernier texte affiché par Aros, lu par le bouton « Écouter » */
 
-/* effigie : Léah en style manga (haute coiffe de dentelle, cheveux sombres, frange, veste marine à encolure jaune ajonc, bougies brodées) ; 4 expressions : hello, joy, oops, think */
 const MA_LACE="M140 8l5 6l-5 6l-5-6z M140 32l5 6l-5 6l-5-6z M140 56l5 6l-5 6l-5-6z M128 20l4 5l-4 5l-4-5z M152 20l4 5l-4 5l-4-5z M128 44l4 5l-4 5l-4-5z M152 44l4 5l-4 5l-4-5z M128 68l4 5l-4 5l-4-5z M152 68l4 5l-4 5l-4-5z";
-function maSvgLeah(mood,o){
- o=o||{};
- const dk="#1B1620";
- const eye=(cx,dx,dy)=>`<ellipse cx="${cx}" cy="139" rx="10" ry="11.5" fill="#fff" stroke="#3A2A30" stroke-width=".8"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="139" rx="8.6" ry="11" fill="#2F7FC1" stroke="#1F5D96" stroke-width="1.2"/><path d="M${cx-8.5} 142Q${cx} 154 ${cx+8.5} 142Q${cx} 148 ${cx-8.5} 142Z" fill="#7CC3F0"/><path d="M${cx-7.5} 134Q${cx} 128 ${cx+7.5} 134Q${cx} 131.5 ${cx-7.5} 134Z" fill="#1F5D96"/><ellipse cx="${cx}" cy="139" rx="4.4" ry="6.6" fill="#12203A"/><circle cx="${cx-3.5}" cy="134" r="3.1" fill="#fff"/><circle cx="${cx+3.5}" cy="144" r="1.5" fill="#fff"/></g>`;
- const lashes=`<path d="M108 133Q121 122 134 131M146 131Q159 122 172 133" fill="none" stroke="${dk}" stroke-width="3.4" stroke-linecap="round"/><path d="M108 133l-4.5-2.5M109 136l-4.5.5M172 133l4.5-2.5M171 136l4.5.5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/><path d="M112 152l-1.5 3M117 153l-.5 3M126 152l1 3M154 152l-1 3M163 153l.5 3M168 152l1.5 3" stroke="#3A2A30" stroke-width="1" stroke-linecap="round"/>`;
- const closed=`<path d="M109 141Q121 127 133 141M147 141Q159 127 171 141" fill="none" stroke="${dk}" stroke-width="3.4" stroke-linecap="round"/><path d="M109 141l-4.5-1.5M171 141l4.5-1.5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/>`;
- const brow=d=>`<path d="${d}" fill="#3B2E48"/>`;
- let eyes=eye(121,0,0)+eye(159,0,0)+lashes,brows,mouth,extra="";
- const mTeeth=`<path d="M129 166Q140 184 151 166Q140 171 129 166Z" fill="#A8323F"/><path d="M131.5 167.6Q140 171 148.5 167.6Q140 174 131.5 167.6Z" fill="#fff"/><ellipse cx="140" cy="176" rx="3.8" ry="1.8" fill="#EE8791"/><path d="M129 166Q140 172 151 166" fill="none" stroke="#7A2230" stroke-width="1.2" stroke-linecap="round"/><path d="M127.5 164.5l-1.8-1.2M152.5 164.5l1.8-1.2" stroke="#C9967A" stroke-width="1.1" stroke-linecap="round"/>`;
- if(mood==="joy"){
-  eyes=closed;
-  brows=brow("M108 121Q121 113 134 118Q121 116 108 123Z")+brow("M146 118Q159 113 172 121Q159 116 146 123Z");
-  mouth=`<path d="M125 163Q140 196 155 163Q140 170 125 163Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><path d="M128 164.5Q140 169 152 164.5Q140 174 128 164.5Z" fill="#fff"/><ellipse cx="140" cy="181" rx="6" ry="3" fill="#EE8791"/>`;
- }else if(mood==="oops"){
-  brows=brow("M108 127Q121 124 134 114Q121 121 108 129Z")+brow("M146 114Q159 124 172 127Q159 121 146 129Z");
-  mouth=`<path d="M131 173Q135.5 168 140 172Q144.5 176 149 171" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/><path d="M127.5 170l-1.6 1.4M152.5 169l1.6 1.4" stroke="#C9967A" stroke-width="1.1" stroke-linecap="round"/>`;
-  extra=`<path d="M194 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
- }else if(mood==="think"){
-  eyes=eye(121,2.2,-2.6)+eye(159,2.2,-2.6)+lashes;
-  brows=brow("M108 124Q121 116 134 121Q121 119 108 126Z")+brow("M146 112Q160 103 172 113Q159 108 146 116Z");
-  mouth=`<path d="M132 172L148 169.5" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/><path d="M148 169.5l2.4-1.6" stroke="#C9967A" stroke-width="1.1" stroke-linecap="round"/>`;
-  extra=`<text x="196" y="74" font-family="'Bricolage Grotesque',sans-serif" font-size="32" font-weight="800" fill="#F2B705">?</text>`;
- }else{
-  brows=brow("M108 124Q121 116 134 121Q121 119 108 126Z")+brow("M146 121Q159 116 172 124Q159 119 146 126Z");
-  mouth=mTeeth;
- }
- const cand=o.logo?"":`<rect x="124" y="298" width="9" height="24" rx="2" fill="#2FCF9B"/><path d="M128.5 298v-7M128.5 322v6" stroke="#2FCF9B" stroke-width="2" stroke-linecap="round"/><rect x="148" y="294" width="9" height="28" rx="2" fill="#E8564E"/><path d="M152.5 294v-7M152.5 322v6" stroke="#E8564E" stroke-width="2" stroke-linecap="round"/>`;
- const hairS="#2B2438",hairL="#6B5C8C";
- return `<svg viewBox="${o.logo?"66 34 148 148":o.crop?"36 -16 208 224":"36 -16 208 260"}" role="img" aria-label="${L("Léah, la bigoudène","Léah, the Bigoudène")}">`
-  +`<ellipse cx="140" cy="112" rx="52" ry="58" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
-  +`<g transform="translate(0 -24)"><rect x="126" y="180" width="28" height="52" rx="8" fill="#F2C8A8"/>`
-  +`<path d="M56 332C58 262 90 234 118 229L162 229C190 234 222 262 224 332Z" fill="#1A2540" stroke="#F2B705" stroke-width="2"/>`
-  +`<path d="M96 246Q108 292 102 330M184 246Q172 292 178 330" fill="none" stroke="#33466E" stroke-width="1.6" stroke-linecap="round"/>`
-  +`<path d="M112 229Q140 270 168 229Z" fill="#F2C8A8"/><path d="M112 229Q140 270 168 229" fill="none" stroke="#F2B705" stroke-width="6" stroke-linecap="round"/>`
-  +`<path d="M112 229Q140 270 168 229" fill="none" stroke="#1A2540" stroke-width="1.2" stroke-dasharray="3 3"/>`
-  +cand+`</g>`
-  +`<path d="M92 114C92 80 114 66 140 66C166 66 188 80 188 114C188 154 170 190 140 194C110 190 92 154 92 114Z" fill="#FBD9C0" stroke="#3A2A30" stroke-width="1.8"/>`
-  +`<ellipse cx="140" cy="187" rx="19" ry="5" fill="#E8B898" opacity=".5"/>`
-  +`<path d="M93 120C93 146 102 168 118 183C105 166 97 144 97 120Z" fill="#E8B898" opacity=".6"/><path d="M187 120C187 146 178 168 162 183C175 166 183 144 183 120Z" fill="#E8B898" opacity=".6"/>`
-  +`<path d="M90 108C80 150 84 190 96 212C108 199 110 172 108 140C107 124 100 114 90 108Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
-  +`<path d="M190 108C200 150 196 190 184 212C172 199 170 172 172 140C173 124 180 114 190 108Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
-  +`<path d="M92 120C86 152 90 182 98 200M188 120C194 152 190 182 182 200" fill="none" stroke="#8576AE" stroke-width="1.2" stroke-linecap="round"/>`
-  +`<path d="M90 104C84 62 112 50 140 50C168 50 196 62 190 104Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
-  +`<path d="M96 88C100 70 116 60 132 58M184 88C180 70 164 60 148 58M104 80C112 70 124 64 134 62M176 80C168 70 156 64 146 62" fill="none" stroke="#8576AE" stroke-width="1.2" stroke-linecap="round"/>`
-  +`<path d="M90 100Q92 114 106 110Q114 116 124 109Q132 114 140 104Q148 114 156 109Q166 116 174 110Q188 114 190 100Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
-  +`<path d="M104 106Q110 110 116 108M164 108Q170 110 176 106M133 106Q137 109 140 107" fill="none" stroke="#8576AE" stroke-width="1.1" stroke-linecap="round"/>`
-  +`<path d="M110 128Q112 148 107 168" fill="none" stroke="${hairS}" stroke-width="2.2" stroke-linecap="round"/>`
-  +`<circle cx="97" cy="160" r="2.6" fill="#F2B705"/><path d="M97 162v8" stroke="#F2B705" stroke-width="1.4" stroke-linecap="round"/><circle cx="97" cy="172" r="2" fill="#F2B705"/>`
-  +`<circle cx="183" cy="160" r="2.6" fill="#F2B705"/><path d="M183 162v8" stroke="#F2B705" stroke-width="1.4" stroke-linecap="round"/><circle cx="183" cy="172" r="2" fill="#F2B705"/>`
-  +`<ellipse cx="108" cy="156" rx="10.5" ry="6" fill="#F6959B" opacity=".6"/><ellipse cx="172" cy="156" rx="10.5" ry="6" fill="#F6959B" opacity=".6"/>`
-  +`<path d="M101 154l3 5M106 153l3 5M111 152l3 5M169 152l3 5M174 153l3 5M179 154l3 5" stroke="#E0636F" stroke-width="1" stroke-linecap="round"/>`
-  +`<g fill="#D9967A"><circle cx="130" cy="151" r=".9"/><circle cx="133" cy="154" r=".9"/><circle cx="127" cy="155" r=".9"/><circle cx="150" cy="151" r=".9"/><circle cx="147" cy="154" r=".9"/><circle cx="153" cy="155" r=".9"/></g>`
-  +brows+eyes
-  +`<path d="M140 151l-1.6 5h3.2" fill="none" stroke="#C9967A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="137.6" cy="157.4" r=".9" fill="#C9967A"/><circle cx="142.4" cy="157.4" r=".9" fill="#C9967A"/>`
-  +mouth
-  +`<path d="M110 98L104 22Q104-12 140-12Q176-12 176 22L170 98Z" fill="#fff" stroke="#1A2540" stroke-width="2"/>`
-  +`<path d="M123-4V92M157-4V92" stroke="#D4DEEC" stroke-width="1.2"/><path d="${MA_LACE}" fill="none" stroke="#93A8C6" stroke-width="1"/>`
-  +`<ellipse cx="140" cy="95" rx="32" ry="7" fill="#fff" stroke="#1A2540" stroke-width="1.6"/>`
-  +`<path d="M98 86Q140 102 182 86L182 101Q140 117 98 101Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/>`
-  +extra+`</svg>`;
-}
-
-
-/* guide masculin : Pierrick, le Breton (chapeau à rubans, moustache, gilet brodé) ; mêmes 4 expressions */
-function maSvgPierrick(mood,o){
- o=o||{};
- const dk="#1B1620",hr="#5A3A28",hl="#8B5E3C",br="#4A2F20";
- const eye=(cx,dx,dy)=>`<ellipse cx="${cx}" cy="130" rx="8.8" ry="9.8" fill="#fff" stroke="#3A2A30" stroke-width=".8"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="130" rx="7.4" ry="9.4" fill="#3F8F86" stroke="#2A625C" stroke-width="1.2"/><path d="M${cx-7.4} 133Q${cx} 144 ${cx+7.4} 133Q${cx} 139 ${cx-7.4} 133Z" fill="#8FD3C8"/><path d="M${cx-6.5} 125Q${cx} 120 ${cx+6.5} 125Q${cx} 123 ${cx-6.5} 125Z" fill="#2A625C"/><ellipse cx="${cx}" cy="130" rx="3.8" ry="5.6" fill="#10242A"/><circle cx="${cx-3}" cy="125.5" r="2.7" fill="#fff"/><circle cx="${cx+2.5}" cy="134.5" r="1.3" fill="#fff"/></g>`;
- const lash=`<path d="M110 124Q121 117 132 123M148 123Q159 117 170 124" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/><path d="M110 124l-4-2M170 124l4-2" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`;
- const bw=d=>`<path d="${d}" fill="none" stroke="${br}" stroke-width="3.4" stroke-linecap="round"/>`;
- let eyes=eye(121,0,0)+eye(159,0,0)+lash,brows=bw("M104 111Q121 102 136 111")+bw("M144 111Q159 102 176 111"),extra="";
- let mouth=`<path d="M130 170Q140 178 150 170" fill="none" stroke="#7A2230" stroke-width="2" stroke-linecap="round"/><path d="M134 172Q140 175 146 172" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`;
- if(mood==="joy"){
-  eyes=`<path d="M111 133Q121 121 131 133M149 133Q159 121 169 133" fill="none" stroke="${dk}" stroke-width="3.2" stroke-linecap="round"/>`;
-  brows=bw("M104 108Q121 99 136 108")+bw("M144 108Q159 99 176 108");
-  mouth=`<path d="M127 168Q140 192 153 168Q140 174 127 168Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><path d="M130 169.5Q140 174 150 169.5Q140 177 130 169.5Z" fill="#fff"/><ellipse cx="140" cy="183" rx="5" ry="2.6" fill="#EE8791"/>`;
- }else if(mood==="oops"){
-  brows=bw("M104 116Q120 112 136 103")+bw("M144 103Q160 112 176 116");
-  mouth=`<path d="M131 175Q135.5 170 140 174Q144.5 178 149 173" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
-  extra=`<path d="M190 100q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
- }else if(mood==="think"){
-  eyes=eye(121,2,-2.4)+eye(159,2,-2.4)+lash;
-  brows=bw("M104 111Q121 102 136 111")+bw("M146 101Q160 91 176 102");
-  mouth=`<path d="M132 174L148 171.5" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
-  extra=`<text x="196" y="66" font-family="'Bricolage Grotesque',sans-serif" font-size="32" font-weight="800" fill="#F2B705">?</text>`;
- }
- return `<svg viewBox="${o.logo?"66 34 148 148":o.crop?"36 -16 208 224":"36 -16 208 260"}" role="img" aria-label="${L("Pierrick, le Breton","Pierrick, the Breton")}">`
-  +`<path d="M104 72C96 100 98 128 104 150L114 148C110 126 110 100 116 78Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/><path d="M176 72C184 100 182 128 176 150L166 148C170 126 170 100 164 78Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/>`
-  +`<g transform="translate(0 -24)"><rect x="126" y="176" width="28" height="60" rx="8" fill="#E3B58C"/>`
-  +`<path d="M50 332C54 262 88 238 116 232L164 232C192 238 226 262 230 332Z" fill="#17151F" stroke="#F2B705" stroke-width="2"/>`
-  +`<path d="M118 232L140 266L162 232Z" fill="#fff" stroke="#C9D5E6" stroke-width="1"/><path d="M116 232L128 240L140 266L122 246ZM164 232L152 240L140 266L158 246Z" fill="#E8EEF6" stroke="#C9D5E6" stroke-width="1"/>`
-  +`<path d="M118 236Q102 282 106 330M162 236Q178 282 174 330" fill="none" stroke="#F2B705" stroke-width="2.2" stroke-linecap="round"/>`
-  +`<path d="M112 250q4 6 0 12q-4 6 0 12M168 250q-4 6 0 12q4 6 0 12" fill="none" stroke="#F2B705" stroke-width="1.4" stroke-linecap="round"/></g>`
-  +`<path d="M96 100C96 84 116 78 140 78C164 78 184 84 184 100C184 146 168 186 140 192C112 186 96 146 96 100Z" fill="#F4CBA6" stroke="#3A2A30" stroke-width="1.8"/>`
-  +`<ellipse cx="140" cy="184" rx="17" ry="4.5" fill="#DDA982" opacity=".5"/>`
-  +`<path d="M97 106C97 140 106 164 120 180C108 162 101 140 101 108Z" fill="#DDA982" opacity=".55"/><path d="M183 106C183 140 174 164 160 180C172 162 179 140 179 108Z" fill="#DDA982" opacity=".55"/>`
-  +`<path d="M94 92C90 110 92 128 98 140C102 126 102 110 106 96Z" fill="${hr}" stroke="${hl}" stroke-width="1"/><path d="M186 92C190 110 188 128 182 140C178 126 178 110 174 96Z" fill="${hr}" stroke="${hl}" stroke-width="1"/>`
-  +`<path d="M100 86Q104 104 114 98Q122 106 130 96Q138 104 146 96Q156 106 164 98Q174 104 180 86Z" fill="${hr}" stroke="${hl}" stroke-width="1"/>`
-  +`<path d="M112 94Q118 99 124 96M156 96Q162 99 168 94" fill="none" stroke="#A67048" stroke-width="1.1" stroke-linecap="round"/>`
-  +`<ellipse cx="108" cy="150" rx="9" ry="5" fill="#F29A8C" opacity=".5"/><ellipse cx="172" cy="150" rx="9" ry="5" fill="#F29A8C" opacity=".5"/>`
-  +brows+eyes
-  +`<path d="M140 138l-2.2 9h4.4" fill="none" stroke="#C9967A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`
-  +`<path d="M118 158Q129 148 140 154Q151 148 162 158Q152 167 140 161Q128 167 118 158Z" fill="${hr}" stroke="#3B2417" stroke-width="1"/><path d="M126 157Q132 154 138 157M142 157Q148 154 154 157" fill="none" stroke="#A67048" stroke-width="1" stroke-linecap="round"/>`
-  +mouth
-  +`<path d="M80 80Q140 98 200 80Q140 62 80 80Z" fill="#1E1B26" stroke="#4A4458" stroke-width="1.6"/>`
-  +`<path d="M104 78L108 18Q108 4 140 4Q172 4 172 18L176 78Q140 90 104 78Z" fill="#1E1B26" stroke="#4A4458" stroke-width="1.6"/>`
-  +`<path d="M106 62Q140 74 174 62L175 76Q140 88 105 76Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/><rect x="132" y="68" width="16" height="12" rx="2" fill="none" stroke="#F2B705" stroke-width="1.6"/>`
-  +`<path d="M112 22Q126 14 140 14Q154 14 166 22" fill="none" stroke="#4A4458" stroke-width="1.2" stroke-linecap="round"/>`
-  +extra+`</svg>`;
-}
-
 /*AR3-START : Aros semi-3D animé (sans coiffe). Bloc généré, ne pas modifier à la main. */
 var AR3={t:{"trade": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><path class=\"tieK\" d=\"M133 209h14l-2 9h-10z\"/><path class=\"tie\" d=\"M135 218h10l5 20L140 266l-10-28z\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/><path class=\"chain\" d=\"M112 204Q140 222 168 204\"/><rect class=\"bead\" x=\"137.5\" y=\"219\" width=\"5\" height=\"9\" rx=\"1.2\"/><g transform=\"translate(93 246)\"><path class=\"pinS\" d=\"M4 0v20M12 4v18M20 -2v14\"/><rect class=\"pinUp\" x=\"1\" y=\"5\" width=\"6\" height=\"9\"/><rect class=\"pinDn\" x=\"9\" y=\"9\" width=\"6\" height=\"9\"/><rect class=\"pinUp\" x=\"17\" y=\"1\" width=\"6\" height=\"8\"/></g></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/>@@EXTRA@@</g></g>", "doc": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><path class=\"coat\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"coatShade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"scrub\" d=\"M122 206L140 268L158 206Q140 220 122 206Z\"/><path class=\"coatL\" d=\"M122 206L140 268M158 206L140 268M104 290h16\"/><circle class=\"coatB\" cx=\"140\" cy=\"292\" r=\"2.2\"/><circle class=\"coatB\" cx=\"140\" cy=\"310\" r=\"2.2\"/><path class=\"steth\" d=\"M116 208C106 254 124 282 140 282C156 282 174 254 164 208\"/><circle class=\"stethH\" cx=\"140\" cy=\"287\" r=\"6.5\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/><path class=\"mirB\" d=\"M96 96Q140 74 184 96\"/><circle class=\"mir\" cx=\"140\" cy=\"82\" r=\"14\"/><circle class=\"mirH\" cx=\"140\" cy=\"82\" r=\"4\"/><path class=\"mirG\" d=\"M132 76Q136 72 142 73\"/>@@EXTRA@@</g></g>", "student": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/><path class=\"chain\" d=\"M112 204Q140 222 168 204\"/><rect class=\"bead\" x=\"137.5\" y=\"219\" width=\"5\" height=\"9\" rx=\"1.2\"/></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/><circle class=\"glass\" cx=\"116\" cy=\"130\" r=\"19\"/><circle class=\"glass\" cx=\"164\" cy=\"130\" r=\"19\"/><path class=\"glassB\" d=\"M135 128Q140 123 145 128\"/><path class=\"capB\" d=\"M108 80Q140 96 172 80L172 66Q140 80 108 66Z\"/><path class=\"capT\" d=\"M140 34L212 60L140 86L68 60Z\"/><circle class=\"capK\" cx=\"140\" cy=\"60\" r=\"4\"/><path class=\"capS\" d=\"M140 60L200 64L202 92\"/><path class=\"capE\" d=\"M197 90h10l-2 16h-6z\"/>@@EXTRA@@</g></g>"},css:".ar3 .blk{fill:#1B1620;stroke:#4A4458;stroke-width:1.8;stroke-linejoin:round}.ar3 .shade{fill:rgba(0,0,0,0)}.ar3 .fold{fill:none;stroke:#33304A;stroke-width:1.4;stroke-linecap:round}.ar3 .bib{fill:#fff}.ar3 .wht{fill:#fff;stroke:#CFC8DA;stroke-width:1.2}.ar3 .rim{fill:none;stroke:#CFC8DA;stroke-width:1.4}.ar3 .mark{fill:none;stroke:#E3DEEC;stroke-width:1.2;stroke-linecap:round}.ar3 .tailO{fill:none;stroke:#4A4458;stroke-width:22;stroke-linecap:round}.ar3 .tailI{fill:none;stroke:#1B1620;stroke-width:19;stroke-linecap:round}.ar3 .tipO{fill:none;stroke:#CFC8DA;stroke-width:22;stroke-linecap:round}.ar3 .tipI{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round}.ar3 .pnk{fill:#E88FA0}.ar3 .brow{fill:none;stroke:#33304A;stroke-width:1.4;stroke-linecap:round}.ar3 .mzL{fill:#2A2530;stroke:#4A4458;stroke-width:1.2}.ar3 .mzR{fill:#fff;stroke:#CFC8DA;stroke-width:1.2}.ar3 .blushR{fill:#F6959B;opacity:.5}.ar3 .blushL{fill:#6B3E58;opacity:.6}.ar3 .eyeY{fill:#F7D43A;stroke:#C79A10;stroke-width:1.6}.ar3 .eyeB{fill:#FBEA8C}.ar3 .eyeL{fill:#C79A10}.ar3 .pupil{fill:#10151F}.ar3 .hl{fill:#fff}.ar3 .lid{fill:none;stroke:#8576AE;stroke-width:2;stroke-linecap:round}.ar3 .nose{fill:#F29AA6;stroke:#C26A7A;stroke-width:.8;stroke-linejoin:round}.ar3 .mouth{fill:none;stroke:#E88FA0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ar3 .wkL{fill:none;stroke:#E8EEF6;stroke-width:1.4;stroke-linecap:round}.ar3 .wkR{fill:none;stroke:#9A94AC;stroke-width:1.4;stroke-linecap:round}.ar3 .chain{fill:none;stroke:#F2B705;stroke-width:5;stroke-linecap:round}.ar3 .bead{fill:#E8564E}.ar3 .tie{fill:#D8483D;stroke:#8E241D;stroke-width:1;stroke-linejoin:round}.ar3 .tieK{fill:#C8372D;stroke:#8E241D;stroke-width:1}.ar3 .pinS{fill:none;stroke:#F2C23A;stroke-width:1.6;stroke-linecap:round}.ar3 .pinUp{fill:#2fcf9b}.ar3 .pinDn{fill:#ff6e66}.ar3 .coat{fill:#F4F7FB;stroke:#B7C3D4;stroke-width:1.8}.ar3 .coatShade{fill:rgba(0,0,0,0)}.ar3 .scrub{fill:#7FB6D9;stroke:#5E94B8;stroke-width:1.2;stroke-linejoin:round}.ar3 .coatL{fill:none;stroke:#B7C3D4;stroke-width:1.4;stroke-linecap:round}.ar3 .coatB{fill:#B7C3D4}.ar3 .steth{fill:none;stroke:#46556B;stroke-width:3.2;stroke-linecap:round}.ar3 .stethH{fill:#B8C4D4;stroke:#46556B;stroke-width:2}.ar3 .mirB{fill:none;stroke:#8A94A6;stroke-width:6;stroke-linecap:round}.ar3 .mir{fill:#DDE5EF;stroke:#8A94A6;stroke-width:2.2}.ar3 .mirH{fill:#1B1620}.ar3 .mirG{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.ar3 .glass{fill:rgba(255,255,255,.12);stroke:#2B3A55;stroke-width:3}.ar3 .glassB{fill:none;stroke:#2B3A55;stroke-width:3;stroke-linecap:round}.ar3 .capB{fill:#1A2540;stroke:#0E1730;stroke-width:1.4;stroke-linejoin:round}.ar3 .capT{fill:#1A2540;stroke:#0E1730;stroke-width:1.6;stroke-linejoin:round}.ar3 .capK{fill:#F2C23A}.ar3 .capS{fill:none;stroke:#F2C23A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ar3 .capE{fill:#F2C23A;stroke:#C79A10;stroke-width:1;stroke-linejoin:round}.ar3 .blk{fill:url(#ar3kb);stroke:none}.ar3 .shade{fill:rgba(15,5,60,.22)}.ar3 .fold{stroke:rgba(255,255,255,.08);stroke-width:1.6}.ar3 .bib,.ar3 .wht{fill:url(#ar3kw);stroke:none}.ar3 .rim{stroke:none}.ar3 .mark{stroke:#D6CEEA;stroke-width:1.6}.ar3 .tailO{stroke:transparent}.ar3 .tailI{stroke:#2A2080}.ar3 .tipO{stroke:transparent}.ar3 .tipI{stroke:#F6F1FF}.ar3 .pnk{fill:#FF93B0}.ar3 .brow{stroke:rgba(255,255,255,.16)}.ar3 .mzL{fill:#241A66;stroke:none}.ar3 .mzR{fill:url(#ar3kw);stroke:none}.ar3 .blushL,.ar3 .blushR{fill:#FF7FA3;opacity:.6}.ar3 .eyeY{fill:url(#ar3ke);stroke:none}.ar3 .eyeB{fill:#FFF0A0;opacity:.7}.ar3 .eyeL{fill:#D8900A;opacity:.55}.ar3 .pupil{fill:#120C3A}.ar3 .lid{stroke:none}.ar3 .nose{fill:#FF6F98;stroke:none}.ar3 .mouth{stroke:#F2688F;stroke-width:2.4}.ar3 .wkL{stroke:#fff;stroke-width:1.6;opacity:.9}.ar3 .wkR{stroke:#B9B1E0;stroke-width:1.6}.ar3 .chain{stroke:#FFC72C;stroke-width:5.5}.ar3 .bead{fill:#FF4D6D}.ar3 .tie{fill:#F2395A;stroke:none}.ar3 .tieK{fill:#D52848;stroke:none}.ar3 .pinUp{fill:#2FD9A0}.ar3 .pinDn{fill:#FF5A6E}.ar3 .pinS{stroke:#FFD21F}.ar3 .coat{fill:url(#ar3kw);stroke:none}.ar3 .coatShade{fill:rgba(80,70,180,.14)}.ar3 .scrub{fill:#6FD9CB;stroke:none}.ar3 .coatL{stroke:#D4CCEC;stroke-width:1.8}.ar3 .coatB{fill:#BFB4E8}.ar3 .steth{stroke:#3A2E93;stroke-width:3.8}.ar3 .stethH{fill:#E6DFFB;stroke:#3A2E93}.ar3 .mirB{stroke:#B9B0EA;stroke-width:6.5}.ar3 .mir{fill:#F7F4FF;stroke:#B9B0EA;stroke-width:2.4}.ar3 .mirH{fill:#3A2E93}.ar3 .mirG{stroke:#fff}.ar3 .glass{fill:rgba(255,255,255,.18);stroke:#FF5A36;stroke-width:4}.ar3 .glassB{stroke:#FF5A36;stroke-width:4}.ar3 .capB{fill:#E24A24;stroke:none}.ar3 .capT{fill:#FF7A4D;stroke:none}.ar3 .capK{fill:#FFD23F}.ar3 .capS{stroke:#FFD23F;stroke-width:3}.ar3 .capE{fill:#FFD23F;stroke:none}",defs:"<radialGradient id=\"ar3kb\" cx=\"32%\" cy=\"24%\" r=\"88%\"><stop offset=\"0\" stop-color=\"#6E5EDC\"/><stop offset=\".45\" stop-color=\"#352A8C\"/><stop offset=\"1\" stop-color=\"#1A1352\"/></radialGradient><radialGradient id=\"ar3kw\" cx=\"32%\" cy=\"24%\" r=\"95%\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#D9D0F0\"/></radialGradient><radialGradient id=\"ar3ke\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#FFF2A0\"/><stop offset=\".6\" stop-color=\"#FFD21F\"/><stop offset=\"1\" stop-color=\"#E39A00\"/></radialGradient><filter id=\"ar3f\" filterUnits=\"userSpaceOnUse\" x=\"20\" y=\"0\" width=\"300\" height=\"360\"><feOffset in=\"SourceAlpha\" dx=\"1.5\" dy=\"4.5\" result=\"o\"/><feGaussianBlur in=\"o\" stdDeviation=\"3.2\" result=\"sh\"/><feFlood flood-color=\"#0B0630\" flood-opacity=\".42\"/><feComposite in2=\"sh\" operator=\"in\" result=\"drop\"/><feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"4\" result=\"b\"/><feSpecularLighting in=\"b\" surfaceScale=\"7\" specularConstant=\".9\" specularExponent=\"18\" lighting-color=\"#ffffff\" result=\"s\"><feDistantLight azimuth=\"232\" elevation=\"50\"/></feSpecularLighting><feComposite in=\"s\" in2=\"SourceAlpha\" operator=\"in\" result=\"s2\"/><feComposite in=\"SourceGraphic\" in2=\"s2\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\".5\" k4=\"0\" result=\"lit\"/><feOffset in=\"SourceAlpha\" dx=\"-5\" dy=\"-6\" result=\"so\"/><feComposite in=\"SourceAlpha\" in2=\"so\" operator=\"out\" result=\"edge\"/><feGaussianBlur in=\"edge\" stdDeviation=\"4\" result=\"eb\"/><feFlood flood-color=\"#0B0630\" flood-opacity=\".5\"/><feComposite in2=\"eb\" operator=\"in\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"inner\"/><feOffset in=\"SourceAlpha\" dx=\"4\" dy=\"5\" result=\"ro\"/><feComposite in=\"SourceAlpha\" in2=\"ro\" operator=\"out\" result=\"redge\"/><feGaussianBlur in=\"redge\" stdDeviation=\"2.2\" result=\"reb\"/><feFlood flood-color=\"#ffffff\" flood-opacity=\".32\"/><feComposite in2=\"reb\" operator=\"in\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"rimlight\"/><feMerge><feMergeNode in=\"drop\"/><feMergeNode in=\"lit\"/><feMergeNode in=\"inner\"/><feMergeNode in=\"rimlight\"/></feMerge></filter><radialGradient id=\"ar3kbf\" cx=\"32%\" cy=\"24%\" r=\"88%\"><stop offset=\"0\" stop-color=\"#dbc5ff\"/><stop offset=\".45\" stop-color=\"#c8b8ff\"/><stop offset=\"1\" stop-color=\"#bdb4ec\"/></radialGradient><radialGradient id=\"ar3kwf\" cx=\"32%\" cy=\"24%\" r=\"95%\"><stop offset=\"0\" stop-color=\"#f9fefc\"/><stop offset=\"1\" stop-color=\"#f2edff\"/></radialGradient><radialGradient id=\"ar3kef\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#fafcb0\"/><stop offset=\".6\" stop-color=\"#fff34e\"/><stop offset=\"1\" stop-color=\"#ffdd4e\"/></radialGradient>",anim:".ar3 .cat{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-bob 3.4s ease-in-out infinite}.ar3.m-joy .cat{animation:ar3-jump .85s cubic-bezier(.3,.7,.4,1) 1,ar3-bob 3.4s ease-in-out .85s infinite}.ar3.jump .cat{animation:ar3-jump2 .85s cubic-bezier(.3,.7,.4,1) 1,ar3-bob 3.4s ease-in-out .85s infinite}@keyframes ar3-bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(1.01,.995)}}@keyframes ar3-jump{0%{transform:scale(1.06,.9)}25%{transform:translateY(-34px) scale(.95,1.08)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:translateY(-8px)}100%{transform:none}}@keyframes ar3-jump2{0%{transform:scale(1.06,.9)}25%{transform:translateY(-34px) scale(.95,1.08)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:translateY(-8px)}100%{transform:none}}.ar3 .body{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-breathe 3.4s ease-in-out infinite}@keyframes ar3-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,1.03)}}.ar3 .head{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-tilt 6s ease-in-out infinite}@keyframes ar3-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3.5deg)}65%{transform:rotate(3deg)}}.ar3.m-oops .head{animation:ar3-droop 6s ease-in-out forwards}@keyframes ar3-droop{0%{transform:rotate(0)}8%{transform:rotate(-5deg)}16%{transform:rotate(5deg)}24%{transform:rotate(-3deg)}34%,100%{transform:rotate(4deg) translateY(4px)}}.ar3.m-think .head{animation:ar3-think 6s ease-in-out forwards}@keyframes ar3-think{0%{transform:rotate(0)}25%,100%{transform:rotate(-6deg)}}.ar3 .tail{transform-box:fill-box;transform-origin:8% 92%;animation:ar3-wag 2.2s ease-in-out infinite}.ar3.m-joy .tail{animation-duration:.5s}.ar3.m-oops .tail{animation-duration:6s}@keyframes ar3-wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}.ar3 .eye{transform-box:fill-box;transform-origin:50% 50%;animation:ar3-blink 5s infinite}@keyframes ar3-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}.ar3 .wkL,.ar3 .wkR{transform-box:fill-box;animation:ar3-whisk 3s ease-in-out infinite}.ar3 .wkL{transform-origin:100% 50%}.ar3 .wkR{transform-origin:0 50%;animation-delay:-1.4s}@keyframes ar3-whisk{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}.ar3 .pg{transition:transform .12s ease-out}.ar3 .spk{transform-box:fill-box;transform-origin:50% 50%;animation:ar3-pop 1.6s ease-in-out infinite}.ar3 .spk2{animation-delay:-.5s}.ar3 .spk3{animation-delay:-1s}@keyframes ar3-pop{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1.1) rotate(30deg);opacity:1}}.ar3 .sweat{animation:ar3-sweat 1.8s ease-in infinite}@keyframes ar3-sweat{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}.ar3 .qm{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-qm 1.4s ease-in-out infinite}@keyframes ar3-qm{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}@media (prefers-reduced-motion:reduce){.ar3 *{animation:none!important;transition:none!important}}",flt:".ar3 .blk,.ar3 .wht,.ar3 .bib,.ar3 .coat,.ar3 .scrub,.ar3 .pnk,.ar3 .mzL,.ar3 .mzR,.ar3 .tie,.ar3 .tieK,.ar3 .capT,.ar3 .capB,.ar3 .mir,.ar3 .stethH,.ar3 .tailI,.ar3 .tipI{filter:url(#ar3f)}.ar3.lite .blk,.ar3.lite .wht,.ar3.lite .bib,.ar3.lite .coat,.ar3.lite .scrub,.ar3.lite .pnk,.ar3.lite .mzL,.ar3.lite .mzR,.ar3.lite .tie,.ar3.lite .tieK,.ar3.lite .capT,.ar3.lite .capB,.ar3.lite .mir,.ar3.lite .stethH,.ar3.lite .tailI,.ar3.lite .tipI{filter:none}"};
 function ar3Lite(){try{return matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}}
@@ -2442,7 +2324,7 @@ function ar3Svg(outfit,mood,o){
  var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
  var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
  var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
- return '<svg viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+ return '<svg class="ar3r" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
 }
 (function(){
  if(typeof document==="undefined")return;
@@ -2464,32 +2346,31 @@ function maSvgAros(mood,o){
  return ar3Svg("trade",mood,{frame:(o.inline||!o.logo)?null:"#E6ECF6",logo:o.logo,body:o.body,vb:o.logo?"62 30 156 160":null,inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:L("Aros, le chat","Aros, the cat")});
 }
 
-const AVN={leah:"Léah",pierrick:"Pierrick",aros:"Aros"};
-const MAN=()=>AVN[P.av]||"Léah";
-function maSvg(mood,o){o=o||{};const a=o.av||P.av;return a==="pierrick"?maSvgPierrick(mood,o):a==="aros"?maSvgAros(mood,o):maSvgLeah(mood,o)}
+const AVN={aros:"Aros"};
+const MAN=()=>"Aros";
+function maSvg(mood,o){return maSvgAros(mood,o)}
 
 /* écran de choix du guide (premier lancement, puis réglage dans les paramètres) */
-const AVV={leah:"airy",pierrick:"buttery",aros:"glassy"};
+const AVV={aros:"glassy"};
 function guidePick(small){
- const it=[["leah","Léah",L("La bigoudène","The Bigoudène")],["pierrick","Pierrick",L("Le Breton","The Breton")],["aros","Aros",L("Le chat","The cat")]];
+ const it=[["aros","Aros",L("Le chat","The cat")]];
  return `<div class="picks${small?" sm":""}">${it.map(a=>`<div class="pickcol"><button class="pickbtn" data-av="${a[0]}" aria-pressed="${P.av===a[0]}"><span class="mav">${maSvg("hello",{av:a[0]})}</span><b>${a[1]}</b>${small?"":`<span class="d">${a[2]}</span>`}</button>${!small&&TTS?`<button class="chip" data-avvoice="${a[0]}">🔊 ${L("Écouter la voix","Hear the voice")}</button>`:""}</div>`).join("")}</div>`;
 }
 function chooser(){
  V.innerHTML=`<div class="card pick"><h2>${L("Qui veut te guider ?","Who will guide you?")}</h2><p class="mute">${L("Choisis ton guide : il te commente chaque réponse et évalue tes sessions. Tu pourras en changer dans les paramètres.","Pick your guide: they comment on every answer and assess your sessions. You can change later in the settings.")}</p>${guidePick(false)}<p class="mute small">${L("Ce choix change seulement l’avatar et la voix : les questions, les cours et les explications restent les mêmes.","This only changes the avatar and the voice: the questions, the courses and the explanations stay the same.")}</p></div>`;
 }
 
-/* breton : {{mot breton|traduction}} → mot en italique + traduction entre parenthèses (langue du menu) ; la voix lit la traduction, pas le breton */
-const bzHtml=s=>s.replace(/\{\{(.+?)\|(.+?)\}\}/g,'<span class="br" lang="br">$1</span> <span class="tr">($2)</span>');
-const bzSpeech=s=>s.replace(/\{\{(.+?)\|(.+?)\}\}/g,"$2");
+const bzHtml=s=>s;
+const bzSpeech=s=>s;
 
-/* bloc « Léah parle » : avatar + bulle ; extra = HTML placé avant le texte ; le bouton Écouter n'apparaît que si la voix est disponible */
+/* bloc « Aros parle » : avatar + bulle ; extra = HTML placé avant le texte ; le bouton Écouter n'apparaît que si la voix est disponible */
 
 /* avatar des bulles : buste, bras et mains visibles */
 function maBubble(mood){
- const av=P.av||"leah";
+ const av="aros";
  if(av==="aros")return maSvg(mood,{body:true});
  const raw=maSvg(mood,{av}),inner=raw.replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
- const jk=av==="pierrick"?"#17151F":"#1A2540",sk=av==="pierrick"?"#E3B58C":"#F2C8A8",ink="#10151F";
+ const jk="#1A2540",sk="#F2C8A8",ink="#10151F";
  const arm=pts=>{const d="M"+pts.map(p=>p.join(" ")).join(" L");return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${jk}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`};
  const hand=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${sk}" stroke="#7A4B3A" stroke-width="2"/>`;
  return `<svg viewBox="-20 -16 314 346" role="img" aria-label="${esc(MAN())}"><path d="M52 270L48 340H226L222 270Z" fill="${jk}" stroke="${ink}" stroke-width="2"/>${inner}${arm([[88,240],[60,300],[112,296]])}${arm([[188,240],[216,300],[164,296]])}${hand(126,292)}${hand(150,292)}</svg>`;
@@ -2504,32 +2385,24 @@ function maBlock(mood,text,extra,o){
 function homeMsg(){
  const U=S.unlocked;let lowN=0,lowP=101;
  for(let n=1;n<=U;n++){const t=S.lv[n];if(t&&t.s>=5){const p=pct(t);if(p<60&&p<lowP){lowP=p;lowN=n}}}
- if(P.admin)return{mood:"hello",text:L("Mode Admin : tous les ports sont ouverts. Choisis l’escale que tu veux tester.","Admin mode: every port is open. Pick the stop you want to test.")};
- if(!S.sessions&&!Object.keys(S.lv).length)return{mood:"hello",text:L("{{Demat|Bonjour}}, je suis "+MAN()+"\u00a0! Je te guide de port en port. Une session compte 10 questions : chaque bonne réponse rapporte des crédits, et les crédits ouvrent l’escale suivante. Si tu débutes, lis d’abord le cours du niveau 1. "+hum("hi")[0],"{{Demat|Hello}}, I’m "+MAN()+"! I’ll guide you from port to port. A session has 10 questions: each right answer earns credits, and credits open the next stop. If you’re new, read the level 1 course first. "+hum("hi")[1])};
- if(U<NLEV&&S.cr>=LEVELS[U+1].cost)return{mood:"joy",text:L(`{{Mat-tre|Très bien}} ! Tu as assez de crédits : le niveau ${U+1} (${lt(U+1)}) t’attend. Débloque-le quand tu veux.`,`{{Mat-tre|Very good}}! You have enough credits: level ${U+1} (${lt(U+1)}) is waiting. Unlock it whenever you like.`)};
+ if(P.admin)return{mood:"hello",text:L("Mode Admin : tous les niveaux sont ouverts. Choisis celui que tu veux tester.","Admin mode: every level is open. Pick the one you want to test.")};
+ if(!S.sessions&&!Object.keys(S.lv).length)return{mood:"hello",text:L("Bonjour, je suis "+MAN()+"\u00a0! Je te guide de niveau en niveau. Une session compte 10 questions : chaque bonne réponse rapporte des crédits, et les crédits ouvrent le niveau suivant. Si tu débutes, lis d’abord le cours du niveau 1. "+hum("hi")[0],"Hello, I’m "+MAN()+"! I’ll guide you from level to level. A session has 10 questions: each right answer earns credits, and credits open the next stop. If you’re new, read the level 1 course first. "+hum("hi")[1])};
+ if(U<NLEV&&S.cr>=LEVELS[U+1].cost)return{mood:"joy",text:L(`Très bien ! Tu as assez de crédits : le niveau ${U+1} (${lt(U+1)}) t’attend. Débloque-le quand tu veux.`,`Very good! You have enough credits: level ${U+1} (${lt(U+1)}) is waiting. Unlock it whenever you like.`)};
  if(lowN)return{mood:"think",text:L(`Le niveau ${lowN} te résiste (${lowP} % de réussite). Relis son cours, puis rejoue une session : ça paie vite.`,`Level ${lowN} is giving you trouble (${lowP}% correct). Reread its course, then play another session: it pays off fast.`)};
  if(U<NLEV){const miss=LEVELS[U+1].cost-S.cr;return{mood:"hello",text:L(`Il te manque ${miss} crédits pour le niveau ${U+1}. Une session complète du niveau ${U} peut en rapporter jusqu’à ${SESSION*LEVELS[U].pts}.`,`You are ${miss} credits short of level ${U+1}. A full level ${U} session can earn up to ${SESSION*LEVELS[U].pts}.`)}}
- return{mood:"joy",text:L("{{Bravo|Bravo}} ! Tous les ports sont ouverts ! Le mode ALL mélange tous les niveaux : c’est le meilleur test.","{{Bravo|Bravo}}! Every port is open! ALL mode mixes every level: it is the best test.")};
+ return{mood:"joy",text:L("Bravo ! Tous les niveaux sont ouverts ! Le mode ALL mélange tous les niveaux : c’est le meilleur test.","Bravo! Every level is open! ALL mode mixes every level: it is the best test.")};
 }
 
 /* réaction à chaque réponse */
 const HUM={
- leah:{ok:[["Bien vu ! Même ma coiffe n’a pas bougé d’un pouce.","Well spotted! Not even my coif budged."],["Juste ! Tu lis les bougies mieux que je ne retourne les crêpes.","Right! You read candles better than I flip crêpes."],["Exact. Tu mérites une crêpe… virtuelle, désolée.","Exactly. You deserve a crêpe… a virtual one, sorry."]],
-  ko:[["Raté ! La première crêpe aussi colle à la poêle. Lis l’explication.","Missed! The first crêpe sticks to the pan too. Read the explanation."],["Pas grave : ma coiffe tient debout, ton score se relèvera aussi.","Never mind: my coif stands tall, and your score will bounce back too."],["Aïe. Ça arrive aux meilleures, même avec de la dentelle sur la tête.","Ouch. It happens to the best, even with lace on their head."]],
-  hi:["Promis, je ne vends que des crêpes et des conseils de lecture de bougies.","I promise, I only sell crêpes and candle-reading tips."],
-  hiV:["Même ma coiffe applaudit.","Even my coif is applauding."],loV:["On en fait une crêpe, de cette session ? Retourne-la et recommence.","Let’s flip this session like a crêpe and start again."]},
- pierrick:{ok:[["Bien joué ! Un goéland n’aurait pas fait mieux, et pourtant ils volent tout.","Well done! A seagull could not do better, and they steal everything."],["Voilà ! Tu navigues comme un vieux loup de mer, sans le mal de mer.","There you go! You sail like an old sea dog, without the seasickness."],["Exact. Je t’offrirais un cidre, mais je suis un dessin.","Exactly. I would buy you a cider, but I am a drawing."]],
-  ko:[["Ça tangue… En Bretagne il fait beau plusieurs fois par jour : ta prochaine réponse sera l’une d’elles.","Choppy waters… In Brittany the sun comes out several times a day: your next answer will be one of them."],["Raté. Même le phare se trompe de brume de temps en temps.","Missed. Even the lighthouse mistakes the fog now and then."],["Aïe ! Ce n’est qu’une averse, il y en a dix par jour ici.","Ouch! It is only a shower, we get ten a day here."]],
-  hi:["Ici, on ne craint ni la tempête ni les bougies qui descendent.","Here we fear neither storms nor falling candles."],
-  hiV:["Un vrai marin de la bourse !","A true sailor of the stock market!"],loV:["Un peu de roulis : mouillons l’ancre au cours, puis repartons.","A bit of roll: let’s drop anchor at the course, then set off again."]},
  aros:{ok:[["Bonne réponse ! Je ronronne, c’est officiel.","Right answer! I am purring, it is official."],["Parfait. Je n’ai même pas eu besoin de sortir les griffes.","Perfect. I did not even need to unsheathe my claws."],["Exact ! Tu as l’œil… presque aussi bon que le mien, la nuit.","Exactly! You have an eye almost as good as mine at night."]],
   ko:[["Raté ! Mais tu retombes sur tes pattes, comme moi.","Missed! But you land on your feet, like me."],["Pas cette fois. J’ai failli faire tomber un verre de dépit.","Not this time. I almost knocked a glass off the table in dismay."],["Aïe. Un chat a neuf vies, toi tu as les questions suivantes.","Ouch. A cat has nine lives, you have the next questions."]],
   hi:["Je suis un chat, donc je regarde le marché de haut… et je ne le fais jamais tomber de la table.","I am a cat, so I look down on the market… but I never knock it off the table."],
   hiV:["Je ronronne de fierté.","I am purring with pride."],loV:["Rien de grave : un chat retombe toujours sur ses pattes, toi aussi.","No big deal: a cat always lands on its feet, and so will you."]}
 };
-const hum=k=>(HUM[P.av]||HUM.leah)[k];
-const MA_OK=[["Bien vu !","Well spotted!"],["{{Mat eo|C’est bien}} ! Tu as trouvé.","{{Mat eo|Good}}! You found it."],["{{Ya|Oui}}, c’est bien ça !","{{Ya|Yes}}, that’s it!"],["Exact, c’est bien ça.","Exactly right."],["Tu as le bon œil.","You have a good eye."],["Juste. Lis quand même l’explication.","Correct. Still, read the explanation."]];
-const MA_KO=[["{{N’eo ket grav|Ce n’est pas grave}}. Lis l’explication.","{{N’eo ket grav|Never mind}}. Read the explanation."],["Raté, mais c’est comme ça qu’on apprend. Lis l’explication.","Missed, but that is how you learn. Read the explanation."],["Pas cette fois. Regarde ce qui distingue les réponses.","Not this time. Look at what sets the answers apart."],["Ça arrive. Retiens la règle : la question reviendra.","It happens. Remember the rule: the question will come back."]];
+const hum=k=>HUM.aros[k];
+const MA_OK=[["Bien vu !","Well spotted!"],["C’est bien ! Tu as trouvé.","Good! You found it."],["Oui, c’est bien ça !","Yes, that’s it!"],["Exact, c’est bien ça.","Exactly right."],["Tu as le bon œil.","You have a good eye."],["Juste. Lis quand même l’explication.","Correct. Still, read the explanation."]];
+const MA_KO=[["Ce n’est pas grave. Lis l’explication.","Never mind. Read the explanation."],["Raté, mais c’est comme ça qu’on apprend. Lis l’explication.","Missed, but that is how you learn. Read the explanation."],["Pas cette fois. Regarde ce qui distingue les réponses.","Not this time. Look at what sets the answers apart."],["Ça arrive. Retiens la règle : la question reviendra.","It happens. Remember the rule: the question will come back."]];
 function maReact(ok,streak){
  if(ok){
   if(streak>=3)return{mood:"joy",text:L(`Série de ${streak} ! Continue comme ça.`,`Streak of ${streak}! Keep it up.`)};
@@ -2542,11 +2415,11 @@ function maReact(ok,streak){
 function maVerdict(g){
  const c=g.corr,miss=g.miss||[];
  let title,mood,text;
- if(c>=9){title=L("Excellent","Excellent");mood="joy";text=L("{{Mat-tre|Très bien}} ! Le compte est bon : tu lis les bougies comme un vieux loup de mer lit le ciel.","{{Mat-tre|Very good}}! Spot on: you read candles the way an old sea dog reads the sky.")}
+ if(c>=9){title=L("Excellent","Excellent");mood="joy";text=L("Très bien ! Le compte est bon : tu lis les bougies avec aisance.","Very good! Spot on: you read candles with ease.")}
  else if(c>=7){title=L("Bien","Good");mood="joy";text=L("Solide. Quelques détails à polir, mais tu avances bien.","Solid. A few details to polish, but you are making progress.")}
  else if(c>=5){title=L("Correct","Fair");mood="hello";text=L("C’est un début. Regarde ce qui t’a échappé, puis rejoue.","A start. Look at what slipped past you, then play again.")}
- else if(c>=3){title=L("À retravailler","Needs work");mood="oops";text=L("Ça tangue un peu. Un tour par le cours avant de rejouer te fera gagner du temps. {{Chañs vat|Bonne chance}} !","It is a bit choppy. A quick pass through the course before playing again will save you time. {{Chañs vat|Good luck}}!")}
- else{title=L("On reprend le cours","Back to the course");mood="oops";text=L("Mer agitée aujourd’hui. Relis le cours du niveau, puis reviens : tu verras la différence. {{Chañs vat|Bonne chance}} !","Rough seas today. Reread the level’s course, then come back: you will see the difference. {{Chañs vat|Good luck}}!")}
+ else if(c>=3){title=L("À retravailler","Needs work");mood="oops";text=L("C’est un peu juste. Un tour par le cours avant de rejouer te fera gagner du temps. Bonne chance !","It is a bit shaky. A quick pass through the course before playing again will save you time. Good luck!")}
+ else{title=L("On reprend le cours","Back to the course");mood="oops";text=L("Séance difficile aujourd’hui. Relis le cours du niveau, puis reviens : tu verras la différence. Bonne chance !","A tough session today. Reread the level’s course, then come back: you will see the difference. Good luck!")}
  if(c>=9)text+=" "+L(hum("hiV")[0],hum("hiV")[1]);else if(c<=3)text+=" "+L(hum("loV")[0],hum("loV")[1]);
  const names=[...new Set(miss.map(m=>FB[m.key]?fn(FB[m.key]):null).filter(Boolean))].slice(0,3);
  if(names.length)text+=" "+L("À revoir : ","To review: ")+names.join(", ")+".";
@@ -2580,11 +2453,11 @@ function applyPrefs(){
 function head(){
  $("#cr").textContent=S.cr+L(" crédits"," credits");
  $("#adm").hidden=!P.admin;
- $("#ttl").textContent="Bigoud Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
+ $("#ttl").textContent="Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
  $("#t-play").textContent=L("Jouer","Play");$("#t-course").textContent=L("Cours","Course");$("#t-lex").textContent=L("Lexique","Lexicon");$("#t-prog").textContent=L("Progression","Progress");$("#t-dash").innerHTML=`<span class="lg">${L("Tableau de bord","Dashboard")}</span><span class="sm">${L("Bilan","Stats")}</span>`;
  $("#gear").setAttribute("aria-label",L("Paramètres","Settings"));$("#gear").setAttribute("title",L("Paramètres","Settings"));$("#gear").setAttribute("aria-pressed",String(tab==="set"));
  $("#foot").textContent=L("Application sérieuse pour s’entraîner à la bourse, dans la bonne humeur. Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.","A serious app to train for the stock market, with a smile. Educational tool, not financial advice. A single pattern has limited predictive power: context and confirmation matter just as much.");
- try{document.title="Bigoud Trade"}catch(e){}
+ try{document.title="Trade"}catch(e){}
 }
 function render(top){
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
@@ -2633,7 +2506,7 @@ document.addEventListener("click",e=>{
  }
  else if(d.g){F[d.g]=d.v;lexUpdate()}
  else if(d.lang){if(d.lang!==P.lang){P.lang=d.lang==="en"?"en":"fr";G=null;savePrefs()}render(false)}
- else if(d.avvoice){try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+(AVN[d.avvoice]||"Léah")+". Voici ma voix.","Hello, I’m "+(AVN[d.avvoice]||"Léah")+". This is my voice."),language:EN_()?"en":"fr",voice:AVV[d.avvoice]||"airy"}]).catch(()=>{})}catch(err){}}
+ else if(d.avvoice){try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+(AVN[d.avvoice]||"Aros")+". Voici ma voix.","Hello, I’m "+(AVN[d.avvoice]||"Aros")+". This is my voice."),language:EN_()?"en":"fr",voice:AVV[d.avvoice]||"airy"}]).catch(()=>{})}catch(err){}}
  else if(d.av){P.av=GUIDE_LIST.includes(d.av)?d.av:GUIDE_LIST[0];P.voice=AVV[P.av];savePrefs();render(tab!=="set")}
  else if(d.voice){P.voice=d.voice;savePrefs();render(false);try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+MAN()+". Voici ma voix.","Hello, I’m "+MAN()+". This is my voice."),language:EN_()?"en":"fr",voice:P.voice}]).catch(()=>{})}catch(err){}}
  else if(d.th){P.theme=["light","dark"].includes(d.th)?d.th:"auto";applyTheme();savePrefs();render(false)}
@@ -2737,7 +2610,7 @@ function modalRender(){
  try{document.body.style.overflow="hidden"}catch(e){}
  if(!m){m=document.createElement("div");m.id="authm";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-labelledby","authm-t");document.body.appendChild(m)}
  const up=CL.mode==="up";
- m.innerHTML=`<div class="amback"></div><div class="amwrap"><div class="amcard"><button class="amx" data-cloud="later" aria-label="${L("Fermer","Close")}">✕</button><h2 id="authm-t">${L("Bienvenue sur Bigoud Trade","Welcome to Bigoud Trade")}</h2><p class="mute small">${up?L("Crée ton compte pour garder ta progression et la retrouver sur tous tes appareils.","Create your account to keep your progress on all your devices."):L("Connecte‑toi pour retrouver ta progression sur tous tes appareils.","Sign in to find your progress on all your devices.")}</p>${authForm(CL.mode)}<div class="row2"><button class="btn" data-cloud="${up?"up":"in"}" ${CL.busy?"disabled":""}>${up?L("Créer mon compte","Create my account"):L("Me connecter","Sign in")}</button><button class="btn sec" data-cloud="mode" data-to="${up?"in":"up"}">${up?L("J’ai déjà un compte","I already have an account"):L("Créer un compte","Create account")}</button></div>${CL.msg?`<p class="small ${CL.ok?"":"mute"}" role="status">${CL.msg}</p>`:""}${up?privNote():`<div class="row2"><button class="chip" data-cloud="reset" ${CL.busy?"disabled":""}>${L("Mot de passe oublié","Forgot password")}</button></div>`}<div class="row2"><button class="chip" data-cloud="later">${L("Continuer sans compte","Continue without an account")}</button></div></div></div>`;
+ m.innerHTML=`<div class="amback"></div><div class="amwrap"><div class="amcard"><button class="amx" data-cloud="later" aria-label="${L("Fermer","Close")}">✕</button><h2 id="authm-t">${L("Bienvenue sur Trade","Welcome to Trade")}</h2><p class="mute small">${up?L("Crée ton compte pour garder ta progression et la retrouver sur tous tes appareils.","Create your account to keep your progress on all your devices."):L("Connecte‑toi pour retrouver ta progression sur tous tes appareils.","Sign in to find your progress on all your devices.")}</p>${authForm(CL.mode)}<div class="row2"><button class="btn" data-cloud="${up?"up":"in"}" ${CL.busy?"disabled":""}>${up?L("Créer mon compte","Create my account"):L("Me connecter","Sign in")}</button><button class="btn sec" data-cloud="mode" data-to="${up?"in":"up"}">${up?L("J’ai déjà un compte","I already have an account"):L("Créer un compte","Create account")}</button></div>${CL.msg?`<p class="small ${CL.ok?"":"mute"}" role="status">${CL.msg}</p>`:""}${up?privNote():`<div class="row2"><button class="chip" data-cloud="reset" ${CL.busy?"disabled":""}>${L("Mot de passe oublié","Forgot password")}</button></div>`}<div class="row2"><button class="chip" data-cloud="later">${L("Continuer sans compte","Continue without an account")}</button></div></div></div>`;
  const f=m.querySelector("input");if(f&&!m.dataset.f){m.dataset.f="1";try{f.focus()}catch(e){}}
 }
 const closeModal=()=>{CL.modal=false;try{sessionStorage.setItem("bt-nomodal","1")}catch(e){}modalRender()};
@@ -2808,7 +2681,7 @@ function installCard(){
  if(isStandalone())return "";
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  let h=`<section class="card"><h2>${L("Installer sur mon téléphone","Install on my phone")}</h2>`;
- if(BIP)h+=`<p class="mute small">${L("Ajoute Bigoud Trade à ton écran d’accueil : l’appli s’ouvre en plein écran, comme une vraie appli.","Add Bigoud Trade to your home screen: it opens full screen like a real app.")}</p><div class="row2"><button class="btn" data-pwa="install">${L("Installer l’appli","Install the app")}</button></div>`;
+ if(BIP)h+=`<p class="mute small">${L("Ajoute Trade à ton écran d’accueil : l’appli s’ouvre en plein écran, comme une vraie appli.","Add Trade to your home screen: it opens full screen like a real app.")}</p><div class="row2"><button class="btn" data-pwa="install">${L("Installer l’appli","Install the app")}</button></div>`;
  else if(ios)h+=`<p class="mute small">${L("Sur iPhone : touche le bouton Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».","On iPhone: tap the Share button (the square with an arrow), then “Add to Home Screen”.")}</p>`;
  else h+=`<p class="mute small">${L("Sur Android (Chrome) : touche les trois points en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».","On Android (Chrome): tap the three dots at the top right, then “Install app” or “Add to Home screen”.")}</p>`;
  return h+`</section>`;

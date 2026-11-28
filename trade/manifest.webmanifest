@@ -1,6 +1,6 @@
 {
-  "name": "Bigoud Trade",
-  "short_name": "Bigoud Trade",
+  "name": "Trade",
+  "short_name": "Trade",
   "description": "Entraîne-toi à lire les bougies japonaises, les pourcentages et le levier.",
   "lang": "fr",
   "start_url": "./",
