@@ -91,18 +91,20 @@ try{if(/SamsungBrowser/i.test(navigator.userAgent)){var th="auto";try{var o=JSON
    <span class="go" id="go"></span>
    <span class="sub" id="sub"></span>
   </a>
-  <div class="card soon" aria-disabled="true">
+  <a class="card live" href="doc/">
    <div class="pic" id="pic-doc" role="img"></div>
-   <span class="tag soon" id="t-doc"></span>
+   <span class="tag on" id="t-doc"></span>
    <h2>Doc</h2>
    <p id="d-doc"></p>
-  </div>
-  <div class="card soon" aria-disabled="true">
+   <span class="go" id="go-doc"></span>
+  </a>
+  <a class="card live" href="student/">
    <div class="pic" id="pic-stu" role="img"></div>
-   <span class="tag soon" id="t-stu"></span>
+   <span class="tag on" id="t-stu"></span>
    <h2>Student</h2>
    <p id="d-stu"></p>
-  </div>
+   <span class="go" id="go-stu"></span>
+  </a>
  </div>
  <p class="note" id="note"></p>
  <p class="note" id="legal" style="margin-top:8px"></p>
@@ -168,14 +170,14 @@ arosScene();
 var en=/^en/i.test(navigator.language||"");
 var T=en?{
  eyebrow:"Training",h1:"Choose your module",lead:"Train step by step, with Aros. Choose your module.",
- on:"Available",soon:"Coming soon",go:"Play for free →",sub:"No account needed, right in your browser.",
+ on:"Available",soon:"Preview",open:"Open →",go:"Play for free →",sub:"No account needed, right in your browser.",
  trade:"Learn to read the stock market: trends, Japanese candlesticks, limits… Levels 1 to 4 are free.",
  doc:"For high-school students who want a head start on medical studies.",stu:"To prepare for the baccalauréat (French high-school exam).",
  note:"Educational content only. Nothing here is investment advice, and past patterns do not guarantee future results.",title:"Choose your module",
  aTrade:"Aros the cat in a suit, red tie and candlestick pin",aDoc:"Aros the cat in a white coat with a stethoscope",aStu:"Aros the cat in a graduation cap and round glasses"
 }:{
  eyebrow:"Entraînement",h1:"Choisis ton module",lead:"Entraîne-toi pas à pas, avec Aros. Choisis ton module.",
- on:"Disponible",soon:"Bientôt",go:"Jouer gratuitement →",sub:"Sans compte, directement dans ton navigateur.",
+ on:"Disponible",soon:"Aperçu",open:"Ouvrir →",go:"Jouer gratuitement →",sub:"Sans compte, directement dans ton navigateur.",
  trade:"Apprends à lire la bourse : les tendances, les bougies japonaises, les limites… Les niveaux 1 à 4 sont gratuits.",
  doc:"Pour les lycéens qui souhaitent prendre de l'avance en vue des études de médecine.",stu:"Pour préparer le baccalauréat.",
  note:"Contenu éducatif uniquement. Rien ici n'est un conseil en investissement, et les figures passées ne garantissent pas les résultats futurs.",title:"Choisis ton module",
@@ -184,7 +186,7 @@ var T=en?{
 function set(id,t){var e=document.getElementById(id);if(e)e.textContent=t}
 function pic(id,outfit,label){var e=document.getElementById(id);if(e){e.innerHTML=arosSvg(outfit);e.setAttribute("aria-label",label)}}
 document.documentElement.lang=en?"en":"fr";document.title=T.title;
-set("eyebrow",T.eyebrow);set("h1",T.h1);set("lead",T.lead);set("t-on",T.on);set("t-doc",T.soon);set("t-stu",T.soon);
+set("eyebrow",T.eyebrow);set("h1",T.h1);set("lead",T.lead);set("t-on",T.on);set("t-doc",T.soon);set("t-stu",T.soon);set("go-doc",T.open);set("go-stu",T.open);
 set("go",T.go);(function(){var l=document.getElementById("legal");if(l)l.innerHTML='<a href="legal/mentions-legales.html">'+(en?"Legal notice":"Mentions légales")+'</a> · <a href="legal/cgv.html">'+(en?"Terms of sale (French)":"Conditions de vente")+'</a> · <a href="legal/confidentialite.html">'+(en?"Privacy (French)":"Confidentialité")+"</a>"})();set("sub",T.sub);set("d-trade",T.trade);set("d-doc",T.doc);set("d-stu",T.stu);set("note",T.note);
 pic("pic-trade","trade",T.aTrade);pic("pic-doc","doc",T.aDoc);pic("pic-stu","student",T.aStu);
 })();
