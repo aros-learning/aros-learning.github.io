@@ -19,7 +19,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0A1524;--card:#112239;--ink:#E8EEF6;--mute:#9AABC0;--line:#243852;--acc:#F2C23A;--onacc:#0A1524;--accbg:rgba(242,194,58,.14);--up:#2fcf9b;--dn:#ff6e66}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);background-size:clamp(420px,58vw,640px) auto;background-repeat:repeat;color:var(--ink);font:16px/1.55 var(--f-body)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
 .wrap{max-width:860px;margin:0 auto;padding-block:40px 28px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .eyebrow{font:600 .75rem/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
 h1{font:800 clamp(1.7rem,5vw,2.4rem)/1.1 var(--f-head);margin:0 0 10px;text-wrap:balance}
@@ -41,8 +41,17 @@ a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .card.soon .pic svg{opacity:.85}
 .note{margin:26px 0 0;font-size:.85rem;color:var(--mute);max-width:60ch}
 @media (prefers-reduced-motion:reduce){a.card.live{transition:none}a.card.live:hover{transform:none}}
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:.09}
+@media (prefers-color-scheme:dark){#bg{opacity:.13}}
+.bgc{position:absolute}
+.bgc svg{height:100%;width:auto;display:block}
+#bg1{left:-3vw;bottom:-5vh;height:74vh;transform-origin:50% 100%;transform:rotate(7deg)}
+#bg2{right:-3vw;bottom:-5vh;height:58vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(6deg)}
+#bg3{right:3vw;top:3vh;height:34vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(-8deg)}
+@media (max-width:700px){#bg1{left:-22vw;height:60vh}#bg2{right:-22vw;height:48vh}#bg3{right:-6vw;top:1vh;height:28vh}}
 </style></head>
 <body>
+<div id="bg" aria-hidden="true"><div class="bgc" id="bg1"></div><div class="bgc" id="bg2"></div><div class="bgc" id="bg3"></div></div>
 <div class="wrap">
  <p class="eyebrow" id="eyebrow"></p>
  <h1 id="h1"></h1>
@@ -73,9 +82,10 @@ a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 <script>
 /* Aros, le chat tuxedo en coiffe bigoudène : même dessin que dans l'application (expression neutre), avec une tenue par module.
    Tenues : trade = cravate rouge + broche en bougies ; doc = blouse blanche, stéthoscope, miroir frontal (sans coiffe) ; student = toque de diplômé + lunettes rondes (sans coiffe). */
-function arosSvg(outfit,vb,at){
+function arosSvg(outfit,vb,at,gx,gy){
+ gx=gx||0;gy=gy||0;
  var ey="#F7D43A",eb="#C79A10";
- function eye(cx){return '<ellipse cx="'+cx+'" cy="130" rx="12" ry="13" fill="'+ey+'" stroke="'+eb+'" stroke-width="1.6"/><path d="M'+(cx-11)+' 134Q'+cx+' 150 '+(cx+11)+' 134Q'+cx+' 141 '+(cx-11)+' 134Z" fill="#FBEA8C"/><path d="M'+(cx-10)+' 124Q'+cx+' 116 '+(cx+10)+' 124Q'+cx+' 120 '+(cx-10)+' 124Z" fill="'+eb+'"/><ellipse cx="'+cx+'" cy="130" rx="3.6" ry="9.2" fill="#10151F"/><circle cx="'+(cx-4.5)+'" cy="124.5" r="3.4" fill="#fff"/><circle cx="'+(cx+4.5)+'" cy="137" r="1.6" fill="#fff"/>'}
+ function eye(cx){return '<ellipse cx="'+cx+'" cy="130" rx="12" ry="13" fill="'+ey+'" stroke="'+eb+'" stroke-width="1.6"/><path d="M'+(cx-11)+' 134Q'+cx+' 150 '+(cx+11)+' 134Q'+cx+' 141 '+(cx-11)+' 134Z" fill="#FBEA8C"/><path d="M'+(cx-10)+' 124Q'+cx+' 116 '+(cx+10)+' 124Q'+cx+' 120 '+(cx-10)+' 124Z" fill="'+eb+'"/><g transform="translate('+gx+' '+gy+')"><ellipse cx="'+cx+'" cy="130" rx="3.6" ry="9.2" fill="#10151F"/><circle cx="'+(cx-4.5)+'" cy="124.5" r="3.4" fill="#fff"/><circle cx="'+(cx+4.5)+'" cy="137" r="1.6" fill="#fff"/></g>'}
  function lid(d){return '<path d="'+d+'" fill="none" stroke="#8576AE" stroke-width="2" stroke-linecap="round"/>'}
  var trade=outfit==="trade",doc=outfit==="doc",stu=outfit==="student";
  var s='<svg '+(at||'')+' viewBox="'+(vb||'50 -16 236 356')+'" xmlns="http://www.w3.org/2000/svg">';
@@ -130,19 +140,12 @@ function arosSvg(outfit,vb,at){
  }
  return s+'</svg>';
 }
-/* Fond de page : têtes d'Aros avec ses coiffes, en filigrane (motif répété, très discret) */
-function arosPattern(){
- var heads=[["trade",40,30,-6],["doc",370,40,5],["student",40,300,-4],["trade",370,310,6]];
- var mq=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");
- function apply(){
-  var op=(mq&&mq.matches)?0.1:0.07;
-  var g=heads.map(function(h){return '<g transform="translate('+h[1]+' '+h[2]+') rotate('+h[3]+' 44 60)">'+arosSvg(h[0],"58 -18 164 224",'width="88" height="120"')+'</g>'}).join("");
-  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560"><g opacity="'+op+'">'+g+'</g></svg>';
-  document.body.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
- }
- apply();if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
+/* Fond de page : trois grands Aros en filigrane qui se regardent (le médecin ausculte l'étudiant, le trader les observe) */
+function arosScene(){
+ function put(id,outfit,gx,gy){var e=document.getElementById(id);if(e)e.innerHTML=arosSvg(outfit,null,null,gx,gy)}
+ put("bg1","trade",5,0);put("bg2","student",5,0);put("bg3","doc",5,3);
 }
-arosPattern();
+arosScene();
 (function(){
 var en=/^en/i.test(navigator.language||"");
 var T=en?{
