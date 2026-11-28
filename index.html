@@ -71,8 +71,13 @@ a.card.live:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 #bg2{right:-3vw;bottom:-5vh;height:58vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(6deg)}
 #bg3{right:3vw;top:3vh;height:34vh;transform-origin:50% 100%;transform:scaleX(-1) rotate(-8deg)}
 @media (max-width:700px){#bg1{left:-22vw;height:60vh}#bg2{right:-22vw;height:48vh}#bg3{right:-6vw;top:1vh;height:28vh}}
-</style></head>
+html.fd svg:not(svg svg):not(.gfdef){filter:url(#bt-gf)}
+html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:#F4F0FF}html.fd .ar3 .eyeY{fill:#FFD21F}
+</style>
+<script>/* Samsung Internet : mode sombre forcé (même correction que dans l'application) */
+try{if(/SamsungBrowser/i.test(navigator.userAgent)){var th="auto";try{var o=JSON.parse(localStorage.getItem("bougies-v2-prefs")||"{}");if(o.theme)th=o.theme}catch(e){}if(th!=="light")document.documentElement.classList.add("fd")}}catch(e){}</script></head>
 <body>
+<svg class="gfdef" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="bt-gf" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.9864 1.5049 -0.0063 0 -2.4283  0.6772 2.6168 0.1216 0 -2.3846  0.7255 1.4917 1.2272 0 -2.4038  0 0 0 1 0"/></filter></defs></svg>
 <div id="bg" aria-hidden="true"><div class="bgc" id="bg1"></div><div class="bgc" id="bg2"></div><div class="bgc" id="bg3"></div></div>
 <div class="wrap">
  <p class="eyebrow" id="eyebrow"></p>

@@ -219,6 +219,8 @@ figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-al
 .port{margin:0;font-size:.82rem;font-weight:500;color:var(--mute)}
 /* mode sombre forcé du navigateur (Samsung Internet) : il éclaircit les dessins ; on applique juste après l'opération inverse (mesurée sur le téléphone) pour retrouver les vraies teintes */
 html.fd svg:not(svg svg):not(.gfdef){filter:url(#bt-gf)}
+/* Aros : sur Samsung en mode sombre forcé, les dégradés ne sont pas éclaircis mais seraient corrigés : on les remplace par des couleurs unies */
+html.fd .ar3 .blk{fill:#3D3299}html.fd .ar3 .wht,html.fd .ar3 .bib,html.fd .ar3 .mzR,html.fd .ar3 .coat{fill:#F4F0FF}html.fd .ar3 .eyeY{fill:#FFD21F}
 /* Léah : avatar + bulle de dialogue */
 .ma{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .ma .mav{flex:none;width:68px;border-radius:16px;background:var(--accbg);overflow:hidden}
@@ -1618,7 +1620,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 14";
+const APP_VERSION="28/11/2026 · 15";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme==="auto"&&FORCEDARK?"dark":P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
