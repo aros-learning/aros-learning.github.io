@@ -1,0 +1,447 @@
+/* Examens blancs, format des QCM de PASS : 5 propositions, une ou plusieurs vraies.
+   [section du cours, énoncé, [[proposition, vraie (1) ou fausse (0), correction], ×5]] */
+window.EXAM={
+bc:[
+["bc-aa-chir","À propos des acides aminés, quelle(s) est (sont) la (les) proposition(s) exacte(s) ?",[
+["Tous les acides aminés standards possèdent un carbone asymétrique.",0,"Faux : la glycine (R = H) n'en a pas."],
+["Les protéines humaines sont formées d'acides aminés de série L.",1,"Vrai."],
+["La chaîne latérale de la glycine est un atome d'hydrogène.",1,"Vrai."],
+["Les acides aminés de série L dévient tous la lumière polarisée vers la gauche.",0,"Faux : la série L/D et le sens de rotation (+/−) sont indépendants."],
+["L'aspartate et le glutamate sont des acides aminés acides.",1,"Vrai : leur chaîne latérale porte un COOH, chargé négativement à pH 7."]]],
+["bc-pHi","Un acide aminé a un pKa1 de 2,3 et un pKa2 de 9,7 ; sa chaîne latérale n'est pas ionisable :",[
+["Son pHi vaut 6,0.",1,"Vrai : (2,3 + 9,7) / 2 = 6,0."],
+["À pH 1, sa charge globale est positive.",1,"Vrai : pH < pHi."],
+["À pH 7,4, il est surtout sous forme de zwitterion.",1,"Vrai : COO⁻ (pH > pKa1) et NH₃⁺ (pH < pKa2)."],
+["À pH 11, il migre vers la cathode en électrophorèse.",0,"Faux : à pH 11 > pHi, il est négatif et migre vers l'anode."],
+["À son pHi, il ne migre pas dans un champ électrique.",1,"Vrai : sa charge globale est nulle."]]],
+["bc-struct","À propos de la structure des protéines :",[
+["La structure primaire est la séquence des acides aminés.",1,"Vrai."],
+["L'hélice α est stabilisée par des liaisons hydrogène entre groupes du squelette peptidique.",1,"Vrai : entre C=O et N–H."],
+["Les ponts disulfure sont des liaisons non covalentes.",0,"Faux : ce sont des liaisons covalentes entre deux cystéines."],
+["La dénaturation par la chaleur rompt les liaisons peptidiques.",0,"Faux : la structure primaire est conservée."],
+["L'hémoglobine possède une structure quaternaire.",1,"Vrai : 4 sous-unités."]]],
+["bc-pep","À propos de la liaison peptidique :",[
+["Elle se forme entre le carboxyle d'un acide aminé et l'amine du suivant.",1,"Vrai."],
+["Sa formation libère une molécule d'eau.",1,"Vrai : c'est une condensation."],
+["La rotation autour de la liaison C–N est libre.",0,"Faux : la liaison est plane et rigide."],
+["Un tripeptide contient trois liaisons peptidiques.",0,"Faux : trois acides aminés sont reliés par deux liaisons."],
+["Un peptide possède une extrémité N-terminale et une extrémité C-terminale.",1,"Vrai."]]],
+["bc-oses","À propos des glucides :",[
+["Le glucose est un aldohexose.",1,"Vrai."],
+["Le fructose est un cétopentose.",0,"Faux : c'est un cétohexose (6 carbones)."],
+["Le ribose possède 5 atomes de carbone.",1,"Vrai : c'est un aldopentose."],
+["Le lactose est formé de glucose et de galactose.",1,"Vrai."],
+["Le glycogène est la réserve de glucose des végétaux.",0,"Faux : c'est l'amidon. Le glycogène est la réserve animale."]]],
+["bc-cata","À propos des enzymes :",[
+["Elles abaissent l'énergie d'activation de la réaction.",1,"Vrai."],
+["Elles modifient la constante d'équilibre de la réaction.",0,"Faux : l'équilibre est atteint plus vite, mais il n'est pas déplacé."],
+["Elles sont consommées au cours de la réaction.",0,"Faux : elles sont régénérées."],
+["Leur activité dépend du pH et de la température.",1,"Vrai : avec un optimum."],
+["Le substrat se fixe sur le site actif.",1,"Vrai."]]],
+["bc-mm","Une enzyme michaélienne a un Km de 2 mmol/L et une Vmax de 100 µmol/min :",[
+["Pour [S] = 2 mmol/L, v = 50 µmol/min.",1,"Vrai : [S] = Km donne Vmax/2."],
+["Pour [S] = 6 mmol/L, v = 75 µmol/min.",1,"Vrai : 100 × 6 / (2 + 6) = 75."],
+["Si on double la quantité d'enzyme, Km passe à 4 mmol/L.",0,"Faux : Km ne dépend pas de la quantité d'enzyme."],
+["Si on double la quantité d'enzyme, Vmax passe à 200 µmol/min.",1,"Vrai."],
+["Une enzyme de Km = 0,5 mmol/L pour ce substrat aurait une affinité plus faible.",0,"Faux : Km plus faible = affinité plus forte."]]],
+["bc-lb","À propos de la représentation de Lineweaver-Burk (1/v en fonction de 1/[S]) :",[
+["L'ordonnée à l'origine vaut 1/Vmax.",1,"Vrai."],
+["L'abscisse à l'origine vaut 1/Km.",0,"Faux : elle vaut −1/Km."],
+["La pente vaut Km/Vmax.",1,"Vrai."],
+["Si l'ordonnée à l'origine vaut 0,01 min/µmol, Vmax = 100 µmol/min.",1,"Vrai : 1 / 0,01 = 100."],
+["La représentation obtenue est une droite.",1,"Vrai."]]],
+["bc-inhib","À propos des inhibitions enzymatiques réversibles :",[
+["Un inhibiteur compétitif se fixe sur le site actif.",1,"Vrai."],
+["Un inhibiteur compétitif diminue Vmax.",0,"Faux : Vmax est inchangée, Km apparent augmente."],
+["En inhibition non compétitive pure, Km est inchangé.",1,"Vrai : seule Vmax diminue."],
+["En inhibition incompétitive, les droites de Lineweaver-Burk sont parallèles.",1,"Vrai."],
+["Un excès de substrat lève une inhibition non compétitive pure.",0,"Faux : l'inhibiteur ne se fixe pas au site actif, le substrat ne le déplace pas."]]],
+["bc-glyco","À propos de la glycolyse :",[
+["Elle se déroule dans la matrice mitochondriale.",0,"Faux : dans le cytosol."],
+["Elle nécessite de l'oxygène.",0,"Faux : elle fonctionne sans oxygène."],
+["Son bilan net est de 2 ATP par glucose.",1,"Vrai : 4 produits, 2 consommés."],
+["Elle produit 2 NADH par glucose.",1,"Vrai."],
+["Elle aboutit à 2 molécules de pyruvate.",1,"Vrai."]]],
+["bc-pyr","À propos du devenir du pyruvate :",[
+["En aérobie, il est transformé en acétyl-CoA dans la mitochondrie.",1,"Vrai."],
+["Le cycle de Krebs se déroule dans la membrane interne mitochondriale.",0,"Faux : dans la matrice. La membrane interne porte la chaîne respiratoire."],
+["La fermentation lactique régénère le NAD⁺.",1,"Vrai."],
+["Les globules rouges produisent leur ATP par phosphorylation oxydative.",0,"Faux : ils n'ont pas de mitochondries, seulement la glycolyse."],
+["L'oxydation complète d'un glucose fournit environ 30 à 32 ATP.",1,"Vrai."]]],
+["bc-lip1","À propos des lipides :",[
+["Les phospholipides sont amphiphiles.",1,"Vrai."],
+["Les triglycérides sont formés d'un glycérol et de trois acides gras.",1,"Vrai."],
+["Une double liaison cis crée un coude dans la chaîne d'un acide gras.",1,"Vrai."],
+["Le cholestérol est le précurseur des hormones stéroïdes.",1,"Vrai."],
+["Les propositions A, B, C et D sont fausses.",0,"Faux : A, B, C et D sont toutes exactes."]]]
+],
+bp:[
+["bp-osm","On dissout 0,1 mol de CaCl₂ et 0,1 mol de glucose dans 1 L d'eau (dissociation totale du sel) :",[
+["La concentration molaire en CaCl₂ est de 0,1 mol/L.",1,"Vrai."],
+["L'osmolarité due au CaCl₂ est de 0,3 osmol/L.",1,"Vrai : 3 particules (Ca²⁺ + 2 Cl⁻)."],
+["L'osmolarité totale est de 0,4 osmol/L.",1,"Vrai : 0,3 + 0,1."],
+["L'osmolarité totale est de 0,2 osmol/L.",0,"Faux : on oublierait la dissociation du sel."],
+["Le glucose se dissocie en deux particules.",0,"Faux : le glucose ne se dissocie pas (i = 1)."]]],
+["bp-osmose","À propos de l'osmose :",[
+["L'eau se déplace vers le compartiment le plus concentré en solutés non diffusibles.",1,"Vrai."],
+["La pression osmotique est proportionnelle à l'osmolarité.",1,"Vrai : π = iCRT."],
+["Dans π = iCRT, la température s'exprime en degrés Celsius.",0,"Faux : en kelvins."],
+["La pression oncotique est due aux protéines plasmatiques.",1,"Vrai."],
+["Une baisse des protéines plasmatiques favorise les œdèmes.",1,"Vrai : l'eau est moins retenue dans les vaisseaux."]]],
+["bp-toni","Une hématie (environ 300 mOsm/L) est placée dans différentes solutions :",[
+["Dans NaCl à 150 mmol/L, son volume reste stable.",1,"Vrai : 300 mOsm/L d'osmoles efficaces, solution isotonique."],
+["Dans NaCl à 300 mmol/L, elle gonfle.",0,"Faux : 600 mOsm/L, solution hypertonique : elle se ratatine."],
+["Dans de l'eau pure, elle éclate.",1,"Vrai : hémolyse."],
+["Dans de l'urée à 300 mmol/L, elle garde son volume car la solution est iso-osmotique.",0,"Faux : l'urée traverse la membrane ; la solution est hypotonique, l'hématie éclate."],
+["L'urée est un osmole efficace pour la membrane de l'hématie.",0,"Faux : c'est un osmole inefficace."]]],
+["bp-debit","Un liquide circule dans un tuyau dont la section passe de 4 cm² à 1 cm², à débit constant :",[
+["Le débit est le même dans les deux portions.",1,"Vrai : conservation du débit."],
+["La vitesse est 4 fois plus grande dans la portion étroite.",1,"Vrai : Q = S × v."],
+["La vitesse est 16 fois plus grande dans la portion étroite.",0,"Faux : le facteur 16 relève de Poiseuille et du rayon."],
+["Le débit est égal au produit de la section par la vitesse moyenne.",1,"Vrai."],
+["Le sang circule plus lentement dans les capillaires que dans l'aorte.",1,"Vrai : leur section totale est immense."]]],
+["bp-pois","À propos de la loi de Poiseuille (écoulement laminaire) :",[
+["Le débit est proportionnel à la puissance 4 du rayon.",1,"Vrai."],
+["Si le rayon est divisé par 2, le débit est divisé par 4.",0,"Faux : divisé par 2⁴ = 16."],
+["Le débit est inversement proportionnel à la viscosité.",1,"Vrai."],
+["La résistance à l'écoulement augmente avec la longueur du tube.",1,"Vrai : R = 8ηL / (πr⁴)."],
+["Le débit est proportionnel à la différence de pression.",1,"Vrai : ΔP = R × Q."]]],
+["bp-laplace","À propos de la loi de Laplace :",[
+["Pour un vaisseau cylindrique, T = P × r.",1,"Vrai."],
+["À pression égale, la tension de la paroi d'un anévrisme diminue quand il se dilate.",0,"Faux : elle augmente avec le rayon, d'où le cercle vicieux."],
+["Pour une sphère, P = 2T / r.",1,"Vrai."],
+["Le surfactant augmente la tension de surface des alvéoles.",0,"Faux : il la diminue."],
+["L'absence de surfactant chez le grand prématuré peut causer une détresse respiratoire.",1,"Vrai."]]],
+["bp-nernst","À 37 °C, avec [K⁺] = 140 mmol/L dedans et 5 dehors, [Na⁺] = 15 dedans et 145 dehors :",[
+["E(K) ≈ −89 mV.",1,"Vrai : 61,5 × log(5/140)."],
+["E(Na) ≈ +60 mV.",1,"Vrai : 61,5 × log(145/15)."],
+["Le potentiel de repos est proche de E(Na).",0,"Faux : il est proche de E(K), car la membrane au repos est surtout perméable au K⁺."],
+["Si [K⁺] extérieure augmente, E(K) devient moins négatif.",1,"Vrai : le gradient diminue."],
+["À 37 °C, E = (61,5 / z) × log(Cext / Cint) en mV.",1,"Vrai."]]],
+["bp-noyau","À propos du carbone 14 (Z = 6, A = 14) :",[
+["Son noyau contient 6 protons.",1,"Vrai."],
+["Son noyau contient 8 neutrons.",1,"Vrai : 14 − 6."],
+["C'est un isotope du carbone 12.",1,"Vrai : même Z, A différent."],
+["L'atome neutre possède 14 électrons.",0,"Faux : 6 électrons, autant que de protons."],
+["Ses propriétés chimiques diffèrent de celles du carbone 12.",0,"Faux : les isotopes ont les mêmes propriétés chimiques."]]],
+["bp-decr","Un radio-élément a une période de 6 heures :",[
+["Après 12 h, il reste 25 % des noyaux.",1,"Vrai : 2 périodes."],
+["Après 24 h, il reste 6,25 % de l'activité initiale.",1,"Vrai : 4 périodes, 1/16."],
+["Sa constante radioactive vaut environ 0,115 h⁻¹.",1,"Vrai : ln 2 / 6 ≈ 0,693 / 6."],
+["Après 2 périodes, tous les noyaux se sont désintégrés.",0,"Faux : il en reste 25 %."],
+["Son activité s'exprime en grays.",0,"Faux : en becquerels."]]],
+["bp-teff","Un traceur a une période physique de 8 h et une période biologique de 8 h :",[
+["Sa période effective vaut 4 h.",1,"Vrai : 1/Te = 1/8 + 1/8 = 1/4."],
+["Sa période effective vaut 16 h.",0,"Faux : les périodes ne s'additionnent pas."],
+["La période effective est toujours plus courte que chacune des deux autres.",1,"Vrai."],
+["1/Te = 1/Tp + 1/Tb.",1,"Vrai."],
+["La période biologique dépend de l'élimination par l'organisme.",1,"Vrai."]]],
+["bp-att","À propos de l'atténuation d'un faisceau de photons :",[
+["I = I₀ × e^(−μx).",1,"Vrai."],
+["La couche de demi-atténuation vaut ln 2 / μ.",1,"Vrai."],
+["Après 3 CDA, 12,5 % du faisceau est transmis.",1,"Vrai : 1/2³."],
+["Le faisceau est totalement arrêté après 4 CDA.",0,"Faux : il en reste 6,25 % ; l'atténuation n'est jamais totale."],
+["μ augmente avec le numéro atomique du matériau traversé.",1,"Vrai : d'où l'efficacité du plomb."]]],
+["bp-dose","À propos des rayonnements et de la radioprotection :",[
+["Le gray mesure l'énergie absorbée par kilogramme de matière.",1,"Vrai."],
+["Le sievert mesure la dose efficace.",1,"Vrai."],
+["La dose diminue proportionnellement à la distance à la source.",0,"Faux : comme le carré de la distance."],
+["Les particules α sont arrêtées par une feuille de papier.",1,"Vrai."],
+["L'émission γ modifie le numéro atomique du noyau.",0,"Faux : ni Z ni A ne changent."]]]
+],
+ce:[
+["ce-mstruct","À propos de la membrane plasmique :",[
+["C'est une bicouche de phospholipides.",1,"Vrai."],
+["Les queues hydrophobes sont au contact du cytoplasme.",0,"Faux : elles sont au centre de la bicouche."],
+["Le cholestérol module sa fluidité.",1,"Vrai."],
+["Le glycocalyx est situé sur la face cytoplasmique.",0,"Faux : sur la face externe."],
+["Les protéines peuvent s'y déplacer latéralement.",1,"Vrai : modèle de la mosaïque fluide."]]],
+["ce-passif","À propos des transports passifs :",[
+["O₂ et CO₂ traversent la bicouche par diffusion simple.",1,"Vrai."],
+["Le glucose traverse la bicouche par diffusion simple.",0,"Faux : il lui faut un transporteur (GLUT)."],
+["Les aquaporines facilitent le passage de l'eau.",1,"Vrai."],
+["La diffusion facilitée se fait contre le gradient de concentration.",0,"Faux : dans le sens du gradient."],
+["Des canaux de fuite potassiques sont ouverts au repos.",1,"Vrai."]]],
+["ce-actif","À propos de la pompe Na⁺/K⁺-ATPase :",[
+["Pour un ATP, elle fait sortir 3 Na⁺ et entrer 2 K⁺.",1,"Vrai."],
+["Elle est électrogène.",1,"Vrai : elle sort plus de charges positives qu'elle n'en fait entrer."],
+["C'est un transport actif secondaire.",0,"Faux : primaire, elle utilise directement l'ATP."],
+["Son blocage par l'ouabaïne fait gonfler la cellule.",1,"Vrai : le Na⁺ s'accumule et l'eau suit."],
+["Elle fournit indirectement l'énergie du symport Na⁺-glucose (SGLT).",1,"Vrai : par le gradient de Na⁺."]]],
+["ce-reg","À propos du réticulum endoplasmique et de l'appareil de Golgi :",[
+["Le réticulum endoplasmique granuleux porte des ribosomes.",1,"Vrai."],
+["Les protéines sécrétées sont synthétisées par des ribosomes libres du cytosol.",0,"Faux : par les ribosomes du REG."],
+["Le réticulum endoplasmique lisse synthétise des lipides.",1,"Vrai."],
+["L'appareil de Golgi réalise des glycosylations.",1,"Vrai."],
+["Les protéines entrent dans le Golgi par sa face trans.",0,"Faux : elles entrent par la face cis et sortent par la face trans."]]],
+["ce-adress","À propos de l'adressage des protéines :",[
+["Le peptide signal est situé à l'extrémité N-terminale.",1,"Vrai."],
+["Une protéine qui ne porte qu'un peptide signal est sécrétée.",1,"Vrai : voie par défaut."],
+["Le mannose-6-phosphate adresse les protéines vers les lysosomes.",1,"Vrai."],
+["La séquence KDEL entraîne la sécrétion de la protéine.",0,"Faux : c'est un signal de rétention dans le réticulum."],
+["Une protéine sans peptide signal mais avec une séquence NLS est importée dans le noyau.",1,"Vrai."]]],
+["ce-mito","À propos des mitochondries :",[
+["La chaîne respiratoire est située dans la membrane interne.",1,"Vrai."],
+["Le cycle de Krebs se déroule dans la matrice.",1,"Vrai."],
+["L'ADN mitochondrial est transmis par le père.",0,"Faux : par la mère."],
+["L'oxygène est l'accepteur final des électrons.",1,"Vrai : il forme de l'eau."],
+["Les globules rouges matures contiennent de nombreuses mitochondries.",0,"Faux : ils n'en ont pas."]]],
+["ce-adnstruct","À propos de la structure de l'ADN :",[
+["Les deux brins sont antiparallèles.",1,"Vrai."],
+["A s'apparie avec T par 3 liaisons hydrogène.",0,"Faux : par 2."],
+["G s'apparie avec C par 3 liaisons hydrogène.",1,"Vrai."],
+["L'ARN contient de l'uracile à la place de la thymine.",1,"Vrai."],
+["Le sucre de l'ADN est le ribose.",0,"Faux : le désoxyribose."]]],
+["ce-repli","À propos de la réplication de l'ADN :",[
+["Elle est semi-conservative.",1,"Vrai."],
+["Les ADN polymérases synthétisent dans le sens 3' vers 5'.",0,"Faux : 5' vers 3' uniquement."],
+["Les fragments d'Okazaki sont synthétisés sur le brin tardif.",1,"Vrai."],
+["L'hélicase ouvre la double hélice.",1,"Vrai."],
+["Elle a lieu pendant la phase G2.",0,"Faux : pendant la phase S."]]],
+["ce-phases","Cycle cellulaire d'une cellule humaine (2n = 46) :",[
+["En G1, chaque chromosome possède une chromatide.",1,"Vrai."],
+["En G2, la cellule contient 92 chromatides.",1,"Vrai : 46 × 2."],
+["La phase S correspond à la mitose.",0,"Faux : S = réplication ; la mitose est la phase M."],
+["Les neurones sont généralement en G0.",1,"Vrai : ils ne se divisent plus."],
+["La quantité d'ADN double pendant la phase S.",1,"Vrai."]]],
+["ce-p53","À propos de p53 et du contrôle du cycle :",[
+["p53 est activée par des lésions de l'ADN.",1,"Vrai."],
+["p53 peut bloquer le cycle en G1.",1,"Vrai : pour permettre la réparation."],
+["p53 peut déclencher l'apoptose.",1,"Vrai : si les lésions sont trop graves."],
+["Le gène de p53 est un oncogène dont l'activation favorise les cancers.",0,"Faux : c'est un gène suppresseur de tumeur ; c'est sa perte de fonction qui favorise les cancers."],
+["Les complexes cyclines-CDK commandent le passage d'une phase à l'autre.",1,"Vrai."]]],
+["ce-mitose","À propos de la mitose :",[
+["Elle produit deux cellules filles génétiquement identiques.",1,"Vrai."],
+["Les chromosomes s'alignent sur la plaque équatoriale en métaphase.",1,"Vrai."],
+["Les chromatides sœurs se séparent en prophase.",0,"Faux : en anaphase."],
+["L'enveloppe nucléaire disparaît en prométaphase.",1,"Vrai."],
+["La cytodiérèse est la division du cytoplasme.",1,"Vrai."]]],
+["ce-meiose","Méiose d'une cellule à 2n = 46 :",[
+["La méiose I sépare les chromosomes homologues.",1,"Vrai."],
+["À l'issue de la méiose I, chaque cellule a 23 chromosomes à 2 chromatides.",1,"Vrai."],
+["La méiose II sépare les chromatides sœurs.",1,"Vrai."],
+["Le crossing-over a lieu en méiose II.",0,"Faux : en prophase de méiose I."],
+["La méiose produit 4 cellules haploïdes.",1,"Vrai."]]]
+],
+ch:[
+["ch-noyau","À propos de l'atome de sodium (Z = 11, A = 23) :",[
+["Son noyau contient 11 protons.",1,"Vrai."],
+["Son noyau contient 12 neutrons.",1,"Vrai : 23 − 11."],
+["Il possède 34 nucléons.",0,"Faux : A = 23 nucléons."],
+["L'atome neutre possède 11 électrons.",1,"Vrai."],
+["L'ion Na⁺ possède 10 électrons.",1,"Vrai : il a perdu un électron."]]],
+["ch-cov","À propos de l'électronégativité et des liaisons :",[
+["L'oxygène est plus électronégatif que le carbone.",1,"Vrai : 3,5 contre 2,5."],
+["La liaison C–H est très fortement polarisée.",0,"Faux : 2,5 contre 2,1, elle est très peu polarisée."],
+["Dans une liaison O–H, l'hydrogène porte une charge partielle positive.",1,"Vrai."],
+["Une liaison covalente correspond à la mise en commun d'une paire d'électrons.",1,"Vrai."],
+["Dans NaCl, la liaison est ionique.",1,"Vrai : grande différence d'électronégativité."]]],
+["ch-geo","À propos de la géométrie des molécules :",[
+["CH₄ est tétraédrique, avec des angles de 109,5°.",1,"Vrai."],
+["H₂O est une molécule linéaire.",0,"Faux : elle est coudée."],
+["CO₂ est une molécule apolaire.",1,"Vrai : linéaire, les polarisations se compensent."],
+["L'azote de NH₃ porte un doublet non liant.",1,"Vrai."],
+["L'angle H–O–H de l'eau vaut environ 104,5°.",1,"Vrai."]]],
+["ch-faibles","À propos des liaisons faibles :",[
+["Une liaison hydrogène est plus forte qu'une liaison covalente.",0,"Faux : elle est bien plus faible."],
+["Les liaisons hydrogène stabilisent l'appariement des bases de l'ADN.",1,"Vrai."],
+["Une liaison hydrogène peut relier un H lié à O et un atome d'azote.",1,"Vrai."],
+["L'effet hydrophobe regroupe les molécules apolaires dans l'eau.",1,"Vrai."],
+["Les forces de Van der Waals n'existent qu'entre ions.",0,"Faux : elles existent entre toutes les molécules proches."]]],
+["ch-ph","À propos du pH (à 25 °C) :",[
+["[H₃O⁺] = 10⁻⁴ mol/L correspond à pH = 4.",1,"Vrai."],
+["Passer de pH 7 à pH 6 multiplie [H₃O⁺] par 10.",1,"Vrai."],
+["pH + pOH = 14.",1,"Vrai."],
+["Une solution de pH 8 est acide.",0,"Faux : elle est basique."],
+["Le produit ionique de l'eau vaut 10⁻⁷.",0,"Faux : Ke = 10⁻¹⁴."]]],
+["ch-pka","À propos de la force des acides :",[
+["Un acide fort se dissocie totalement dans l'eau.",1,"Vrai."],
+["Plus le pKa est grand, plus l'acide est fort.",0,"Faux : plus le pKa est petit, plus l'acide est fort."],
+["À pH = pKa, [AH] = [A⁻].",1,"Vrai."],
+["À pH < pKa, la forme acide prédomine.",1,"Vrai."],
+["pKa = −log Ka.",1,"Vrai."]]],
+["ch-calc","Calculs de pH :",[
+["HCl à 10⁻² mol/L : pH = 2.",1,"Vrai : acide fort, pH = −log C."],
+["NaOH à 10⁻² mol/L : pH = 12.",1,"Vrai : base forte, pH = 14 + log C."],
+["Acide faible de pKa 4,8 à 0,1 mol/L : pH = 2,9.",1,"Vrai : ½(4,8 + 1)."],
+["Acide faible de pKa 4 à 0,01 mol/L : pH = 3.",1,"Vrai : ½(4 + 2)."],
+["HCl à 0,5 mol/L : pH = 0,5.",0,"Faux : pH = −log 0,5 ≈ 0,3."]]],
+["ch-tampon","Titrage d'un acide faible de pKa 4,8 par une base forte :",[
+["À la demi-équivalence, pH = 4,8.",1,"Vrai."],
+["Le mélange est un bon tampon entre pH 3,8 et 5,8 environ.",1,"Vrai : pKa ± 1."],
+["Quand [A⁻]/[AH] = 0,1, pH = 3,8.",1,"Vrai : 4,8 + log 0,1."],
+["À l'équivalence, le pH vaut 7.",0,"Faux : il est supérieur à 7 pour un acide faible."],
+["Un tampon maintient le pH constant quelle que soit la quantité d'acide ajoutée.",0,"Faux : son pouvoir tampon est limité."]]],
+["ch-sang","À propos de l'équilibre acido-basique du sang :",[
+["Le pH artériel normal est compris entre 7,38 et 7,42.",1,"Vrai."],
+["Le pKa du couple CO₂/HCO₃⁻ est de 6,1.",1,"Vrai."],
+["À pH 7,4, le rapport [HCO₃⁻]/[CO₂] vaut environ 20.",1,"Vrai : 10^1,3."],
+["Une augmentation de la PaCO₂ tend à faire monter le pH.",0,"Faux : elle le fait baisser (acidose)."],
+["Les reins régulent la concentration des bicarbonates.",1,"Vrai."]]],
+["ch-ox","À propos de l'oxydoréduction :",[
+["Un oxydant capte des électrons.",1,"Vrai."],
+["Un réducteur est réduit au cours de la réaction.",0,"Faux : il cède des électrons, il est oxydé."],
+["Dans le couple NAD⁺/NADH, NADH est la forme réduite.",1,"Vrai."],
+["L'oxygène est l'accepteur final des électrons de la chaîne respiratoire.",1,"Vrai."],
+["Une oxydation est un gain d'électrons.",0,"Faux : c'est une perte d'électrons."]]],
+["ch-enan","À propos de la stéréochimie :",[
+["Un carbone asymétrique porte quatre substituants différents.",1,"Vrai."],
+["Deux énantiomères ont des températures de fusion différentes.",0,"Faux : mêmes propriétés physiques, sauf le sens du pouvoir rotatoire."],
+["Un mélange racémique n'a pas de pouvoir rotatoire.",1,"Vrai."],
+["Une molécule à 2 carbones asymétriques a au plus 4 stéréoisomères.",1,"Vrai : 2²."],
+["Deux diastéréoisomères sont images l'un de l'autre dans un miroir.",0,"Faux : ce sont les énantiomères."]]],
+["ch-sn","À propos des substitutions nucléophiles :",[
+["La SN2 se fait en une seule étape.",1,"Vrai."],
+["La vitesse d'une SN2 dépend des concentrations du substrat et du nucléophile.",1,"Vrai : réaction d'ordre 2."],
+["La SN1 passe par un carbocation.",1,"Vrai."],
+["La SN2 est favorisée sur les carbones tertiaires.",0,"Faux : sur les carbones primaires, peu encombrés."],
+["Une SN1 sur un carbone asymétrique donne une inversion de Walden pure.",0,"Faux : elle donne un mélange racémique."]]]
+],
+ph:[
+["ph-pr","À propos du potentiel de repos d'un neurone :",[
+["Il vaut environ −70 mV.",1,"Vrai."],
+["L'intérieur de la cellule est positif par rapport à l'extérieur.",0,"Faux : l'intérieur est négatif."],
+["Il dépend surtout de la perméabilité de la membrane au K⁺.",1,"Vrai."],
+["La concentration de K⁺ est plus élevée dans la cellule qu'à l'extérieur.",1,"Vrai."],
+["La pompe Na⁺/K⁺ entretient les gradients ioniques.",1,"Vrai."]]],
+["ph-padeb","À propos du potentiel d'action :",[
+["Le seuil de déclenchement est d'environ −55 mV.",1,"Vrai."],
+["La dépolarisation est due à une entrée de Na⁺.",1,"Vrai."],
+["La repolarisation est due à une entrée de K⁺.",0,"Faux : à une sortie de K⁺."],
+["Le pic du potentiel d'action atteint environ +30 mV.",1,"Vrai."],
+["La pompe Na⁺/K⁺ est responsable de la repolarisation.",0,"Faux : ce sont les canaux K⁺ voltage-dépendants."]]],
+["ph-refr","À propos des propriétés du potentiel d'action :",[
+["Il obéit à la loi du tout ou rien.",1,"Vrai."],
+["L'intensité du stimulus est codée par l'amplitude du potentiel d'action.",0,"Faux : par la fréquence."],
+["Pendant la période réfractaire absolue, aucun potentiel d'action n'est possible.",1,"Vrai."],
+["Pendant la période réfractaire relative, un stimulus plus fort peut déclencher un potentiel d'action.",1,"Vrai."],
+["Les périodes réfractaires imposent un sens unique de propagation.",1,"Vrai."]]],
+["ph-myel","À propos de la conduction nerveuse :",[
+["La conduction saltatoire se fait de nœud de Ranvier en nœud de Ranvier.",1,"Vrai."],
+["Une fibre myélinisée conduit plus lentement qu'une fibre non myélinisée de même diamètre.",0,"Faux : elle conduit beaucoup plus vite."],
+["La vitesse de conduction augmente avec le diamètre de l'axone.",1,"Vrai."],
+["Dans les nerfs périphériques, la myéline est produite par les cellules de Schwann.",1,"Vrai."],
+["La sclérose en plaques atteint la myéline.",1,"Vrai."]]],
+["ph-syn","À propos de la synapse chimique :",[
+["L'arrivée du potentiel d'action ouvre des canaux calciques.",1,"Vrai."],
+["Le neurotransmetteur est libéré par exocytose.",1,"Vrai."],
+["L'acétylcholinestérase dégrade l'acétylcholine.",1,"Vrai."],
+["Le neurotransmetteur traverse la membrane postsynaptique pour agir dans le noyau.",0,"Faux : il se fixe sur des récepteurs membranaires."],
+["Les propositions A, B, C et D sont fausses.",0,"Faux : A, B et C sont exactes."]]],
+["ph-circ","À propos de la circulation sanguine :",[
+["Le sang oxygéné revient au cœur par les veines pulmonaires.",1,"Vrai."],
+["L'artère pulmonaire transporte du sang riche en oxygène.",0,"Faux : du sang pauvre en O₂, vers les poumons."],
+["L'aorte part du ventricule gauche.",1,"Vrai."],
+["La valve mitrale sépare l'oreillette gauche du ventricule gauche.",1,"Vrai."],
+["Le ventricule droit éjecte le sang dans la grande circulation.",0,"Faux : dans la petite circulation (pulmonaire)."]]],
+["ph-dc","FC = 75 battements/min, volume télédiastolique 130 mL, volume télésystolique 60 mL :",[
+["Le VES vaut 70 mL.",1,"Vrai : 130 − 60."],
+["Le débit cardiaque vaut environ 5,25 L/min.",1,"Vrai : 75 × 70 mL."],
+["La fraction d'éjection vaut environ 54 %.",1,"Vrai : 70 / 130."],
+["La fraction d'éjection vaut environ 46 %.",0,"Faux : 46 % serait 60 / 130."],
+["Débit cardiaque = FC + VES.",0,"Faux : c'est un produit, DC = FC × VES."]]],
+["ph-starling","À propos de la régulation cardiaque :",[
+["Une augmentation du retour veineux augmente le VES (loi de Starling).",1,"Vrai."],
+["La postcharge correspond au remplissage du ventricule.",0,"Faux : c'est la précharge ; la postcharge est la résistance à l'éjection."],
+["Le système sympathique augmente la fréquence cardiaque et la contractilité.",1,"Vrai."],
+["Le nerf vague ralentit la fréquence cardiaque.",1,"Vrai."],
+["Pression artérielle = débit cardiaque × résistances périphériques totales.",1,"Vrai."]]],
+["ph-acido","À propos de l'équilibre acido-basique :",[
+["Une hypoventilation provoque une acidose respiratoire.",1,"Vrai."],
+["Une hyperventilation fait baisser la PaCO₂.",1,"Vrai."],
+["Une acidose métabolique est compensée par une hypoventilation.",0,"Faux : par une hyperventilation, qui élimine du CO₂."],
+["pH = 7,30, PaCO₂ = 60 mmHg, HCO₃⁻ = 28 mmol/L : il s'agit d'une acidose respiratoire.",1,"Vrai : pH bas, PaCO₂ haute (cause), bicarbonates légèrement augmentés (compensation)."],
+["La PaCO₂ artérielle normale est d'environ 40 mmHg.",1,"Vrai."]]],
+["ph-filt","À propos du rein :",[
+["Le néphron est l'unité fonctionnelle du rein.",1,"Vrai."],
+["Le débit de filtration glomérulaire est d'environ 120 mL/min.",1,"Vrai."],
+["Le rein produit environ 18 L d'urine par jour.",0,"Faux : environ 1,5 L."],
+["Le glucose filtré est normalement entièrement réabsorbé dans le tubule proximal.",1,"Vrai."],
+["Le rein sécrète l'érythropoïétine (EPO).",1,"Vrai."]]],
+["ph-insu","À propos de la régulation de la glycémie :",[
+["L'insuline est sécrétée par les cellules β des îlots de Langerhans.",1,"Vrai."],
+["L'insuline est une hormone hyperglycémiante.",0,"Faux : c'est la seule hormone hypoglycémiante."],
+["Le glucagon stimule la glycogénolyse dans le foie.",1,"Vrai."],
+["L'insuline favorise l'entrée du glucose dans les muscles par GLUT4.",1,"Vrai."],
+["Le diabète de type 1 est dû à une destruction auto-immune des cellules β.",1,"Vrai."]]],
+["ph-kal","À propos de la kaliémie :",[
+["La kaliémie normale est comprise entre 3,5 et 5 mmol/L.",1,"Vrai."],
+["Une hyperkaliémie dépolarise les cellules.",1,"Vrai : le potentiel de repos devient moins négatif."],
+["Une hyperkaliémie rend E(K) plus négatif.",0,"Faux : moins négatif, car le gradient diminue."],
+["Une hyperkaliémie peut provoquer des troubles du rythme cardiaque.",1,"Vrai."],
+["Une hypokaliémie hyperpolarise les cellules.",1,"Vrai."]]]
+],
+bs:[
+["bs-var","À propos des types de variables :",[
+["Le groupe sanguin est une variable qualitative nominale.",1,"Vrai."],
+["Le nombre d'enfants est une variable quantitative continue.",0,"Faux : quantitative discrète."],
+["Le stade d'un cancer est une variable qualitative ordinale.",1,"Vrai."],
+["La glycémie est une variable quantitative continue.",1,"Vrai."],
+["On peut calculer la moyenne des stades d'un cancer.",0,"Faux : c'est une variable qualitative."]]],
+["bs-pos","On étudie la série 2 ; 4 ; 4 ; 6 ; 9 :",[
+["La moyenne vaut 5.",1,"Vrai : 25 / 5."],
+["La médiane vaut 4.",1,"Vrai : 3e valeur sur 5."],
+["Le mode vaut 4.",1,"Vrai : valeur la plus fréquente."],
+["L'étendue vaut 9.",0,"Faux : 9 − 2 = 7."],
+["La variance (en divisant par n) vaut 5,6.",1,"Vrai : (9 + 1 + 1 + 1 + 16) / 5 = 28 / 5."]]],
+["bs-regles","On lance deux fois un dé équilibré :",[
+["La probabilité d'obtenir deux 6 est 1/36.",1,"Vrai."],
+["La probabilité d'obtenir au moins un 6 est 11/36.",1,"Vrai : 1 − (5/6)² = 1 − 25/36."],
+["La probabilité de n'obtenir aucun 6 est 25/36.",1,"Vrai."],
+["La probabilité d'obtenir une somme de 12 est 1/12.",0,"Faux : seule la combinaison (6 ; 6) convient, soit 1/36."],
+["Les deux lancers sont indépendants.",1,"Vrai."]]],
+["bs-cond","P(A) = 0,4, P(B) = 0,5 et P(A ∩ B) = 0,2 :",[
+["P(A ∪ B) = 0,7.",1,"Vrai : 0,4 + 0,5 − 0,2."],
+["P(A | B) = 0,4.",1,"Vrai : 0,2 / 0,5."],
+["A et B sont indépendants.",1,"Vrai : P(A) × P(B) = 0,2 = P(A ∩ B)."],
+["A et B sont incompatibles.",0,"Faux : P(A ∩ B) n'est pas nulle."],
+["P(non A) = 0,6.",1,"Vrai."]]],
+["bs-norm","La taille adulte suit une loi normale de moyenne 170 cm et d'écart-type 8 cm :",[
+["Environ 68 % des adultes mesurent entre 162 et 178 cm.",1,"Vrai : μ ± σ."],
+["Environ 95 % des adultes mesurent entre 154,3 et 185,7 cm.",1,"Vrai : μ ± 1,96σ = 170 ± 15,7."],
+["Environ 2,5 % des adultes mesurent plus de 185,7 cm.",1,"Vrai."],
+["La médiane vaut 170 cm.",1,"Vrai : loi symétrique."],
+["Une personne de 186 cm a une valeur Z égale à 16.",0,"Faux : Z = (186 − 170) / 8 = 2."]]],
+["bs-ic","On estime une moyenne avec σ = 10, n = 100 et une moyenne observée m = 50 :",[
+["L'erreur standard de la moyenne vaut 1.",1,"Vrai : 10 / √100."],
+["L'IC à 95 % est environ [48,04 ; 51,96].",1,"Vrai : 50 ± 1,96 × 1."],
+["Avec n = 400, l'IC serait deux fois plus étroit.",1,"Vrai : √400 = 2 × √100."],
+["Avec n = 200, l'IC serait deux fois plus étroit.",0,"Faux : il faut multiplier n par 4."],
+["L'écart-type des individus diminue quand n augmente.",0,"Faux : c'est l'erreur standard de la moyenne qui diminue."]]],
+["bs-risques","À propos des tests statistiques :",[
+["H₀ est l'hypothèse d'absence de différence.",1,"Vrai."],
+["α est le risque de rejeter H₀ alors qu'elle est vraie.",1,"Vrai."],
+["β est le risque de rejeter H₀ à tort.",0,"Faux : β est le risque de ne pas rejeter H₀ alors qu'elle est fausse."],
+["La puissance vaut 1 − β.",1,"Vrai."],
+["La puissance augmente avec l'effectif.",1,"Vrai."]]],
+["bs-p","Un essai compare deux traitements et obtient p = 0,02, avec α = 5 % :",[
+["On rejette H₀.",1,"Vrai : p < α."],
+["La différence est statistiquement significative.",1,"Vrai."],
+["Il y a 2 % de chances que H₀ soit vraie.",0,"Faux : la p-value se calcule en supposant H₀ vraie."],
+["Le résultat prouve que la différence est importante cliniquement.",0,"Faux : significatif ne veut pas dire important."],
+["Avec α = 1 %, on ne rejetterait pas H₀.",1,"Vrai : p = 0,02 > 0,01."]]],
+["bs-sesp","Un test est positif chez 180 malades sur 200, et négatif chez 760 non-malades sur 800 :",[
+["Sa sensibilité vaut 90 %.",1,"Vrai : 180 / 200."],
+["Sa spécificité vaut 95 %.",1,"Vrai : 760 / 800."],
+["Il y a 20 faux négatifs.",1,"Vrai : 200 − 180."],
+["Il y a 20 faux positifs.",0,"Faux : 800 − 760 = 40."],
+["Sa VPP vaut environ 82 %.",1,"Vrai : 180 / (180 + 40)."]]],
+["bs-prev","Le même test (Se 90 %, Sp 95 %) est utilisé sur 10 000 personnes, avec une prévalence de 1 % :",[
+["Il y a 90 vrais positifs.",1,"Vrai : 100 malades × 0,90."],
+["Il y a environ 495 faux positifs.",1,"Vrai : 9 900 × 0,05."],
+["La VPP est d'environ 15 %.",1,"Vrai : 90 / (90 + 495)."],
+["La sensibilité diminue car la prévalence est plus faible.",0,"Faux : Se et Sp ne dépendent pas de la prévalence."],
+["La VPN est supérieure à 99 %.",1,"Vrai : 9 405 / (9 405 + 10)."]]],
+["bs-vp","À propos du choix d'un test diagnostique :",[
+["Un test très sensible donne peu de faux négatifs.",1,"Vrai."],
+["Un test très spécifique donne peu de faux positifs.",1,"Vrai."],
+["Pour dépister une maladie grave, on privilégie un test très sensible.",1,"Vrai : pour ne pas rater de malades."],
+["La sensibilité et la spécificité dépendent de la prévalence.",0,"Faux : ce sont les valeurs prédictives qui en dépendent."],
+["Les propositions A, B, C et D sont fausses.",0,"Faux : A, B et C sont exactes."]]],
+["bs-z","À propos de la loi normale centrée réduite :",[
+["Z = (X − μ) / σ.",1,"Vrai."],
+["Z suit une loi de moyenne 0 et d'écart-type 1.",1,"Vrai."],
+["P(Z > 1,96) ≈ 2,5 %.",1,"Vrai."],
+["P(−1,96 < Z < 1,96) ≈ 68 %.",0,"Faux : environ 95 %."],
+["Une valeur de Z = −1 est inférieure à la moyenne.",1,"Vrai."]]]
+]};

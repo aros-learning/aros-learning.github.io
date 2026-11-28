@@ -1,0 +1,238 @@
+/* ---------- schémas ---------- */
+var S={};
+S.aa=()=>`<svg viewBox="0 0 360 180" class="sv" role="img" aria-label="Structure générale d'un acide aminé">
+<line class="ink" x1="118" y1="90" x2="160" y2="90"/><line class="ink" x1="200" y1="90" x2="242" y2="90"/><line class="ink" x1="180" y1="56" x2="180" y2="74"/><line class="ink" x1="180" y1="102" x2="180" y2="122"/>
+<text x="180" y="50" text-anchor="middle" class="b">H</text><text x="112" y="96" text-anchor="end" class="b">H₂N</text><text x="180" y="96" text-anchor="middle" class="b">Cα</text><text x="248" y="96" class="b">COOH</text><text x="180" y="142" text-anchor="middle" class="b">R</text>
+<text x="78" y="120" text-anchor="middle" class="s">fonction amine</text><text x="276" y="120" text-anchor="middle" class="s">fonction acide</text><text x="180" y="166" text-anchor="middle" class="s">chaîne latérale, propre à chaque acide aminé</text></svg>`;
+S.mm=()=>{let d="";for(let s=0;s<=290;s+=5){const v=140*s/(60+s);d+=(s?"L":"M")+(40+s)+","+(190-v).toFixed(1)}
+return `<svg viewBox="0 0 360 220" class="sv" role="img" aria-label="Courbe de Michaelis-Menten">
+<line class="ax" x1="40" y1="190" x2="345" y2="190"/><line class="ax" x1="40" y1="190" x2="40" y2="15"/>
+<line class="ax ds" x1="40" y1="50" x2="340" y2="50"/><line class="ax ds" x1="40" y1="120" x2="100" y2="120"/><line class="ax ds" x1="100" y1="120" x2="100" y2="190"/>
+<path class="cv" d="${d}"/><circle class="pt" cx="100" cy="120" r="4"/>
+<text x="300" y="42">Vmax</text><text x="46" y="112">Vmax/2</text><text x="100" y="206" text-anchor="middle">Km</text><text x="340" y="206" text-anchor="end">[S]</text><text x="30" y="22" text-anchor="end">v</text></svg>`};
+S.lb=()=>`<svg viewBox="0 0 360 220" class="sv" role="img" aria-label="Représentation de Lineweaver-Burk">
+<line class="ax" x1="20" y1="170" x2="345" y2="170"/><line class="ax" x1="160" y1="200" x2="160" y2="15"/>
+<line class="cv" x1="70" y1="190" x2="330" y2="16.7"/><line class="cv2 ds" x1="125" y1="176.7" x2="240" y2="23.3"/>
+<circle cx="100" cy="170" r="4" class="pt"/><circle cx="160" cy="130" r="4" class="pt"/>
+<text x="100" y="190" text-anchor="middle">−1/Km</text><text x="168" y="150">1/Vmax</text><text x="340" y="190" text-anchor="end">1/[S]</text><text x="168" y="24">1/v</text></svg>`;
+S.memb=()=>{let h="";for(let x=20;x<=340;x+=20){if(x>140&&x<220)continue;
+h+=`<line class="tail" x1="${x-3}" y1="62" x2="${x-3}" y2="96"/><line class="tail" x1="${x+3}" y1="62" x2="${x+3}" y2="96"/><circle class="head" cx="${x}" cy="56" r="7"/>`;
+h+=`<line class="tail" x1="${x-3}" y1="104" x2="${x-3}" y2="138"/><line class="tail" x1="${x+3}" y1="104" x2="${x+3}" y2="138"/><circle class="head" cx="${x}" cy="144" r="7"/>`}
+return `<svg viewBox="0 0 360 200" class="sv" role="img" aria-label="Bicouche phospholipidique avec une protéine transmembranaire">
+<text x="12" y="24">Milieu extracellulaire</text>${h}<rect x="150" y="32" width="60" height="136" rx="20" class="soft"/>
+<text x="180" y="96" text-anchor="middle">protéine</text><text x="180" y="110" text-anchor="middle" class="s">canal</text><text x="12" y="190">Cytoplasme</text></svg>`};
+S.cell=()=>`<svg viewBox="0 0 400 240" class="sv" role="img" aria-label="Cellule eucaryote et ses organites">
+<ellipse cx="160" cy="122" rx="145" ry="104" class="soft"/>
+<circle cx="110" cy="122" r="42" fill="var(--card)" stroke="var(--pri)" stroke-width="2"/><circle cx="100" cy="114" r="11" fill="var(--pri)"/>
+<path class="ink" d="M162,66 q14,-9 28,0 t28,0 M162,80 q14,-9 28,0 t28,0 M162,94 q14,-9 28,0 t28,0"/>
+<g class="dot"><circle cx="169" cy="63" r="2.4"/><circle cx="183" cy="63" r="2.4"/><circle cx="197" cy="71" r="2.4"/><circle cx="211" cy="71" r="2.4"/><circle cx="169" cy="77" r="2.4"/><circle cx="197" cy="85" r="2.4"/><circle cx="211" cy="85" r="2.4"/><circle cx="183" cy="91" r="2.4"/></g>
+<path class="ink" d="M216,116 q22,-14 44,0 M216,125 q22,-14 44,0 M216,134 q22,-14 44,0 M216,143 q22,-14 44,0"/>
+<circle cx="280" cy="102" r="6" class="ink"/><circle cx="272" cy="160" r="6" class="ink"/>
+<ellipse cx="185" cy="186" rx="34" ry="15" class="ink"/><path class="ink" d="M158,186 l6,-8 l6,16 l6,-16 l6,16 l6,-16 l6,16 l6,-16 l6,8"/>
+<line class="lead" x1="58" y1="38" x2="88" y2="86"/><text x="14" y="32">Noyau</text>
+<line class="lead" x1="232" y1="44" x2="212" y2="62"/><text x="226" y="38">REG</text>
+<line class="lead" x1="316" y1="128" x2="262" y2="126"/><text x="320" y="132">Golgi</text>
+<line class="lead" x1="316" y1="86" x2="286" y2="99"/><text x="320" y="88">Vésicule</text>
+<line class="lead" x1="316" y1="202" x2="220" y2="190"/><text x="320" y="206">Mitochondrie</text></svg>`;
+S.cycle=()=>{const cx=180,cy=120,r=80,P=(a,R)=>[cx+R*Math.sin(a*Math.PI/180),cy-R*Math.cos(a*Math.PI/180)];
+const arc=(a0,a1,cl)=>{const[p,q]=[P(a0,r),P(a1,r)];return `<path d="M${p[0].toFixed(1)},${p[1].toFixed(1)} A${r},${r} 0 ${a1-a0>180?1:0} 1 ${q[0].toFixed(1)},${q[1].toFixed(1)}" fill="none" stroke="${cl}" stroke-width="22"/>`};
+const lab=(a,t,s,anc)=>{const p=P(a,118);return `<text x="${p[0].toFixed(0)}" y="${p[1].toFixed(0)}" text-anchor="${anc}" class="b">${t}</text><text x="${p[0].toFixed(0)}" y="${(p[1]+15).toFixed(0)}" text-anchor="${anc}" class="s">${s}</text>`};
+return `<svg viewBox="0 -14 360 268" class="sv" role="img" aria-label="Cycle cellulaire">
+${arc(0,150,"#2F8A4E")}${arc(155,265,"#2B7FB0")}${arc(270,320,"#A77712")}${arc(325,355,"#C43D4B")}
+${lab(75,"G1","croissance","start")}${lab(210,"S","réplication de l'ADN","middle")}${lab(295,"G2","préparation","end")}${lab(340,"M","mitose","middle")}
+<text x="180" y="117" text-anchor="middle" style="font-weight:600">Interphase</text><text x="180" y="133" text-anchor="middle" class="s">G1 + S + G2</text></svg>`};
+S.adn=()=>{const yb=x=>160-0.2895*(x-20);let lag="";[[100,62],[148,110],[196,158]].forEach(([a,b])=>{lag+=`<line class="cv2" x1="${a}" y1="${(yb(a)+12).toFixed(1)}" x2="${b}" y2="${(yb(b)+12).toFixed(1)}" marker-end="url(#ar2)"/>`});
+return `<svg viewBox="0 0 360 210" class="sv" role="img" aria-label="Fourche de réplication de l'ADN">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--pri)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>
+<line class="ink" x1="20" y1="40" x2="210" y2="95"/><line class="ink" x1="20" y1="160" x2="210" y2="105"/><line class="ink" x1="210" y1="95" x2="340" y2="95"/><line class="ink" x1="210" y1="105" x2="340" y2="105"/>
+<line class="cv" x1="34" y1="56" x2="190" y2="101" marker-end="url(#ar1)"/>${lag}
+<text x="12" y="36" class="s">3'</text><text x="12" y="174" class="s">5'</text><text x="344" y="91" class="s">5'</text><text x="344" y="119" class="s">3'</text>
+<text x="40" y="24">brin précoce : continu</text><text x="40" y="200">brin tardif : fragments d'Okazaki</text><text x="250" y="80" class="s">la fourche avance →</text></svg>`};
+S.osmo=()=>{const dots=[[80,150],[120,135],[150,165],[205,130],[225,160],[245,140],[265,165],[285,128],[300,152],[215,105],[262,110],[300,100]];
+return `<svg viewBox="0 0 360 214" class="sv" role="img" aria-label="Osmose entre deux compartiments">
+<rect x="40" y="92" width="140" height="88" class="water"/><rect x="180" y="72" width="140" height="108" class="water"/>
+<path class="ink" d="M40,50 V180 H320 V50"/><line x1="180" y1="50" x2="180" y2="180" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4"/>
+${dots.map(([x,y])=>`<circle class="dot" cx="${x}" cy="${y}" r="5"/>`).join("")}
+<text x="180" y="30" text-anchor="middle">l'eau traverse la membrane →</text><text x="110" y="200" text-anchor="middle" class="s">peu concentré</text><text x="250" y="200" text-anchor="middle" class="s">très concentré</text></svg>`};
+S.decay=()=>{let d="";for(let x=40;x<=340;x+=4){d+=(x>40?"L":"M")+x+","+(180-150*Math.pow(2,-(x-40)/60)).toFixed(1)}
+const g=[[100,105,"T","N₀/2"],[160,142.5,"2T","N₀/4"],[220,161.3,"3T","N₀/8"]];
+return `<svg viewBox="0 0 360 210" class="sv" role="img" aria-label="Décroissance radioactive">
+<line class="ax" x1="40" y1="180" x2="345" y2="180"/><line class="ax" x1="40" y1="180" x2="40" y2="18"/>
+${g.map(([x,y,t,n])=>`<line class="ax ds" x1="40" y1="${y}" x2="${x}" y2="${y}"/><line class="ax ds" x1="${x}" y1="${y}" x2="${x}" y2="180"/><text x="${x}" y="196" text-anchor="middle">${t}</text><text x="34" y="${y+4}" text-anchor="end">${n}</text>`).join("")}
+<path class="cv" d="${d}"/><text x="34" y="34" text-anchor="end">N₀</text><text x="340" y="196" text-anchor="end">temps</text></svg>`};
+S.gauss=()=>{const f=x=>170-130*Math.exp(-(((x-180)/45)**2)/2);let d="",a="M92,170";for(let x=0;x<=360;x+=4)d+=(x?"L":"M")+x+","+f(x).toFixed(1);for(let x=92;x<=268;x+=4)a+="L"+x+","+f(x).toFixed(1);a+="L268,170Z";
+return `<svg viewBox="0 0 360 200" class="sv" role="img" aria-label="Loi normale et intervalle à 95 %">
+<path class="area" d="${a}"/><path class="cv" d="${d}"/><line class="ax" x1="0" y1="170" x2="360" y2="170"/>
+<line class="ax ds" x1="180" y1="40" x2="180" y2="170"/>
+<text x="180" y="186" text-anchor="middle">μ</text><text x="92" y="186" text-anchor="middle">μ − 1,96σ</text><text x="268" y="186" text-anchor="middle">μ + 1,96σ</text>
+<text x="180" y="125" text-anchor="middle" class="b">95 %</text><text x="40" y="150" text-anchor="middle" class="s">2,5 %</text><text x="320" y="150" text-anchor="middle" class="s">2,5 %</text></svg>`};
+S.pa=()=>`<svg viewBox="0 0 360 210" class="sv" role="img" aria-label="Potentiel d'action">
+<line class="ax" x1="40" y1="185" x2="345" y2="185"/><line class="ax" x1="40" y1="185" x2="40" y2="18"/>
+<line class="ax ds" x1="40" y1="132" x2="340" y2="132"/><line class="ax ds" x1="40" y1="66" x2="340" y2="66"/>
+<path class="cv" d="M40,150 L100,150 C108,150 110,140 114,130 C122,100 130,30 140,30 C150,30 158,120 168,150 C176,170 188,170 200,166 C215,160 225,150 240,150 L340,150"/>
+<text x="34" y="34" text-anchor="end">+30</text><text x="34" y="70" text-anchor="end">0</text><text x="34" y="154" text-anchor="end">−70</text><text x="10" y="14" class="s">mV</text>
+<text x="124" y="62" text-anchor="end">Na⁺ entre</text><text x="158" y="62">K⁺ sort</text><text x="250" y="126">seuil −55 mV</text><text x="250" y="166" class="s">repos</text><text x="196" y="200" text-anchor="middle" class="s">hyperpolarisation</text><text x="340" y="202" text-anchor="end" class="s">temps</text></svg>`;
+S.circ=()=>{const B="#3D6FD1",R="#D23F3F";
+const box=(x,y,t,c)=>`<rect x="${x}" y="${y}" width="96" height="48" rx="10" fill="${c}"/><text x="${x+48}" y="${y+29}" text-anchor="middle" class="w" style="fill:#fff">${t}</text>`;
+return `<svg viewBox="0 0 360 250" class="sv" role="img" aria-label="Petite et grande circulation">
+<defs><marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${B}"/></marker><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${R}"/></marker></defs>
+<rect x="130" y="8" width="100" height="34" rx="10" class="soft"/><text x="180" y="30" text-anchor="middle">Poumons</text>
+<rect x="130" y="206" width="100" height="34" rx="10" class="soft"/><text x="180" y="228" text-anchor="middle">Organes</text>
+${box(62,78,"OD",B)}${box(62,132,"VD",B)}${box(202,78,"OG",R)}${box(202,132,"VG",R)}
+<path d="M62,156 H20 V25 H126" fill="none" stroke="${B}" stroke-width="2.5" marker-end="url(#ab)"/>
+<path d="M230,25 H340 V102 H302" fill="none" stroke="${R}" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M298,156 H340 V223 H234" fill="none" stroke="${R}" stroke-width="2.5" marker-end="url(#arr)"/>
+<path d="M130,223 H42 V102 H58" fill="none" stroke="${B}" stroke-width="2.5" marker-end="url(#ab)"/>
+<text x="26" y="52" class="s">artère pulm.</text><text x="270" y="52" class="s">veines pulm.</text><text x="300" y="196" class="s">aorte</text><text x="48" y="196" class="s">veines caves</text></svg>`};
+S.ph=()=>{const y=p=>190-12.1*p;let d=`M40,${y(2.9).toFixed(1)}`;for(let f=0.01;f<=0.99;f+=0.02){d+=`L${(40+200*f).toFixed(1)},${y(4.8+Math.log10(f/(1-f))).toFixed(1)}`}d+=`L240,${y(8.7)} L246,${y(11)} L260,${y(11.8)} L330,${y(12.4)}`;
+return `<svg viewBox="0 0 360 214" class="sv" role="img" aria-label="Courbe de titrage d'un acide faible">
+<rect x="100" y="20" width="80" height="170" class="area"/>
+<line class="ax" x1="40" y1="190" x2="345" y2="190"/><line class="ax" x1="40" y1="190" x2="40" y2="16"/>
+<line class="ax ds" x1="40" y1="${y(4.8)}" x2="140" y2="${y(4.8)}"/><line class="ax ds" x1="140" y1="${y(4.8)}" x2="140" y2="190"/><line class="ax ds" x1="240" y1="${y(8.7)}" x2="240" y2="190"/>
+<path class="cv" d="${d}"/><circle class="pt" cx="140" cy="${y(4.8)}" r="4"/>
+<text x="140" y="34" text-anchor="middle" class="s">zone tampon</text><text x="34" y="${y(4.8)+4}" text-anchor="end">pKa</text><text x="34" y="24" text-anchor="end">pH</text>
+<text x="140" y="206" text-anchor="middle">V½éq</text><text x="240" y="206" text-anchor="middle">Véq</text><text x="340" y="206" text-anchor="end" class="s">base ajoutée</text></svg>`};
+S.t2=()=>{const c=(x,y,t,b)=>`<text x="${x}" y="${y}" text-anchor="middle"${b?' style="font-weight:600"':""}>${t}</text>`;
+return `<svg viewBox="0 0 360 184" class="sv" role="img" aria-label="Tableau de contingence d'un test diagnostique">
+<rect x="110" y="40" width="125" height="50" class="soft"/><rect x="235" y="90" width="125" height="50" class="soft"/>
+<path class="ax" d="M110,40 H360 M0,90 H360 M0,140 H360 M110,0 V180 M235,0 V180"/>
+${c(172,26,"Malades",1)}${c(297,26,"Non malades",1)}${c(55,70,"Test +",1)}${c(55,120,"Test −",1)}${c(55,166,"Total",1)}
+${c(172,70,"VP = 90")}${c(297,70,"FP = 40")}${c(172,120,"FN = 10")}${c(297,120,"VN = 860")}${c(172,166,"100")}${c(297,166,"900")}</svg>`};
+
+
+var CAP={lb:"Trait plein : sans inhibiteur. Pointillés : avec inhibiteur compétitif (même 1/Vmax, −1/Km plus proche de zéro).",t2:"Test évalué chez 100 malades et 900 non-malades.",circ:"Bleu : sang pauvre en O₂. Rouge : sang oxygéné. Vue de face : le cœur droit est à gauche du schéma.",memb:"Têtes hydrophiles (cercles) vers l'eau, queues hydrophobes au centre."};
+/* tampon encreur : patte d'Aros au centre, texte circulaire */
+var STAMP=function(uid,col){col=col||"#0F6E78";const id="stp"+uid;
+const toe=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="5.4" ry="7" transform="rotate(${r} ${x} ${y})" fill="${col}"/>`;
+return `<svg viewBox="0 0 100 100" role="img" aria-label="Tampon : approuvé par Aros" style="transform:rotate(-12deg)"><defs><path id="${id}" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/>
+<filter id="${id}f"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.45"/><feComposite in="SourceGraphic" operator="in"/></filter></defs>
+<g filter="url(#${id}f)" opacity=".88"><circle cx="50" cy="50" r="47" fill="none" stroke="${col}" stroke-width="3"/><circle cx="50" cy="50" r="28" fill="none" stroke="${col}" stroke-width="1.4"/>
+<text font-family="Outfit,'Inter Display',Inter,sans-serif" font-size="9.2" font-weight="800" letter-spacing="1.1" fill="${col}"><textPath href="#${id}" startOffset="0">DOC ★ APPROUVÉ PAR AROS ★</textPath></text>
+<path d="M50 52c-7 0-13 6-13 11c0 4 3 6 7 6c3 0 4-1.5 6-1.5s3 1.5 6 1.5c4 0 7-2 7-6c0-5-6-11-13-11z" fill="${col}"/>${toe(35.5,45,-28)}${toe(44.5,36.5,-10)}${toe(55.5,36.5,10)}${toe(64.5,45,28)}</g></svg>`};
+/* ---------- formules développées ----------
+   MOL(largeur, hauteur, atomes [[x,y,"label",classe?]], liaisons [[i,j,type]], extra, titre)
+   type : 1 simple, 2 double, 3 triple, "w" coin (vers l'avant), "h" hachures (vers l'arrière), "d" liaison hydrogène */
+function MOL(W,H,A,B,extra,aria){
+const tw=s=>[...s].reduce((t,c)=>t+(/[₀-₉⁰-⁹⁺⁻']/.test(c)?5:/[A-Z]/.test(c)?10:7.8),0);
+const rad=a=>{const l=a[2]||"";return l?{rx:tw(l)/2+3,ry:10}:null};
+const cut=(a,dx,dy)=>{const r=rad(a);if(!r)return 0;const L=Math.hypot(dx,dy);return 1/Math.sqrt((dx/L/r.rx)**2+(dy/L/r.ry)**2)};
+let s="";
+B.forEach(([i,j,t])=>{const a=A[i],b=A[j],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,c1=cut(a,dx,dy),c2=cut(b,-dx,-dy);
+const x1=a[0]+ux*c1,y1=a[1]+uy*c1,x2=b[0]-ux*c2,y2=b[1]-uy*c2,px=-uy,py=ux,f=v=>v.toFixed(1);
+const ln=(o,cl)=>`<line class="${cl||"bd"}" x1="${f(x1+px*o)}" y1="${f(y1+py*o)}" x2="${f(x2+px*o)}" y2="${f(y2+py*o)}"/>`;
+if(t===2)s+=ln(-2.6)+ln(2.6);else if(t===3)s+=ln(-3.4)+ln(0)+ln(3.4);
+else if(t==="w")s+=`<polygon class="wd" points="${f(x1)},${f(y1)} ${f(x2+px*4)},${f(y2+py*4)} ${f(x2-px*4)},${f(y2-py*4)}"/>`;
+else if(t==="h"){for(let k=1;k<=6;k++){const q=k/6.5,w=q*4.2,cx=x1+(x2-x1)*q,cy=y1+(y2-y1)*q;s+=`<line class="bd" x1="${f(cx+px*w)}" y1="${f(cy+py*w)}" x2="${f(cx-px*w)}" y2="${f(cy-py*w)}"/>`}}
+else if(t==="d")s+=ln(0,"hb");else if(t==="x")s+=ln(0,"bdx");else s+=ln(0)});
+A.forEach(a=>{if(a[2])s+=`<text x="${a[0]}" y="${a[1]+5}" text-anchor="middle" class="at ${a[3]||(/^C/.test(a[2])?"":/O/.test(a[2])?"aO":/N/.test(a[2])?"aN":"")}">${a[2]}</text>`});
+return `<svg viewBox="0 0 ${W} ${H}" class="sv mol" role="img" aria-label="${aria}">${s}${extra||""}</svg>`}
+
+/* acide aminé selon le pH */
+S.zwit=()=>{let A=[],B=[],ex="";const rows=[["H₃N⁺","OH","pH < pKa₁ (≈ 2)","charge +1 : cation"],["H₃N⁺","O⁻","pH = pHi","charge 0 : zwitterion"],["H₂N","O⁻","pH > pKa₂ (≈ 9)","charge −1 : anion"]];
+rows.forEach((r,k)=>{const y=52+k*104,o=A.length;
+A.push([42,y,r[0]],[98,y,"C"],[98,y-30,"H"],[98,y+31,"R"],[148,y,"C"],[176,y-24,"O"],[180,y+24,r[1]]);
+B.push([o,o+1],[o+1,o+2],[o+1,o+3],[o+1,o+4],[o+4,o+5,2],[o+4,o+6]);
+ex+=`<text x="222" y="${y-4}" style="font-weight:700">${r[2]}</text><text x="222" y="${y+13}" class="s">${r[3]}</text>`+(k<2?`<line class="ax" x1="10" y1="${y+52}" x2="350" y2="${y+52}" stroke-dasharray="2 4"/>`:"")});
+return MOL(360,312,A,B,ex,"Formes d'un acide aminé selon le pH")};
+
+/* formation d'un dipeptide */
+S.pep=()=>MOL(360,200,[[30,112,"H₂N"],[82,112,"C"],[82,80,"H"],[82,144,"R₁"],[132,112,"C"],[132,74,"O"],[184,112,"N"],[184,144,"H"],[236,112,"C"],[236,80,"H"],[236,144,"R₂"],[298,112,"COOH"]],
+[[0,1],[1,2],[1,3],[1,4],[4,5,2],[4,6,"x"],[6,7],[6,8],[8,9],[8,10],[8,11]],
+`<rect x="112" y="58" width="92" height="104" rx="10" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="180" y="26" text-anchor="middle" style="font-weight:600">AA₁ + AA₂ → dipeptide + H₂O</text><text x="158" y="182" text-anchor="middle" class="s" style="fill:var(--acc);font-weight:600">liaison peptidique</text>
+<text x="30" y="182" text-anchor="middle" class="s">N-terminal</text><text x="298" y="182" text-anchor="middle" class="s">C-terminal</text>`,"Dipeptide et liaison peptidique");
+
+/* glucose et fructose en projection de Fischer */
+S.oses=()=>{const A=[],B=[];let ex="";
+const fis=(c,top,rows,ket,name,sub)=>{const o=A.length;const ys=[38,74,108,142,176,210];
+A.push([c,ys[0],top,top==="CHO"?"fx":""]);
+for(let i=1;i<5;i++)A.push([c,ys[i],""]);
+A.push([c,ys[5],"CH₂OH"]);
+for(let i=0;i<5;i++)B.push([o+i,o+i+1]);
+rows.forEach((r,i)=>{const y=ys[i+1],p=o+i+1;if(i===0&&ket){const q=A.length;A.push([c+40,y,"O","fx"]);B.push([p,q,2]);return}
+const L=A.length;A.push([c-40,y,r[0]],[c+40,y,r[1]]);B.push([p,L],[p,L+1])});
+ex+=`<text x="${c}" y="240" text-anchor="middle" style="font-weight:700">${name}</text><text x="${c}" y="256" text-anchor="middle" class="s">${sub}</text>`};
+fis(95,"CHO",[["H","OH"],["HO","H"],["H","OH"],["H","OH"]],false,"D-glucose","aldose : aldéhyde en C1");
+fis(265,"CH₂OH",[["",""],["HO","H"],["H","OH"],["H","OH"]],true,"D-fructose","cétose : cétone en C2");
+return MOL(360,266,A,B,ex,"Glucose et fructose en projection de Fischer")};
+
+/* cyclisation : beta-D-glucopyranose (Haworth) */
+S.cyc=()=>MOL(360,230,[[262,122,""],[222,150,""],[142,150,""],[102,122,""],[142,94,""],[222,94,"O"],
+[262,88,"OH","fx"],[262,156,"H"],[222,184,"OH"],[222,120,"H"],[142,116,"OH"],[142,184,"H"],[102,156,"OH"],[102,88,"H"],[142,58,"CH₂OH"]],
+[[0,1],[2,3],[3,4],[4,5],[5,0],[1,2,"x"],[0,6],[0,7],[1,8],[1,9],[2,10],[2,11],[3,12],[3,13],[4,14]],
+`<line class="bdx" x1="222" y1="150" x2="142" y2="150"/><text x="272" y="128" class="s">C1</text>
+<text x="180" y="218" text-anchor="middle" class="s">β-D-glucopyranose (représentation de Haworth)</text>`,"Glucose cyclique");
+
+/* phospholipide */
+S.plip=()=>{const zig=(x0,kink)=>{let p=`M${x0},100`,x=x0,y=100;for(let k=0;k<11;k++){y+=10;x=(k%2?x0:x0+7);if(kink&&k>=5)x+=(k-4)*4.2;p+=` L${x.toFixed(1)},${y}`}return p};
+return `<svg viewBox="0 0 360 230" class="sv mol" role="img" aria-label="Structure d'un phospholipide">
+<circle cx="120" cy="35" r="31" class="soft"/><text x="120" y="32" text-anchor="middle" class="s" style="font-size:10.5px">phosphate</text><text x="120" y="46" text-anchor="middle" class="s" style="font-size:10.5px">+ choline</text>
+<rect x="94" y="70" width="52" height="26" rx="6" fill="var(--card)" stroke="var(--mute)"/><text x="120" y="88" text-anchor="middle" class="s">glycérol</text><line class="bd" x1="120" y1="66" x2="120" y2="70"/>
+<path class="bd" fill="none" d="${zig(106,false)}"/><path class="bd" fill="none" d="${zig(130,true)}"/>
+<line class="lead" x1="153" y1="38" x2="190" y2="38"/><text x="194" y="42">tête hydrophile (polaire)</text>
+<line class="lead" x1="156" y1="160" x2="190" y2="160"/><text x="194" y="156">queues hydrophobes :</text><text x="194" y="172" class="s">deux acides gras</text>
+<text x="194" y="206" class="s" style="fill:var(--acc)">double liaison cis : coude</text><line class="lead" x1="190" y1="202" x2="152" y2="170"/></svg>`};
+
+/* paires de bases */
+S.bases=()=>{const pair=(y,l,r,n)=>{let s=`<rect x="58" y="${y-17}" width="118" height="34" rx="8" class="soft"/><rect x="206" y="${y-17}" width="96" height="34" rx="8" class="soft" style="fill:light-dark(rgba(217,80,44,.10),rgba(255,138,102,.14));stroke:var(--acc)"/>
+<text x="117" y="${y+5}" text-anchor="middle" style="font-weight:700">${l}</text><text x="254" y="${y+5}" text-anchor="middle" style="font-weight:700">${r}</text>`;
+for(let k=0;k<n;k++){const yy=y+(k-(n-1)/2)*9;s+=`<line class="hb" x1="176" y1="${yy}" x2="206" y2="${yy}"/>`}return s};
+return `<svg viewBox="0 0 360 214" class="sv mol" role="img" aria-label="Appariement des bases de l'ADN">
+<line class="bd" x1="40" y1="22" x2="40" y2="186" stroke-width="4"/><line class="bd" x1="320" y1="22" x2="320" y2="186" stroke-width="4"/>
+<line class="bd" x1="40" y1="60" x2="58" y2="60"/><line class="bd" x1="40" y1="138" x2="58" y2="138"/><line class="bd" x1="302" y1="60" x2="320" y2="60"/><line class="bd" x1="302" y1="138" x2="320" y2="138"/>
+<text x="40" y="16" text-anchor="middle" class="s">5'</text><text x="40" y="202" text-anchor="middle" class="s">3'</text><text x="320" y="16" text-anchor="middle" class="s">3'</text><text x="320" y="202" text-anchor="middle" class="s">5'</text>
+${pair(60,"A (purine)","T",2)}${pair(138,"G (purine)","C",3)}
+<text x="191" y="96" text-anchor="middle" class="s">2 liaisons H</text><text x="191" y="174" text-anchor="middle" class="s">3 liaisons H</text>
+<text x="10" y="110" class="s" transform="rotate(-90 10 110)" text-anchor="middle">sucre-phosphate</text></svg>`};
+
+/* eau : polarité et liaison hydrogène */
+S.h2o=()=>MOL(360,200,[[110,92,"O"],[72,122,"H"],[148,122,"H"],[232,150,"O"],[268,126,"H"],[240,188,"H"]],
+[[0,1],[0,2],[3,4],[3,5],[2,3,"d"]],
+`<path d="M95,104 A20,20 0 0 0 125,104" fill="none" stroke="var(--mute)"/><text x="110" y="126" text-anchor="middle" class="s">104,5°</text>
+<text x="110" y="72" text-anchor="middle" style="fill:var(--acc);font-weight:700">δ−</text><text x="58" y="146" text-anchor="middle" style="fill:var(--pri);font-weight:700">δ+</text><text x="160" y="146" text-anchor="middle" style="fill:var(--pri);font-weight:700">δ+</text>
+<text x="232" y="124" text-anchor="middle" style="fill:var(--acc);font-weight:700">δ−</text><text x="128" y="180" text-anchor="middle" class="s" style="fill:var(--acc);font-weight:600">liaison hydrogène</text>
+<text x="20" y="22" class="s">molécule 1</text><text x="270" y="190" class="s">molécule 2</text>`,"Molécule d'eau polarisée et liaison hydrogène");
+
+/* géométrie */
+S.geo=()=>MOL(360,160,[[60,72,"C"],[60,30,"H"],[24,96,"H"],[94,104,"H"],[96,64,"H"],
+[180,76,"N"],[146,100,"H"],[212,104,"H"],[214,80,"H"],
+[262,76,"O"],[300,76,"C"],[338,76,"O"]],
+[[0,1],[0,2],[0,3,"w"],[0,4,"h"],[5,6],[5,7,"w"],[5,8,"h"],[9,10,2],[10,11,2]],
+`<circle cx="175" cy="52" r="2.4" fill="var(--ink)"/><circle cx="185" cy="52" r="2.4" fill="var(--ink)"/><text x="196" y="50" class="s">doublet</text>
+<text x="60" y="134" text-anchor="middle" style="font-weight:700">CH₄</text><text x="60" y="150" text-anchor="middle" class="s">tétraèdre, 109,5°</text>
+<text x="180" y="134" text-anchor="middle" style="font-weight:700">NH₃</text><text x="180" y="150" text-anchor="middle" class="s">pyramide</text>
+<text x="300" y="134" text-anchor="middle" style="font-weight:700">CO₂</text><text x="300" y="150" text-anchor="middle" class="s">linéaire, 180°</text>`,"Géométrie de CH4, NH3 et CO2");
+
+/* énantiomères de l'alanine */
+S.enan=()=>MOL(360,200,[[92,96,"C"],[92,48,"COOH"],[48,120,"CH₃"],[132,124,"NH₂"],[124,66,"H"],
+[268,96,"C"],[268,48,"COOH"],[312,120,"CH₃"],[228,124,"NH₂"],[236,66,"H"]],
+[[0,1],[0,2],[0,3,"w"],[0,4,"h"],[5,6],[5,7],[5,8,"w"],[5,9,"h"]],
+`<line x1="180" y1="20" x2="180" y2="160" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="180" y="14" text-anchor="middle" class="s">miroir</text>
+<text x="74" y="90" class="s" style="fill:var(--acc);font-weight:700;font-size:16px">*</text><text x="280" y="90" class="s" style="fill:var(--acc);font-weight:700;font-size:16px">*</text>
+<text x="90" y="178" text-anchor="middle" style="font-weight:700">L-alanine</text><text x="270" y="178" text-anchor="middle" style="font-weight:700">D-alanine</text>
+<text x="180" y="196" text-anchor="middle" class="s">coin plein : vers toi · hachures : vers l'arrière</text>`,"Les deux énantiomères de l'alanine");
+
+/* SN2 */
+S.sn2=()=>MOL(360,186,[[96,88,"C"],[140,88,"X"],[74,54,"a"],[70,120,"b"],[54,94,"c"],
+[266,88,"C"],[222,88,"Nu"],[290,54,"a"],[294,120,"b"],[310,94,"c"]],
+[[0,1],[0,2],[0,3,"w"],[0,4,"h"],[5,6],[5,7],[5,8,"w"],[5,9,"h"]],
+`<text x="20" y="40" style="font-weight:700;fill:var(--acc)">Nu⁻</text><path d="M30,46 C36,74 58,82 86,86" fill="none" stroke="var(--acc)" stroke-width="1.6" marker-end="url(#sna)"/>
+<defs><marker id="sna" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--acc)"/></marker></defs>
+<text x="180" y="93" text-anchor="middle" style="font-size:20px">→</text><text x="336" y="60" text-anchor="middle" style="font-weight:700">X⁻</text>
+<text x="96" y="160" text-anchor="middle" class="s">attaque par l'arrière,</text><text x="96" y="174" text-anchor="middle" class="s">à l'opposé de X</text>
+<text x="266" y="160" text-anchor="middle" class="s">configuration inversée</text><text x="266" y="174" text-anchor="middle" class="s">(inversion de Walden)</text>`,"Mécanisme SN2");
+
+/* fonctions organiques */
+S.fonc=()=>{const A=[],B=[];let ex="";
+const cell=(k,name,kind)=>{const ox=(k%3)*120,oy=Math.floor(k/3)*100,o=A.length,y=oy+56;
+if(kind[0]==="-"){A.push([ox+30,y,"R"],[ox+80,y,kind.slice(1)]);B.push([o,o+1])}
+else{A.push([ox+18,y,"R"],[ox+56,y,"C"],[ox+56,y-34,"O"],[ox+96,y,kind]);B.push([o,o+1],[o+1,o+2,2],[o+1,o+3])}
+ex+=`<text x="${ox+60}" y="${oy+90}" text-anchor="middle" class="s" style="font-weight:600;fill:var(--ink)">${name}</text>`};
+[["Alcool","-OH"],["Aldéhyde","H"],["Cétone","R'"],["Acide carboxylique","OH"],["Ester","OR'"],["Amine","-NH₂"],["Amide","NH₂"]].forEach((x,k)=>cell(k,x[0],x[1]));
+return MOL(360,300,A,B,ex,"Les principales fonctions organiques")};
+CAP.zwit="La même molécule change de charge selon le pH : c'est ce qui fixe son sens de migration en électrophorèse.";
+CAP.pep="Le C=O et le N–H de la liaison peptidique sont dans le même plan : la liaison est rigide.";
+CAP.oses="Projection de Fischer : chaque croisement est un carbone. Seul le C1 (glucose) ou le C2 (fructose) diffère.";
+CAP.cyc="Le carbone 1 devient anomérique : l'OH dessiné en orange peut être en haut (β) ou en bas (α).";
+CAP.enan="Même formule, mêmes liaisons, mais images l'une de l'autre dans un miroir : non superposables.";
+CAP.sn2="Les substituants a, b et c se retournent comme un parapluie par grand vent.";

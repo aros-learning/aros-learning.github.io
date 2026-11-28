@@ -1,5 +1,786 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doc</title><meta name="robots" content="noindex">
-<style>:root{color-scheme:light dark;--bg:#faf8ff;--fg:#1a1352;--mute:#5d5880;--acc:#5b45d6}@media(prefers-color-scheme:dark){:root{--bg:#120e2e;--fg:#f1eeff;--mute:#b4aed6;--acc:#a99cff}}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:34rem}h1{margin:0 0 12px}p{color:var(--mute)}a{color:var(--acc);font-weight:600}</style></head><body><main>
-<h1>Doc</h1><p>Pour les lycéens qui souhaitent prendre de l'avance en vue des études de médecine.</p><p>Ce module est en cours de préparation : le contenu arrive bientôt.</p><p><a href="../">← Retour aux modules</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doc</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: bienveillant et clinique, un coach de prépa médecine
+   IDEA: le carnet d'externe : fiches, QCM, schémas annotés, niveaux par discipline
+   PICTURE: la carte-question elle-même, avec son schéma, en haut
+   COLOUR: blanc, encre bleu nuit, bleu-vert bloc opératoire, corail en accent
+   TYPE: Outfit pour les titres, Inter pour le texte
+   LAYOUT: bandeau, onglets, grille de disciplines, puis session en une colonne */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F6F7,#0C1619);--card:light-dark(#fff,#13232A);--ink:light-dark(#122129,#E6EEF0);--mute:light-dark(#5A6B73,#97AAB1);--line:light-dark(#D5DFE2,#26393F);
+--pri:light-dark(#0F6E78,#4FC1C9);--onpri:light-dark(#fff,#08262A);--prisoft:light-dark(rgba(15,110,120,.10),rgba(79,193,201,.14));
+--acc:light-dark(#D9502C,#FF8A66);--ok:light-dark(#DDF2E6,#123A2A);--okb:light-dark(#1E8A55,#4CD18C);--ko:light-dark(#FBE3DD,#45221B);--kob:light-dark(#C8402A,#FF7B5E);
+--hd:light-dark(#0F5961,#0A2C31);--f-b:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-h:Outfit,Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
+header{background:var(--hd);color:#F2FAFB;padding:18px max(5vw,16px) 20px}
+.hin{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:800 clamp(1.6rem,4vw,2.2rem)/1.05 var(--f-h);margin:0;letter-spacing:-.01em}
+h1 span{color:#FF9A7A}
+.sub{margin:4px 0 0;opacity:.85;font-size:.95rem}
+.xp{font:700 .95rem var(--f-h);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1000px;margin:0 auto;padding:16px max(16px,3vw) 40px}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1;padding:11px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 .95rem var(--f-h);cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.audio{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;color:var(--mute);margin-bottom:14px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.86rem;cursor:pointer;min-height:34px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;min-height:44px;border:1px solid var(--pri);border-radius:12px;background:var(--pri);color:var(--onpri);font:600 .95rem var(--f-b);cursor:pointer;text-align:center}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.lock{background:transparent;color:var(--mute);border:1px dashed var(--line);cursor:not-allowed}
+.btn.spk{background:var(--prisoft);color:var(--pri);border-color:transparent;padding:6px 12px;min-height:36px;font-size:.88rem}
+.btn svg{width:16px;height:16px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mute{color:var(--mute)}.small{font-size:.88rem}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.mod{display:flex;flex-direction:column;gap:10px;border-top:5px solid var(--mc)}
+.mod h2{font:700 1.2rem/1.2 var(--f-h);margin:0}
+.mod p{margin:0}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font:600 .78rem var(--f-h);padding:2px 10px;border-radius:999px;border:1px solid var(--mc);color:var(--ink);background:color-mix(in srgb,var(--mc) 14%,transparent);white-space:nowrap}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mc,var(--pri));border-radius:99px;transition:width .5s}
+.lvb{display:grid;gap:6px}
+.lvb .btn{justify-content:space-between;font-weight:500}
+.lvb .btn b{font-variant-numeric:tabular-nums}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--mute);margin-bottom:6px}
+.prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--pri)}
+.qcard{max-width:720px;margin:0 auto}
+.fig{background:var(--bg);border-radius:12px;padding:8px;margin:10px 0}
+.fig svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.cap{font-size:.84rem;color:var(--mute);margin:4px 4px 0;text-align:center}
+.qp{font:600 1.12rem/1.4 var(--f-h);margin:10px 0}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;min-height:48px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;text-align:left;cursor:pointer;line-height:1.4}
+.opt .k{flex:none;font:700 .8rem var(--f-h);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--mute);margin-top:1px}
+.opt:hover:not([disabled]){border-color:var(--pri)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.ko{background:var(--ko);border-color:var(--kob)}
+.opt[disabled]{cursor:default}
+.fb{font:700 1.05rem var(--f-h);margin:4px 0}.fb.good{color:var(--okb)}.fb.bad{color:var(--kob)}
+.explain{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.explain p{margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.next{width:100%;margin-top:14px}
+.end{text-align:center;max-width:560px;margin:0 auto}
+.end .big{font:800 3rem/1 var(--f-h);margin:8px 0;font-variant-numeric:tabular-nums}
+.end .row{justify-content:center;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:800 1.7rem var(--f-h);font-variant-numeric:tabular-nums}
+.pm{display:grid;gap:8px}
+.pm .lvl b{font:800 1.5rem var(--f-h);font-variant-numeric:tabular-nums}
+.lvrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:.86rem}
+.lvrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.scale{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.fiches{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.fiche{border-top:5px solid var(--mc);display:flex;flex-direction:column;gap:6px}
+.fiche h3{font:700 1.08rem var(--f-h);margin:0}
+.fiche ul{margin:4px 0;padding-left:1.1em}.fiche li{margin:3px 0;font-size:.94rem}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.confirm{display:none;margin-top:8px}.confirm.on{display:flex}
+.hr{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:54px;height:54px;border-radius:50%;background:#E6F4F5;overflow:hidden;border:2px solid rgba(255,255,255,.6)}
+.logo svg{display:block;width:100%;height:100%}
+.gear{width:44px;height:44px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;font-size:1.2rem;cursor:pointer}
+.gear[aria-pressed=true]{background:#fff;color:var(--hd)}
+.adm{font:700 .75rem var(--f-h);letter-spacing:.04em;color:#fff;background:#D9502C;border-radius:6px;padding:3px 8px}
+.banner{background:light-dark(#FDEBE5,#3A1F17);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.92rem}
+.ma{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.ma .mav{flex:none;width:72px;border-radius:16px;background:var(--prisoft);overflow:hidden}
+.ma .mav svg{display:block;width:100%;height:auto}
+.ma.lg .mav{width:96px}
+.bub{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.bub::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bub p{margin:0}.bub .who{font:700 .82rem var(--f-h);color:var(--mute);margin-bottom:2px}
+.bub .fb{margin:0 0 4px}.bub .chip{margin-top:8px;padding:3px 10px;min-height:30px;font-size:.82rem}
+.qcard .ma{margin:10px 0 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.picks.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pickcol{display:flex;flex-direction:column;gap:8px}.pickcol .chip{align-self:center}
+.pickbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.pickbtn:hover,.pickbtn[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px var(--prisoft)}
+.pickbtn .mav{display:block;width:100%;max-width:150px;border-radius:14px;background:var(--prisoft);overflow:hidden}
+.pickbtn .mav svg{display:block;width:100%;height:auto}
+.pickbtn b{font:800 1.1rem var(--f-h)}.pickbtn .d{font-size:.84rem;color:var(--mute)}
+.set{display:grid;gap:14px}.set h2{font:700 1.1rem var(--f-h);margin:0 0 6px}.set p{margin:6px 0}
+.set input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1;min-width:0;max-width:260px}
+.bank{display:grid;gap:10px}.bank .card p{margin:4px 0}.bank ol{margin:4px 0;padding-left:1.3em}.bank li.good{font-weight:700;color:var(--okb)}
+.lesson{max-width:780px;margin:0 auto}
+.stamp{color:var(--pri);float:right;width:clamp(64px,14vw,92px);margin:-4px -4px 6px 10px}.stamp svg{display:block;width:100%;height:auto}
+.lesson .kick{margin:0;font:600 .85rem var(--f-h);color:var(--mc)}
+.lesson h2{font:800 clamp(1.4rem,3.4vw,1.9rem)/1.15 var(--f-h);margin:2px 0 10px;text-wrap:balance}
+.lesson h3{font:700 1.15rem/1.3 var(--f-h);margin:0}
+.lesson p,.lesson li{font-size:1rem;line-height:1.65}
+.lesson ul{padding-left:1.2em}.lesson li{margin:4px 0}
+.sec{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;scroll-margin-top:12px}
+.sec.flash{animation:fl 1.6s ease}@keyframes fl{0%{background:var(--prisoft)}100%{background:transparent}}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.toc2{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.toc2 a{font-size:.85rem;color:var(--pri);background:var(--prisoft);border-radius:999px;padding:4px 10px;text-decoration:none}
+.box{border-radius:12px;padding:10px 14px;margin:12px 0;border:1px solid var(--line);background:var(--bg)}
+.box .bl{display:block;font:700 .8rem var(--f-h);margin-bottom:2px}
+.box ul{margin:2px 0;padding-left:1.1em}
+.bR{background:var(--prisoft);border-color:color-mix(in srgb,var(--pri) 45%,transparent)}.bR .bl{color:var(--pri)}
+.bP{background:light-dark(#FDEDE7,#3A2018);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.bP .bl{color:var(--acc)}
+.bF{text-align:center;font:600 1.05rem/1.5 var(--f-h);background:var(--card);border:1.5px dashed var(--pri)}.bF .bl{color:var(--mute);font-weight:600}
+.syn .bF{text-align:left;font:inherit}.syn .bF li{font-family:var(--f-h);font-weight:600}
+.bE .bl{color:var(--mute)}
+.cfig{margin:12px 0;background:var(--bg);border-radius:12px;padding:8px}.cfig svg{display:block;width:100%;max-width:460px;margin:0 auto;height:auto}
+.cfig figcaption{font-size:.84rem;color:var(--mute);text-align:center;margin-top:4px}
+table.ctab{border-collapse:collapse;width:100%;font-size:.93rem;margin:10px 0}
+.ctab th,.ctab td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.ctab th{font:600 .88rem var(--f-h);background:var(--prisoft)}
+.chap{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}
+.chb{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chb:hover{border-color:var(--mc)}
+.chb .num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mc);color:#fff;font:700 .9rem var(--f-h)}
+.chb .secs{display:block;font-size:.84rem;color:var(--mute);margin-top:2px}
+.chb .done{margin-left:auto;font:600 .8rem var(--f-h);color:var(--okb);flex:none}
+.toc h2{font:800 1.3rem/1.2 var(--f-h);margin:0}
+.crumb{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;max-width:780px;margin-inline:auto}
+.cnav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.scroll{overflow-x:auto}
+.exband{margin-bottom:14px;border-left:5px solid var(--acc)}.exband h2{font:800 1.2rem/1.2 var(--f-h);margin:0 0 4px}.exband .kick,.exam .kick,.excor .kick{margin:0;font:700 .82rem var(--f-h);color:var(--acc)}
+.exband .filt{margin:10px 0 0}
+.btn.exb{justify-content:space-between;background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.exam h2{font:800 clamp(1.3rem,3.4vw,1.7rem)/1.2 var(--f-h);margin:2px 0 8px}
+.rules{padding-left:1.1em}.rules li{margin:6px 0}
+.exhead{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;margin-bottom:10px;max-width:720px;margin-inline:auto}
+.exhead .exm{font:700 .95rem var(--f-h)}#extime{font:800 1.4rem var(--f-h);font-variant-numeric:tabular-nums}#extime.warn{color:#FF8A66}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;max-width:720px;margin:0 auto 12px}
+.qnav button{min-height:38px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 .9rem var(--f-h);cursor:pointer}
+.qnav button.done{background:var(--prisoft);border-color:var(--pri)}.qnav button.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.props{display:grid;gap:8px;margin:12px 0}
+.prop{display:flex;gap:10px;align-items:flex-start;padding:12px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;line-height:1.4}
+.prop[aria-pressed=true]{border-color:var(--pri);background:var(--prisoft)}
+.prop .k,.corl .k{flex:none;font:700 .8rem var(--f-h);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--mute);margin-top:1px}
+.box2{flex:none;width:22px;height:22px;border:2px solid var(--mute);border-radius:5px;display:grid;place-items:center;font-weight:800;color:var(--onpri)}
+.prop[aria-pressed=true] .box2{background:var(--pri);border-color:var(--pri)}
+.exnav{justify-content:space-between}.submit{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.end .big small{font-size:1.2rem;color:var(--mute)}
+.corr{font:800 1.2rem var(--f-h);max-width:720px;margin:22px auto 8px}
+.excor{max-width:720px;margin:0 auto 12px}.excor .qp{margin:4px 0 8px}
+.excor .pt{font:700 .9rem var(--f-h);padding:2px 10px;border-radius:999px}.pt.good{background:var(--ok);color:var(--okb)}.pt.mid{background:light-dark(#FFF1D6,#3a2f12);color:light-dark(#8A5A00,#F2C23A)}.pt.bad{background:var(--ko);color:var(--kob)}
+.corl{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.corl li{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}
+.corl li p{margin:0}.corl li .small{margin-top:3px;color:var(--mute)}.corl li.ko{border-color:var(--kob);background:var(--ko)}
+.tv{color:var(--okb)}.tf{color:var(--kob)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw}
+#toast.on{opacity:1}
+.foot{color:var(--mute);font-size:.82rem;margin-top:22px}
+/* schémas */
+.sv text{fill:var(--ink);font:12px var(--f-b)}
+.sv text.b{font:700 17px var(--f-h)}.sv text.s{fill:var(--mute);font-size:11.5px}.sv text.w{fill:var(--onpri);font-weight:600}
+.sv .ax{stroke:var(--mute);stroke-width:1.2;fill:none}.sv .ds{stroke-dasharray:4 4}
+.sv .cv{stroke:var(--pri);stroke-width:2.6;fill:none}.sv .cv2{stroke:var(--acc);stroke-width:2.4;fill:none}
+.sv .bd{stroke:var(--ink);stroke-width:1.7;fill:none}.sv .bdx{stroke:var(--acc);stroke-width:3.4}.sv .wd{fill:var(--ink)}.sv .hb{stroke:var(--acc);stroke-width:1.8;stroke-dasharray:3 3}.sv text.at{font:600 15px var(--f-b)}.sv text.aO{fill:light-dark(#C8362E,#FF7A70)}.sv text.aN{fill:light-dark(#2E5FC4,#8DB0FF)}.sv text.fx{fill:var(--acc)}
+.sv .pt{fill:var(--acc)}.sv .area{fill:var(--prisoft)}.sv .soft{fill:var(--prisoft);stroke:var(--pri);stroke-width:1.5}
+.sv .ink{stroke:var(--ink);stroke-width:1.6;fill:none}.sv .lead{stroke:var(--mute);stroke-width:.9}
+.sv .head{fill:var(--pri)}.sv .tail{stroke:var(--mute);stroke-width:1.4}
+.sv .dot{fill:var(--acc)}.sv .water{fill:light-dark(#D6ECF3,#173640)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){nav button{font-size:.8rem}.logo{width:44px;height:44px}.ma .mav{width:58px}.ma.lg .mav{width:72px}.qp{font-size:1.02rem}.end .big{font-size:2.4rem}}
+.ar3:not(.still) .blk{stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<header><div class="hin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1><span>Doc</span></h1><p class="sub">Prends un an d'avance sur ta première année de médecine</p></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="xp" id="xp">0 XP</div><button class="gear" id="gear" aria-label="Paramètres" title="Paramètres" aria-pressed="false">⚙</button></div></div></header>
+<div class="wrap">
+<nav role="tablist">
+<button role="tab" id="tb-play" aria-selected="true">S'entraîner</button>
+<button role="tab" id="tb-cours" aria-selected="false">Cours</button>
+<button role="tab" id="tb-syn" aria-selected="false">Synthèses</button>
+<button role="tab" id="tb-prog" aria-selected="false">Progression</button>
+</nav>
+<div class="audio" id="audio"></div>
+<main id="view"></main>
+<p class="foot">Contenus de niveau Terminale vers PASS/LAS, à vérifier avec les cours de ta faculté. La lecture audio utilise la voix de ton appareil. Ta progression est gardée dans ce navigateur.</p>
+</div>
+<div id="toast" role="status"></div>
+<script src="schemas.js"></script>
+<script src="cours.js"></script>
+<script src="questions.js"></script>
+<script src="exam.js"></script>
+<script src="plus.js"></script>
+<script>
+{
+const MODS=[
+{id:"bc",n:"Biochimie",c:"#C43D4B",d:"Acides aminés, protéines, enzymes, métabolisme"},
+{id:"bp",n:"Biophysique",c:"#2B7FB0",d:"Osmose, fluides, électricité membranaire, radioactivité"},
+{id:"ce",n:"Biologie cellulaire",c:"#2F8A4E",d:"Membrane, organites, ADN, cycle cellulaire"},
+{id:"ch",n:"Chimie",c:"#A77712",d:"Atomistique, acides-bases, stéréochimie, réactions"},
+{id:"ph",n:"Physiologie",c:"#A8467F",d:"Neurone, cœur, rein, respiration, hormones"},
+{id:"bs",n:"Biostatistiques",c:"#5560C4",d:"Probabilités, loi normale, tests diagnostiques"}];
+const LV=["Fondamentaux","Application","Raisonnement"];
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+/* ---------- questions : [module, niveau, énoncé, [bonne réponse en premier, ...], explication, schéma] ---------- */
+const Q=[
+["bc",1,"Entre quels groupes se forme une liaison peptidique ?",["Le COOH d'un acide aminé et le NH₂ du suivant","Les chaînes latérales R de deux acides aminés","Le NH₂ de deux acides aminés voisins","Le carbone α de deux acides aminés"],"C'est une condensation : le groupe carboxyle d'un acide aminé réagit avec le groupe amine du suivant, avec libération d'une molécule d'eau. La liaison CO–NH obtenue est plane et rigide.","aa"],
+["bc",1,"Quel acide aminé n'a pas de carbone asymétrique ?",["La glycine","L'alanine","La sérine","La leucine"],"Pour la glycine, la chaîne latérale R est un simple H : le carbone α porte donc deux H et n'est pas asymétrique. Tous les autres acides aminés standards sont chiraux, de série L dans les protéines.","aa"],
+["bc",1,"Qu'est-ce qui stabilise une hélice α ?",["Des liaisons hydrogène entre C=O et N–H du squelette","Des ponts disulfure entre cystéines","Des liaisons ioniques entre chaînes latérales","Des liaisons peptidiques supplémentaires"],"La structure secondaire (hélice α, feuillet β) repose sur des liaisons hydrogène entre le C=O d'une liaison peptidique et le N–H d'une autre. Les chaînes latérales interviennent surtout dans la structure tertiaire."],
+["bc",1,"Le glucose est :",["Un aldohexose","Un cétohexose","Un aldopentose","Un disaccharide"],"Le glucose possède 6 carbones (hexose) et une fonction aldéhyde sur le carbone 1 (aldose). Le fructose, lui, est un cétohexose."],
+["bc",2,"Dans le modèle de Michaelis-Menten, que représente Km ?",["La concentration en substrat pour laquelle v = Vmax/2","La vitesse maximale de la réaction","La concentration d'enzyme nécessaire pour atteindre Vmax","La constante d'équilibre de la réaction"],"Km se lit sur la courbe : c'est la concentration en substrat qui donne la moitié de la vitesse maximale. Plus Km est faible, plus l'affinité apparente de l'enzyme pour son substrat est grande.","mm"],
+["bc",2,"Un inhibiteur compétitif :",["Augmente le Km apparent sans modifier Vmax","Diminue Vmax sans modifier Km","Diminue à la fois Km et Vmax","Ne modifie ni Km ni Vmax"],"Il entre en compétition avec le substrat pour le site actif. Avec beaucoup de substrat, on finit par le déplacer : Vmax est toujours atteinte, mais il faut plus de substrat pour atteindre Vmax/2, donc le Km apparent augmente.","lb"],
+["bc",2,"Un acide aminé est placé dans une solution de pH inférieur à son pHi. Sa charge globale est :",["Positive, il migre vers la cathode","Négative, il migre vers l'anode","Nulle, il ne migre pas","Positive, il migre vers l'anode"],"Sous le pHi, le milieu est plus acide : les groupes captent des protons, l'acide aminé devient globalement positif et migre vers la cathode (pôle négatif) en électrophorèse."],
+["bc",2,"Une enzyme accélère une réaction parce qu'elle :",["Abaisse l'énergie d'activation","Rend la réaction plus favorable (ΔG plus négatif)","Déplace l'équilibre vers les produits","Est consommée pendant la réaction"],"Une enzyme est un catalyseur : elle abaisse la barrière d'énergie d'activation sans changer ΔG ni la position de l'équilibre, et elle est régénérée à la fin de chaque cycle."],
+["bc",3,"Sur un graphe de Lineweaver-Burk (1/v en fonction de 1/[S]), la droite coupe l'axe des abscisses en :",["−1/Km","1/Km","−1/Vmax","Km/Vmax"],"L'équation est 1/v = (Km/Vmax)·(1/[S]) + 1/Vmax. Pour 1/v = 0, on obtient 1/[S] = −1/Km. L'ordonnée à l'origine vaut 1/Vmax et la pente Km/Vmax.","lb"],
+["bc",3,"Avec un inhibiteur non compétitif pur, les droites de Lineweaver-Burk avec et sans inhibiteur :",["Se coupent sur l'axe des abscisses","Se coupent sur l'axe des ordonnées","Sont parallèles","Sont confondues"],"L'inhibiteur non compétitif pur diminue Vmax (1/Vmax augmente) sans changer Km : −1/Km est identique, donc les deux droites se coupent sur l'axe des abscisses. Les droites parallèles correspondent à l'inhibition incompétitive."],
+["bc",3,"Quel est le bilan net de la glycolyse pour une molécule de glucose ?",["2 pyruvates, 2 ATP, 2 NADH","2 pyruvates, 4 ATP, 2 NADH","2 pyruvates, 2 ATP, 2 FADH₂","1 pyruvate, 2 ATP, 1 NADH"],"La glycolyse produit 4 ATP mais en consomme 2 lors de la phase d'investissement : le gain net est de 2 ATP, avec 2 NADH et 2 pyruvates. Elle se déroule dans le cytosol, sans oxygène."],
+["bc",3,"Un acide aminé sans chaîne latérale ionisable a un pKa1 de 2,2 et un pKa2 de 9,4. Son pHi vaut :",["5,8","7,2","11,6","3,6"],"Le pHi est la moyenne des deux pKa qui encadrent la forme neutre (zwitterion) : (2,2 + 9,4) / 2 = 5,8."],
+
+["bp",1,"Deux compartiments sont séparés par une membrane perméable à l'eau seulement. L'eau se déplace :",["Vers le compartiment le plus concentré en solutés","Vers le compartiment le moins concentré","Dans les deux sens de façon égale, quelles que soient les concentrations","Uniquement si on applique une pression"],"C'est l'osmose : l'eau diffuse là où elle est la moins abondante, c'est-à-dire vers le compartiment de plus forte osmolarité, jusqu'à équilibre ou jusqu'à ce qu'une pression s'y oppose.","osmo"],
+["bp",1,"Quelle est l'osmolarité d'une solution de NaCl à 0,15 mol/L, en supposant une dissociation totale ?",["0,30 osmol/L","0,15 osmol/L","0,075 osmol/L","0,45 osmol/L"],"NaCl donne deux particules (Na⁺ et Cl⁻). Osmolarité = i × C = 2 × 0,15 = 0,30 osmol/L, soit environ 300 mOsm/L : c'est le sérum physiologique, isotonique au plasma."],
+["bp",1,"La période radioactive T d'un isotope est :",["Le temps au bout duquel la moitié des noyaux s'est désintégrée","Le temps nécessaire pour que tous les noyaux se désintègrent","La durée de vie d'un noyau donné","Le temps entre deux désintégrations"],"Après une période, il reste la moitié des noyaux ; après deux périodes, le quart, et ainsi de suite. La désintégration d'un noyau isolé reste aléatoire.","decay"],
+["bp",1,"Une hématie est placée dans une solution très hypotonique. Que se passe-t-il ?",["Elle gonfle et peut éclater (hémolyse)","Elle se ratatine","Rien, la membrane est imperméable à l'eau","Elle perd ses ions"],"Le milieu extérieur étant moins concentré, l'eau entre dans la cellule par osmose. L'hématie gonfle jusqu'à la rupture de sa membrane : c'est l'hémolyse."],
+["bp",2,"Quelle fraction de l'activité initiale reste-t-il après 3 périodes ?",["12,5 %","33 %","25 %","6,25 %"],"Chaque période divise l'activité par 2 : 1/2 × 1/2 × 1/2 = 1/8, soit 12,5 %.","decay"],
+["bp",2,"D'après la loi de Poiseuille, si le rayon d'un vaisseau est divisé par 2 (même pression), le débit est :",["Divisé par 16","Divisé par 2","Divisé par 4","Divisé par 8"],"Le débit est proportionnel à r⁴. (1/2)⁴ = 1/16. C'est pourquoi une petite sténose a de grosses conséquences sur le débit sanguin."],
+["bp",2,"[K⁺] = 140 mmol/L dans la cellule et 5 mmol/L dehors. Le potentiel d'équilibre du potassium (Nernst, 37 °C) est proche de :",["−89 mV","+89 mV","−61 mV","−70 mV"],"E(K) = −61,5 × log(140/5) en mV pour un cation monovalent, avec le rapport intérieur sur extérieur. log(28) vaut environ 1,45, donc E(K) ≈ −89 mV. Le signe est négatif car le K⁺ tend à sortir.","pa"],
+["bp",2,"Dans un tuyau, la section est divisée par 2 (débit constant). La vitesse du fluide :",["Double","Est divisée par 2","Ne change pas","Est multipliée par 4"],"Conservation du débit : Q = S × v. Si S est divisée par 2 avec Q constant, v doit doubler. C'est le principe de l'accélération du sang dans une sténose."],
+["bp",3,"Le technétium 99m a une période de 6 heures. Quelle fraction de l'activité reste-t-il après 24 heures ?",["6,25 %","25 %","12,5 %","1/24"],"24 h = 4 périodes. 1/2⁴ = 1/16, soit 6,25 %. Une période courte limite l'irradiation du patient en imagerie.","decay"],
+["bp",3,"Une hématie est placée dans une solution d'urée à 300 mmol/L. Que se passe-t-il ?",["Elle gonfle et finit par éclater","Rien : la solution est isotonique","Elle se ratatine","Elle garde son volume car l'urée est un osmole efficace"],"La solution est iso-osmotique, mais l'urée traverse librement la membrane : ce n'est pas un osmole efficace. L'urée entre, l'eau suit, la cellule gonfle. La solution est donc hypotonique. Il ne faut pas confondre osmolarité et tonicité."],
+["bp",3,"Selon la loi de Laplace, pourquoi un anévrisme a-t-il tendance à s'aggraver ?",["À pression égale, la tension de la paroi augmente avec le rayon","La pression diminue quand le rayon augmente","Le débit s'annule dans l'anévrisme","La viscosité du sang augmente"],"Pour un vaisseau, la tension pariétale vaut T = P × r. Quand le rayon augmente, la tension de la paroi augmente, ce qui la dilate encore : c'est un cercle vicieux."],
+["bp",3,"Un faisceau de photons traverse 2 couches de demi-atténuation (CDA). Quelle fraction est transmise ?",["25 %","50 %","0 %","12,5 %"],"Chaque CDA divise l'intensité par 2 : 1/2 × 1/2 = 1/4. L'atténuation est exponentielle, I = I₀·e^(−μx) : le faisceau n'est jamais totalement arrêté."],
+
+["ce",1,"Dans la membrane plasmique, les phospholipides sont organisés :",["En bicouche, têtes hydrophiles vers l'extérieur, queues hydrophobes au centre","En bicouche, queues hydrophobes vers l'extérieur","En une seule couche","En sphères dispersées dans le cytoplasme"],"Les têtes polaires sont au contact de l'eau (milieu extracellulaire et cytoplasme), les queues d'acides gras se regroupent au centre, à l'abri de l'eau. Les protéines s'insèrent dans cette bicouche.","memb"],
+["ce",1,"Où sont synthétisées les protéines destinées à être sécrétées ?",["Sur le réticulum endoplasmique granuleux (REG)","Dans l'appareil de Golgi","Dans le noyau","Dans les mitochondries"],"Les ribosomes fixés au REG synthétisent les protéines sécrétées, membranaires et lysosomales. Elles passent ensuite par l'appareil de Golgi qui les modifie et les trie.","cell"],
+["ce",1,"Où se déroule la phosphorylation oxydative ?",["Dans la membrane interne des mitochondries","Dans le cytosol","Dans le noyau","Dans le réticulum endoplasmique"],"La chaîne respiratoire et l'ATP synthase se trouvent dans la membrane interne mitochondriale, dont les replis (crêtes) augmentent la surface.","cell"],
+["ce",1,"Pendant quelle phase du cycle cellulaire l'ADN est-il répliqué ?",["Phase S","Phase G1","Phase G2","Phase M"],"S signifie synthèse : l'ADN est répliqué et chaque chromosome passe d'une à deux chromatides. La mitose (M) répartit ensuite ces chromatides.","cycle"],
+["ce",2,"Laquelle de ces molécules traverse la bicouche lipidique par simple diffusion ?",["Le dioxygène (O₂)","Le glucose","L'ion Na⁺","Une protéine"],"Seules les petites molécules apolaires (O₂, CO₂) traversent librement. Le glucose et les ions ont besoin de transporteurs ou de canaux ; les protéines passent par endocytose ou exocytose.","memb"],
+["ce",2,"La pompe Na⁺/K⁺-ATPase, pour un ATP consommé :",["Fait sortir 3 Na⁺ et entrer 2 K⁺","Fait entrer 3 Na⁺ et sortir 2 K⁺","Fait sortir 2 Na⁺ et entrer 3 K⁺","Échange 1 Na⁺ contre 1 K⁺"],"C'est un transport actif primaire. Elle maintient Na⁺ bas et K⁺ élevé dans la cellule. Comme elle sort plus de charges positives qu'elle n'en fait entrer, elle est électrogène."],
+["ce",2,"Pourquoi l'un des deux brins est-il synthétisé en fragments (Okazaki) lors de la réplication ?",["Les ADN polymérases ne synthétisent que dans le sens 5' vers 3'","L'hélicase coupe ce brin","Ce brin est de l'ARN","La fourche s'arrête régulièrement"],"Les deux brins sont antiparallèles et l'ADN polymérase allonge toujours une extrémité 3'. Un brin est donc copié en continu, l'autre en petits fragments synthétisés à rebours de la fourche, puis reliés par une ligase.","adn"],
+["ce",2,"À quelle étape de la mitose les chromatides sœurs se séparent-elles ?",["Anaphase","Prophase","Métaphase","Télophase"],"En métaphase, les chromosomes sont alignés sur la plaque équatoriale. En anaphase, les cohésines sont clivées et chaque chromatide migre vers un pôle."],
+["ce",3,"Une cellule à 2n = 46 termine sa méiose I. Chaque cellule obtenue contient :",["23 chromosomes à 2 chromatides","46 chromosomes à 1 chromatide","23 chromosomes à 1 chromatide","46 chromosomes à 2 chromatides"],"La méiose I sépare les chromosomes homologues : on passe à n = 23, mais chaque chromosome a encore ses deux chromatides. La méiose II séparera les chromatides."],
+["ce",3,"Une protéine possède un peptide signal N-terminal et aucun autre signal d'adressage. Où finit-elle ?",["Sécrétée hors de la cellule","Dans le noyau","Dans la matrice mitochondriale","Dans le cytosol"],"Le peptide signal dirige la synthèse vers le REG. Sans autre signal de rétention ou d'adressage, la protéine suit la voie par défaut : REG, puis Golgi, puis vésicules de sécrétion, puis exocytose.","cell"],
+["ce",3,"On bloque la pompe Na⁺/K⁺ avec de l'ouabaïne. Quelle conséquence attendre ?",["Le Na⁺ s'accumule dans la cellule, qui gonfle","Le K⁺ s'accumule dans la cellule","La cellule se déshydrate","Le potentiel de repos devient plus négatif"],"Le Na⁺ qui entre en permanence n'est plus expulsé. Il s'accumule, l'eau suit par osmose : la cellule gonfle. Le gradient de K⁺ se dissipe et la membrane se dépolarise."],
+["ce",3,"Une cellule présente des lésions de l'ADN en fin de G1. Quel est le rôle de p53 ?",["Bloquer le cycle en G1 pour permettre la réparation, sinon déclencher l'apoptose","Accélérer l'entrée en phase S","Réparer directement l'ADN","Déclencher la mitose"],"p53 est le gardien du génome. Elle arrête le cycle au point de contrôle G1/S. Si la réparation échoue, elle oriente la cellule vers l'apoptose. Une mutation de p53 favorise les cancers.","cycle"],
+
+["ch",1,"Le numéro atomique Z correspond :",["Au nombre de protons","Au nombre de neutrons","Au nombre de nucléons","À la masse de l'atome"],"Z = nombre de protons, qui définit l'élément. A = nombre de nucléons (protons + neutrons). Les isotopes ont le même Z mais un A différent."],
+["ch",1,"Une liaison covalente correspond à :",["La mise en commun d'une paire d'électrons","Le transfert complet d'un électron","L'attraction entre deux ions","Une liaison entre deux molécules"],"Chaque atome apporte en général un électron et la paire est partagée. Si l'un des atomes est plus électronégatif, la liaison est polarisée."],
+["ch",1,"Quel est le pH d'une solution où [H₃O⁺] = 10⁻³ mol/L ?",["3","−3","11","0,001"],"pH = −log[H₃O⁺] = −log(10⁻³) = 3. La solution est acide."],
+["ch",1,"Un carbone asymétrique est un carbone :",["Lié à quatre substituants tous différents","Lié à quatre atomes identiques","Engagé dans une double liaison","Lié à un hétéroatome"],"Un tel carbone rend la molécule chirale : elle a deux énantiomères, images l'un de l'autre dans un miroir et non superposables.","aa"],
+["ch",2,"Une solution tampon contient 10 fois plus de base conjuguée A⁻ que d'acide AH. Son pH vaut :",["pKa + 1","pKa − 1","pKa","10 × pKa"],"Henderson-Hasselbalch : pH = pKa + log([A⁻]/[AH]) = pKa + log 10 = pKa + 1.","ph"],
+["ch",2,"Dans une liaison O–H, la densité électronique est :",["Attirée vers l'oxygène, plus électronégatif","Attirée vers l'hydrogène","Répartie de façon égale","Nulle"],"L'oxygène est très électronégatif : il porte une charge partielle négative, l'hydrogène une charge partielle positive. C'est la base des liaisons hydrogène dans l'eau."],
+["ch",2,"Deux énantiomères :",["Ont les mêmes propriétés physiques, sauf leur action sur la lumière polarisée","Ont des points de fusion différents","Sont superposables","Ont toujours les mêmes effets biologiques"],"Ils sont images miroir l'un de l'autre. Leurs propriétés physiques sont identiques sauf le pouvoir rotatoire, de signe opposé. En biologie, ils peuvent agir très différemment car les récepteurs sont eux-mêmes chiraux.","enan"],
+["ch",2,"Lors d'une oxydoréduction, le réducteur :",["Cède des électrons et s'oxyde","Capte des électrons et se réduit","Capte des protons","N'est pas modifié"],"Le réducteur donne des électrons : il est oxydé. L'oxydant capte ces électrons : il est réduit. Exemple biologique : NADH + H⁺ est un réducteur qui cède ses électrons à la chaîne respiratoire."],
+["ch",3,"Une substitution nucléophile SN2 sur un carbone asymétrique entraîne :",["Une inversion de configuration (inversion de Walden)","Un mélange racémique","Une conservation de la configuration","La formation d'un carbocation"],"Le nucléophile attaque à l'opposé du groupe partant, en une seule étape. La configuration du carbone s'inverse. La vitesse dépend des deux réactifs : la réaction est d'ordre 2. Le racémique est typique de la SN1."],
+["ch",3,"Une molécule possède 3 carbones asymétriques et aucune symétrie interne. Combien de stéréoisomères au maximum ?",["8","6","3","9"],"Le nombre maximal de stéréoisomères est 2ⁿ, avec n le nombre de carbones asymétriques : 2³ = 8."],
+["ch",3,"Quel est le pH d'une solution d'acide faible à 0,1 mol/L, de pKa 4,8 ?",["2,9","4,8","1","5,8"],"Pour un acide faible : pH = ½(pKa − log C) = ½(4,8 + 1) = 2,9. Le pH est supérieur à 1 car l'acide n'est que partiellement dissocié."],
+["ch",3,"Le sang a un pH de 7,4 et le couple CO₂/HCO₃⁻ un pKa de 6,1. Le rapport [HCO₃⁻]/[CO₂] vaut environ :",["20","1,3","0,05","2"],"pH = pKa + log([HCO₃⁻]/[CO₂]), donc log(rapport) = 7,4 − 6,1 = 1,3, soit un rapport de 10^1,3, environ 20. C'est l'équation clé de l'équilibre acido-basique.","ph"],
+
+["ph",1,"Le potentiel de repos d'un neurone est d'environ :",["−70 mV, l'intérieur étant négatif","+70 mV, l'intérieur étant positif","0 mV","−10 mV"],"Il est dû surtout à la sortie de K⁺ par des canaux de fuite et au maintien des gradients par la pompe Na⁺/K⁺. L'intérieur est négatif par rapport à l'extérieur.","pa"],
+["ph",1,"La phase de dépolarisation du potentiel d'action est due à :",["L'entrée massive de Na⁺","La sortie de K⁺","L'entrée de Cl⁻","La pompe Na⁺/K⁺"],"Au seuil, les canaux Na⁺ voltage-dépendants s'ouvrent. Le Na⁺ entre selon son gradient et le potentiel monte jusqu'à environ +30 mV.","pa"],
+["ph",1,"Le sang oxygéné quitte le cœur par :",["Le ventricule gauche et l'aorte","Le ventricule droit et l'artère pulmonaire","L'oreillette gauche et les veines pulmonaires","L'oreillette droite et les veines caves"],"Le sang oxygéné revient des poumons dans l'oreillette gauche, passe dans le ventricule gauche puis est éjecté dans l'aorte vers tous les organes.","circ"],
+["ph",1,"Quelle est l'unité fonctionnelle du rein ?",["Le néphron","L'alvéole","Le lobule hépatique","L'uretère"],"Chaque rein contient environ un million de néphrons. Chacun comprend un glomérule, qui filtre le plasma, et un tubule, qui réabsorbe et sécrète."],
+["ph",2,"Pendant la période réfractaire absolue :",["Aucun nouveau potentiel d'action n'est possible, quelle que soit l'intensité","Un stimulus plus fort que la normale peut déclencher un PA","Le neurone est hyperexcitable","Les canaux K⁺ sont inactivés"],"Les canaux Na⁺ sont inactivés et ne peuvent pas se rouvrir tout de suite. Cela impose un sens unique de propagation et limite la fréquence des PA.","pa"],
+["ph",2,"Fréquence cardiaque 70 battements/min, volume d'éjection systolique 70 mL. Le débit cardiaque est d'environ :",["4,9 L/min","140 mL/min","70 L/min","1 L/min"],"Débit cardiaque = FC × VES = 70 × 70 mL = 4 900 mL/min, soit environ 5 L/min au repos."],
+["ph",2,"L'insuline :",["Fait baisser la glycémie ; sécrétée par les cellules β des îlots de Langerhans","Fait monter la glycémie ; sécrétée par les cellules α","Est sécrétée par le foie","Agit seulement sur le cerveau"],"L'insuline favorise l'entrée du glucose dans les muscles et le tissu adipeux, et le stockage en glycogène. Le glucagon, sécrété par les cellules α, a l'effet inverse."],
+["ph",2,"La repolarisation du potentiel d'action est due principalement à :",["La sortie de K⁺","L'entrée de Na⁺","L'entrée de Ca²⁺","L'arrêt de la pompe Na⁺/K⁺"],"Les canaux K⁺ voltage-dépendants s'ouvrent avec un léger retard. Le K⁺ sort et le potentiel redescend, avec souvent une brève hyperpolarisation.","pa"],
+["ph",3,"En cas d'hyperkaliémie (K⁺ extracellulaire élevé), le potentiel de repos :",["Devient moins négatif (dépolarisation)","Devient plus négatif","Ne change pas","Devient positif"],"Le gradient de K⁺ diminue : d'après Nernst, E(K) devient moins négatif, et le potentiel de repos aussi. C'est dangereux pour le cœur (troubles du rythme)."],
+["ph",3,"Pourquoi la conduction est-elle plus rapide sur une fibre myélinisée ?",["Le PA saute de nœud de Ranvier en nœud de Ranvier","La myéline produit des ions Na⁺","Les fibres myélinisées ont plus de canaux sous la myéline","La myéline accélère l'ouverture des canaux Na⁺"],"La myéline isole la membrane. Les canaux Na⁺ sont concentrés aux nœuds de Ranvier : le PA n'est régénéré qu'à ces endroits, c'est la conduction saltatoire. Elle est plus rapide et consomme moins d'énergie."],
+["ph",3,"Un patient hypoventile. Quelle anomalie acido-basique attendre ?",["Acidose respiratoire : PaCO₂ augmente, pH baisse","Alcalose respiratoire : PaCO₂ baisse, pH monte","Acidose métabolique avec HCO₃⁻ bas","Aucune modification"],"Le CO₂ n'est plus assez éliminé : il s'accumule et forme de l'acide carbonique, le pH baisse. Les reins compenseront ensuite en retenant des bicarbonates.","ph"],
+["ph",3,"Selon la loi de Starling, une augmentation du retour veineux entraîne :",["Une augmentation du volume d'éjection systolique","Une diminution de la force de contraction","Un arrêt du cœur","Une baisse de la fréquence cardiaque"],"Plus le ventricule est rempli (précharge), plus ses fibres sont étirées, et plus elles se contractent fort. Le cœur éjecte ainsi ce qu'il reçoit.","circ"],
+
+["bs",1,"Quelle est la médiane de la série 1 ; 3 ; 7 ; 8 ; 20 ?",["7","7,8","3","8"],"La médiane est la valeur centrale de la série ordonnée : ici la 3e valeur sur 5, soit 7. La moyenne (7,8) est tirée vers le haut par la valeur extrême 20 ; la médiane y est moins sensible."],
+["bs",1,"Pour une loi normale, quelle proportion des valeurs se trouve entre μ − 1,96σ et μ + 1,96σ ?",["95 %","68 %","99 %","50 %"],"C'est l'intervalle à 95 %, base des intervalles de confiance. Entre μ ± σ, on trouve environ 68 % des valeurs.","gauss"],
+["bs",1,"On lance un dé équilibré deux fois. Quelle est la probabilité d'obtenir deux 6 ?",["1/36","1/6","1/12","2/6"],"Les lancers sont indépendants : P(A et B) = P(A) × P(B) = 1/6 × 1/6 = 1/36."],
+["bs",1,"Le stade d'un cancer (I, II, III, IV) est une variable :",["Qualitative ordinale","Quantitative continue","Qualitative nominale","Quantitative discrète"],"Les modalités sont des catégories, mais elles sont ordonnées. On ne peut pas faire de moyenne de stades."],
+["bs",2,"D'après le tableau, quelle est la sensibilité du test ?",["90 %","69 %","95,6 %","10 %"],"Sensibilité = VP / (VP + FN) = 90 / 100 = 90 %. C'est la probabilité que le test soit positif chez un malade.","t2"],
+["bs",2,"D'après le tableau, quelle est la spécificité du test ?",["95,6 %","90 %","86 %","4,4 %"],"Spécificité = VN / (VN + FP) = 860 / 900, soit environ 95,6 %. C'est la probabilité que le test soit négatif chez un non-malade.","t2"],
+["bs",2,"D'après le tableau, quelle est la valeur prédictive positive (VPP) ?",["Environ 69 %","90 %","95,6 %","Environ 10 %"],"VPP = VP / (VP + FP) = 90 / 130, soit environ 69 %. C'est la probabilité d'être malade quand le test est positif : c'est la question que se pose le patient.","t2"],
+["bs",2,"Le risque α d'un test statistique est le risque :",["De rejeter H₀ alors qu'elle est vraie","D'accepter H₀ alors qu'elle est fausse","Que l'échantillon soit trop petit","Que H₁ soit vraie"],"C'est le risque de conclure à tort à une différence (faux positif statistique). Il est fixé à l'avance, souvent à 5 %. Le risque β est celui de ne pas voir une différence qui existe."],
+["bs",3,"Le même test (même sensibilité, même spécificité) est utilisé dans une population où la maladie est beaucoup plus rare. Sa VPP :",["Diminue","Augmente","Ne change pas","Devient égale à la sensibilité"],"La VPP dépend de la prévalence. Quand la maladie est rare, les faux positifs pèsent plus lourd par rapport aux vrais positifs : la VPP chute. C'est le grand piège du dépistage.","t2"],
+["bs",3,"Pour diviser par 2 la largeur d'un intervalle de confiance d'une moyenne, il faut multiplier la taille de l'échantillon par :",["4","2","√2","8"],"La largeur de l'IC est proportionnelle à σ/√n. Diviser par 2 demande de multiplier √n par 2, donc n par 4."],
+["bs",3,"Un essai donne p = 0,03 avec α = 5 %. Quelle conclusion est correcte ?",["On rejette H₀ ; si H₀ était vraie, un tel résultat serait observé moins de 5 % du temps","Il y a 3 % de chances que H₀ soit vraie","Il y a 97 % de chances que le traitement soit efficace","L'effet du traitement est forcément important"],"La p-value est la probabilité d'observer un résultat au moins aussi extrême si H₀ est vraie. Ce n'est pas la probabilité que H₀ soit vraie, et elle ne mesure pas la taille de l'effet."],
+["bs",3,"La puissance d'un essai :",["Vaut 1 − β et augmente avec la taille de l'échantillon","Vaut α et diminue avec la taille de l'échantillon","Est la probabilité de rejeter H₀ à tort","Ne dépend pas de l'effectif"],"La puissance est la probabilité de mettre en évidence une différence qui existe vraiment. Elle augmente avec l'effectif, avec la taille de l'effet, et quand α augmente."]
+];
+Q.push(...QPLUS);Q.forEach((q,i)=>q.id=q[0]+i);
+
+/* section du cours correspondant à chaque question, dans l'ordre des questions de chaque discipline */
+const SECMAP={bc:"bc-pep bc-aa-chir bc-struct bc-oses bc-mm bc-inhib bc-pHi bc-cata bc-lb bc-inhib bc-glyco bc-pHi",
+bp:"bp-osmose bp-osm bp-decr bp-toni bp-decr bp-pois bp-nernst bp-debit bp-decr bp-toni bp-laplace bp-att",
+ce:"ce-mstruct ce-reg ce-mito ce-phases ce-passif ce-actif ce-repli ce-mitose ce-meiose ce-adress ce-actif ce-p53",
+ch:"ch-noyau ch-cov ch-ph ch-chir ch-tampon ch-cov ch-enan ch-ox ch-sn ch-nomb ch-calc ch-sang",
+ph:"ph-pr ph-padeb ph-circ ph-nephron ph-refr ph-dc ph-insu ph-padeb ph-kal ph-myel ph-acido ph-starling",
+bs:"bs-pos bs-norm bs-regles bs-var bs-sesp bs-sesp bs-vp bs-risques bs-prev bs-ic bs-p bs-risques"};
+const SEC={};for(const m in COURS)COURS[m].forEach((c,ci)=>c.secs.forEach(s=>SEC[s.id]={m,ci,t:s.t}));
+{const cnt={};Q.forEach(q=>{if(q[6]){q.sec=q[6];return}const i=cnt[q[0]]=(cnt[q[0]]||0);cnt[q[0]]++;q.sec=SECMAP[q[0]].split(" ")[i]})}
+
+/* ---------- état ---------- */
+const ADMIN_CODE="FISTON";
+const fresh=()=>({q:{},bestP:{},xp:0,read:{},ex:{},exSeen:{}});
+let SB=fresh(),P={rate:1,auto:false,av:null},admin=false,codeErr=false,resetAsk=false;
+try{const s=JSON.parse(localStorage.getItem("bigoud-doc")||"null");if(s){SB={q:s.q||{},bestP:s.bestP||{},xp:s.xp||0,read:s.read||{},ex:s.ex||{},exSeen:s.exSeen||{}};if(!s.bestP&&s.best)for(const k in s.best)SB.bestP[k]=Math.round(s.best[k]*25);if(s.rate)P.rate=s.rate;if(s.auto)P.auto=s.auto}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("bigoud-doc-prefs")||"null");if(s)P=Object.assign(P,s)}catch(e){}
+P.av="aros";
+let st=SB;   /* progression affichée : celle de l'élève, ou une progression temporaire en mode admin */
+const save=()=>{if(admin)return;try{localStorage.setItem("bigoud-doc",JSON.stringify(SB))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem("bigoud-doc-prefs",JSON.stringify(P))}catch(e){}};
+let tab="play",ses=null,bankF="bc",cMod="bc",cCh=null,cSec=null;
+
+/* ---------- guides (avatars) : Léah, Pierrick et Aros, en blouse blanche ---------- */
+const L=fr=>fr;
+const esc=x=>String(x).replace(/[&"<>]/g,c=>({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;"}[c]));
+/*AR3-START : Aros semi-3D animé (sans coiffe). Bloc généré, ne pas modifier à la main. */
+var AR3={t:{"trade": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><path class=\"tieK\" d=\"M133 209h14l-2 9h-10z\"/><path class=\"tie\" d=\"M135 218h10l5 20L140 266l-10-28z\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/><path class=\"chain\" d=\"M112 204Q140 222 168 204\"/><rect class=\"bead\" x=\"137.5\" y=\"219\" width=\"5\" height=\"9\" rx=\"1.2\"/><g transform=\"translate(93 246)\"><path class=\"pinS\" d=\"M4 0v20M12 4v18M20 -2v14\"/><rect class=\"pinUp\" x=\"1\" y=\"5\" width=\"6\" height=\"9\"/><rect class=\"pinDn\" x=\"9\" y=\"9\" width=\"6\" height=\"9\"/><rect class=\"pinUp\" x=\"17\" y=\"1\" width=\"6\" height=\"8\"/></g></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/>@@EXTRA@@</g></g>", "doc": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><path class=\"coat\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"coatShade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"scrub\" d=\"M122 206L140 268L158 206Q140 220 122 206Z\"/><path class=\"coatL\" d=\"M122 206L140 268M158 206L140 268M104 290h16\"/><circle class=\"coatB\" cx=\"140\" cy=\"292\" r=\"2.2\"/><circle class=\"coatB\" cx=\"140\" cy=\"310\" r=\"2.2\"/><path class=\"steth\" d=\"M116 208C106 254 124 282 140 282C156 282 174 254 164 208\"/><circle class=\"stethH\" cx=\"140\" cy=\"287\" r=\"6.5\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/><path class=\"mirB\" d=\"M96 96Q140 74 184 96\"/><circle class=\"mir\" cx=\"140\" cy=\"82\" r=\"14\"/><circle class=\"mirH\" cx=\"140\" cy=\"82\" r=\"4\"/><path class=\"mirG\" d=\"M132 76Q136 72 142 73\"/>@@EXTRA@@</g></g>", "student": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/><path class=\"chain\" d=\"M112 204Q140 222 168 204\"/><rect class=\"bead\" x=\"137.5\" y=\"219\" width=\"5\" height=\"9\" rx=\"1.2\"/></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/><circle class=\"glass\" cx=\"116\" cy=\"130\" r=\"19\"/><circle class=\"glass\" cx=\"164\" cy=\"130\" r=\"19\"/><path class=\"glassB\" d=\"M135 128Q140 123 145 128\"/><path class=\"capB\" d=\"M108 80Q140 96 172 80L172 66Q140 80 108 66Z\"/><path class=\"capT\" d=\"M140 34L212 60L140 86L68 60Z\"/><circle class=\"capK\" cx=\"140\" cy=\"60\" r=\"4\"/><path class=\"capS\" d=\"M140 60L200 64L202 92\"/><path class=\"capE\" d=\"M197 90h10l-2 16h-6z\"/>@@EXTRA@@</g></g>"},css:".ar3 .blk{fill:#1B1620;stroke:#4A4458;stroke-width:1.8;stroke-linejoin:round}.ar3 .shade{fill:rgba(0,0,0,0)}.ar3 .fold{fill:none;stroke:#33304A;stroke-width:1.4;stroke-linecap:round}.ar3 .bib{fill:#fff}.ar3 .wht{fill:#fff;stroke:#CFC8DA;stroke-width:1.2}.ar3 .rim{fill:none;stroke:#CFC8DA;stroke-width:1.4}.ar3 .mark{fill:none;stroke:#E3DEEC;stroke-width:1.2;stroke-linecap:round}.ar3 .tailO{fill:none;stroke:#4A4458;stroke-width:22;stroke-linecap:round}.ar3 .tailI{fill:none;stroke:#1B1620;stroke-width:19;stroke-linecap:round}.ar3 .tipO{fill:none;stroke:#CFC8DA;stroke-width:22;stroke-linecap:round}.ar3 .tipI{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round}.ar3 .pnk{fill:#E88FA0}.ar3 .brow{fill:none;stroke:#33304A;stroke-width:1.4;stroke-linecap:round}.ar3 .mzL{fill:#2A2530;stroke:#4A4458;stroke-width:1.2}.ar3 .mzR{fill:#fff;stroke:#CFC8DA;stroke-width:1.2}.ar3 .blushR{fill:#F6959B;opacity:.5}.ar3 .blushL{fill:#6B3E58;opacity:.6}.ar3 .eyeY{fill:#F7D43A;stroke:#C79A10;stroke-width:1.6}.ar3 .eyeB{fill:#FBEA8C}.ar3 .eyeL{fill:#C79A10}.ar3 .pupil{fill:#10151F}.ar3 .hl{fill:#fff}.ar3 .lid{fill:none;stroke:#8576AE;stroke-width:2;stroke-linecap:round}.ar3 .nose{fill:#F29AA6;stroke:#C26A7A;stroke-width:.8;stroke-linejoin:round}.ar3 .mouth{fill:none;stroke:#E88FA0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ar3 .wkL{fill:none;stroke:#E8EEF6;stroke-width:1.4;stroke-linecap:round}.ar3 .wkR{fill:none;stroke:#9A94AC;stroke-width:1.4;stroke-linecap:round}.ar3 .chain{fill:none;stroke:#F2B705;stroke-width:5;stroke-linecap:round}.ar3 .bead{fill:#E8564E}.ar3 .tie{fill:#D8483D;stroke:#8E241D;stroke-width:1;stroke-linejoin:round}.ar3 .tieK{fill:#C8372D;stroke:#8E241D;stroke-width:1}.ar3 .pinS{fill:none;stroke:#F2C23A;stroke-width:1.6;stroke-linecap:round}.ar3 .pinUp{fill:#2fcf9b}.ar3 .pinDn{fill:#ff6e66}.ar3 .coat{fill:#F4F7FB;stroke:#B7C3D4;stroke-width:1.8}.ar3 .coatShade{fill:rgba(0,0,0,0)}.ar3 .scrub{fill:#7FB6D9;stroke:#5E94B8;stroke-width:1.2;stroke-linejoin:round}.ar3 .coatL{fill:none;stroke:#B7C3D4;stroke-width:1.4;stroke-linecap:round}.ar3 .coatB{fill:#B7C3D4}.ar3 .steth{fill:none;stroke:#46556B;stroke-width:3.2;stroke-linecap:round}.ar3 .stethH{fill:#B8C4D4;stroke:#46556B;stroke-width:2}.ar3 .mirB{fill:none;stroke:#8A94A6;stroke-width:6;stroke-linecap:round}.ar3 .mir{fill:#DDE5EF;stroke:#8A94A6;stroke-width:2.2}.ar3 .mirH{fill:#1B1620}.ar3 .mirG{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.ar3 .glass{fill:rgba(255,255,255,.12);stroke:#2B3A55;stroke-width:3}.ar3 .glassB{fill:none;stroke:#2B3A55;stroke-width:3;stroke-linecap:round}.ar3 .capB{fill:#1A2540;stroke:#0E1730;stroke-width:1.4;stroke-linejoin:round}.ar3 .capT{fill:#1A2540;stroke:#0E1730;stroke-width:1.6;stroke-linejoin:round}.ar3 .capK{fill:#F2C23A}.ar3 .capS{fill:none;stroke:#F2C23A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ar3 .capE{fill:#F2C23A;stroke:#C79A10;stroke-width:1;stroke-linejoin:round}.ar3 .blk{fill:url(#ar3kb);stroke:none}.ar3 .shade{fill:rgba(15,5,60,.22)}.ar3 .fold{stroke:rgba(255,255,255,.08);stroke-width:1.6}.ar3 .bib,.ar3 .wht{fill:url(#ar3kw);stroke:none}.ar3 .rim{stroke:none}.ar3 .mark{stroke:#D6CEEA;stroke-width:1.6}.ar3 .tailO{stroke:transparent}.ar3 .tailI{stroke:#2A2080}.ar3 .tipO{stroke:transparent}.ar3 .tipI{stroke:#F6F1FF}.ar3 .pnk{fill:#FF93B0}.ar3 .brow{stroke:rgba(255,255,255,.16)}.ar3 .mzL{fill:#241A66;stroke:none}.ar3 .mzR{fill:url(#ar3kw);stroke:none}.ar3 .blushL,.ar3 .blushR{fill:#FF7FA3;opacity:.6}.ar3 .eyeY{fill:url(#ar3ke);stroke:none}.ar3 .eyeB{fill:#FFF0A0;opacity:.7}.ar3 .eyeL{fill:#D8900A;opacity:.55}.ar3 .pupil{fill:#120C3A}.ar3 .lid{stroke:none}.ar3 .nose{fill:#FF6F98;stroke:none}.ar3 .mouth{stroke:#F2688F;stroke-width:2.4}.ar3 .wkL{stroke:#fff;stroke-width:1.6;opacity:.9}.ar3 .wkR{stroke:#B9B1E0;stroke-width:1.6}.ar3 .chain{stroke:#FFC72C;stroke-width:5.5}.ar3 .bead{fill:#FF4D6D}.ar3 .tie{fill:#F2395A;stroke:none}.ar3 .tieK{fill:#D52848;stroke:none}.ar3 .pinUp{fill:#2FD9A0}.ar3 .pinDn{fill:#FF5A6E}.ar3 .pinS{stroke:#FFD21F}.ar3 .coat{fill:url(#ar3kw);stroke:none}.ar3 .coatShade{fill:rgba(80,70,180,.14)}.ar3 .scrub{fill:#6FD9CB;stroke:none}.ar3 .coatL{stroke:#D4CCEC;stroke-width:1.8}.ar3 .coatB{fill:#BFB4E8}.ar3 .steth{stroke:#3A2E93;stroke-width:3.8}.ar3 .stethH{fill:#E6DFFB;stroke:#3A2E93}.ar3 .mirB{stroke:#B9B0EA;stroke-width:6.5}.ar3 .mir{fill:#F7F4FF;stroke:#B9B0EA;stroke-width:2.4}.ar3 .mirH{fill:#3A2E93}.ar3 .mirG{stroke:#fff}.ar3 .glass{fill:rgba(255,255,255,.18);stroke:#FF5A36;stroke-width:4}.ar3 .glassB{stroke:#FF5A36;stroke-width:4}.ar3 .capB{fill:#E24A24;stroke:none}.ar3 .capT{fill:#FF7A4D;stroke:none}.ar3 .capK{fill:#FFD23F}.ar3 .capS{stroke:#FFD23F;stroke-width:3}.ar3 .capE{fill:#FFD23F;stroke:none}",defs:"<radialGradient id=\"ar3kb\" cx=\"32%\" cy=\"24%\" r=\"88%\"><stop offset=\"0\" stop-color=\"#6E5EDC\"/><stop offset=\".45\" stop-color=\"#352A8C\"/><stop offset=\"1\" stop-color=\"#1A1352\"/></radialGradient><radialGradient id=\"ar3kw\" cx=\"32%\" cy=\"24%\" r=\"95%\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#D9D0F0\"/></radialGradient><radialGradient id=\"ar3ke\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#FFF2A0\"/><stop offset=\".6\" stop-color=\"#FFD21F\"/><stop offset=\"1\" stop-color=\"#E39A00\"/></radialGradient><filter id=\"ar3f\" filterUnits=\"userSpaceOnUse\" x=\"20\" y=\"0\" width=\"300\" height=\"360\"><feOffset in=\"SourceAlpha\" dx=\"1.5\" dy=\"4.5\" result=\"o\"/><feGaussianBlur in=\"o\" stdDeviation=\"3.2\" result=\"sh\"/><feFlood flood-color=\"#0B0630\" flood-opacity=\".42\"/><feComposite in2=\"sh\" operator=\"in\" result=\"drop\"/><feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"4\" result=\"b\"/><feSpecularLighting in=\"b\" surfaceScale=\"7\" specularConstant=\".9\" specularExponent=\"18\" lighting-color=\"#ffffff\" result=\"s\"><feDistantLight azimuth=\"232\" elevation=\"50\"/></feSpecularLighting><feComposite in=\"s\" in2=\"SourceAlpha\" operator=\"in\" result=\"s2\"/><feComposite in=\"SourceGraphic\" in2=\"s2\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\".5\" k4=\"0\" result=\"lit\"/><feOffset in=\"SourceAlpha\" dx=\"-5\" dy=\"-6\" result=\"so\"/><feComposite in=\"SourceAlpha\" in2=\"so\" operator=\"out\" result=\"edge\"/><feGaussianBlur in=\"edge\" stdDeviation=\"4\" result=\"eb\"/><feFlood flood-color=\"#0B0630\" flood-opacity=\".5\"/><feComposite in2=\"eb\" operator=\"in\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"inner\"/><feOffset in=\"SourceAlpha\" dx=\"4\" dy=\"5\" result=\"ro\"/><feComposite in=\"SourceAlpha\" in2=\"ro\" operator=\"out\" result=\"redge\"/><feGaussianBlur in=\"redge\" stdDeviation=\"2.2\" result=\"reb\"/><feFlood flood-color=\"#ffffff\" flood-opacity=\".32\"/><feComposite in2=\"reb\" operator=\"in\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"rimlight\"/><feMerge><feMergeNode in=\"drop\"/><feMergeNode in=\"lit\"/><feMergeNode in=\"inner\"/><feMergeNode in=\"rimlight\"/></feMerge></filter><radialGradient id=\"ar3kbf\" cx=\"32%\" cy=\"24%\" r=\"88%\"><stop offset=\"0\" stop-color=\"#dbc5ff\"/><stop offset=\".45\" stop-color=\"#c8b8ff\"/><stop offset=\"1\" stop-color=\"#bdb4ec\"/></radialGradient><radialGradient id=\"ar3kwf\" cx=\"32%\" cy=\"24%\" r=\"95%\"><stop offset=\"0\" stop-color=\"#f9fefc\"/><stop offset=\"1\" stop-color=\"#f2edff\"/></radialGradient><radialGradient id=\"ar3kef\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#fafcb0\"/><stop offset=\".6\" stop-color=\"#fff34e\"/><stop offset=\"1\" stop-color=\"#ffdd4e\"/></radialGradient>",anim:".ar3 .cat{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-bob 3.4s ease-in-out infinite}.ar3.m-joy .cat{animation:ar3-jump .85s cubic-bezier(.3,.7,.4,1) 1,ar3-bob 3.4s ease-in-out .85s infinite}.ar3.jump .cat{animation:ar3-jump2 .85s cubic-bezier(.3,.7,.4,1) 1,ar3-bob 3.4s ease-in-out .85s infinite}@keyframes ar3-bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(1.01,.995)}}@keyframes ar3-jump{0%{transform:scale(1.06,.9)}25%{transform:translateY(-34px) scale(.95,1.08)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:translateY(-8px)}100%{transform:none}}@keyframes ar3-jump2{0%{transform:scale(1.06,.9)}25%{transform:translateY(-34px) scale(.95,1.08)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:translateY(-8px)}100%{transform:none}}.ar3 .body{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-breathe 3.4s ease-in-out infinite}@keyframes ar3-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,1.03)}}.ar3 .head{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-tilt 6s ease-in-out infinite}@keyframes ar3-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3.5deg)}65%{transform:rotate(3deg)}}.ar3.m-oops .head{animation:ar3-droop 6s ease-in-out forwards}@keyframes ar3-droop{0%{transform:rotate(0)}8%{transform:rotate(-5deg)}16%{transform:rotate(5deg)}24%{transform:rotate(-3deg)}34%,100%{transform:rotate(4deg) translateY(4px)}}.ar3.m-think .head{animation:ar3-think 6s ease-in-out forwards}@keyframes ar3-think{0%{transform:rotate(0)}25%,100%{transform:rotate(-6deg)}}.ar3 .tail{transform-box:fill-box;transform-origin:8% 92%;animation:ar3-wag 2.2s ease-in-out infinite}.ar3.m-joy .tail{animation-duration:.5s}.ar3.m-oops .tail{animation-duration:6s}@keyframes ar3-wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}.ar3 .eye{transform-box:fill-box;transform-origin:50% 50%;animation:ar3-blink 5s infinite}@keyframes ar3-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}.ar3 .wkL,.ar3 .wkR{transform-box:fill-box;animation:ar3-whisk 3s ease-in-out infinite}.ar3 .wkL{transform-origin:100% 50%}.ar3 .wkR{transform-origin:0 50%;animation-delay:-1.4s}@keyframes ar3-whisk{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}.ar3 .pg{transition:transform .12s ease-out}.ar3 .spk{transform-box:fill-box;transform-origin:50% 50%;animation:ar3-pop 1.6s ease-in-out infinite}.ar3 .spk2{animation-delay:-.5s}.ar3 .spk3{animation-delay:-1s}@keyframes ar3-pop{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1.1) rotate(30deg);opacity:1}}.ar3 .sweat{animation:ar3-sweat 1.8s ease-in infinite}@keyframes ar3-sweat{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}.ar3 .qm{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-qm 1.4s ease-in-out infinite}@keyframes ar3-qm{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}@media (prefers-reduced-motion:reduce){.ar3 *{animation:none!important;transition:none!important}}",flt:".ar3 .blk,.ar3 .wht,.ar3 .bib,.ar3 .coat,.ar3 .scrub,.ar3 .pnk,.ar3 .mzL,.ar3 .mzR,.ar3 .tie,.ar3 .tieK,.ar3 .capT,.ar3 .capB,.ar3 .mir,.ar3 .stethH,.ar3 .tailI,.ar3 .tipI{filter:url(#ar3f)}.ar3.lite .blk,.ar3.lite .wht,.ar3.lite .bib,.ar3.lite .coat,.ar3.lite .scrub,.ar3.lite .pnk,.ar3.lite .mzL,.ar3.lite .mzR,.ar3.lite .tie,.ar3.lite .tieK,.ar3.lite .capT,.ar3.lite .capB,.ar3.lite .mir,.ar3.lite .stethH,.ar3.lite .tailI,.ar3.lite .tipI{filter:none}"};
+function ar3Lite(){try{return matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}}
+function ar3Eye(cx,dx,dy,pw,ph){return '<g class="eye"><ellipse class="eyeY" cx="'+cx+'" cy="130" rx="12" ry="13"/><path class="eyeB" d="M'+(cx-11)+' 134Q'+cx+' 150 '+(cx+11)+' 134Q'+cx+' 141 '+(cx-11)+' 134Z"/><path class="eyeL" d="M'+(cx-10)+' 124Q'+cx+' 116 '+(cx+10)+' 124Q'+cx+' 120 '+(cx-10)+' 124Z"/><g transform="translate('+dx+' '+dy+')"><g class="pg"><ellipse class="pupil" cx="'+cx+'" cy="130" rx="'+pw+'" ry="'+ph+'"/><circle class="hl" cx="'+(cx-4.5)+'" cy="124.5" r="3.4"/><circle class="hl" cx="'+(cx+4.5)+'" cy="137" r="1.6"/></g></g></g>'}
+function ar3Lid(d){return '<path d="'+d+'" fill="none" stroke="#8576AE" stroke-width="2" stroke-linecap="round"/>'}
+function ar3Svg(outfit,mood,o){
+ o=o||{};outfit=AR3.t[outfit]?outfit:"trade";mood=mood||"hello";
+ var ey="#FFD21F",eyes=ar3Eye(116,0,0,3.6,9.2)+ar3Eye(164,0,0,3.6,9.2),lids=ar3Lid("M102 126Q116 112 130 124")+ar3Lid("M150 124Q164 112 178 126"),extra="";
+ var mouth='<path class="mouth" d="M140 157L140 163M140 163Q133 171 125 165M140 163Q147 171 155 165"/>';
+ if(mood==="joy"){
+  eyes='<path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="#10151F" stroke-width="7" stroke-linecap="round"/><path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="'+ey+'" stroke-width="3.4" stroke-linecap="round"/>';
+  lids=ar3Lid("M102 118Q116 106 130 116")+ar3Lid("M150 116Q164 106 178 118");
+  mouth='<path d="M140 157L140 162" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 164Q140 190 153 164Q140 170 127 164Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="140" cy="179" rx="6" ry="3" fill="#EE8791"/>';
+  var st=function(x,y,r,c){return '<path d="M'+x+' '+(y-r)+'L'+(x+r*.3)+' '+(y-r*.3)+'L'+(x+r)+' '+y+'L'+(x+r*.3)+' '+(y+r*.3)+'L'+x+' '+(y+r)+'L'+(x-r*.3)+' '+(y+r*.3)+'L'+(x-r)+' '+y+'L'+(x-r*.3)+' '+(y-r*.3)+'Z" fill="'+c+'"/>'};
+  extra='<g class="spk">'+st(70,70,11,"#FFC72C")+'</g><g class="spk spk2">'+st(214,52,9,"#FF7BA3")+'</g><g class="spk spk3">'+st(226,150,8,"#7DE0D2")+'</g>';
+ }else if(mood==="oops"){
+  eyes=ar3Eye(116,0,0,5.6,10)+ar3Eye(164,0,0,5.6,10);
+  lids=ar3Lid("M102 120Q116 118 130 108")+ar3Lid("M150 108Q164 118 178 120");
+  mouth='<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 170Q133.5 164 140 168Q146.5 172 153 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>';
+  extra='<path class="sweat" d="M198 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>';
+ }else if(mood==="think"){
+  eyes=ar3Eye(116,2.6,-2.6,3.6,9.2)+ar3Eye(164,2.6,-2.6,3.6,9.2);
+  lids=ar3Lid("M102 126Q116 112 130 124")+ar3Lid("M152 108Q166 96 180 108");
+  mouth='<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M130 169L150 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>';
+  extra='<text class="qm" x="204" y="66" font-family="\'Bricolage Grotesque\',sans-serif" font-size="32" font-weight="800" fill="#FFC72C">?</text>';
+ }
+ var body=AR3.t[outfit].replace("@@EYES@@",eyes).replace("@@LIDS@@",lids).replace("@@MOUTH@@",mouth).replace("@@EXTRA@@",extra);
+ var vb=o.vb||(o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295");
+ var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
+ var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
+ var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
+ return '<svg class="ar3r" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+}
+(function(){
+ if(typeof document==="undefined")return;
+ var s=document.createElement("style");s.id="ar3css";s.textContent=AR3.css+AR3.flt+AR3.anim;(document.head||document.documentElement).appendChild(s);
+ var raf=0,mx=0,my=0;
+ function look(){raf=0;var els=document.querySelectorAll(".ar3:not(.still) .pg");if(!els.length)return;
+  for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
+   var dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2),d=Math.max(1,Math.hypot(dx,dy)),k=Math.min(1,d/160);
+   els[i].style.transform="translate("+(dx/d*3.2*k).toFixed(2)+"px,"+(dy/d*2.2*k).toFixed(2)+"px)"}}
+ addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(look)},{passive:true});
+ document.addEventListener("click",function(e){var g=e.target&&e.target.closest&&e.target.closest(".ar3");if(!g||g.classList.contains("still"))return;
+  g.classList.remove("jump");void g.getBoundingClientRect();g.classList.add("jump");setTimeout(function(){g.classList.remove("jump")},900)});
+})();
+/*AR3-END*/
+function maSvgAros(mood,o){o=o||{};return ar3Svg("doc",mood,{frame:(o.inline||!o.logo)?null:"#E6ECF6",logo:o.logo,body:o.body,vb:o.logo?"62 30 156 160":null,inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:"Aros, le chat"})}
+const AVN={leah:"Léah",pierrick:"Pierrick",aros:"Aros"},AVD={leah:"L'interne passionnée",pierrick:"Le médecin breton",aros:"Le chat du service"},PITCH={leah:1.15,pierrick:.8,aros:1.45};
+const MAN=()=>"Aros";
+function maSvg(mood,o){return maSvgAros(mood,o)}
+const STETH=`<path d="M116 232Q104 276 126 298M164 232Q176 276 154 298" fill="none" stroke="#2B3A44" stroke-width="3.2" stroke-linecap="round"/><path d="M126 298Q140 312 154 298" fill="none" stroke="#2B3A44" stroke-width="3.2" stroke-linecap="round"/><circle cx="140" cy="310" r="8" fill="#B8C4CC" stroke="#2B3A44" stroke-width="2"/><rect x="176" y="262" width="22" height="26" rx="3" fill="#E6EEF2" stroke="#8FA6B4"/><path d="M181 270h12M181 276h12" stroke="#0F6E78" stroke-width="2"/>`;
+const MA_LACE="M140 8l5 6l-5 6l-5-6z M140 32l5 6l-5 6l-5-6z M140 56l5 6l-5 6l-5-6z M128 20l4 5l-4 5l-4-5z M152 20l4 5l-4 5l-4-5z M128 44l4 5l-4 5l-4-5z M152 44l4 5l-4 5l-4-5z M128 68l4 5l-4 5l-4-5z M152 68l4 5l-4 5l-4-5z";
+function maSvgLeah(mood,o){
+ o=o||{};
+ const dk="#1B1620";
+ const eye=(cx,dx,dy)=>`<ellipse cx="${cx}" cy="139" rx="10" ry="11.5" fill="#fff" stroke="#3A2A30" stroke-width=".8"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="139" rx="8.6" ry="11" fill="#2F7FC1" stroke="#1F5D96" stroke-width="1.2"/><path d="M${cx-8.5} 142Q${cx} 154 ${cx+8.5} 142Q${cx} 148 ${cx-8.5} 142Z" fill="#7CC3F0"/><path d="M${cx-7.5} 134Q${cx} 128 ${cx+7.5} 134Q${cx} 131.5 ${cx-7.5} 134Z" fill="#1F5D96"/><ellipse cx="${cx}" cy="139" rx="4.4" ry="6.6" fill="#12203A"/><circle cx="${cx-3.5}" cy="134" r="3.1" fill="#fff"/><circle cx="${cx+3.5}" cy="144" r="1.5" fill="#fff"/></g>`;
+ const lashes=`<path d="M108 133Q121 122 134 131M146 131Q159 122 172 133" fill="none" stroke="${dk}" stroke-width="3.4" stroke-linecap="round"/><path d="M108 133l-4.5-2.5M109 136l-4.5.5M172 133l4.5-2.5M171 136l4.5.5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/><path d="M112 152l-1.5 3M117 153l-.5 3M126 152l1 3M154 152l-1 3M163 153l.5 3M168 152l1.5 3" stroke="#3A2A30" stroke-width="1" stroke-linecap="round"/>`;
+ const closed=`<path d="M109 141Q121 127 133 141M147 141Q159 127 171 141" fill="none" stroke="${dk}" stroke-width="3.4" stroke-linecap="round"/><path d="M109 141l-4.5-1.5M171 141l4.5-1.5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/>`;
+ const brow=d=>`<path d="${d}" fill="#3B2E48"/>`;
+ let eyes=eye(121,0,0)+eye(159,0,0)+lashes,brows,mouth,extra="";
+ const mTeeth=`<path d="M129 166Q140 184 151 166Q140 171 129 166Z" fill="#A8323F"/><path d="M131.5 167.6Q140 171 148.5 167.6Q140 174 131.5 167.6Z" fill="#fff"/><ellipse cx="140" cy="176" rx="3.8" ry="1.8" fill="#EE8791"/><path d="M129 166Q140 172 151 166" fill="none" stroke="#7A2230" stroke-width="1.2" stroke-linecap="round"/><path d="M127.5 164.5l-1.8-1.2M152.5 164.5l1.8-1.2" stroke="#C9967A" stroke-width="1.1" stroke-linecap="round"/>`;
+ if(mood==="joy"){
+  eyes=closed;
+  brows=brow("M108 121Q121 113 134 118Q121 116 108 123Z")+brow("M146 118Q159 113 172 121Q159 116 146 123Z");
+  mouth=`<path d="M125 163Q140 196 155 163Q140 170 125 163Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><path d="M128 164.5Q140 169 152 164.5Q140 174 128 164.5Z" fill="#fff"/><ellipse cx="140" cy="181" rx="6" ry="3" fill="#EE8791"/>`;
+ }else if(mood==="oops"){
+  brows=brow("M108 127Q121 124 134 114Q121 121 108 129Z")+brow("M146 114Q159 124 172 127Q159 121 146 129Z");
+  mouth=`<path d="M131 173Q135.5 168 140 172Q144.5 176 149 171" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/><path d="M127.5 170l-1.6 1.4M152.5 169l1.6 1.4" stroke="#C9967A" stroke-width="1.1" stroke-linecap="round"/>`;
+  extra=`<path d="M194 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
+ }else if(mood==="think"){
+  eyes=eye(121,2.2,-2.6)+eye(159,2.2,-2.6)+lashes;
+  brows=brow("M108 124Q121 116 134 121Q121 119 108 126Z")+brow("M146 112Q160 103 172 113Q159 108 146 116Z");
+  mouth=`<path d="M132 172L148 169.5" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/><path d="M148 169.5l2.4-1.6" stroke="#C9967A" stroke-width="1.1" stroke-linecap="round"/>`;
+  extra=`<text x="196" y="74" font-family="Outfit,sans-serif" font-size="32" font-weight="800" fill="#D9502C">?</text>`;
+ }else{
+  brows=brow("M108 124Q121 116 134 121Q121 119 108 126Z")+brow("M146 121Q159 116 172 124Q159 119 146 126Z");
+  mouth=mTeeth;
+ }
+ const cand=o.logo?"":STETH;
+ const hairS="#2B2438",hairL="#6B5C8C";
+ return `<svg viewBox="${o.logo?"66 34 148 148":o.crop?"36 -16 208 224":"36 -16 208 260"}" role="img" aria-label="${"Léah, la bigoudène"}">`
+  +`<ellipse cx="140" cy="112" rx="52" ry="58" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<g transform="translate(0 -24)"><rect x="126" y="180" width="28" height="52" rx="8" fill="#F2C8A8"/>`
+  +`<path d="M56 332C58 262 90 234 118 229L162 229C190 234 222 262 224 332Z" fill="#F7FAFC" stroke="#8FA6B4" stroke-width="2"/>`
+  +`<path d="M96 246Q108 292 102 330M184 246Q172 292 178 330" fill="none" stroke="#C9D6DE" stroke-width="1.6" stroke-linecap="round"/>`
+  +`<path d="M112 229Q140 270 168 229Z" fill="#F2C8A8"/><path d="M112 229Q140 270 168 229" fill="none" stroke="#0F6E78" stroke-width="6" stroke-linecap="round"/>`
+  +`<path d="M112 229Q140 270 168 229" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 3"/>`
+  +cand+`</g>`
+  +`<path d="M92 114C92 80 114 66 140 66C166 66 188 80 188 114C188 154 170 190 140 194C110 190 92 154 92 114Z" fill="#FBD9C0" stroke="#3A2A30" stroke-width="1.8"/>`
+  +`<ellipse cx="140" cy="187" rx="19" ry="5" fill="#E8B898" opacity=".5"/>`
+  +`<path d="M93 120C93 146 102 168 118 183C105 166 97 144 97 120Z" fill="#E8B898" opacity=".6"/><path d="M187 120C187 146 178 168 162 183C175 166 183 144 183 120Z" fill="#E8B898" opacity=".6"/>`
+  +`<path d="M90 108C80 150 84 190 96 212C108 199 110 172 108 140C107 124 100 114 90 108Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M190 108C200 150 196 190 184 212C172 199 170 172 172 140C173 124 180 114 190 108Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M92 120C86 152 90 182 98 200M188 120C194 152 190 182 182 200" fill="none" stroke="#8576AE" stroke-width="1.2" stroke-linecap="round"/>`
+  +`<path d="M90 104C84 62 112 50 140 50C168 50 196 62 190 104Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M96 88C100 70 116 60 132 58M184 88C180 70 164 60 148 58M104 80C112 70 124 64 134 62M176 80C168 70 156 64 146 62" fill="none" stroke="#8576AE" stroke-width="1.2" stroke-linecap="round"/>`
+  +`<path d="M90 100Q92 114 106 110Q114 116 124 109Q132 114 140 104Q148 114 156 109Q166 116 174 110Q188 114 190 100Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M104 106Q110 110 116 108M164 108Q170 110 176 106M133 106Q137 109 140 107" fill="none" stroke="#8576AE" stroke-width="1.1" stroke-linecap="round"/>`
+  +`<path d="M110 128Q112 148 107 168" fill="none" stroke="${hairS}" stroke-width="2.2" stroke-linecap="round"/>`
+  +`<circle cx="97" cy="160" r="2.6" fill="#F2B705"/><path d="M97 162v8" stroke="#F2B705" stroke-width="1.4" stroke-linecap="round"/><circle cx="97" cy="172" r="2" fill="#F2B705"/>`
+  +`<circle cx="183" cy="160" r="2.6" fill="#F2B705"/><path d="M183 162v8" stroke="#F2B705" stroke-width="1.4" stroke-linecap="round"/><circle cx="183" cy="172" r="2" fill="#F2B705"/>`
+  +`<ellipse cx="108" cy="156" rx="10.5" ry="6" fill="#F6959B" opacity=".6"/><ellipse cx="172" cy="156" rx="10.5" ry="6" fill="#F6959B" opacity=".6"/>`
+  +`<path d="M101 154l3 5M106 153l3 5M111 152l3 5M169 152l3 5M174 153l3 5M179 154l3 5" stroke="#E0636F" stroke-width="1" stroke-linecap="round"/>`
+  +`<g fill="#D9967A"><circle cx="130" cy="151" r=".9"/><circle cx="133" cy="154" r=".9"/><circle cx="127" cy="155" r=".9"/><circle cx="150" cy="151" r=".9"/><circle cx="147" cy="154" r=".9"/><circle cx="153" cy="155" r=".9"/></g>`
+  +brows+eyes
+  +`<path d="M140 151l-1.6 5h3.2" fill="none" stroke="#C9967A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="137.6" cy="157.4" r=".9" fill="#C9967A"/><circle cx="142.4" cy="157.4" r=".9" fill="#C9967A"/>`
+  +mouth
+  +`<path d="M110 98L104 22Q104-12 140-12Q176-12 176 22L170 98Z" fill="#fff" stroke="#1A2540" stroke-width="2"/>`
+  +`<path d="M123-4V92M157-4V92" stroke="#D4DEEC" stroke-width="1.2"/><path d="${MA_LACE}" fill="none" stroke="#93A8C6" stroke-width="1"/>`
+  +`<ellipse cx="140" cy="95" rx="32" ry="7" fill="#fff" stroke="#1A2540" stroke-width="1.6"/>`
+  +`<path d="M98 86Q140 102 182 86L182 101Q140 117 98 101Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/>`
+  +extra+`</svg>`;
+}
+
+
+/* guide masculin : Pierrick, le Breton (chapeau à rubans, moustache, gilet brodé) ; mêmes 4 expressions */
+function maSvgPierrick(mood,o){
+ o=o||{};
+ const dk="#1B1620",hr="#5A3A28",hl="#8B5E3C",br="#4A2F20";
+ const eye=(cx,dx,dy)=>`<ellipse cx="${cx}" cy="130" rx="8.8" ry="9.8" fill="#fff" stroke="#3A2A30" stroke-width=".8"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="130" rx="7.4" ry="9.4" fill="#3F8F86" stroke="#2A625C" stroke-width="1.2"/><path d="M${cx-7.4} 133Q${cx} 144 ${cx+7.4} 133Q${cx} 139 ${cx-7.4} 133Z" fill="#8FD3C8"/><path d="M${cx-6.5} 125Q${cx} 120 ${cx+6.5} 125Q${cx} 123 ${cx-6.5} 125Z" fill="#2A625C"/><ellipse cx="${cx}" cy="130" rx="3.8" ry="5.6" fill="#10242A"/><circle cx="${cx-3}" cy="125.5" r="2.7" fill="#fff"/><circle cx="${cx+2.5}" cy="134.5" r="1.3" fill="#fff"/></g>`;
+ const lash=`<path d="M110 124Q121 117 132 123M148 123Q159 117 170 124" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/><path d="M110 124l-4-2M170 124l4-2" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`;
+ const bw=d=>`<path d="${d}" fill="none" stroke="${br}" stroke-width="3.4" stroke-linecap="round"/>`;
+ let eyes=eye(121,0,0)+eye(159,0,0)+lash,brows=bw("M104 111Q121 102 136 111")+bw("M144 111Q159 102 176 111"),extra="";
+ let mouth=`<path d="M130 170Q140 178 150 170" fill="none" stroke="#7A2230" stroke-width="2" stroke-linecap="round"/><path d="M134 172Q140 175 146 172" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>`;
+ if(mood==="joy"){
+  eyes=`<path d="M111 133Q121 121 131 133M149 133Q159 121 169 133" fill="none" stroke="${dk}" stroke-width="3.2" stroke-linecap="round"/>`;
+  brows=bw("M104 108Q121 99 136 108")+bw("M144 108Q159 99 176 108");
+  mouth=`<path d="M127 168Q140 192 153 168Q140 174 127 168Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><path d="M130 169.5Q140 174 150 169.5Q140 177 130 169.5Z" fill="#fff"/><ellipse cx="140" cy="183" rx="5" ry="2.6" fill="#EE8791"/>`;
+ }else if(mood==="oops"){
+  brows=bw("M104 116Q120 112 136 103")+bw("M144 103Q160 112 176 116");
+  mouth=`<path d="M131 175Q135.5 170 140 174Q144.5 178 149 173" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<path d="M190 100q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
+ }else if(mood==="think"){
+  eyes=eye(121,2,-2.4)+eye(159,2,-2.4)+lash;
+  brows=bw("M104 111Q121 102 136 111")+bw("M146 101Q160 91 176 102");
+  mouth=`<path d="M132 174L148 171.5" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<text x="196" y="66" font-family="Outfit,sans-serif" font-size="32" font-weight="800" fill="#D9502C">?</text>`;
+ }
+ return `<svg viewBox="${o.logo?"66 34 148 148":o.crop?"36 -16 208 224":"36 -16 208 260"}" role="img" aria-label="${"Pierrick, le Breton"}">`
+  +`<path d="M104 72C96 100 98 128 104 150L114 148C110 126 110 100 116 78Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/><path d="M176 72C184 100 182 128 176 150L166 148C170 126 170 100 164 78Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/>`
+  +`<g transform="translate(0 -24)"><rect x="126" y="176" width="28" height="60" rx="8" fill="#E3B58C"/>`
+  +`<path d="M50 332C54 262 88 238 116 232L164 232C192 238 226 262 230 332Z" fill="#F7FAFC" stroke="#8FA6B4" stroke-width="2"/>`
+  +`<path d="M118 232L140 266L162 232Z" fill="#4FA3AB" stroke="#0F6E78" stroke-width="1"/><path d="M116 232L128 240L140 266L122 246ZM164 232L152 240L140 266L158 246Z" fill="#E8EEF6" stroke="#C9D5E6" stroke-width="1"/>`
+  +`<path d="M118 236Q102 282 106 330M162 236Q178 282 174 330" fill="none" stroke="#C9D6DE" stroke-width="2.2" stroke-linecap="round"/>`
+  +``+(o.logo?"":STETH)+`</g>`
+  +`<path d="M96 100C96 84 116 78 140 78C164 78 184 84 184 100C184 146 168 186 140 192C112 186 96 146 96 100Z" fill="#F4CBA6" stroke="#3A2A30" stroke-width="1.8"/>`
+  +`<ellipse cx="140" cy="184" rx="17" ry="4.5" fill="#DDA982" opacity=".5"/>`
+  +`<path d="M97 106C97 140 106 164 120 180C108 162 101 140 101 108Z" fill="#DDA982" opacity=".55"/><path d="M183 106C183 140 174 164 160 180C172 162 179 140 179 108Z" fill="#DDA982" opacity=".55"/>`
+  +`<path d="M94 92C90 110 92 128 98 140C102 126 102 110 106 96Z" fill="${hr}" stroke="${hl}" stroke-width="1"/><path d="M186 92C190 110 188 128 182 140C178 126 178 110 174 96Z" fill="${hr}" stroke="${hl}" stroke-width="1"/>`
+  +`<path d="M100 86Q104 104 114 98Q122 106 130 96Q138 104 146 96Q156 106 164 98Q174 104 180 86Z" fill="${hr}" stroke="${hl}" stroke-width="1"/>`
+  +`<path d="M112 94Q118 99 124 96M156 96Q162 99 168 94" fill="none" stroke="#A67048" stroke-width="1.1" stroke-linecap="round"/>`
+  +`<ellipse cx="108" cy="150" rx="9" ry="5" fill="#F29A8C" opacity=".5"/><ellipse cx="172" cy="150" rx="9" ry="5" fill="#F29A8C" opacity=".5"/>`
+  +brows+eyes
+  +`<path d="M140 138l-2.2 9h4.4" fill="none" stroke="#C9967A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`
+  +`<path d="M118 158Q129 148 140 154Q151 148 162 158Q152 167 140 161Q128 167 118 158Z" fill="${hr}" stroke="#3B2417" stroke-width="1"/><path d="M126 157Q132 154 138 157M142 157Q148 154 154 157" fill="none" stroke="#A67048" stroke-width="1" stroke-linecap="round"/>`
+  +mouth
+  +`<path d="M80 80Q140 98 200 80Q140 62 80 80Z" fill="#1E1B26" stroke="#4A4458" stroke-width="1.6"/>`
+  +`<path d="M104 78L108 18Q108 4 140 4Q172 4 172 18L176 78Q140 90 104 78Z" fill="#1E1B26" stroke="#4A4458" stroke-width="1.6"/>`
+  +`<path d="M106 62Q140 74 174 62L175 76Q140 88 105 76Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/><rect x="132" y="68" width="16" height="12" rx="2" fill="none" stroke="#F2B705" stroke-width="1.6"/>`
+  +`<path d="M112 22Q126 14 140 14Q154 14 166 22" fill="none" stroke="#4A4458" stroke-width="1.2" stroke-linecap="round"/>`
+  +extra+`</svg>`;
+}
+/* guide chat : Aros, chat tuxedo en coiffe bigoudène (babine gauche noire, droite blanche, yeux jaunes, queue visible) ; mêmes 4 expressions */
+function maSvgArosOld(mood,o){
+ o=o||{};
+ const ey="#F7D43A",eb="#C79A10";
+ const eye=(cx,dx,dy,pw,ph)=>`<ellipse cx="${cx}" cy="130" rx="12" ry="13" fill="${ey}" stroke="${eb}" stroke-width="1.6"/><path d="M${cx-11} 134Q${cx} 150 ${cx+11} 134Q${cx} 141 ${cx-11} 134Z" fill="#FBEA8C"/><path d="M${cx-10} 124Q${cx} 116 ${cx+10} 124Q${cx} 120 ${cx-10} 124Z" fill="${eb}"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="130" rx="${pw}" ry="${ph}" fill="#10151F"/><circle cx="${cx-4.5}" cy="124.5" r="3.4" fill="#fff"/><circle cx="${cx+4.5}" cy="137" r="1.6" fill="#fff"/></g>`;
+ const lid=d=>`<path d="${d}" fill="none" stroke="#8576AE" stroke-width="2" stroke-linecap="round"/>`;
+ let eyes=eye(116,0,0,3.6,9.2)+eye(164,0,0,3.6,9.2),lids=lid("M102 126Q116 112 130 124")+lid("M150 124Q164 112 178 126"),extra="";
+ let mouth=`<path d="M140 157L140 163M140 163Q133 171 125 165M140 163Q147 171 155 165" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(mood==="joy"){
+  eyes=`<path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="#10151F" stroke-width="7" stroke-linecap="round"/><path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="${ey}" stroke-width="3.4" stroke-linecap="round"/>`;
+  lids=lid("M102 118Q116 106 130 116")+lid("M150 116Q164 106 178 118");
+  mouth=`<path d="M140 157L140 162" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 164Q140 190 153 164Q140 170 127 164Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="140" cy="179" rx="6" ry="3" fill="#EE8791"/>`;
+ }else if(mood==="oops"){
+  eyes=eye(116,0,0,5.6,10)+eye(164,0,0,5.6,10);
+  lids=lid("M102 120Q116 118 130 108")+lid("M150 108Q164 118 178 120");
+  mouth=`<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 170Q133.5 164 140 168Q146.5 172 153 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<path d="M198 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
+ }else if(mood==="think"){
+  eyes=eye(116,2.6,-2.6,3.6,9.2)+eye(164,2.6,-2.6,3.6,9.2);
+  lids=lid("M102 126Q116 112 130 124")+lid("M152 108Q166 96 180 108");
+  mouth=`<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M130 169L150 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<text x="204" y="66" font-family="Outfit,sans-serif" font-size="32" font-weight="800" fill="#D9502C">?</text>`;
+ }
+ const vb=o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295";
+ return `<svg viewBox="${vb}" role="img" aria-label="${"Aros, le chat"}">`
+  +`<path d="M186 316C238 326 276 300 270 262C266 238 246 226 232 238" fill="none" stroke="#4A4458" stroke-width="22" stroke-linecap="round"/><path d="M186 316C238 326 276 300 270 262C266 238 246 226 232 238" fill="none" stroke="#1B1620" stroke-width="19" stroke-linecap="round"/>`
+  +`<path d="M256 232C246 226 238 230 232 238" fill="none" stroke="#CFC8DA" stroke-width="22" stroke-linecap="round"/><path d="M256 232C246 226 238 230 232 238" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round"/>`
+  +`<path d="M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8"/>`
+  +`<path d="M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290" fill="none" stroke="#33304A" stroke-width="1.4" stroke-linecap="round"/>`
+  +`<path d="M118 176L162 176L168 210L112 210Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8" stroke-linejoin="round"/>`
+  +`<path d="M126 184Q140 198 154 184L158 212L122 212Z" fill="#fff"/>`
+  +`<path d="M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/>`
+  +`<path d="M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0" fill="none" stroke="#E3DEEC" stroke-width="1.2" stroke-linecap="round"/>`
+  +`<ellipse cx="120" cy="326" rx="15" ry="9" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/><ellipse cx="160" cy="326" rx="15" ry="9" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/>`
+  +`<path d="M112 204Q140 222 168 204" fill="none" stroke="#0F6E78" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="222" r="8" fill="#fff" stroke="#0F6E78" stroke-width="1.4"/><path d="M140 217v10M135 222h10" stroke="#D23F3F" stroke-width="3"/>`
+  +`<path d="M92 98L86 42Q88 34 96 40L126 78Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8" stroke-linejoin="round"/><path d="M188 98L194 42Q192 34 184 40L154 78Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8" stroke-linejoin="round"/>`
+  +`<path d="M97 82L94 54L116 76Z" fill="#E88FA0"/><path d="M183 82L186 54L164 76Z" fill="#E88FA0"/>`
+  +`<path d="M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8"/>`
+  +`<path d="M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z" fill="#fff"/><path d="M190 146Q188 174 162 188Q150 192 140 192" fill="none" stroke="#CFC8DA" stroke-width="1.4"/>`
+  +`<path d="M137 100L143 100L147 126L140 140L133 126Z" fill="#fff"/>`
+  +`<path d="M104 112Q108 100 118 96M176 112Q172 100 162 96" fill="none" stroke="#33304A" stroke-width="1.4" stroke-linecap="round"/>`
+  +`<ellipse cx="126" cy="164" rx="15" ry="11" fill="#2A2530" stroke="#4A4458" stroke-width="1.2"/><ellipse cx="154" cy="164" rx="15" ry="11" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/>`
+  +`<ellipse cx="172" cy="152" rx="9" ry="5" fill="#F6959B" opacity=".5"/><ellipse cx="108" cy="152" rx="9" ry="5" fill="#6B3E58" opacity=".6"/>`
+  +eyes+lids
+  +`<path d="M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z" fill="#F29AA6" stroke="#C26A7A" stroke-width=".8" stroke-linejoin="round"/>`
+  +mouth
+  +`<path d="M104 160L66 152M104 166L64 168M106 172L70 184" fill="none" stroke="#E8EEF6" stroke-width="1.4" stroke-linecap="round"/><path d="M176 160L214 152M176 166L216 168M174 172L210 184" fill="none" stroke="#9A94AC" stroke-width="1.4" stroke-linecap="round"/>`
+  +`<path d="M114 100L108 22Q108-12 140-12Q172-12 172 22L166 100Z" fill="#fff" stroke="#1A2540" stroke-width="2"/>`
+  +`<path d="M125-4V94M155-4V94" stroke="#D4DEEC" stroke-width="1.2"/><path d="M140 8l5 6l-5 6l-5-6zM140 32l5 6l-5 6l-5-6zM140 56l5 6l-5 6l-5-6zM128 20l4 5l-4 5l-4-5zM152 20l4 5l-4 5l-4-5zM128 44l4 5l-4 5l-4-5zM152 44l4 5l-4 5l-4-5zM128 68l4 5l-4 5l-4-5zM152 68l4 5l-4 5l-4-5z" fill="none" stroke="#93A8C6" stroke-width="1"/>`
+  +`<ellipse cx="140" cy="97" rx="30" ry="7" fill="#fff" stroke="#1A2540" stroke-width="1.6"/>`
+  +`<path d="M102 88Q140 104 178 88L178 103Q140 119 102 103Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/>`
+  +extra+`</svg>`;
+}
+
+/* avatar des bulles : buste, bras et mains visibles */
+function maBubble(mood){
+ const av=P.av||"leah";
+ if(av==="aros")return maSvg(mood,{body:true});
+ const raw=maSvg(mood,{av}),inner=raw.replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
+ const jk="#F7FAFC",sk=av==="pierrick"?"#E3B58C":"#F2C8A8",ink="#8FA6B4";
+ const arm=pts=>{const d="M"+pts.map(p=>p.join(" ")).join(" L");return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${jk}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`};
+ const hand=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${sk}" stroke="#7A4B3A" stroke-width="2"/>`;
+ return `<svg viewBox="-20 -16 314 346" role="img" aria-label="${esc(MAN())}"><path d="M52 270L48 340H226L222 270Z" fill="${jk}" stroke="${ink}" stroke-width="2"/>${inner}${arm([[88,240],[60,300],[112,296]])}${arm([[188,240],[216,300],[164,296]])}${hand(126,292)}${hand(150,292)}</svg>`;
+}
+let MA={say:""};
+function maBlock(mood,text,extra,o){o=o||{};MA.say=text;
+return `<div class="ma${o.big?" lg":""}"><div class="mav">${maBubble(mood)}</div><div class="bub"><div class="who">${MAN()}</div>${extra||""}<p>${text}</p><button class="chip" data-masay>${SPK.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}Écouter ${MAN()}</button></div></div>`}
+const RX={ok:["Bien vu !","Exactement, c'est le bon raisonnement.","Parfait. Tu raisonnes déjà comme en PASS.","Diagnostic juste !","Très bien, tu peux être fier de toi."],
+ko:["Pas tout à fait. C'est en se trompant qu'on retient le mieux.","Piège classique ! Lis bien l'explication ci-dessous.","Presque. Regarde le raisonnement, il resservira.","Pas grave, cette question reviendra dans tes erreurs."]};
+const pickRx=k=>{const a=RX[k][Math.floor(Math.random()*RX[k].length)];return P.av==="aros"?"Miaou ! "+a:a};
+function homeMsg(){
+if(admin)return["hello","Mode Admin : toutes les disciplines et tous les niveaux sont ouverts. Ta progression habituelle n'est pas touchée."];
+if(!Object.keys(st.q).length)return["hello",`Bonjour, je suis ${MAN()} ! Je t'accompagne pour prendre de l'avance sur ta première année de médecine. Choisis une discipline et commence par le niveau 1. Chaque réponse est expliquée, et tu peux tout écouter.`];
+const seen=MODS.filter(m=>qsOf(m.id).some(q=>st.q[q.id])).map(m=>[m,mastery(m.id)]).sort((a,b)=>a[1]-b[1]);
+if(seen.length&&seen[0][1]<50)return["think",`Ta discipline la plus fragile, c'est ${seen[0][0].n} (${seen[0][1]} %). Relis son cours (ou sa synthèse), puis refais une série : ça paie vite.`];
+const nv=MODS.find(m=>!qsOf(m.id).some(q=>st.q[q.id]));
+if(nv)return["joy",`Beau travail ! Et si tu essayais ${nv.n} ? Tu n'as pas encore commencé cette discipline.`];
+return["joy","Tu progresses partout. Vise le niveau Maîtrisé dans chaque discipline, et pense à revoir tes erreurs."]}
+function verdict(s,n){const r=s/n;return r===1?["joy","Parfait, sans faute !"]:r>=.75?["joy","Très bien, les bases sont solides."]:r>=.5?["think","Correct. Relis les explications et le cours, puis recommence."]:["oops","Ça résiste un peu. Commence par le cours du module, puis retente : tu vas y arriver."]}
+function guidePick(small){return "";
+return `<div class="picks${small?" sm":""}">${["leah","pierrick","aros"].map(a=>`<div class="pickcol"><button class="pickbtn" data-av="${a}" aria-pressed="${P.av===a}"><span class="mav">${maSvg("hello",{av:a})}</span><b>${AVN[a]}</b>${small?"":`<span class="d">${AVD[a]}</span>`}</button>${small?"":`<button class="chip" data-avvoice="${a}">Écouter sa voix</button>`}</div>`).join("")}</div>`}
+function chooser(){view.innerHTML=`<div class="card"><h2 style="font:700 1.3rem var(--f-h);margin:0 0 6px">Qui veut te guider ?</h2><p class="mute" style="margin:0">Ton guide commente chacune de tes réponses et fait le bilan de tes séries. Tu pourras en changer dans les paramètres.</p>${guidePick(false)}</div>`}
+const $=id=>document.getElementById(id),view=$("view");
+const modOf=id=>MODS.find(m=>m.id===id);
+const qsOf=(m,l)=>Q.filter(q=>q[0]===m&&(!l||q[1]===l));
+const mastery=m=>{const qs=qsOf(m);return Math.round(100*qs.reduce((s,q)=>s+Math.min((st.q[q.id]||{}).k||0,2),0)/(2*qs.length))};
+const label=p=>p>=80?"Maîtrisé":p>=50?"Acquis":p>=25?"En progression":"Découverte";
+const unlocked=(m,l)=>admin||l===1||(st.bestP[m+(l-1)]||0)>=75;
+const errs=m=>qsOf(m).filter(q=>st.q[q.id]&&st.q[q.id].k===0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+
+/* ---------- audio ---------- */
+const clean=t=>t.replace(/Vmax/g,"V max").replace(/Km/g,"K M").replace(/pHi/g,"p H i").replace(/pKa/g,"p K a").replace(/\bpH\b/g,"p H").replace(/PaCO₂/g,"pression de C O 2").replace(/ADN/g,"A D N").replace(/→/g,", donne ").replace(/×/g," fois ").replace(/≈/g," environ ").replace(/⁺/g," plus").replace(/⁻/g," moins").replace(/²/g," 2").replace(/³/g," 3").replace(/₂/g," 2").replace(/₃/g," 3").replace(/₀/g," zéro").replace(/σ/g," sigma").replace(/μ/g,"mu").replace(/H₀/g,"H zéro").replace(/\[S\]/g,"concentration en substrat").replace(/1\/v/g,"1 sur v");
+function say(t,av){try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast("La lecture audio n'est pas disponible sur cet appareil.");return}
+ss.cancel();const u=new SpeechSynthesisUtterance(clean(t));u.lang="fr-FR";const v=ss.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=P.rate;u.pitch=PITCH[av||P.av]||1;ss.speak(u)}catch(e){toast("La lecture audio n'est pas disponible ici.")}}
+const stop=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+function renderAudio(){$("audio").innerHTML=`<span>Voix :</span>${[[.85,"Lente"],[1,"Normale"],[1.2,"Rapide"]].map(([r,n])=>`<button class="chip" data-rate="${r}" aria-pressed="${P.rate===r}">${n}</button>`).join("")}<button class="chip" data-auto aria-pressed="${P.auto}">Lecture auto des questions</button><button class="chip" data-stop>Stop</button>`}
+
+/* ---------- vues ---------- */
+const fig=(s,cap)=>s?`<div class="fig">${S[s]()}${cap?`<p class="cap">${cap}</p>`:""}</div>`:"";
+
+
+function renderPlay(){
+if(exm)return renderExam();
+if(ses)return ses.done?renderEnd():renderQ();
+const hm=homeMsg();
+view.innerHTML=maBlock(hm[0],hm[1],"",{big:true})+`<section class="card exband"><div><p class="kick">Mode EXAM</p><h2>Examens blancs de fin de semestre</h2><p class="small">12 QCM à réponses multiples en 20 minutes, tirés parmi 36 par matière, notés sur 20 avec le barème des facultés. Choisis ta matière :</p></div>
+<div class="filt">${MODS.map(m=>`<button class="chip" data-exam="${m.id}">${m.n}${bestEx(m.id)!=null?" · "+fmt(bestEx(m.id))+"/20":""}</button>`).join("")}</div></section><div class="mods">${MODS.map(m=>{const p=mastery(m.id),e=errs(m.id).length;return `<section class="card mod" style="--mc:${m.c}">
+<div class="lvl"><h2>${m.n}</h2><span class="badge">${label(p)}</span></div><p class="mute small">${m.d}</p>
+<div class="bar" aria-label="Acquisition ${p} %"><i style="width:${p}%"></i></div><p class="small mute" style="margin-top:-4px">Acquisition : ${p} %</p>
+<div class="lvb">${LV.map((n,i)=>{const l=i+1,ok=unlocked(m.id,l),b=st.bestP[m.id+l];return ok?`<button class="btn sec" data-go="${m.id}|${l}"><span>Niveau ${l} · ${n}</span><b>${b!=null?"record "+b+" %":SES_N+" questions sur "+qsOf(m.id,l).length}</b></button>`:`<button class="btn lock" disabled><span>Niveau ${l} · ${n}</span><b>75 % au niveau ${l-1}</b></button>`}).join("")}
+<button class="btn sec" data-go="${m.id}|0">Série mélangée (12 sur ${qsOf(m.id).length})</button><button class="btn exb" data-exam="${m.id}"><span>Examen blanc · 12 QCM · 20 min</span><b>${bestEx(m.id)!=null?"record "+fmt(bestEx(m.id))+"/20":""}</b></button>${e?`<button class="btn sec" data-go="${m.id}|e">Revoir mes erreurs (${Math.min(e,15)} sur ${e})</button>`:""}</div></section>`}).join("")}</div>`}
+
+/* tirage : d'abord les questions jamais vues, puis les ratées, puis les moins maîtrisées */
+const SES_N=10;
+function pick(pool,n){const g=[[],[],[],[]];pool.forEach(q=>{const r=st.q[q.id];g[!r?0:r.k===0?1:r.k<2?2:3].push(q)});return g.flatMap(shuffle).slice(0,n)}
+function start(m,l){const list=l==="e"?shuffle(errs(m)).slice(0,15):l==="0"?pick(qsOf(m),12):pick(qsOf(m,+l),SES_N);ses={m,l,list:shuffle(list),i:0,score:0,ans:null,opts:null};renderPlay();window.scrollTo(0,0);if(P.auto)readQ()}
+function curQ(){return ses.list[ses.i]}
+function renderQ(){const q=curQ(),m=modOf(q[0]);if(!ses.opts)ses.opts=shuffle(q[3].map((t,i)=>({t,c:i===0})));
+const lvTxt=ses.l==="e"?"Mes erreurs":ses.l==="0"?"Série mélangée":"Niveau "+ses.l+" · "+LV[ses.l-1];
+const a=ses.ans;
+view.innerHTML=`<article class="card qcard" style="--mc:${m.c}">
+<div class="qhead"><span><b style="color:var(--ink)">${m.n}</b> · ${lvTxt}</span><span>Question ${ses.i+1}/${ses.list.length} · <button class="chip" data-quit>Quitter</button></span></div>
+<div class="prog"><i style="width:${100*ses.i/ses.list.length}%"></i></div>
+${fig(q[5],CAP[q[5]])}
+<p class="qp">${q[2]}</p><button class="btn spk" data-readq>${SPK}Écouter la question</button>
+<div class="opts">${ses.opts.map((o,i)=>`<button class="opt${a!=null?(o.c?" ok":i===a?" ko":""):""}" data-opt="${i}"${a!=null?" disabled":""}><span class="k">${"ABCD"[i]}</span><span>${o.t}</span></button>`).join("")}</div>
+${a!=null?maBlock(ses.opts[a].c?"joy":"oops",ses.rx,`<p class="fb ${ses.opts[a].c?"good":"bad"}">${ses.opts[a].c?"Bonne réponse, +10 XP":"Mauvaise réponse"}</p>`)+`
+<div class="explain"><p><b>Réponse :</b> ${q[3][0]}</p><p>${q[4]}</p><div class="row"><button class="btn spk" data-reade>${SPK}Écouter l'explication</button><button class="btn spk" data-sec="${q.sec}">Revoir le cours : ${SEC[q.sec].t}</button></div></div>
+<button class="btn next" data-next>${ses.i+1<ses.list.length?"Question suivante":"Voir mon résultat"}</button>`:""}
+</article>`}
+function readQ(){const q=curQ();say(q[2]+". "+ses.opts.map((o,i)=>"Réponse "+"ABCD"[i]+" : "+o.t).join(". "))}
+function answer(i){if(ses.ans!=null)return;const q=curQ(),ok=ses.opts[i].c,r=st.q[q.id]||{n:0,ok:0,k:0};
+ses.rx=pickRx(ok?"ok":"ko");r.n++;if(ok){r.ok++;r.k++;ses.score++;st.xp+=10}else r.k=0;st.q[q.id]=r;ses.ans=i;save();renderQ();$("xp").textContent=st.xp+" XP"}
+function next(){stop();if(ses.i+1<ses.list.length){ses.i++;ses.ans=null;ses.opts=null;renderQ();window.scrollTo(0,0);if(P.auto)readQ()}else{ses.done=true;
+if(ses.l!=="e"&&ses.l!=="0"){const k=ses.m+ses.l;st.bestP[k]=Math.max(st.bestP[k]||0,Math.round(100*ses.score/ses.list.length));save()}renderEnd();window.scrollTo(0,0)}}
+function renderEnd(){const m=modOf(ses.m),p=mastery(ses.m),n=ses.list.length,lv=+ses.l;
+const unl=lv>0&&lv<3&&ses.score/n>=.75&&unlocked(ses.m,lv+1);
+view.innerHTML=`<section class="card end" style="--mc:${m.c}"><p class="mute">${m.n}</p><div class="big">${ses.score}/${n}</div>
+<div style="text-align:left">${(v=>maBlock(v[0],v[1]))(verdict(ses.score,n))}</div>
+${unl?`<p><b>Niveau ${lv+1} débloqué.</b></p>`:""}
+<p class="small mute">Acquisition en ${m.n} : ${p} % · ${label(p)}</p><div class="bar" style="max-width:320px;margin:0 auto"><i style="width:${p}%"></i></div>
+<div class="row"><button class="btn" data-go="${ses.m}|${ses.l}">Recommencer</button>${unl?`<button class="btn" data-go="${ses.m}|${lv+1}">Niveau ${lv+1}</button>`:""}<button class="btn sec" data-cmod="${ses.m}">Revoir le cours</button><button class="btn sec" data-home>Toutes les disciplines</button></div></section>`}
+
+const modChips=(cur,attr)=>`<div class="filt">${MODS.map(m=>`<button class="chip" data-${attr}="${m.id}" aria-pressed="${cur===m.id}">${m.n}</button>`).join("")}</div>`;
+const readCount=m=>COURS[m].filter(c=>st.read[c.id]).length;
+function renderCours(){const m=modOf(cMod),C=COURS[cMod];
+if(cCh==null){view.innerHTML=modChips(cMod,"cmod")+`<section class="card toc" style="--mc:${m.c}"><div class="lvl"><h2>${m.n} : le cours complet</h2><span class="badge">${readCount(cMod)}/${C.length} chapitres lus</span></div>
+<p class="mute small">Tout ce qu'il faut savoir pour répondre aux questions, et plus encore. Lis un chapitre, écoute-le, puis entraîne-toi. Une version PDF existe aussi pour l'impression.</p>
+<ol class="chap">${C.map((c,i)=>`<li><button class="chb" data-ch="${i}"><span class="num">${i+1}</span><span><b>${c.t}</b><span class="secs">${c.secs.map(s=>s.t).join(" · ")}</span></span><span class="done">${st.read[c.id]?"Lu":""}</span></button></li>`).join("")}</ol>
+<div class="row"><button class="btn sec" data-synmod="${cMod}">Voir la synthèse</button><button class="btn sec" data-go="${cMod}|1">S'entraîner</button></div></section>`;return}
+const c=C[cCh];if(!st.read[c.id]){st.read[c.id]=1;save()}
+view.innerHTML=`<div class="crumb"><button class="chip" data-toc>← Sommaire ${m.n}</button><span class="mute small">Chapitre ${cCh+1} sur ${C.length}</span></div>
+<article class="card lesson" style="--mc:${m.c}"><div class="stamp">${STAMP("c","currentColor")}</div><p class="kick">${m.n}</p><h2>${c.t}</h2>
+<nav class="toc2" aria-label="Sections">${c.secs.map(s=>`<a href="#${s.id}" data-jump="${s.id}">${s.t}</a>`).join("")}</nav>
+${c.secs.map(s=>`<section class="sec" id="${s.id}"><div class="sh"><h3>${s.t}</h3><button class="btn spk" data-reads="${s.id}">${SPK}Écouter</button></div>${renderBlocks(s.b)}</section>`).join("")}
+<div class="cnav">${cCh>0?`<button class="btn sec" data-ch="${cCh-1}">← ${C[cCh-1].t}</button>`:"<span></span>"}${cCh<C.length-1?`<button class="btn" data-ch="${cCh+1}">${C[cCh+1].t} →</button>`:`<button class="btn" data-go="${cMod}|1">S'entraîner en ${m.n}</button>`}</div></article>`;
+if(cSec){const id=cSec;cSec=null;setTimeout(()=>{const e=document.getElementById(id);if(e){e.scrollIntoView({block:"start"});e.classList.add("flash")}},30)}}
+function synthOf(m){return COURS[m].map(c=>({c,items:c.secs.flatMap(s=>s.b.filter(b=>b.k==="R"||b.k==="F"||b.k==="P").map(b=>({...b,s})))})).filter(x=>x.items.length)}
+function renderSyn(){const m=modOf(cMod),Y=synthOf(cMod);
+view.innerHTML=modChips(cMod,"synmod")+`<article class="card lesson syn" style="--mc:${m.c}"><div class="stamp">${STAMP("s","currentColor")}</div><div class="lvl"><div><p class="kick">Synthèse</p><h2>${m.n}</h2></div><button class="btn spk" data-readsyn>${SPK}Écouter la synthèse</button></div>
+<p class="mute small">L'essentiel à savoir par cœur : les points à retenir, les formules et les pièges, chapitre par chapitre. En cas de doute, ouvre le chapitre.</p>
+${Y.map((x,i)=>`<section class="sec"><div class="sh"><h3>${COURS[cMod].indexOf(x.c)+1}. ${x.c.t}</h3><button class="chip" data-cmod="${cMod}" data-ch="${COURS[cMod].indexOf(x.c)}">Lire le chapitre</button></div>
+${["F","R","P"].map(k=>{const it=x.items.filter(b=>b.k===k);return it.length?`<div class="box b${k}"><span class="bl">${{F:"Formules",R:"À retenir",P:"Pièges"}[k]}</span><ul>${it.map(b=>`<li>${inl(b.t)}</li>`).join("")}</ul></div>`:""}).join("")}</section>`).join("")}</article>`}
+function openSec(id){const s=SEC[id];if(!s)return;stop();cMod=s.m;cCh=s.ci;cSec=id;tab="cours";render()}
+
+function renderProg(){const seen=Object.values(st.q),n=seen.reduce((s,r)=>s+r.n,0),ok=seen.reduce((s,r)=>s+r.ok,0),glob=Math.round(MODS.reduce((s,m)=>s+mastery(m.id),0)/MODS.length);
+view.innerHTML=`<div class="stats"><div class="stat"><b>${glob} %</b><span class="small mute">acquisition globale</span></div><div class="stat"><b>${seen.length}/${Q.length}</b><span class="small mute">questions vues</span></div><div class="stat"><b>${n?Math.round(100*ok/n):0} %</b><span class="small mute">réponses justes</span></div><div class="stat"><b>${st.xp}</b><span class="small mute">XP</span></div></div>
+<p class="small mute" style="margin:0">Une question compte comme acquise quand tu y réponds juste deux fois de suite. Niveaux :</p>
+<div class="scale"><span class="badge" style="--mc:var(--line)">Découverte : moins de 25 %</span><span class="badge" style="--mc:var(--line)">En progression : 25 à 49 %</span><span class="badge" style="--mc:var(--line)">Acquis : 50 à 79 %</span><span class="badge" style="--mc:var(--line)">Maîtrisé : 80 % et plus</span></div>
+<div class="mods">${MODS.map(m=>{const p=mastery(m.id);return `<section class="card mod pm" style="--mc:${m.c}"><div class="lvl"><h2>${m.n}</h2><b>${p} %</b></div><span class="badge" style="align-self:flex-start">${label(p)}</span><div class="bar"><i style="width:${p}%"></i></div>
+${LV.map((nm,i)=>{const qs=qsOf(m.id,i+1),a=qs.reduce((s,q)=>s+Math.min((st.q[q.id]||{}).k||0,2),0),pp=Math.round(100*a/(2*qs.length));return `<div class="lvrow"><span>${nm}</span><div class="bar"><i style="width:${pp}%"></i></div><span>${pp} %</span></div>`}).join("")}
+<p class="small" style="margin:2px 0">Examen blanc : ${bestEx(m.id)!=null?`record <b>${fmt(bestEx(m.id))}/20</b> (${st.ex[m.id].length} tentative${st.ex[m.id].length>1?"s":""})`:"pas encore passé"}</p>
+<div class="lvrow"><span>Cours lu</span><div class="bar"><i style="width:${Math.round(100*readCount(m.id)/COURS[m.id].length)}%"></i></div><span>${readCount(m.id)}/${COURS[m.id].length}</span></div>
+<div class="row"><button class="btn sec" data-go="${m.id}|0">S'entraîner</button><button class="btn sec" data-cmod="${m.id}">Cours</button></div></section>`}).join("")}</div>
+`}
+
+/* ---------- mode EXAM : examen blanc au format PASS ---------- */
+const EX_N=12,EX_MIN=20,EX_PTS=[1,.5,.2];
+let exm=null,exTimer=null,confirmQuit=false;
+const fmt=x=>String(Math.round(x*10)/10).replace(".",",");
+const bestEx=m=>{const a=(st.ex||{})[m];return a&&a.length?Math.max(...a.map(x=>x.n)):null};
+const exScore=(q,t)=>{if(!t.some(Boolean))return 0;const d=q[2].reduce((s,p,i)=>s+((!!p[1])!==t[i]?1:0),0);return EX_PTS[d]||0};
+function examOpen(m){stop();ses=null;exm={m,stage:"intro"};tab="play";render();window.scrollTo(0,0)}
+function examStart(){const E=EXAM[exm.m];if(!st.exSeen)st.exSeen={};let seen=st.exSeen[exm.m]||[];let fresh2=E.map((_,i)=>i).filter(i=>!seen.includes(i));if(fresh2.length<EX_N){seen=[];fresh2=E.map((_,i)=>i)}
+exm.list=shuffle(fresh2).slice(0,EX_N);st.exSeen[exm.m]=seen.concat(exm.list);save();exm.ans=exm.list.map(()=>[false,false,false,false,false]);exm.i=0;exm.end=Date.now()+EX_MIN*60000;exm.t0=Date.now();exm.stage="run";exm.conf=false;
+clearInterval(exTimer);exTimer=setInterval(tick,1000);render();window.scrollTo(0,0)}
+function left(){return Math.max(0,Math.round((exm.end-Date.now())/1000))}
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function tick(){if(!exm||exm.stage!=="run"){clearInterval(exTimer);return}const s=left(),el=$("extime");if(el){el.textContent=mmss(s);el.classList.toggle("warn",s<=120)}if(s<=0){toast("Temps écoulé : copie ramassée.");examSubmit()}}
+function examSubmit(){clearInterval(exTimer);const E=EXAM[exm.m];exm.pts=exm.list.map((qi,k)=>exScore(E[qi],exm.ans[k]));exm.note=exm.pts.reduce((a,b)=>a+b,0)/EX_N*20;exm.used=Math.min(EX_MIN*60,Math.round((Date.now()-exm.t0)/1000));exm.stage="done";
+if(!st.ex)st.ex={};const a=st.ex[exm.m]=st.ex[exm.m]||[];a.push({d:new Date().toISOString().slice(0,10),n:Math.round(exm.note*10)/10});if(a.length>10)a.shift();save();render();window.scrollTo(0,0)}
+function exVerdict(n){return n>=16?["joy","Excellent : c'est un niveau de concours. Garde ce rythme !"]:n>=12?["joy","Bonne copie. Relis la correction des propositions ratées : ce sont des points faciles à reprendre."]:n>=8?["think","Copie moyenne. Repère les chapitres qui reviennent dans tes erreurs et relis-les avant de retenter."]:["oops","Le format PASS est exigeant : une seule erreur coûte la moitié des points. Relis le cours, puis recommence l'examen."]}
+function renderExam(){const m=modOf(exm.m),E=EXAM[exm.m];
+if(exm.stage==="intro"){view.innerHTML=`<section class="card exam" style="--mc:${m.c}"><p class="kick">Mode EXAM</p><h2>Examen blanc de ${m.n}</h2>
+<ul class="rules"><li><b>${EX_N} QCM</b> tirés au hasard parmi ${EXAM[exm.m].length} (ceux des examens précédents sont écartés jusqu'à épuisement de la banque), en <b>${EX_MIN} minutes</b> (environ 1 min 40 par QCM, comme en PASS).</li>
+<li>Chaque QCM a <b>5 propositions (A à E)</b> : une ou plusieurs sont vraies. Coche toutes les propositions exactes.</li>
+<li>Barème par discordances, comme aux examens : <b>1 point</b> sans erreur, <b>0,5</b> avec une erreur, <b>0,2</b> avec deux erreurs, <b>0</b> au-delà. Un QCM laissé vide vaut 0.</li>
+<li>Aucune correction pendant l'épreuve. La copie est ramassée automatiquement à la fin du temps.</li></ul>
+${bestEx(exm.m)!=null?`<p class="small mute">Ton record : ${fmt(bestEx(exm.m))}/20 sur ${(st.ex[exm.m]||[]).length} tentative(s).</p>`:""}
+<p class="small mute">Questions rédigées au format des annales de PASS (QCM à réponses multiples), sur le programme des cours de Bigoud Doc.</p>
+<div class="row"><button class="btn" data-exgo>Commencer l'examen</button><button class="btn sec" data-exquit>Retour</button></div></section>`;return}
+if(exm.stage==="run"){const k=exm.i,q=E[exm.list[k]],t=exm.ans[k],nb=exm.ans.filter(a=>a.some(Boolean)).length;
+view.innerHTML=`<div class="exhead"><span class="exm">${m.n}</span><span id="extime" class="${left()<=120?"warn":""}">${mmss(left())}</span><span class="small">${nb}/${EX_N} répondus</span></div>
+<div class="qnav">${exm.list.map((_,j)=>`<button class="${j===k?"cur ":""}${exm.ans[j].some(Boolean)?"done":""}" data-exj="${j}" aria-label="QCM ${j+1}">${j+1}</button>`).join("")}</div>
+<article class="card qcard exam" style="--mc:${m.c}"><p class="kick">QCM ${k+1} sur ${EX_N}</p><p class="qp">${q[1]}</p>
+<div class="props">${q[2].map((p,j)=>`<button class="prop" data-exp="${j}" aria-pressed="${t[j]}"><span class="box2">${t[j]?"✓":""}</span><span class="k">${"ABCDE"[j]}</span><span>${p[0]}</span></button>`).join("")}</div>
+<div class="row exnav">${k>0?`<button class="btn sec" data-exj="${k-1}">← Précédent</button>`:""}${k<EX_N-1?`<button class="btn" data-exj="${k+1}">Suivant →</button>`:""}</div>
+<div class="submit">${exm.conf?`<p><b>Rendre ta copie ?</b> ${EX_N-nb?`Il reste ${EX_N-nb} QCM sans réponse (0 point chacun).`:"Tous les QCM ont une réponse."}</p><div class="row"><button class="btn" data-exsub="2">Oui, rendre la copie</button><button class="btn sec" data-exsub="0">Continuer l'épreuve</button></div>`
+:`<div class="row"><button class="btn sec" data-exsub="1">Rendre ma copie</button><button class="btn sec" data-exquit>Abandonner</button></div>`}</div></article>`;return}
+const perf=exm.pts.filter(x=>x===1).length,v=exVerdict(exm.note);
+view.innerHTML=`<section class="card end" style="--mc:${m.c}"><p class="mute">Examen blanc · ${m.n}</p><div class="big">${fmt(exm.note)}<small>/20</small></div>
+<p class="small mute">${fmt(exm.pts.reduce((a,b)=>a+b,0))} points sur ${EX_N} · ${perf} QCM sans faute · ${mmss(exm.used)} utilisées</p>
+<div style="text-align:left">${maBlock(v[0],v[1])}</div>
+<div class="row"><button class="btn" data-exam="${exm.m}">Refaire un examen</button><button class="btn sec" data-cmod="${exm.m}">Revoir le cours</button><button class="btn sec" data-exquit>Toutes les disciplines</button></div></section>
+<h3 class="corr">Correction détaillée</h3>
+${exm.list.map((qi,k)=>{const q=E[qi],t=exm.ans[k],pt=exm.pts[k];return `<article class="card excor" style="--mc:${m.c}"><div class="sh"><p class="kick">QCM ${k+1}</p><span class="pt ${pt===1?"good":pt>0?"mid":"bad"}">${fmt(pt)} pt</span></div><p class="qp">${q[1]}</p>
+<ul class="corl">${q[2].map((p,j)=>{const ok=(!!p[1])===t[j];return `<li class="${ok?"ok":"ko"}"><span class="k">${"ABCDE"[j]}</span><div><p>${p[0]}</p><p class="small"><b class="${p[1]?"tv":"tf"}">${p[1]?"Vrai":"Faux"}</b> · ${t[j]?"tu as coché":"tu n'as pas coché"}${ok?"":" (discordance)"}. ${p[2].replace(/^(Vrai|Faux)( :|\.)\s*/,"")}</p></div></li>`}).join("")}</ul>
+<button class="btn spk" data-sec="${q[0]}">Revoir le cours : ${SEC[q[0]].t}</button></article>`}).join("")}`}
+function renderSet(){let s=`<div class="set"><section class="card"><h2>Ton guide</h2>${guidePick(true)}<p class="mute small">Le guide change l'avatar et la voix de la lecture audio.</p></section>
+<section class="card"><h2>Audio</h2><div class="row">${[[.85,"Lente"],[1,"Normale"],[1.2,"Rapide"]].map(([r,n])=>`<button class="chip" data-rate="${r}" aria-pressed="${P.rate===r}">${n}</button>`).join("")}<button class="chip" data-auto aria-pressed="${P.auto}">Lecture auto des questions</button></div></section>
+<section class="card"><h2>Progression</h2>`;
+s+=admin?`<p class="mute small">Indisponible en mode Admin : ta progression habituelle n'est pas touchée.</p>`:resetAsk?`<p class="fb">Effacer XP, niveaux et progression ?</p><div class="row"><button class="btn" data-reset="2">Oui, tout effacer</button><button class="btn sec" data-reset="0">Annuler</button></div>`:`<button class="btn sec" data-reset="1">Réinitialiser ma progression</button>`;
+s+=`</section><section class="card"><h2>Mode Admin</h2>`;
+s+=admin?`<p>Mode Admin actif : tous les niveaux sont débloqués et la banque de questions est consultable. Ta progression habituelle est conservée.</p><div class="row"><button class="btn" data-adm="bank">Banque de questions</button><button class="btn sec" data-adm="exit">Revenir à ma progression</button></div>`
+:`<p class="mute small">Saisis le code pour tout débloquer et consulter toutes les questions avec leurs réponses, sans toucher à ta progression.</p><div class="row"><input id="code" type="password" autocomplete="off" aria-label="Code admin" placeholder="Code"><button class="btn" data-adm="enter">Valider</button></div>${codeErr?`<p class="fb bad">Code incorrect.</p>`:""}`;
+view.innerHTML=s+`</section></div>`}
+function renderBank(){if(!admin){tab="set";return renderSet()}
+view.innerHTML=`<div class="filt">${MODS.map(m=>`<button class="chip" data-bf="${m.id}" aria-pressed="${bankF===m.id}">${m.n}</button>`).join("")}</div><p class="small mute">${qsOf(bankF).length} questions. La bonne réponse est en gras.</p>
+<div class="bank">${qsOf(bankF).map((q,i)=>`<article class="card" style="--mc:${modOf(q[0]).c}"><p class="small mute">Niveau ${q[1]} · ${LV[q[1]-1]}${q[5]?" · avec schéma":""}</p><p><b>${i+1}. ${q[2]}</b></p><ol type="A">${q[3].map((o,k)=>`<li${k?"":' class="good"'}>${o}</li>`).join("")}</ol><p class="small">${q[4]}</p></article>`).join("")}</div>`}
+function render(){["play","cours","syn","prog"].forEach(t=>$("tb-"+t).setAttribute("aria-selected",String(t===tab)));$("xp").textContent=st.xp+" XP";
+$("adm").hidden=!admin;$("gear").setAttribute("aria-pressed",String(tab==="set"));$("logo").innerHTML=P.av?maSvg("hello",{logo:true}):"";
+$("audio").hidden=!(tab==="play"||tab==="cours"||tab==="syn")||!P.av||(tab==="play"&&!!exm);renderAudio();
+if(!P.av)return chooser();
+tab==="play"?renderPlay():tab==="cours"?renderCours():tab==="syn"?renderSyn():tab==="set"?renderSet():tab==="bank"?renderBank():renderProg();
+if(admin&&tab!=="set")view.innerHTML=`<div class="banner"><span>Mode Admin : tout est débloqué. Ta progression habituelle est intacte.</span><div class="row">${tab==="bank"?"":`<button class="btn sec" data-adm="bank">Banque de questions</button>`}<button class="btn sec" data-adm="exit">Revenir à ma progression</button></div></div>`+view.innerHTML}
+function adminEnter(){const el=$("code"),v=(el&&el.value||"").trim();
+if(v.toLowerCase()!==ADMIN_CODE.toLowerCase()){codeErr=true;render();return}
+codeErr=false;admin=true;st=fresh();ses=null;exm=null;clearInterval(exTimer);resetAsk=false;tab="play";render();window.scrollTo(0,0)}
+function adminExit(){admin=false;st=SB;ses=null;exm=null;clearInterval(exTimer);codeErr=false;tab="play";render();window.scrollTo(0,0)}
+
+/* ---------- événements ---------- */
+$("tb-play").onclick=()=>{tab="play";stop();render()};
+$("tb-cours").onclick=()=>{tab="cours";cCh=null;stop();render()};
+$("tb-syn").onclick=()=>{tab="syn";stop();render()};
+$("tb-prog").onclick=()=>{tab="prog";stop();render()};
+$("gear").onclick=()=>{tab=tab==="set"?"play":"set";stop();render()};
+document.addEventListener("click",e=>{const j=e.target.closest("a[data-jump]");if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({block:"start",behavior:"smooth"});return}const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.exam)examOpen(d.exam);
+else if(d.exgo!=null)examStart();
+else if(d.exquit!=null){if(exm&&exm.stage==="run"&&!confirmQuit){confirmQuit=true;toast("Touche encore Abandonner pour quitter l'examen (la copie ne sera pas notée).");setTimeout(()=>confirmQuit=false,4000);return}confirmQuit=false;clearInterval(exTimer);exm=null;render();window.scrollTo(0,0)}
+else if(d.exp!=null){exm.ans[exm.i][+d.exp]=!exm.ans[exm.i][+d.exp];renderExam()}
+else if(d.exj!=null){exm.i=+d.exj;exm.conf=false;renderExam();window.scrollTo(0,0)}
+else if(d.exsub==="1"){exm.conf=true;renderExam()}
+else if(d.exsub==="0"){exm.conf=false;renderExam()}
+else if(d.exsub==="2")examSubmit();
+else if(d.go){const[m,l]=d.go.split("|");exm=null;clearInterval(exTimer);tab="play";render();start(m,l)}
+else if(d.opt!=null)answer(+d.opt);
+else if(d.next!=null)next();
+else if(d.quit!=null){stop();ses=null;renderPlay()}
+else if(d.home!=null){ses=null;renderPlay()}
+else if(d.readq!=null)readQ();
+else if(d.reade!=null){const q=curQ();say("La bonne réponse est : "+q[3][0]+". "+q[4])}
+else if(d.sec)openSec(d.sec);
+else if(d.cmod){stop();cMod=d.cmod;cCh=d.ch!=null?+d.ch:null;ses=null;tab="cours";render();window.scrollTo(0,0)}
+else if(d.ch!=null){stop();cCh=+d.ch;render();window.scrollTo(0,0)}
+else if(d.toc!=null){stop();cCh=null;render();window.scrollTo(0,0)}
+else if(d.synmod){stop();cMod=d.synmod;ses=null;tab="syn";render();window.scrollTo(0,0)}
+else if(d.reads){const s=SEC[d.reads],sec=COURS[s.m][s.ci].secs.find(x=>x.id===d.reads);say(sec.t+". "+plainBlocks(sec.b))}
+else if(d.readsyn!=null)say("Synthèse de "+modOf(cMod).n+". "+synthOf(cMod).map(x=>x.c.t+". "+x.items.map(b=>({F:"Formule",R:"À retenir",P:"Piège"})[b.k]+" : "+b.t.replace(/\*\*/g,"")).join(". ")).join(". "));
+else if(d.rate){P.rate=+d.rate;saveP();tab==="set"?render():renderAudio()}
+else if(d.auto!=null){P.auto=!P.auto;saveP();tab==="set"?render():renderAudio()}
+else if(d.av){P.av=d.av;saveP();render()}
+else if(d.avvoice)say(`Bonjour, je suis ${AVN[d.avvoice]}. Voici ma voix.`,d.avvoice);
+else if(d.masay!=null)say(MA.say);
+else if(d.adm==="enter")adminEnter();
+else if(d.adm==="exit")adminExit();
+else if(d.adm==="bank"){tab="bank";ses=null;render();window.scrollTo(0,0)}
+else if(d.bf){bankF=d.bf;render()}
+else if(d.stop!=null)stop();
+else if(d.reset==="1"){resetAsk=true;render()}
+else if(d.reset==="0"){resetAsk=false;render()}
+else if(d.reset==="2"){exm=null;SB=fresh();st=SB;ses=null;resetAsk=false;save();render();toast("Progression remise à zéro.")}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="code"){adminEnter();return}if(tab==="play"&&exm&&exm.stage==="run"){const j="abcde".indexOf(e.key.toLowerCase());if(j>=0){exm.ans[exm.i][j]=!exm.ans[exm.i][j];renderExam()}else if(e.key==="ArrowRight"&&exm.i<EX_N-1){exm.i++;renderExam()}else if(e.key==="ArrowLeft"&&exm.i>0){exm.i--;renderExam()}return}if(tab!=="play"||!ses||ses.done)return;if(ses.ans==null&&/^[1-4a-dA-D]$/.test(e.key)){const i=/\d/.test(e.key)?+e.key-1:"abcd".indexOf(e.key.toLowerCase());if(i<ses.list[ses.i][3].length)answer(i)}else if(ses.ans!=null&&e.key==="Enter"){e.preventDefault();next()}});
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+render();
+}
+</script>
+</body>
+</html>

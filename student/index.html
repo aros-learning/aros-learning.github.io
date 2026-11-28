@@ -1,5 +1,826 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student</title><meta name="robots" content="noindex">
-<style>:root{color-scheme:light dark;--bg:#faf8ff;--fg:#1a1352;--mute:#5d5880;--acc:#5b45d6}@media(prefers-color-scheme:dark){:root{--bg:#120e2e;--fg:#f1eeff;--mute:#b4aed6;--acc:#a99cff}}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:34rem}h1{margin:0 0 12px}p{color:var(--mute)}a{color:var(--acc);font-weight:600}</style></head><body><main>
-<h1>Student</h1><p>Pour préparer le baccalauréat.</p><p>Ce module est en cours de préparation : le contenu arrive bientôt.</p><p><a href="../">← Retour aux modules</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: bienveillant et exigeant, une salle des profs qui prépare au bac
+   IDEA: le cahier de révision : fiches, QCM corrigés, niveaux par épreuve
+   PICTURE: le guide enseignant et sa bulle, puis la carte-question
+   COLOUR: vert tableau noir, blanc craie, jaune ajonc en accent
+   TYPE: Outfit pour les titres, Inter pour le texte
+   LAYOUT: bandeau, onglets, groupes d'épreuves en grille, session en une colonne */
+:root{color-scheme:light dark;
+--bg:light-dark(#F2F5F1,#0D1713);--card:light-dark(#fff,#14231C);--ink:light-dark(#14231C,#E7EFEA);--mute:light-dark(#596A61,#98ABA1);--line:light-dark(#D3DED7,#25392F);
+--pri:light-dark(#1F6B4E,#5CC79C);--onpri:light-dark(#fff,#06231A);--prisoft:light-dark(rgba(31,107,78,.10),rgba(92,199,156,.14));
+--acc:light-dark(#B57D00,#F2C23A);--ok:light-dark(#DDF2E6,#123A2A);--okb:light-dark(#1E8A55,#4CD18C);--ko:light-dark(#FBE3DD,#45221B);--kob:light-dark(#C8402A,#FF7B5E);
+--hd:light-dark(#1E3B30,#0A1A14);--f-b:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-h:Outfit,Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-b);overflow-x:clip}
+header{background:var(--hd);color:#F2FAF5;padding:16px max(5vw,16px) 18px;border-bottom:6px solid #F2B705}
+.hin{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font:800 clamp(1.6rem,4vw,2.2rem)/1.05 var(--f-h);margin:0;letter-spacing:-.01em}
+h1 span{color:#F2C23A}
+.sub{margin:4px 0 0;opacity:.85;font-size:.95rem}
+.xp{font:700 .95rem var(--f-h);border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1040px;margin:0 auto;padding:16px max(16px,3vw) 40px}
+nav{display:flex;gap:6px;margin-bottom:12px}
+nav button{flex:1;padding:11px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:600 .95rem var(--f-h);cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.audio{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.88rem;color:var(--mute);margin-bottom:14px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.86rem;cursor:pointer;min-height:34px}
+.chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;min-height:44px;border:1px solid var(--pri);border-radius:12px;background:var(--pri);color:var(--onpri);font:600 .95rem var(--f-b);cursor:pointer;text-align:center}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.lock{background:transparent;color:var(--mute);border:1px dashed var(--line);cursor:not-allowed}
+.btn.spk{background:var(--prisoft);color:var(--pri);border-color:transparent;padding:6px 12px;min-height:36px;font-size:.88rem}
+.btn.chr{justify-content:space-between;background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:16px;height:16px;flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.mute{color:var(--mute)}.small{font-size:.88rem}
+.grp{font:800 1.25rem/1.2 var(--f-h);margin:22px 0 4px}
+.grpd{margin:0 0 12px;color:var(--mute);font-size:.92rem}
+.mods{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mod{display:flex;flex-direction:column;gap:9px;border-top:5px solid var(--mc)}
+.mod h2{font:700 1.15rem/1.2 var(--f-h);margin:0}
+.mod p{margin:0}
+.ep{font-size:.82rem;color:var(--mute);background:var(--bg);border-radius:8px;padding:6px 9px}
+.lvl{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font:600 .78rem var(--f-h);padding:2px 10px;border-radius:999px;border:1px solid var(--mc);color:var(--ink);background:color-mix(in srgb,var(--mc) 14%,transparent);white-space:nowrap}
+.star{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;font:600 .78rem var(--f-h);padding:3px 10px;cursor:pointer;min-height:30px}
+.star[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--mc,var(--pri));border-radius:99px;transition:width .5s}
+.lvb{display:grid;gap:6px}
+.lvb .btn{justify-content:space-between;font-weight:500}
+.lvb .btn b{font-variant-numeric:tabular-nums;font-weight:600}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--mute);margin-bottom:6px}
+.prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--pri)}
+.qcard{max-width:740px;margin:0 auto}
+.qp{font:600 1.12rem/1.4 var(--f-h);margin:10px 0}
+.opts{display:grid;gap:8px;margin:12px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;min-height:48px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;font:inherit;text-align:left;cursor:pointer;line-height:1.4}
+.opt .k{flex:none;font:700 .8rem var(--f-h);border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--mute);margin-top:1px}
+.opt:hover:not([disabled]){border-color:var(--pri)}
+.opt.ok{background:var(--ok);border-color:var(--okb)}.opt.ko{background:var(--ko);border-color:var(--kob)}
+.opt[disabled]{cursor:default}
+.fb{font:700 1.05rem var(--f-h);margin:4px 0}.fb.good{color:var(--okb)}.fb.bad{color:var(--kob)}
+.explain{border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.explain p{margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.next{width:100%;margin-top:14px}
+.timer{font:800 1.1rem var(--f-h);font-variant-numeric:tabular-nums;color:var(--ink)}.timer.warn{color:var(--kob)}
+.end{text-align:center;max-width:580px;margin:0 auto}
+.end .big{font:800 3rem/1 var(--f-h);margin:8px 0;font-variant-numeric:tabular-nums}
+.end .big small{font-size:1.2rem;color:var(--mute)}
+.end .row{justify-content:center;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:800 1.7rem var(--f-h);font-variant-numeric:tabular-nums}
+.pm{display:grid;gap:8px}.pm .lvl b{font:800 1.4rem var(--f-h);font-variant-numeric:tabular-nums}
+.lvrow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:.86rem}
+.lvrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.scale{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.filt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.fhead{border-top:5px solid var(--mc);margin-bottom:14px}
+.fhead h2{font:800 1.4rem/1.2 var(--f-h);margin:0 0 4px}
+.fiches{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.fiche{display:flex;flex-direction:column;gap:4px;border-left:5px solid var(--mc)}
+.fig{margin:6px 0 4px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.fig svg{display:block;width:100%;height:auto;max-height:260px}.fig figcaption{font-size:.85rem;line-height:1.4;color:var(--mute);margin-top:6px}
+.qdoc{margin:4px 0 10px}.qdoc svg{max-height:300px}
+.qfig{margin:8px 0}.qfig summary{cursor:pointer;font-weight:600;color:var(--pri)}.qfig .fig{margin-top:8px}
+.synt{display:flex;flex-direction:column;gap:8px}
+.synr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--mc);border-radius:12px;padding:10px 12px;text-align:left}
+.synr h3{margin:0;font:700 .95rem var(--f-h);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.synb{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:8px;align-items:center}.synb b{text-align:right;font-variant-numeric:tabular-nums}
+.lvs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lv{display:inline-flex;align-items:center;gap:4px;font:600 .78rem var(--f-h);padding:5px 10px;min-height:30px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.lv.done{border-color:var(--okb);background:var(--ok)}.lv.lock{color:var(--mute);cursor:default;border-style:dashed}.lv svg{width:13px;height:13px;flex:none}
+@media(max-width:640px){.synr{grid-template-columns:1fr}.lvs{justify-content:flex-start}}
+.bacc{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:5px solid var(--acc);margin:14px 0}.bacc h2{margin:0;font:700 1.1rem var(--f-h)}
+.dipc h2{margin:0 0 6px;font:700 1.1rem var(--f-h)}.dipw{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.12)}.dipw svg{display:block;width:100%;height:auto}
+.dipw.lockd svg{filter:grayscale(1);opacity:.35}.dipov{position:absolute;inset:0;background:color-mix(in srgb,var(--card) 60%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;color:var(--ink)}.dipov b{font:700 1.15rem var(--f-h)}.dipov span{max-width:34em}
+#dipname{flex:1;min-width:12em;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.corr{margin:12px 0;text-align:left}.corr summary{cursor:pointer;font-weight:600;color:var(--pri)}.ce{border-top:1px solid var(--line);padding:8px 0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+@media print{body.pdip *{visibility:hidden!important}body.pdip #dip,body.pdip #dip *{visibility:visible!important}body.pdip #dip{position:fixed;left:0;top:0;width:100%;box-shadow:none}}
+.gosteps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 12px}.gosteps span{font:600 .75rem var(--f-h);padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}.gosteps span.on{background:var(--mc);border-color:var(--mc);color:#fff}.gosteps span.done{color:var(--ink);border-color:var(--okb);background:var(--ok)}
+.goq{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--mc) 10%,var(--card));border:1px solid var(--mc);margin-bottom:10px}.goq b{font:700 1.05rem var(--f-h)}
+.gotm{display:flex;justify-content:center;margin:4px 0 10px}.gotm .timer{font-size:2rem;padding:4px 16px}
+textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin:4px 0 8px;resize:vertical}
+.grille{display:flex;flex-direction:column;gap:12px}.gcrit h3{margin:0;font:700 1rem var(--f-h)}.gcrit p{margin:2px 0 6px}
+.glv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}@media(max-width:640px){.glv{grid-template-columns:1fr 1fr}}
+.gopt{display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 .8rem var(--f-b);cursor:pointer}.gopt b{font:700 .78rem var(--f-h)}.gopt[aria-pressed="true"]{border:2px solid var(--mc);background:color-mix(in srgb,var(--mc) 14%,var(--card))}
+.gnote{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:14px 0 4px}.gnote b{font:800 2.4rem var(--f-h)}.gnote small{font-size:1rem;color:var(--mute)}
+.fiche h3{font:700 1.1rem/1.3 var(--f-h);margin:0}
+.fiche .n{font:700 .8rem var(--f-h);color:var(--mc)}
+.box{border-radius:10px;padding:8px 12px;margin:6px 0 0;border:1px solid var(--line);background:var(--bg)}
+.box .bl{display:block;font:700 .8rem var(--f-h);margin-bottom:2px}
+.box ul{margin:2px 0;padding-left:1.1em}.box li{margin:3px 0;font-size:.94rem}
+.bR{background:var(--prisoft);border-color:color-mix(in srgb,var(--pri) 40%,transparent)}.bR .bl{color:var(--pri)}
+.bM .bl{color:var(--mute)}.bD .bl{color:var(--ink)}.bX{background:light-dark(#EEF6EE,#14281A);border-color:color-mix(in srgb,var(--okb) 45%,transparent)}.bX .bl{color:var(--okb)}
+.toc{margin:0 0 12px}.toc summary{cursor:pointer;font:700 1rem var(--f-h)}.toc ol{margin:8px 0 0;padding-left:1.4em;columns:2 18em;column-gap:24px}.toc li{margin:3px 0;break-inside:avoid}.toc a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--mute)}
+.bP{background:light-dark(#FFF5DC,#33290F);border-color:color-mix(in srgb,var(--acc) 50%,transparent)}.bP .bl{color:var(--acc)}
+.fiche .row{margin-top:8px}
+.fiche.flash{animation:fl 1.6s ease}@keyframes fl{0%{box-shadow:0 0 0 4px var(--acc)}100%{box-shadow:none}}
+.hr{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{flex:none;width:54px;height:54px;border-radius:50%;background:#E8F2EC;overflow:hidden;border:2px solid rgba(255,255,255,.6)}
+.logo svg{display:block;width:100%;height:100%}
+.gear{width:44px;height:44px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;border-radius:12px;font-size:1.2rem;cursor:pointer}
+.gear[aria-pressed=true]{background:#fff;color:var(--hd)}
+.adm{font:700 .75rem var(--f-h);color:#fff;background:#C8402A;border-radius:6px;padding:3px 8px}
+.banner{background:light-dark(#FFF5DC,#33290F);border:1px solid var(--acc);border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.92rem}
+.ma{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.ma .mav{flex:none;width:72px;border-radius:16px;background:var(--prisoft);overflow:hidden}
+.ma .mav svg{display:block;width:100%;height:auto}
+.ma.lg .mav{width:100px}
+.bub{position:relative;flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.bub::before{content:"";position:absolute;left:-7px;top:24px;width:12px;height:12px;background:var(--card);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.bub p{margin:0}.bub .who{font:700 .82rem var(--f-h);color:var(--mute);margin-bottom:2px}
+.bub .fb{margin:0 0 4px}.bub .chip{margin-top:8px;padding:3px 10px;min-height:30px;font-size:.82rem}
+.qcard .ma{margin:10px 0 0}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:14px}
+.picks.sm{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pickcol{display:flex;flex-direction:column;gap:8px}.pickcol .chip{align-self:center}
+.pickbtn{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;width:100%}
+.pickbtn:hover,.pickbtn[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px var(--prisoft)}
+.pickbtn .mav{display:block;width:100%;max-width:150px;border-radius:14px;background:var(--prisoft);overflow:hidden}
+.pickbtn .mav svg{display:block;width:100%;height:auto}
+.pickbtn b{font:800 1.1rem var(--f-h)}.pickbtn .d{font-size:.84rem;color:var(--mute)}
+.set{display:grid;gap:14px}.set h2{font:700 1.1rem var(--f-h);margin:0 0 6px}.set p{margin:6px 0}
+.set input{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1;min-width:0;max-width:260px}
+.bank{display:grid;gap:10px}.bank .card p{margin:4px 0}.bank ol{margin:4px 0;padding-left:1.3em}.bank li.good{font-weight:700;color:var(--okb)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;z-index:30}
+#toast.on{opacity:1}
+.foot{color:var(--mute);font-size:.82rem;margin-top:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:600px){nav button{font-size:.82rem}.logo{width:44px;height:44px}.ma .mav{width:58px}.ma.lg .mav{width:76px}.qp{font-size:1.02rem}.end .big{font-size:2.4rem}}
+.ar3:not(.still) .blk{stroke:#fff;stroke-width:5;paint-order:stroke;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<header><div class="hin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1><span>Student</span></h1><p class="sub">Toutes les épreuves du bac, de la Première à la Terminale</p></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="xp" id="xp">0 XP</div><button class="gear" id="gear" aria-label="Paramètres" title="Paramètres" aria-pressed="false">⚙</button></div></div></header>
+<div class="wrap">
+<nav role="tablist">
+<button role="tab" id="tb-play" aria-selected="true">S'entraîner</button>
+<button role="tab" id="tb-fiches" aria-selected="false">Fiches</button>
+<button role="tab" id="tb-syn" aria-selected="false">Synthèse</button>
+<button role="tab" id="tb-prog" aria-selected="false">Progression</button>
+</nav>
+<div class="audio" id="audio"></div>
+<main id="view"></main>
+<p class="foot">Programmes et formats d'épreuves du bac général, session 2027. Vérifie toujours les détails sur eduscol.education.gouv.fr et auprès de tes professeurs : les œuvres au programme de français et certaines modalités changent d'une année à l'autre. La lecture audio utilise la voix de ton appareil. Ta progression est gardée dans ce navigateur.</p>
+</div>
+<div id="toast" role="status"></div>
+<script>var FI={},QQ=[];function B(m){return function(l,f,q,o,e){QQ.push([m,l,q,o,e,f])}}</script>
+<script src="d1.js"></script>
+<script src="d2.js"></script>
+<script src="d3.js"></script>
+<script src="d4.js"></script>
+<script src="d5.js"></script>
+<script src="qfr.js"></script>
+<script src="qma1.js"></script>
+<script src="qph.js"></script>
+<script src="qgo.js"></script>
+<script src="qmat.js"></script>
+<script src="qpc.js"></script>
+<script src="qsvt.js"></script>
+<script src="qnsi.js"></script>
+<script src="qsi.js"></script>
+<script src="qses.js"></script>
+<script src="qhg.js"></script>
+<script src="qhlp.js"></script>
+<script src="qen.js"></script>
+<script src="qllca.js"></script>
+<script src="qeps.js"></script>
+<script src="qbio.js"></script>
+<script src="qart.js"></script>
+<script src="fc1.js"></script>
+<script src="fc2.js"></script>
+<script src="fc3.js"></script>
+<script src="fc4.js"></script>
+<script src="fc5.js"></script>
+<script src="fc6.js"></script>
+<script src="fc7.js"></script>
+<script src="fx1.js"></script>
+<script src="fx2.js"></script>
+<script src="fx3.js"></script>
+<script src="fx4.js"></script>
+<script src="fx5.js"></script>
+<script src="fx6.js"></script>
+<script src="fx7.js"></script>
+<script src="fx8.js"></script>
+<script src="fx9.js"></script>
+<script src="fx10.js"></script>
+<script src="fx11.js"></script>
+<script src="fx12.js"></script>
+<script src="fx13.js"></script>
+<script src="fx14.js"></script>
+<script src="fx15.js"></script>
+<script src="fx16.js"></script>
+<script src="fig.js"></script>
+<script src="qg.js"></script>
+<script src="qg2.js"></script>
+<script src="fig2.js"></script>
+<script>
+{
+/* ---------- épreuves ---------- */
+const GRPS=[
+{id:"ant",n:"Épreuves anticipées de Première",d:"Passées en fin de Première, elles comptent déjà pour le bac et apparaissent dans Parcoursup."},
+{id:"tle",n:"Épreuves communes de Terminale",d:"Tout le monde les passe, quelles que soient les spécialités."},
+{id:"spe",n:"Épreuves de spécialité",d:"Tu en passes deux en Terminale (coefficient 16 chacune). Touche « Ma spé » pour mettre les tiennes en tête."}];
+const MODS=[
+{id:"fr",g:"ant",n:"Français",c:"#B0413E",d:"Commentaire, dissertation, oral, grammaire, mouvements littéraires",ep:"Écrit 4 h (coef 5) · oral 20 min après 30 min de préparation (coef 5)"},
+{id:"ma1",g:"ant",n:"Mathématiques (anticipée)",c:"#2B6CB0",d:"Automatismes : calcul, pourcentages, fonctions, probabilités",ep:"Écrit 2 h sans calculatrice (coef 2) · automatismes 6 pts + exercices 14 pts"},
+{id:"ph",g:"tle",n:"Philosophie",c:"#6B4FA0",d:"Dissertation, explication de texte, notions et repères",ep:"Écrit 4 h (coef 8) · dissertation ou explication de texte au choix"},
+{id:"go",g:"tle",n:"Grand oral",c:"#B5651D",d:"Questions, exposé, échange avec le jury, projet d'orientation",ep:"Oral 20 min après 20 min de préparation (coef 8 à partir de 2027)"},
+{id:"mat",g:"spe",n:"Mathématiques",c:"#2B6CB0",d:"Suites, limites, dérivation, logarithme, intégrales, probabilités, géométrie",ep:"Écrit 4 h, calculatrice en mode examen (coef 16)"},
+{id:"pc",g:"spe",n:"Physique-chimie",c:"#0E7C86",d:"Mécanique, ondes, thermodynamique, acides-bases, cinétique, électricité",ep:"Écrit 3 h 30 + évaluation des compétences expérimentales 1 h (coef 16)"},
+{id:"svt",g:"spe",n:"SVT",c:"#3C8D2F",d:"Génétique, évolution, géologie, climat, corps humain",ep:"Écrit 3 h 30 + évaluation des compétences expérimentales 1 h (coef 16)"},
+{id:"ses",g:"spe",n:"SES",c:"#C2410C",d:"Croissance, commerce, chômage, mobilité, action publique",ep:"Écrit 4 h : dissertation ou épreuve composée (coef 16)"},
+{id:"hg",g:"spe",n:"HGGSP",c:"#8B5E34",d:"Mers, guerre et paix, patrimoine, environnement, connaissance",ep:"Écrit 4 h : dissertation + étude critique de document(s) (coef 16)"},
+{id:"hlp",g:"spe",n:"HLP",c:"#A23B72",d:"La recherche de soi, l'humanité en question",ep:"Écrit 4 h : interprétation littéraire + essai philosophique (coef 16)"},
+{id:"en",g:"spe",n:"LLCER anglais",c:"#1D4E89",d:"Thématiques, synthèse, traduction, culture anglophone",ep:"Écrit 3 h 30 + oral 20 min (coef 16)"},
+{id:"nsi",g:"spe",n:"NSI",c:"#334155",d:"Python, structures de données, algorithmique, SQL, réseaux",ep:"Écrit 3 h 30 + épreuve pratique sur ordinateur 1 h (coef 16)"},
+{id:"si",g:"spe",n:"Sciences de l'ingénieur",c:"#4A5568",d:"Systèmes, chaînes de puissance et d'information, mécanique, énergie",ep:"Écrit 4 h, dont une partie de sciences physiques (coef 16)"},
+{id:"llca",g:"spe",n:"LLCA (latin, grec)",c:"#9C6B1E",d:"Langue, civilisation, mythologie, grands auteurs",ep:"Écrit : traduction, commentaire et réflexion (coef 16)"},
+{id:"eps",g:"spe",n:"EPPCS",c:"#0F766E",d:"Physiologie de l'effort, entraînement, sport et société",ep:"Épreuve écrite et épreuve pratique/orale (coef 16)"},
+{id:"bio",g:"spe",n:"Biologie-écologie",c:"#4D7C0F",d:"Écosystèmes, biodiversité, agroécologie (lycées agricoles)",ep:"Écrit + évaluation des compétences expérimentales (coef 16)"},
+{id:"art",g:"spe",n:"Arts",c:"#BE185D",d:"Arts plastiques, cinéma, musique, théâtre, histoire des arts",ep:"Écrit + oral de projet (coef 16), selon l'enseignement artistique"}];
+const LV=["Bases","Application","Niveau bac"];
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const Q=QQ;Q.forEach((q,i)=>q.id=q[0]+"_"+i);
+
+/* ---------- état ---------- */
+const ADMIN_CODE="FISTON";
+const fresh=()=>({q:{},bestP:{},xp:0,ch:{}});
+let SB=fresh(),P={rate:1,auto:false,av:null,mine:[]},admin=false,codeErr=false,resetAsk=false;
+try{const s=JSON.parse(localStorage.getItem("bigoud-learning")||"null");if(s)SB=Object.assign(fresh(),s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("bigoud-learning-prefs")||"null");if(s)P=Object.assign(P,s)}catch(e){}
+P.av="aros";
+let st=SB;
+const save=()=>{if(admin)return;try{localStorage.setItem("bigoud-learning",JSON.stringify(SB))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem("bigoud-learning-prefs",JSON.stringify(P))}catch(e){}};
+let tab="play",ses=null,fMod="fr",fFocus=null,bankF="fr",timer=null;
+
+/* ---------- guides enseignants : Léah, Pierrick et Aros ---------- */
+const esc=x=>String(x).replace(/[&"<>]/g,c=>({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;"}[c]));
+/*AR3-START : Aros semi-3D animé (sans coiffe). Bloc généré, ne pas modifier à la main. */
+var AR3={t:{"trade": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><path class=\"tieK\" d=\"M133 209h14l-2 9h-10z\"/><path class=\"tie\" d=\"M135 218h10l5 20L140 266l-10-28z\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/><path class=\"chain\" d=\"M112 204Q140 222 168 204\"/><rect class=\"bead\" x=\"137.5\" y=\"219\" width=\"5\" height=\"9\" rx=\"1.2\"/><g transform=\"translate(93 246)\"><path class=\"pinS\" d=\"M4 0v20M12 4v18M20 -2v14\"/><rect class=\"pinUp\" x=\"1\" y=\"5\" width=\"6\" height=\"9\"/><rect class=\"pinDn\" x=\"9\" y=\"9\" width=\"6\" height=\"9\"/><rect class=\"pinUp\" x=\"17\" y=\"1\" width=\"6\" height=\"8\"/></g></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/>@@EXTRA@@</g></g>", "doc": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><path class=\"coat\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"coatShade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"scrub\" d=\"M122 206L140 268L158 206Q140 220 122 206Z\"/><path class=\"coatL\" d=\"M122 206L140 268M158 206L140 268M104 290h16\"/><circle class=\"coatB\" cx=\"140\" cy=\"292\" r=\"2.2\"/><circle class=\"coatB\" cx=\"140\" cy=\"310\" r=\"2.2\"/><path class=\"steth\" d=\"M116 208C106 254 124 282 140 282C156 282 174 254 164 208\"/><circle class=\"stethH\" cx=\"140\" cy=\"287\" r=\"6.5\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/><path class=\"mirB\" d=\"M96 96Q140 74 184 96\"/><circle class=\"mir\" cx=\"140\" cy=\"82\" r=\"14\"/><circle class=\"mirH\" cx=\"140\" cy=\"82\" r=\"4\"/><path class=\"mirG\" d=\"M132 76Q136 72 142 73\"/>@@EXTRA@@</g></g>", "student": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tailI\" d=\"M186 316C238 326 276 300 270 262C266 238 246 226 232 238\"/><path class=\"tipO\" d=\"M256 232C246 226 238 230 232 238\"/><path class=\"tipI\" d=\"M256 232C246 226 238 230 232 238\"/></g><g class=\"body\"><path class=\"blk\" d=\"M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z\"/><path class=\"shade\" d=\"M198 298C197 324 182 336 140 336C170 330 188 318 190 292C192 262 180 226 160 206C186 218 200 250 198 298Z\"/><path class=\"fold\" d=\"M92 296C94 264 112 258 122 290M188 296C186 264 168 258 158 290\"/><path class=\"blk\" d=\"M118 176L162 176L168 210L112 210Z\"/><path class=\"bib\" d=\"M126 184Q140 198 154 184L158 212L122 212Z\"/><path class=\"wht\" d=\"M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z\"/><path class=\"mark\" d=\"M130 246q4 4 8 0M144 252q4 4 8 0M134 272q6 4 12 0\"/><ellipse class=\"wht\" cx=\"120\" cy=\"326\" rx=\"15\" ry=\"9\"/><ellipse class=\"wht\" cx=\"160\" cy=\"326\" rx=\"15\" ry=\"9\"/><path class=\"chain\" d=\"M112 204Q140 222 168 204\"/><rect class=\"bead\" x=\"137.5\" y=\"219\" width=\"5\" height=\"9\" rx=\"1.2\"/></g><g class=\"head\"><path class=\"blk\" d=\"M92 98L86 42Q88 34 96 40L126 78Z\"/><path class=\"blk\" d=\"M188 98L194 42Q192 34 184 40L154 78Z\"/><path class=\"pnk\" d=\"M97 82L94 54L116 76Z\"/><path class=\"pnk\" d=\"M183 82L186 54L164 76Z\"/><path class=\"blk\" d=\"M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z\"/><path class=\"shade\" d=\"M194 120C194 158 172 190 140 192C166 178 180 150 181 116C181 100 176 88 168 80C186 88 194 102 194 120Z\"/><path class=\"wht\" d=\"M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z\"/><path class=\"rim\" d=\"M190 146Q188 174 162 188Q150 192 140 192\"/><path class=\"bib\" d=\"M137 100L143 100L147 126L140 140L133 126Z\"/><path class=\"brow\" d=\"M104 112Q108 100 118 96M176 112Q172 100 162 96\"/><ellipse class=\"mzL\" cx=\"126\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"mzR\" cx=\"154\" cy=\"164\" rx=\"15\" ry=\"11\"/><ellipse class=\"blushR\" cx=\"172\" cy=\"152\" rx=\"9\" ry=\"5\"/><ellipse class=\"blushL\" cx=\"108\" cy=\"152\" rx=\"9\" ry=\"5\"/>@@EYES@@@@LIDS@@<path class=\"nose\" d=\"M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z\"/>@@MOUTH@@<path class=\"wkL\" d=\"M104 160L66 152M104 166L64 168M106 172L70 184\"/><path class=\"wkR\" d=\"M176 160L214 152M176 166L216 168M174 172L210 184\"/><circle class=\"glass\" cx=\"116\" cy=\"130\" r=\"19\"/><circle class=\"glass\" cx=\"164\" cy=\"130\" r=\"19\"/><path class=\"glassB\" d=\"M135 128Q140 123 145 128\"/><path class=\"capB\" d=\"M108 80Q140 96 172 80L172 66Q140 80 108 66Z\"/><path class=\"capT\" d=\"M140 34L212 60L140 86L68 60Z\"/><circle class=\"capK\" cx=\"140\" cy=\"60\" r=\"4\"/><path class=\"capS\" d=\"M140 60L200 64L202 92\"/><path class=\"capE\" d=\"M197 90h10l-2 16h-6z\"/>@@EXTRA@@</g></g>"},css:".ar3 .blk{fill:#1B1620;stroke:#4A4458;stroke-width:1.8;stroke-linejoin:round}.ar3 .shade{fill:rgba(0,0,0,0)}.ar3 .fold{fill:none;stroke:#33304A;stroke-width:1.4;stroke-linecap:round}.ar3 .bib{fill:#fff}.ar3 .wht{fill:#fff;stroke:#CFC8DA;stroke-width:1.2}.ar3 .rim{fill:none;stroke:#CFC8DA;stroke-width:1.4}.ar3 .mark{fill:none;stroke:#E3DEEC;stroke-width:1.2;stroke-linecap:round}.ar3 .tailO{fill:none;stroke:#4A4458;stroke-width:22;stroke-linecap:round}.ar3 .tailI{fill:none;stroke:#1B1620;stroke-width:19;stroke-linecap:round}.ar3 .tipO{fill:none;stroke:#CFC8DA;stroke-width:22;stroke-linecap:round}.ar3 .tipI{fill:none;stroke:#fff;stroke-width:19;stroke-linecap:round}.ar3 .pnk{fill:#E88FA0}.ar3 .brow{fill:none;stroke:#33304A;stroke-width:1.4;stroke-linecap:round}.ar3 .mzL{fill:#2A2530;stroke:#4A4458;stroke-width:1.2}.ar3 .mzR{fill:#fff;stroke:#CFC8DA;stroke-width:1.2}.ar3 .blushR{fill:#F6959B;opacity:.5}.ar3 .blushL{fill:#6B3E58;opacity:.6}.ar3 .eyeY{fill:#F7D43A;stroke:#C79A10;stroke-width:1.6}.ar3 .eyeB{fill:#FBEA8C}.ar3 .eyeL{fill:#C79A10}.ar3 .pupil{fill:#10151F}.ar3 .hl{fill:#fff}.ar3 .lid{fill:none;stroke:#8576AE;stroke-width:2;stroke-linecap:round}.ar3 .nose{fill:#F29AA6;stroke:#C26A7A;stroke-width:.8;stroke-linejoin:round}.ar3 .mouth{fill:none;stroke:#E88FA0;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ar3 .wkL{fill:none;stroke:#E8EEF6;stroke-width:1.4;stroke-linecap:round}.ar3 .wkR{fill:none;stroke:#9A94AC;stroke-width:1.4;stroke-linecap:round}.ar3 .chain{fill:none;stroke:#F2B705;stroke-width:5;stroke-linecap:round}.ar3 .bead{fill:#E8564E}.ar3 .tie{fill:#D8483D;stroke:#8E241D;stroke-width:1;stroke-linejoin:round}.ar3 .tieK{fill:#C8372D;stroke:#8E241D;stroke-width:1}.ar3 .pinS{fill:none;stroke:#F2C23A;stroke-width:1.6;stroke-linecap:round}.ar3 .pinUp{fill:#2fcf9b}.ar3 .pinDn{fill:#ff6e66}.ar3 .coat{fill:#F4F7FB;stroke:#B7C3D4;stroke-width:1.8}.ar3 .coatShade{fill:rgba(0,0,0,0)}.ar3 .scrub{fill:#7FB6D9;stroke:#5E94B8;stroke-width:1.2;stroke-linejoin:round}.ar3 .coatL{fill:none;stroke:#B7C3D4;stroke-width:1.4;stroke-linecap:round}.ar3 .coatB{fill:#B7C3D4}.ar3 .steth{fill:none;stroke:#46556B;stroke-width:3.2;stroke-linecap:round}.ar3 .stethH{fill:#B8C4D4;stroke:#46556B;stroke-width:2}.ar3 .mirB{fill:none;stroke:#8A94A6;stroke-width:6;stroke-linecap:round}.ar3 .mir{fill:#DDE5EF;stroke:#8A94A6;stroke-width:2.2}.ar3 .mirH{fill:#1B1620}.ar3 .mirG{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.ar3 .glass{fill:rgba(255,255,255,.12);stroke:#2B3A55;stroke-width:3}.ar3 .glassB{fill:none;stroke:#2B3A55;stroke-width:3;stroke-linecap:round}.ar3 .capB{fill:#1A2540;stroke:#0E1730;stroke-width:1.4;stroke-linejoin:round}.ar3 .capT{fill:#1A2540;stroke:#0E1730;stroke-width:1.6;stroke-linejoin:round}.ar3 .capK{fill:#F2C23A}.ar3 .capS{fill:none;stroke:#F2C23A;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.ar3 .capE{fill:#F2C23A;stroke:#C79A10;stroke-width:1;stroke-linejoin:round}.ar3 .blk{fill:url(#ar3kb);stroke:none}.ar3 .shade{fill:rgba(15,5,60,.22)}.ar3 .fold{stroke:rgba(255,255,255,.08);stroke-width:1.6}.ar3 .bib,.ar3 .wht{fill:url(#ar3kw);stroke:none}.ar3 .rim{stroke:none}.ar3 .mark{stroke:#D6CEEA;stroke-width:1.6}.ar3 .tailO{stroke:transparent}.ar3 .tailI{stroke:#2A2080}.ar3 .tipO{stroke:transparent}.ar3 .tipI{stroke:#F6F1FF}.ar3 .pnk{fill:#FF93B0}.ar3 .brow{stroke:rgba(255,255,255,.16)}.ar3 .mzL{fill:#241A66;stroke:none}.ar3 .mzR{fill:url(#ar3kw);stroke:none}.ar3 .blushL,.ar3 .blushR{fill:#FF7FA3;opacity:.6}.ar3 .eyeY{fill:url(#ar3ke);stroke:none}.ar3 .eyeB{fill:#FFF0A0;opacity:.7}.ar3 .eyeL{fill:#D8900A;opacity:.55}.ar3 .pupil{fill:#120C3A}.ar3 .lid{stroke:none}.ar3 .nose{fill:#FF6F98;stroke:none}.ar3 .mouth{stroke:#F2688F;stroke-width:2.4}.ar3 .wkL{stroke:#fff;stroke-width:1.6;opacity:.9}.ar3 .wkR{stroke:#B9B1E0;stroke-width:1.6}.ar3 .chain{stroke:#FFC72C;stroke-width:5.5}.ar3 .bead{fill:#FF4D6D}.ar3 .tie{fill:#F2395A;stroke:none}.ar3 .tieK{fill:#D52848;stroke:none}.ar3 .pinUp{fill:#2FD9A0}.ar3 .pinDn{fill:#FF5A6E}.ar3 .pinS{stroke:#FFD21F}.ar3 .coat{fill:url(#ar3kw);stroke:none}.ar3 .coatShade{fill:rgba(80,70,180,.14)}.ar3 .scrub{fill:#6FD9CB;stroke:none}.ar3 .coatL{stroke:#D4CCEC;stroke-width:1.8}.ar3 .coatB{fill:#BFB4E8}.ar3 .steth{stroke:#3A2E93;stroke-width:3.8}.ar3 .stethH{fill:#E6DFFB;stroke:#3A2E93}.ar3 .mirB{stroke:#B9B0EA;stroke-width:6.5}.ar3 .mir{fill:#F7F4FF;stroke:#B9B0EA;stroke-width:2.4}.ar3 .mirH{fill:#3A2E93}.ar3 .mirG{stroke:#fff}.ar3 .glass{fill:rgba(255,255,255,.18);stroke:#FF5A36;stroke-width:4}.ar3 .glassB{stroke:#FF5A36;stroke-width:4}.ar3 .capB{fill:#E24A24;stroke:none}.ar3 .capT{fill:#FF7A4D;stroke:none}.ar3 .capK{fill:#FFD23F}.ar3 .capS{stroke:#FFD23F;stroke-width:3}.ar3 .capE{fill:#FFD23F;stroke:none}",defs:"<radialGradient id=\"ar3kb\" cx=\"32%\" cy=\"24%\" r=\"88%\"><stop offset=\"0\" stop-color=\"#6E5EDC\"/><stop offset=\".45\" stop-color=\"#352A8C\"/><stop offset=\"1\" stop-color=\"#1A1352\"/></radialGradient><radialGradient id=\"ar3kw\" cx=\"32%\" cy=\"24%\" r=\"95%\"><stop offset=\"0\" stop-color=\"#FFFFFF\"/><stop offset=\"1\" stop-color=\"#D9D0F0\"/></radialGradient><radialGradient id=\"ar3ke\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#FFF2A0\"/><stop offset=\".6\" stop-color=\"#FFD21F\"/><stop offset=\"1\" stop-color=\"#E39A00\"/></radialGradient><filter id=\"ar3f\" filterUnits=\"userSpaceOnUse\" x=\"20\" y=\"0\" width=\"300\" height=\"360\"><feOffset in=\"SourceAlpha\" dx=\"1.5\" dy=\"4.5\" result=\"o\"/><feGaussianBlur in=\"o\" stdDeviation=\"3.2\" result=\"sh\"/><feFlood flood-color=\"#0B0630\" flood-opacity=\".42\"/><feComposite in2=\"sh\" operator=\"in\" result=\"drop\"/><feGaussianBlur in=\"SourceAlpha\" stdDeviation=\"4\" result=\"b\"/><feSpecularLighting in=\"b\" surfaceScale=\"7\" specularConstant=\".9\" specularExponent=\"18\" lighting-color=\"#ffffff\" result=\"s\"><feDistantLight azimuth=\"232\" elevation=\"50\"/></feSpecularLighting><feComposite in=\"s\" in2=\"SourceAlpha\" operator=\"in\" result=\"s2\"/><feComposite in=\"SourceGraphic\" in2=\"s2\" operator=\"arithmetic\" k1=\"0\" k2=\"1\" k3=\".5\" k4=\"0\" result=\"lit\"/><feOffset in=\"SourceAlpha\" dx=\"-5\" dy=\"-6\" result=\"so\"/><feComposite in=\"SourceAlpha\" in2=\"so\" operator=\"out\" result=\"edge\"/><feGaussianBlur in=\"edge\" stdDeviation=\"4\" result=\"eb\"/><feFlood flood-color=\"#0B0630\" flood-opacity=\".5\"/><feComposite in2=\"eb\" operator=\"in\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"inner\"/><feOffset in=\"SourceAlpha\" dx=\"4\" dy=\"5\" result=\"ro\"/><feComposite in=\"SourceAlpha\" in2=\"ro\" operator=\"out\" result=\"redge\"/><feGaussianBlur in=\"redge\" stdDeviation=\"2.2\" result=\"reb\"/><feFlood flood-color=\"#ffffff\" flood-opacity=\".32\"/><feComposite in2=\"reb\" operator=\"in\"/><feComposite in2=\"SourceAlpha\" operator=\"in\" result=\"rimlight\"/><feMerge><feMergeNode in=\"drop\"/><feMergeNode in=\"lit\"/><feMergeNode in=\"inner\"/><feMergeNode in=\"rimlight\"/></feMerge></filter><radialGradient id=\"ar3kbf\" cx=\"32%\" cy=\"24%\" r=\"88%\"><stop offset=\"0\" stop-color=\"#dbc5ff\"/><stop offset=\".45\" stop-color=\"#c8b8ff\"/><stop offset=\"1\" stop-color=\"#bdb4ec\"/></radialGradient><radialGradient id=\"ar3kwf\" cx=\"32%\" cy=\"24%\" r=\"95%\"><stop offset=\"0\" stop-color=\"#f9fefc\"/><stop offset=\"1\" stop-color=\"#f2edff\"/></radialGradient><radialGradient id=\"ar3kef\" cx=\"40%\" cy=\"30%\" r=\"80%\"><stop offset=\"0\" stop-color=\"#fafcb0\"/><stop offset=\".6\" stop-color=\"#fff34e\"/><stop offset=\"1\" stop-color=\"#ffdd4e\"/></radialGradient>",anim:".ar3 .cat{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-bob 3.4s ease-in-out infinite}.ar3.m-joy .cat{animation:ar3-jump .85s cubic-bezier(.3,.7,.4,1) 1,ar3-bob 3.4s ease-in-out .85s infinite}.ar3.jump .cat{animation:ar3-jump2 .85s cubic-bezier(.3,.7,.4,1) 1,ar3-bob 3.4s ease-in-out .85s infinite}@keyframes ar3-bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-3px) scale(1.01,.995)}}@keyframes ar3-jump{0%{transform:scale(1.06,.9)}25%{transform:translateY(-34px) scale(.95,1.08)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:translateY(-8px)}100%{transform:none}}@keyframes ar3-jump2{0%{transform:scale(1.06,.9)}25%{transform:translateY(-34px) scale(.95,1.08)}55%{transform:translateY(0) scale(1.08,.92)}75%{transform:translateY(-8px)}100%{transform:none}}.ar3 .body{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-breathe 3.4s ease-in-out infinite}@keyframes ar3-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,1.03)}}.ar3 .head{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-tilt 6s ease-in-out infinite}@keyframes ar3-tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-3.5deg)}65%{transform:rotate(3deg)}}.ar3.m-oops .head{animation:ar3-droop 6s ease-in-out forwards}@keyframes ar3-droop{0%{transform:rotate(0)}8%{transform:rotate(-5deg)}16%{transform:rotate(5deg)}24%{transform:rotate(-3deg)}34%,100%{transform:rotate(4deg) translateY(4px)}}.ar3.m-think .head{animation:ar3-think 6s ease-in-out forwards}@keyframes ar3-think{0%{transform:rotate(0)}25%,100%{transform:rotate(-6deg)}}.ar3 .tail{transform-box:fill-box;transform-origin:8% 92%;animation:ar3-wag 2.2s ease-in-out infinite}.ar3.m-joy .tail{animation-duration:.5s}.ar3.m-oops .tail{animation-duration:6s}@keyframes ar3-wag{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}.ar3 .eye{transform-box:fill-box;transform-origin:50% 50%;animation:ar3-blink 5s infinite}@keyframes ar3-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}.ar3 .wkL,.ar3 .wkR{transform-box:fill-box;animation:ar3-whisk 3s ease-in-out infinite}.ar3 .wkL{transform-origin:100% 50%}.ar3 .wkR{transform-origin:0 50%;animation-delay:-1.4s}@keyframes ar3-whisk{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}.ar3 .pg{transition:transform .12s ease-out}.ar3 .spk{transform-box:fill-box;transform-origin:50% 50%;animation:ar3-pop 1.6s ease-in-out infinite}.ar3 .spk2{animation-delay:-.5s}.ar3 .spk3{animation-delay:-1s}@keyframes ar3-pop{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1.1) rotate(30deg);opacity:1}}.ar3 .sweat{animation:ar3-sweat 1.8s ease-in infinite}@keyframes ar3-sweat{0%{transform:translateY(0);opacity:1}100%{transform:translateY(16px);opacity:0}}.ar3 .qm{transform-box:fill-box;transform-origin:50% 100%;animation:ar3-qm 1.4s ease-in-out infinite}@keyframes ar3-qm{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) translateY(-3px)}}@media (prefers-reduced-motion:reduce){.ar3 *{animation:none!important;transition:none!important}}",flt:".ar3 .blk,.ar3 .wht,.ar3 .bib,.ar3 .coat,.ar3 .scrub,.ar3 .pnk,.ar3 .mzL,.ar3 .mzR,.ar3 .tie,.ar3 .tieK,.ar3 .capT,.ar3 .capB,.ar3 .mir,.ar3 .stethH,.ar3 .tailI,.ar3 .tipI{filter:url(#ar3f)}.ar3.lite .blk,.ar3.lite .wht,.ar3.lite .bib,.ar3.lite .coat,.ar3.lite .scrub,.ar3.lite .pnk,.ar3.lite .mzL,.ar3.lite .mzR,.ar3.lite .tie,.ar3.lite .tieK,.ar3.lite .capT,.ar3.lite .capB,.ar3.lite .mir,.ar3.lite .stethH,.ar3.lite .tailI,.ar3.lite .tipI{filter:none}"};
+function ar3Lite(){try{return matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}}
+function ar3Eye(cx,dx,dy,pw,ph){return '<g class="eye"><ellipse class="eyeY" cx="'+cx+'" cy="130" rx="12" ry="13"/><path class="eyeB" d="M'+(cx-11)+' 134Q'+cx+' 150 '+(cx+11)+' 134Q'+cx+' 141 '+(cx-11)+' 134Z"/><path class="eyeL" d="M'+(cx-10)+' 124Q'+cx+' 116 '+(cx+10)+' 124Q'+cx+' 120 '+(cx-10)+' 124Z"/><g transform="translate('+dx+' '+dy+')"><g class="pg"><ellipse class="pupil" cx="'+cx+'" cy="130" rx="'+pw+'" ry="'+ph+'"/><circle class="hl" cx="'+(cx-4.5)+'" cy="124.5" r="3.4"/><circle class="hl" cx="'+(cx+4.5)+'" cy="137" r="1.6"/></g></g></g>'}
+function ar3Lid(d){return '<path d="'+d+'" fill="none" stroke="#8576AE" stroke-width="2" stroke-linecap="round"/>'}
+function ar3Svg(outfit,mood,o){
+ o=o||{};outfit=AR3.t[outfit]?outfit:"trade";mood=mood||"hello";
+ var ey="#FFD21F",eyes=ar3Eye(116,0,0,3.6,9.2)+ar3Eye(164,0,0,3.6,9.2),lids=ar3Lid("M102 126Q116 112 130 124")+ar3Lid("M150 124Q164 112 178 126"),extra="";
+ var mouth='<path class="mouth" d="M140 157L140 163M140 163Q133 171 125 165M140 163Q147 171 155 165"/>';
+ if(mood==="joy"){
+  eyes='<path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="#10151F" stroke-width="7" stroke-linecap="round"/><path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="'+ey+'" stroke-width="3.4" stroke-linecap="round"/>';
+  lids=ar3Lid("M102 118Q116 106 130 116")+ar3Lid("M150 116Q164 106 178 118");
+  mouth='<path d="M140 157L140 162" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 164Q140 190 153 164Q140 170 127 164Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><ellipse cx="140" cy="179" rx="6" ry="3" fill="#EE8791"/>';
+  var st=function(x,y,r,c){return '<path d="M'+x+' '+(y-r)+'L'+(x+r*.3)+' '+(y-r*.3)+'L'+(x+r)+' '+y+'L'+(x+r*.3)+' '+(y+r*.3)+'L'+x+' '+(y+r)+'L'+(x-r*.3)+' '+(y+r*.3)+'L'+(x-r)+' '+y+'L'+(x-r*.3)+' '+(y-r*.3)+'Z" fill="'+c+'"/>'};
+  extra='<g class="spk">'+st(70,70,11,"#FFC72C")+'</g><g class="spk spk2">'+st(214,52,9,"#FF7BA3")+'</g><g class="spk spk3">'+st(226,150,8,"#7DE0D2")+'</g>';
+ }else if(mood==="oops"){
+  eyes=ar3Eye(116,0,0,5.6,10)+ar3Eye(164,0,0,5.6,10);
+  lids=ar3Lid("M102 120Q116 118 130 108")+ar3Lid("M150 108Q164 118 178 120");
+  mouth='<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 170Q133.5 164 140 168Q146.5 172 153 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>';
+  extra='<path class="sweat" d="M198 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>';
+ }else if(mood==="think"){
+  eyes=ar3Eye(116,2.6,-2.6,3.6,9.2)+ar3Eye(164,2.6,-2.6,3.6,9.2);
+  lids=ar3Lid("M102 126Q116 112 130 124")+ar3Lid("M152 108Q166 96 180 108");
+  mouth='<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M130 169L150 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>';
+  extra='<text class="qm" x="204" y="66" font-family="\'Bricolage Grotesque\',sans-serif" font-size="32" font-weight="800" fill="#FFC72C">?</text>';
+ }
+ var body=AR3.t[outfit].replace("@@EYES@@",eyes).replace("@@LIDS@@",lids).replace("@@MOUTH@@",mouth).replace("@@EXTRA@@",extra);
+ var vb=o.vb||(o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295");
+ var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
+ var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
+ var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
+ return '<svg class="ar3r" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+}
+(function(){
+ if(typeof document==="undefined")return;
+ var s=document.createElement("style");s.id="ar3css";s.textContent=AR3.css+AR3.flt+AR3.anim;(document.head||document.documentElement).appendChild(s);
+ var raf=0,mx=0,my=0;
+ function look(){raf=0;var els=document.querySelectorAll(".ar3:not(.still) .pg");if(!els.length)return;
+  for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;
+   var dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2),d=Math.max(1,Math.hypot(dx,dy)),k=Math.min(1,d/160);
+   els[i].style.transform="translate("+(dx/d*3.2*k).toFixed(2)+"px,"+(dy/d*2.2*k).toFixed(2)+"px)"}}
+ addEventListener("pointermove",function(e){if(e.pointerType==="touch")return;mx=e.clientX;my=e.clientY;if(!raf)raf=requestAnimationFrame(look)},{passive:true});
+ document.addEventListener("click",function(e){var g=e.target&&e.target.closest&&e.target.closest(".ar3");if(!g||g.classList.contains("still"))return;
+  g.classList.remove("jump");void g.getBoundingClientRect();g.classList.add("jump");setTimeout(function(){g.classList.remove("jump")},900)});
+})();
+/*AR3-END*/
+function maSvgAros(mood,o){o=o||{};return ar3Svg("student",mood,{frame:(o.inline||!o.logo)?null:"#E6ECF6",logo:o.logo,body:o.body,vb:o.logo?"62 30 156 160":null,inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:"Aros, le chat"})}
+const AVN={leah:"Léah",pierrick:"Pierrick",aros:"Aros"},AVD={leah:"La prof de lettres",pierrick:"Le prof de sciences",aros:"Le chat de la salle des profs"},PITCH={leah:1.15,pierrick:.8,aros:1.45};
+const MAN=()=>"Aros";
+function maSvg(mood,o){return maSvgAros(mood,o)}
+/* accessoire d'enseignant : un manuel tenu contre la poitrine et un crayon dans la poche */
+const BOOK=`<g transform="rotate(-8 150 290)"><rect x="118" y="262" width="64" height="48" rx="4" fill="#1F6B4E" stroke="#123F2E" stroke-width="2"/><rect x="118" y="262" width="9" height="48" rx="2" fill="#174F3A"/><rect x="134" y="272" width="38" height="12" rx="2" fill="#F2B705"/><path d="M137 278h32" stroke="#1F6B4E" stroke-width="2"/><path d="M134 292h38M134 299h26" stroke="#BFE3D1" stroke-width="2" stroke-linecap="round"/></g><rect x="186" y="246" width="6" height="30" rx="2" fill="#F2B705" stroke="#8A5300" stroke-width="1" transform="rotate(12 189 261)"/><path d="M186 276l3 7l3-7z" fill="#E9C9A0" transform="rotate(12 189 261)"/>`;
+const MA_LACE="M140 8l5 6l-5 6l-5-6z M140 32l5 6l-5 6l-5-6z M140 56l5 6l-5 6l-5-6z M128 20l4 5l-4 5l-4-5z M152 20l4 5l-4 5l-4-5z M128 44l4 5l-4 5l-4-5z M152 44l4 5l-4 5l-4-5z M128 68l4 5l-4 5l-4-5z M152 68l4 5l-4 5l-4-5z";
+const GLASS=(y,r,c)=>`<g fill="none" stroke="${c}" stroke-width="2.4"><rect x="${121-r}" y="${y-r+1}" width="${2*r}" height="${2*r-2}" rx="${r*.55}"/><rect x="${159-r}" y="${y-r+1}" width="${2*r}" height="${2*r-2}" rx="${r*.55}"/><path d="M${121+r} ${y}Q140 ${y-5} ${159-r} ${y}"/></g>`;
+function maSvgLeah(mood,o){
+ o=o||{};
+ const dk="#1B1620";
+ const eye=(cx,dx,dy)=>`<ellipse cx="${cx}" cy="139" rx="10" ry="11.5" fill="#fff" stroke="#3A2A30" stroke-width=".8"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="139" rx="8.6" ry="11" fill="#2F7FC1" stroke="#1F5D96" stroke-width="1.2"/><path d="M${cx-8.5} 142Q${cx} 154 ${cx+8.5} 142Q${cx} 148 ${cx-8.5} 142Z" fill="#7CC3F0"/><ellipse cx="${cx}" cy="139" rx="4.4" ry="6.6" fill="#12203A"/><circle cx="${cx-3.5}" cy="134" r="3.1" fill="#fff"/><circle cx="${cx+3.5}" cy="144" r="1.5" fill="#fff"/></g>`;
+ const lashes=`<path d="M108 133Q121 122 134 131M146 131Q159 122 172 133" fill="none" stroke="${dk}" stroke-width="3.4" stroke-linecap="round"/><path d="M108 133l-4.5-2.5M172 133l4.5-2.5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/>`;
+ const closed=`<path d="M109 141Q121 127 133 141M147 141Q159 127 171 141" fill="none" stroke="${dk}" stroke-width="3.4" stroke-linecap="round"/>`;
+ const brow=d=>`<path d="${d}" fill="#3B2E48"/>`;
+ let eyes=eye(121,0,0)+eye(159,0,0)+lashes,brows,mouth,extra="";
+ if(mood==="joy"){
+  eyes=closed;
+  brows=brow("M108 119Q121 111 134 116Q121 114 108 121Z")+brow("M146 116Q159 111 172 119Q159 114 146 121Z");
+  mouth=`<path d="M125 163Q140 196 155 163Q140 170 125 163Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><path d="M128 164.5Q140 169 152 164.5Q140 174 128 164.5Z" fill="#fff"/><ellipse cx="140" cy="181" rx="6" ry="3" fill="#EE8791"/>`;
+ }else if(mood==="oops"){
+  brows=brow("M108 125Q121 122 134 112Q121 119 108 127Z")+brow("M146 112Q159 122 172 125Q159 119 146 127Z");
+  mouth=`<path d="M131 173Q135.5 168 140 172Q144.5 176 149 171" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<path d="M194 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
+ }else if(mood==="think"){
+  eyes=eye(121,2.2,-2.6)+eye(159,2.2,-2.6)+lashes;
+  brows=brow("M108 122Q121 114 134 119Q121 117 108 124Z")+brow("M146 110Q160 101 172 111Q159 106 146 114Z");
+  mouth=`<path d="M132 172L148 169.5" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<text x="196" y="74" font-family="Outfit,sans-serif" font-size="32" font-weight="800" fill="#B57D00">?</text>`;
+ }else{
+  brows=brow("M108 122Q121 114 134 119Q121 117 108 124Z")+brow("M146 119Q159 114 172 122Q159 117 146 124Z");
+  mouth=`<path d="M129 166Q140 184 151 166Q140 171 129 166Z" fill="#A8323F"/><path d="M131.5 167.6Q140 171 148.5 167.6Q140 174 131.5 167.6Z" fill="#fff"/><path d="M129 166Q140 172 151 166" fill="none" stroke="#7A2230" stroke-width="1.2" stroke-linecap="round"/>`;
+ }
+ const hairS="#2B2438",hairL="#6B5C8C";
+ return `<svg viewBox="${o.logo?"66 34 148 148":"36 -16 208 260"}" role="img" aria-label="Léah, la prof de lettres">`
+  +`<ellipse cx="140" cy="112" rx="52" ry="58" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<g transform="translate(0 -24)"><rect x="126" y="180" width="28" height="52" rx="8" fill="#F2C8A8"/>`
+  +`<path d="M56 332C58 262 90 234 118 229L162 229C190 234 222 262 224 332Z" fill="#C9473E" stroke="#8E2B25" stroke-width="2"/>`
+  +`<path d="M118 229L140 300L162 229Z" fill="#F7FAFC" stroke="#C9D6DE" stroke-width="1.4"/><path d="M118 229Q140 252 162 229" fill="none" stroke="#F2C8A8" stroke-width="10"/>`
+  +`<path d="M140 252V330" stroke="#8E2B25" stroke-width="1.4"/><circle cx="140" cy="264" r="2.4" fill="#F2B705"/><circle cx="140" cy="284" r="2.4" fill="#F2B705"/><circle cx="140" cy="304" r="2.4" fill="#F2B705"/>`
+  +`<path d="M96 250Q108 292 102 330M184 250Q172 292 178 330" fill="none" stroke="#A8352E" stroke-width="1.6" stroke-linecap="round"/>`
+  +(o.logo?"":BOOK)+`</g>`
+  +`<path d="M92 114C92 80 114 66 140 66C166 66 188 80 188 114C188 154 170 190 140 194C110 190 92 154 92 114Z" fill="#FBD9C0" stroke="#3A2A30" stroke-width="1.8"/>`
+  +`<path d="M90 108C80 150 84 190 96 212C108 199 110 172 108 140C107 124 100 114 90 108Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M190 108C200 150 196 190 184 212C172 199 170 172 172 140C173 124 180 114 190 108Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M90 104C84 62 112 50 140 50C168 50 196 62 190 104Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<path d="M90 100Q92 114 106 110Q114 116 124 109Q132 114 140 104Q148 114 156 109Q166 116 174 110Q188 114 190 100Z" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
+  +`<circle cx="97" cy="160" r="2.6" fill="#F2B705"/><circle cx="183" cy="160" r="2.6" fill="#F2B705"/>`
+  +`<ellipse cx="108" cy="158" rx="10.5" ry="6" fill="#F6959B" opacity=".6"/><ellipse cx="172" cy="158" rx="10.5" ry="6" fill="#F6959B" opacity=".6"/>`
+  +brows+eyes+GLASS(140,15,"#7A2230")
+  +`<path d="M140 151l-1.6 5h3.2" fill="none" stroke="#C9967A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`
+  +mouth
+  +`<path d="M110 98L104 22Q104-12 140-12Q176-12 176 22L170 98Z" fill="#fff" stroke="#1A2540" stroke-width="2"/>`
+  +`<path d="M123-4V92M157-4V92" stroke="#D4DEEC" stroke-width="1.2"/><path d="${MA_LACE}" fill="none" stroke="#93A8C6" stroke-width="1"/>`
+  +`<ellipse cx="140" cy="95" rx="32" ry="7" fill="#fff" stroke="#1A2540" stroke-width="1.6"/>`
+  +`<path d="M98 86Q140 102 182 86L182 101Q140 117 98 101Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/>`
+  +extra+`</svg>`;
+}
+function maSvgPierrick(mood,o){
+ o=o||{};
+ const dk="#1B1620",hr="#5A3A28",hl="#8B5E3C",br="#4A2F20";
+ const eye=(cx,dx,dy)=>`<ellipse cx="${cx}" cy="130" rx="8.8" ry="9.8" fill="#fff" stroke="#3A2A30" stroke-width=".8"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="130" rx="7.4" ry="9.4" fill="#3F8F86" stroke="#2A625C" stroke-width="1.2"/><ellipse cx="${cx}" cy="130" rx="3.8" ry="5.6" fill="#10242A"/><circle cx="${cx-3}" cy="125.5" r="2.7" fill="#fff"/><circle cx="${cx+2.5}" cy="134.5" r="1.3" fill="#fff"/></g>`;
+ const lash=`<path d="M110 124Q121 117 132 123M148 123Q159 117 170 124" fill="none" stroke="${dk}" stroke-width="3" stroke-linecap="round"/>`;
+ const bw=d=>`<path d="${d}" fill="none" stroke="${br}" stroke-width="3.4" stroke-linecap="round"/>`;
+ let eyes=eye(121,0,0)+eye(159,0,0)+lash,brows=bw("M104 109Q121 100 136 109")+bw("M144 109Q159 100 176 109"),extra="";
+ let mouth=`<path d="M130 170Q140 178 150 170" fill="none" stroke="#7A2230" stroke-width="2" stroke-linecap="round"/>`;
+ if(mood==="joy"){
+  eyes=`<path d="M111 133Q121 121 131 133M149 133Q159 121 169 133" fill="none" stroke="${dk}" stroke-width="3.2" stroke-linecap="round"/>`;
+  brows=bw("M104 106Q121 97 136 106")+bw("M144 106Q159 97 176 106");
+  mouth=`<path d="M127 168Q140 192 153 168Q140 174 127 168Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2" stroke-linejoin="round"/><path d="M130 169.5Q140 174 150 169.5Q140 177 130 169.5Z" fill="#fff"/>`;
+ }else if(mood==="oops"){
+  brows=bw("M104 114Q120 110 136 101")+bw("M144 101Q160 110 176 114");
+  mouth=`<path d="M131 175Q135.5 170 140 174Q144.5 178 149 173" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<path d="M190 100q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
+ }else if(mood==="think"){
+  eyes=eye(121,2,-2.4)+eye(159,2,-2.4)+lash;
+  brows=bw("M104 109Q121 100 136 109")+bw("M146 99Q160 89 176 100");
+  mouth=`<path d="M132 174L148 171.5" fill="none" stroke="#7A2230" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<text x="196" y="66" font-family="Outfit,sans-serif" font-size="32" font-weight="800" fill="#B57D00">?</text>`;
+ }
+ return `<svg viewBox="${o.logo?"66 34 148 148":"36 -16 208 260"}" role="img" aria-label="Pierrick, le prof de sciences">`
+  +`<path d="M104 72C96 100 98 128 104 150L114 148C110 126 110 100 116 78Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/><path d="M176 72C184 100 182 128 176 150L166 148C170 126 170 100 164 78Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/>`
+  +`<g transform="translate(0 -24)"><rect x="126" y="176" width="28" height="60" rx="8" fill="#E3B58C"/>`
+  +`<path d="M50 332C54 262 88 238 116 232L164 232C192 238 226 262 230 332Z" fill="#6B5440" stroke="#3F3022" stroke-width="2"/>`
+  +`<path d="M118 232L140 300L162 232Z" fill="#F7FAFC" stroke="#C9D5E6" stroke-width="1"/><path d="M134 240L146 240L144 252L148 296L140 306L132 296L136 252Z" fill="#1A2540" stroke="#F2B705" stroke-width="1"/>`
+  +`<path d="M116 232L126 246L140 304L112 250ZM164 232L154 246L140 304L168 250Z" fill="#7D6450" stroke="#3F3022" stroke-width="1.2"/>`
+  +`<path d="M80 280h22M178 280h22" stroke="#5A4535" stroke-width="2" stroke-linecap="round"/>`
+  +(o.logo?"":BOOK)+`</g>`
+  +`<path d="M96 100C96 84 116 78 140 78C164 78 184 84 184 100C184 146 168 186 140 192C112 186 96 146 96 100Z" fill="#F4CBA6" stroke="#3A2A30" stroke-width="1.8"/>`
+  +`<path d="M94 92C90 110 92 128 98 140C102 126 102 110 106 96Z" fill="${hr}" stroke="${hl}" stroke-width="1"/><path d="M186 92C190 110 188 128 182 140C178 126 178 110 174 96Z" fill="${hr}" stroke="${hl}" stroke-width="1"/>`
+  +`<path d="M100 86Q104 104 114 98Q122 106 130 96Q138 104 146 96Q156 106 164 98Q174 104 180 86Z" fill="${hr}" stroke="${hl}" stroke-width="1"/>`
+  +`<ellipse cx="108" cy="150" rx="9" ry="5" fill="#F29A8C" opacity=".5"/><ellipse cx="172" cy="150" rx="9" ry="5" fill="#F29A8C" opacity=".5"/>`
+  +brows+eyes+GLASS(130,13,"#2A2A2A")
+  +`<path d="M140 138l-2.2 9h4.4" fill="none" stroke="#C9967A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`
+  +`<path d="M118 158Q129 148 140 154Q151 148 162 158Q152 167 140 161Q128 167 118 158Z" fill="${hr}" stroke="#3B2417" stroke-width="1"/>`
+  +mouth
+  +`<path d="M80 80Q140 98 200 80Q140 62 80 80Z" fill="#1E1B26" stroke="#4A4458" stroke-width="1.6"/>`
+  +`<path d="M104 78L108 18Q108 4 140 4Q172 4 172 18L176 78Q140 90 104 78Z" fill="#1E1B26" stroke="#4A4458" stroke-width="1.6"/>`
+  +`<path d="M106 62Q140 74 174 62L175 76Q140 88 105 76Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/><rect x="132" y="68" width="16" height="12" rx="2" fill="none" stroke="#F2B705" stroke-width="1.6"/>`
+  +extra+`</svg>`;
+}
+function maSvgArosOld(mood,o){
+ o=o||{};
+ const ey="#F7D43A",eb="#C79A10";
+ const eye=(cx,dx,dy,pw,ph)=>`<ellipse cx="${cx}" cy="130" rx="12" ry="13" fill="${ey}" stroke="${eb}" stroke-width="1.6"/><g transform="translate(${dx} ${dy})"><ellipse cx="${cx}" cy="130" rx="${pw}" ry="${ph}" fill="#10151F"/><circle cx="${cx-4.5}" cy="124.5" r="3.4" fill="#fff"/></g>`;
+ const lid=d=>`<path d="${d}" fill="none" stroke="#8576AE" stroke-width="2" stroke-linecap="round"/>`;
+ let eyes=eye(116,0,0,3.6,9.2)+eye(164,0,0,3.6,9.2),lids=lid("M102 126Q116 112 130 124")+lid("M150 124Q164 112 178 126"),extra="";
+ let mouth=`<path d="M140 157L140 163M140 163Q133 171 125 165M140 163Q147 171 155 165" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(mood==="joy"){
+  eyes=`<path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="#10151F" stroke-width="7" stroke-linecap="round"/><path d="M104 134Q116 119 128 134M152 134Q164 119 176 134" fill="none" stroke="${ey}" stroke-width="3.4" stroke-linecap="round"/>`;
+  mouth=`<path d="M127 164Q140 190 153 164Q140 170 127 164Z" fill="#A8323F" stroke="#7A2230" stroke-width="1.2"/>`;
+ }else if(mood==="oops"){
+  eyes=eye(116,0,0,5.6,10)+eye(164,0,0,5.6,10);
+  lids=lid("M102 120Q116 118 130 108")+lid("M150 108Q164 118 178 120");
+  mouth=`<path d="M127 170Q133.5 164 140 168Q146.5 172 153 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<path d="M198 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>`;
+ }else if(mood==="think"){
+  eyes=eye(116,2.6,-2.6,3.6,9.2)+eye(164,2.6,-2.6,3.6,9.2);
+  lids=lid("M102 126Q116 112 130 124")+lid("M152 108Q166 96 180 108");
+  mouth=`<path d="M130 169L150 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>`;
+  extra=`<text x="204" y="66" font-family="Outfit,sans-serif" font-size="32" font-weight="800" fill="#B57D00">?</text>`;
+ }
+ const vb=o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295";
+ return `<svg viewBox="${vb}" role="img" aria-label="Aros, le chat de la salle des profs">`
+  +`<path d="M186 316C238 326 276 300 270 262C266 238 246 226 232 238" fill="none" stroke="#1B1620" stroke-width="19" stroke-linecap="round"/><path d="M256 232C246 226 238 230 232 238" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round"/>`
+  +`<path d="M140 198C178 198 200 244 198 298C197 324 182 336 140 336C98 336 83 324 82 298C80 244 102 198 140 198Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8"/>`
+  +`<path d="M118 176L162 176L168 210L112 210Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8" stroke-linejoin="round"/>`
+  +`<path d="M122 212Q140 226 158 212C168 250 162 292 140 306C118 292 112 250 122 212Z" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/>`
+  +`<ellipse cx="120" cy="326" rx="15" ry="9" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/><ellipse cx="160" cy="326" rx="15" ry="9" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/>`
+  +`<path d="M140 214L118 202L118 228ZM140 214L162 202L162 228Z" fill="#B0413E" stroke="#7A2230" stroke-width="1.4" stroke-linejoin="round"/><circle cx="140" cy="214" r="5" fill="#F2B705" stroke="#8A5300" stroke-width="1"/>`
+  +`<g transform="rotate(-20 200 290)"><rect x="196" y="250" width="8" height="52" rx="2" fill="#F2B705" stroke="#8A5300" stroke-width="1.2"/><path d="M196 302l4 10l4-10z" fill="#E9C9A0" stroke="#8A5300" stroke-width="1"/><rect x="196" y="246" width="8" height="7" rx="2" fill="#E88FA0"/></g>`
+  +`<path d="M92 98L86 42Q88 34 96 40L126 78Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8" stroke-linejoin="round"/><path d="M188 98L194 42Q192 34 184 40L154 78Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8" stroke-linejoin="round"/>`
+  +`<path d="M97 82L94 54L116 76Z" fill="#E88FA0"/><path d="M183 82L186 54L164 76Z" fill="#E88FA0"/>`
+  +`<path d="M86 120C86 84 110 72 140 72C170 72 194 84 194 120C194 158 172 190 140 192C108 190 86 158 86 120Z" fill="#1B1620" stroke="#4A4458" stroke-width="1.8"/>`
+  +`<path d="M140 132Q168 126 190 146Q188 174 162 188Q150 192 140 192Z" fill="#fff"/>`
+  +`<path d="M137 100L143 100L147 126L140 140L133 126Z" fill="#fff"/>`
+  +`<ellipse cx="126" cy="164" rx="15" ry="11" fill="#2A2530" stroke="#4A4458" stroke-width="1.2"/><ellipse cx="154" cy="164" rx="15" ry="11" fill="#fff" stroke="#CFC8DA" stroke-width="1.2"/>`
+  +eyes+lids
+  +`<g fill="none" stroke="#F2B705" stroke-width="2.6"><circle cx="116" cy="130" r="16"/><circle cx="164" cy="130" r="16"/><path d="M132 128Q140 123 148 128"/></g>`
+  +`<path d="M134 148Q140 145.5 146 148Q143 155.5 140 157Q137 155.5 134 148Z" fill="#F29AA6" stroke="#C26A7A" stroke-width=".8"/>`
+  +mouth
+  +`<path d="M104 160L66 152M104 166L64 168M106 172L70 184" fill="none" stroke="#E8EEF6" stroke-width="1.4" stroke-linecap="round"/><path d="M176 160L214 152M176 166L216 168M174 172L210 184" fill="none" stroke="#9A94AC" stroke-width="1.4" stroke-linecap="round"/>`
+  +`<path d="M114 100L108 22Q108-12 140-12Q172-12 172 22L166 100Z" fill="#fff" stroke="#1A2540" stroke-width="2"/>`
+  +`<path d="M125-4V94M155-4V94" stroke="#D4DEEC" stroke-width="1.2"/><path d="${MA_LACE}" fill="none" stroke="#93A8C6" stroke-width="1"/>`
+  +`<ellipse cx="140" cy="97" rx="30" ry="7" fill="#fff" stroke="#1A2540" stroke-width="1.6"/>`
+  +`<path d="M102 88Q140 104 178 88L178 103Q140 119 102 103Z" fill="#1A2540" stroke="#F2B705" stroke-width="1.4"/>`
+  +extra+`</svg>`;
+}
+function maBubble(mood){
+ const av=P.av||"leah";
+ if(av==="aros")return maSvg(mood,{body:true});
+ const raw=maSvg(mood,{av}),inner=raw.replace(/^<svg[^>]*>/,"").replace(/<\/svg>\s*$/,"");
+ const jk=av==="pierrick"?"#6B5440":"#C9473E",ink=av==="pierrick"?"#3F3022":"#8E2B25",sk=av==="pierrick"?"#E3B58C":"#F2C8A8";
+ const arm=pts=>{const d="M"+pts.map(p=>p.join(" ")).join(" L");return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${jk}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>`};
+ const hand=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="18" fill="${sk}" stroke="#7A4B3A" stroke-width="2"/>`;
+ return `<svg viewBox="-20 -16 314 346" role="img" aria-label="${esc(MAN())}"><path d="M52 270L48 340H226L222 270Z" fill="${jk}" stroke="${ink}" stroke-width="2"/>${inner}${arm([[88,240],[64,300],[116,292]])}${arm([[188,240],[214,300],[166,292]])}${hand(122,290)}${hand(160,290)}</svg>`;
+}
+let MA={say:""};
+function maBlock(mood,text,extra,o){o=o||{};MA.say=text;
+return `<div class="ma${o.big?" lg":""}"><div class="mav">${maBubble(mood)}</div><div class="bub"><div class="who">${MAN()}</div>${extra||""}<p>${text}</p><button class="chip" data-masay>${SPK.replace('<svg','<svg width="14" height="14" style="vertical-align:-2px;margin-right:4px"')}Écouter ${MAN()}</button></div></div>`}
+const RX={ok:["Bravo, c'est exactement ça !","Très bien, tu as le bon réflexe.","Parfait, un correcteur te mettrait tous les points.","Juste ! Continue comme ça.","Excellent, c'est du niveau mention."],
+ko:["Pas tout à fait. Lis bien la correction, elle te resservira.","Piège classique ! On le désamorce ensemble ci-dessous.","Presque. Reprends le raisonnement pas à pas.","Ce n'est pas grave : cette question reviendra dans tes erreurs."]};
+const pickRx=k=>{const a=RX[k][Math.floor(Math.random()*RX[k].length)];return P.av==="aros"?"Miaou ! "+a:a};
+const $=id=>document.getElementById(id),view=$("view");
+const modOf=id=>MODS.find(m=>m.id===id);
+const qsOf=(m,l)=>m==="go"?[]:Q.filter(q=>q[0]===m&&(!l||q[1]===l));
+const mastery=m=>{if(m==="go"){const g=goLast();return g?g.note*5:0}const qs=qsOf(m);if(!qs.length)return 0;return Math.round(100*qs.reduce((s,q)=>s+Math.min((st.q[q.id]||{}).k||0,2),0)/(2*qs.length))};
+const label=p=>p>=80?"Maîtrisé":p>=50?"Acquis":p>=25?"En progression":"Découverte";
+const unlocked=(m,l)=>admin||l===1||(st.bestP[m+(l-1)]||0)>=75;
+const errs=m=>qsOf(m).filter(q=>st.q[q.id]&&st.q[q.id].k===0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+const fmt=x=>String(Math.round(x*10)/10).replace(".",",");
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function homeMsg(){
+if(admin)return["hello","Mode Admin : toutes les épreuves et tous les niveaux sont ouverts. Ta progression habituelle n'est pas touchée."];
+if(!Object.keys(st.q).length)return["hello",`Bonjour, je suis ${MAN()}, ton enseignant pour le bac ! Commence par les épreuves de ton année. Chaque épreuve a ses fiches de révision et trois niveaux de QCM corrigés. Touche « Ma spé » sur tes deux spécialités pour les retrouver en premier.`];
+const seen=MODS.filter(m=>qsOf(m.id).some(q=>st.q[q.id])).map(m=>[m,mastery(m.id)]).sort((a,b)=>a[1]-b[1]);
+if(seen.length&&seen[0][1]<50)return["think",`Ton point faible du moment, c'est ${seen[0][0].n} (${seen[0][1]} %). Relis ses fiches, puis refais une série : les progrès viennent vite.`];
+const mine=P.mine.filter(id=>!qsOf(id).some(q=>st.q[q.id]));
+if(mine.length)return["joy",`Beau travail ! Tu n'as pas encore commencé ${modOf(mine[0]).n}, l'une de tes spécialités. On s'y met ?`];
+return["joy","Tu avances bien partout. Vise « Maîtrisé » dans chaque épreuve et tente le défi chrono pour te mettre en conditions."]}
+function verdict(s,n){const r=s/n;return r===1?["joy","Sans faute, bravo !"]:r>=.75?["joy","Très bien, tes bases sont solides."]:r>=.5?["think","C'est correct. Relis les corrections et la fiche, puis recommence."]:["oops","Ça résiste encore. Commence par les fiches, puis retente : tu vas y arriver."]}
+function guidePick(small){return "";
+return `<div class="picks${small?" sm":""}">${["leah","pierrick","aros"].map(a=>`<div class="pickcol"><button class="pickbtn" data-av="${a}" aria-pressed="${P.av===a}"><span class="mav">${maSvg("hello",{av:a})}</span><b>${AVN[a]}</b>${small?"":`<span class="d">${AVD[a]}</span>`}</button>${small?"":`<button class="chip" data-avvoice="${a}">Écouter sa voix</button>`}</div>`).join("")}</div>`}
+function chooser(){view.innerHTML=`<div class="card"><h2 style="font:700 1.3rem var(--f-h);margin:0 0 6px">Qui sera ton enseignant ?</h2><p class="mute" style="margin:0">Ton guide commente chacune de tes réponses et fait le bilan de tes séries. Tu pourras en changer dans les paramètres.</p>${guidePick(false)}</div>`}
+
+/* ---------- audio ---------- */
+const clean=t=>String(t).replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/→/g,", donne ").replace(/×/g," fois ").replace(/≈/g," environ ").replace(/≤/g," inférieur ou égal à ").replace(/≥/g," supérieur ou égal à ").replace(/²/g," au carré").replace(/³/g," au cube").replace(/√/g,"racine de ").replace(/\bln\b/g,"logarithme népérien").replace(/e\^/g,"exponentielle de ");
+function say(t,av){try{const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance){toast("La lecture audio n'est pas disponible sur cet appareil.");return}
+ss.cancel();const u=new SpeechSynthesisUtterance(clean(t));u.lang="fr-FR";const v=ss.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=P.rate;u.pitch=PITCH[av||P.av]||1;ss.speak(u)}catch(e){toast("La lecture audio n'est pas disponible ici.")}}
+const stop=()=>{try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+function renderAudio(){$("audio").innerHTML=`<span>Voix :</span>${[[.85,"Lente"],[1,"Normale"],[1.2,"Rapide"]].map(([r,n])=>`<button class="chip" data-rate="${r}" aria-pressed="${P.rate===r}">${n}</button>`).join("")}<button class="chip" data-auto aria-pressed="${P.auto}">Lecture auto des questions</button><button class="chip" data-stop>Stop</button>`}
+
+/* ---------- accueil ---------- */
+function modCard(m){if(m.id==="go")return goCard(m);const p=mastery(m.id),e=errs(m.id).length,n=qsOf(m.id).length,fi=(FI[m.id]||[]).length,mine=P.mine.includes(m.id),ch=st.ch[m.id];
+return `<section class="card mod" style="--mc:${m.c}">
+<div class="lvl"><h2>${m.n}</h2><span class="row" style="gap:6px">${m.g==="spe"?`<button class="star" data-mine="${m.id}" aria-pressed="${mine}">${mine?"★ Ma spé":"☆ Ma spé"}</button>`:""}<span class="badge">${label(p)}</span></span></div><p class="mute small">${m.d}</p>
+<p class="ep">${m.ep}</p>
+<div class="bar" aria-label="Acquisition ${p} %"><i style="width:${p}%"></i></div><p class="small mute" style="margin-top:-4px">Acquisition : ${p} % · ${n} questions · ${fi} fiches</p>
+<div class="lvb"><button class="btn sec" data-fmod="${m.id}"><span>Lire les fiches</span><b>${fi}</b></button>
+${LV.map((nm,i)=>{const l=i+1,ok=unlocked(m.id,l),b=st.bestP[m.id+l],nq=qsOf(m.id,l).length;return ok?`<button class="btn sec" data-go="${m.id}|${l}"><span>Niveau ${l} · ${nm}</span><b>${b!=null?"record "+b+" %":Math.min(SES_N,nq)+" sur "+nq}</b></button>`:`<button class="btn lock" disabled><span>Niveau ${l} · ${nm}</span><b>75 % au niveau ${l-1}</b></button>`}).join("")}
+<button class="btn chr" data-go="${m.id}|c"><span>Défi chrono · ${CH_N} QCM · ${CH_MIN} min</span><b>${ch!=null?"record "+fmt(ch)+"/20":""}</b></button>
+${e?`<button class="btn sec" data-go="${m.id}|e">Revoir mes erreurs (${Math.min(e,15)} sur ${e})</button>`:""}</div></section>`}
+function renderPlay(){
+if(ses)return ses.done?renderEnd():renderQ();
+const hm=homeMsg();
+let h=maBlock(hm[0],hm[1],"",{big:true})+bacCard();
+if(P.mine.length)h+=`<h2 class="grp">Mes spécialités</h2><p class="grpd">Celles que tu as marquées « Ma spé ».</p><div class="mods">${P.mine.map(id=>modCard(modOf(id))).join("")}</div>`;
+GRPS.forEach(g=>{const ms=MODS.filter(m=>m.g===g.id&&!P.mine.includes(m.id));if(!ms.length)return;h+=`<h2 class="grp">${g.n}</h2><p class="grpd">${g.d}</p><div class="mods">${ms.map(modCard).join("")}</div>`});
+view.innerHTML=h}
+
+/* ---------- séries ---------- */
+const SES_N=10,CH_N=15,CH_MIN=12;
+function pickQ(pool,n){const g=[[],[],[],[]];pool.forEach(q=>{const r=st.q[q.id];g[!r?0:r.k===0?1:r.k<2?2:3].push(q)});const r=g.flatMap(shuffle).slice(0,n),fq=shuffle(pool.filter(q=>q[6]&&!r.includes(q)));let need=2-r.filter(q=>q[6]).length;for(let i=r.length-1;i>=0&&need>0&&fq.length;i--)if(!r[i][6]){r[i]=fq.pop();need--}return shuffle(r)}
+function start(m,l){clearInterval(timer);
+const list=l==="e"?shuffle(errs(m)).slice(0,15):l==="c"?shuffle(qsOf(m)).slice(0,CH_N):pickQ(qsOf(m,+l),SES_N);
+if(!list.length){toast("Pas encore de questions ici.");return}
+ses={m,l,list:shuffle(list),i:0,score:0,ans:null,opts:null};
+if(l==="c"){ses.end=Date.now()+CH_MIN*60000;ses.t0=Date.now();timer=setInterval(tick,1000)}
+tab="play";render();window.scrollTo(0,0);if(P.auto)readQ()}
+const left=()=>Math.max(0,Math.round((ses.end-Date.now())/1000));
+function tick(){if(!ses||!ses.end||ses.done){clearInterval(timer);return}const s=left(),el=$("tmr");if(el){el.textContent=mmss(s);el.classList.toggle("warn",s<=60)}if(s<=0){toast("Temps écoulé !");finish()}}
+const curQ=()=>ses.list[ses.i];
+function renderQ(){const q=curQ(),m=modOf(q[0]);if(!ses.opts)ses.opts=shuffle(q[3].map((t,i)=>({t,c:i===0})));
+const lvTxt=ses.l==="x"?"Bac blanc · épreuve "+(ses.parts.filter(p=>p.m!=="go").findIndex(p=>p.m===q[0])+1)+"/3":ses.l==="e"?"Mes erreurs":ses.l==="c"?"Défi chrono":"Niveau "+ses.l+" · "+LV[ses.l-1];
+const a=ses.ans,fi=(FI[q[0]]||[])[q[5]];
+view.innerHTML=`<article class="card qcard" style="--mc:${m.c}">
+<div class="qhead"><span><b style="color:var(--ink)">${m.n}</b> · ${lvTxt}</span><span class="row">${ses.end?`<span class="timer${left()<=60?" warn":""}" id="tmr">${mmss(left())}</span>`:""}Question ${ses.i+1}/${ses.list.length} <button class="chip" data-quit>Quitter</button></span></div>
+<div class="prog"><i style="width:${100*ses.i/ses.list.length}%"></i></div>
+<p class="qp">${q[2]}</p>${q[6]?`<figure class="fig qdoc">${q[6]}</figure>`:""}<button class="btn spk" data-readq>${SPK}Écouter la question</button>
+<div class="opts">${ses.opts.map((o,i)=>`<button class="opt${a!=null?(o.c?" ok":i===a?" ko":""):""}" data-opt="${i}"${a!=null?" disabled":""}><span class="k">${"ABCD"[i]}</span><span>${o.t}</span></button>`).join("")}</div>
+${a!=null?maBlock(ses.opts[a].c?"joy":"oops",ses.rx,`<p class="fb ${ses.opts[a].c?"good":"bad"}">${ses.opts[a].c?"Bonne réponse, +10 XP":"Mauvaise réponse"}</p>`)+`
+<div class="explain"><p><b>Réponse :</b> ${q[3][0]}</p><p>${q[4]}</p>${fi&&fi.g?`<details class="qfig"><summary>Voir le schéma de la fiche « ${fi.t} »</summary>${figs(fi.g)}</details>`:""}<div class="row"><button class="btn spk" data-reade>${SPK}Écouter la correction</button>${fi?`<button class="btn spk" data-fiche="${q[0]}|${q[5]}">Revoir la fiche : ${fi.t}</button>`:""}</div></div>
+<button class="btn next" data-next>${ses.i+1<ses.list.length?"Question suivante":"Voir mon résultat"}</button>`:""}
+</article>`}
+function readQ(){const q=curQ();if(!ses.opts)return;say(q[2]+". "+ses.opts.map((o,i)=>"Réponse "+"ABCD"[i]+" : "+o.t).join(". "))}
+function answer(i){if(ses.ans!=null)return;if(ses.l==="x")return bacAnswer(i);const q=curQ(),ok=ses.opts[i].c,r=st.q[q.id]||{n:0,ok:0,k:0};
+ses.rx=pickRx(ok?"ok":"ko");r.n++;if(ok){r.ok++;r.k++;ses.score++;st.xp+=10}else r.k=0;st.q[q.id]=r;ses.ans=i;save();renderQ();$("xp").textContent=st.xp+" XP"}
+function next(){stop();if(ses.i+1<ses.list.length){ses.i++;ses.ans=null;ses.opts=null;renderQ();window.scrollTo(0,0);if(P.auto)readQ()}else finish()}
+function finish(){clearInterval(timer);if(ses.done)return;ses.done=true;
+if(ses.l==="x")bacFinish();
+else if(ses.l==="c"){ses.note=ses.score/ses.list.length*20;ses.used=Math.min(CH_MIN*60,Math.round((Date.now()-ses.t0)/1000));st.ch[ses.m]=Math.max(st.ch[ses.m]||0,Math.round(ses.note*10)/10)}
+else if(ses.l!=="e"){const k=ses.m+ses.l;st.bestP[k]=Math.max(st.bestP[k]||0,Math.round(100*ses.score/ses.list.length))}
+save();renderEnd();window.scrollTo(0,0)}
+function renderEnd(){if(ses.l==="x")return renderBacEnd();const m=modOf(ses.m),p=mastery(ses.m),n=ses.list.length,lv=+ses.l,ch=ses.l==="c";
+const unl=lv>0&&lv<3&&ses.score/n>=.75&&unlocked(ses.m,lv+1);
+view.innerHTML=`<section class="card end" style="--mc:${m.c}"><p class="mute">${m.n}${ch?" · Défi chrono":""}</p><div class="big">${ch?`${fmt(ses.note)}<small>/20</small>`:`${ses.score}/${n}`}</div>
+${ch?`<p class="small mute">${ses.score} bonnes réponses sur ${n} · ${mmss(ses.used)} utilisées</p>`:""}
+<div style="text-align:left">${(v=>maBlock(v[0],v[1]))(verdict(ses.score,n))}</div>
+${unl?`<p><b>Niveau ${lv+1} débloqué.</b></p>`:""}
+<p class="small mute">Acquisition en ${m.n} : ${p} % · ${label(p)}</p><div class="bar" style="max-width:320px;margin:0 auto"><i style="width:${p}%"></i></div>
+<div class="row"><button class="btn" data-go="${ses.m}|${ses.l}">Recommencer</button>${unl?`<button class="btn" data-go="${ses.m}|${lv+1}">Niveau ${lv+1}</button>`:""}<button class="btn sec" data-fmod="${ses.m}">Lire les fiches</button><button class="btn sec" data-home>Toutes les épreuves</button></div></section>`}
+
+/* ---------- fiches ---------- */
+const figs=g=>g&&g.length?g.map(x=>`<figure class="fig">${x.s}<figcaption>${x.c}</figcaption></figure>`).join(""):"";
+const box=(k,arr)=>arr&&arr.length?`<div class="box b${k}"><span class="bl">${{D:"Définitions",R:"À retenir",X:"Exemple",M:"Méthode",P:"Pièges"}[k]}</span><ul>${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:"";
+function renderFiches(){const m=modOf(fMod),F=FI[fMod]||[];
+view.innerHTML=`<div class="filt">${MODS.map(x=>`<button class="chip" data-fmod="${x.id}" aria-pressed="${x.id===fMod}">${x.n}</button>`).join("")}</div>
+<section class="card fhead" style="--mc:${m.c}"><h2>${m.n} : fiches de révision</h2><p class="small mute" style="margin:0 0 8px">${m.ep}</p><div class="row">${m.id==="go"?'<button class="btn" data-gotrain>S\'entraîner à l\'oral avec le jury</button>':`<button class="btn" data-go="${m.id}|1">S'entraîner</button><button class="btn sec" data-go="${m.id}|c">Défi chrono</button>`}</div></section>
+<details class="card toc" open><summary>Sommaire : ${F.length} fiches</summary><ol>${F.map((f,i)=>`<li><a href="#fi-${i}" data-toc="${i}">${f.t}</a></li>`).join("")}</ol></details><div class="fiches">${F.map((f,i)=>`<article class="card fiche" id="fi-${i}" style="--mc:${m.c}"><span class="n">Fiche ${i+1}</span><h3>${f.t}</h3>${figs(f.g)}${box("D",f.d)}${box("R",f.r)}${box("X",f.x)}${box("M",f.m)}${box("P",f.p)}<div class="row"><button class="btn spk" data-readf="${i}">${SPK}Écouter</button></div></article>`).join("")}</div>`;
+if(fFocus!=null){const i=fFocus;fFocus=null;setTimeout(()=>{const e=$("fi-"+i);if(e){e.scrollIntoView({block:"start"});e.classList.add("flash")}},30)}}
+
+/* ---------- progression ---------- */
+function renderProg(){const seen=Object.values(st.q),n=seen.reduce((s,r)=>s+r.n,0),ok=seen.reduce((s,r)=>s+r.ok,0),list=P.mine.length?MODS.filter(m=>m.g!=="spe"||P.mine.includes(m.id)):MODS,glob=Math.round(list.reduce((s,m)=>s+mastery(m.id),0)/list.length);
+view.innerHTML=`<div class="stats"><div class="stat"><b>${glob} %</b><span class="small mute">acquisition ${P.mine.length?"de mes épreuves":"globale"}</span></div><div class="stat"><b>${seen.length}/${Q.filter(q=>q[0]!=="go").length}</b><span class="small mute">questions vues</span></div><div class="stat"><b>${n?Math.round(100*ok/n):0} %</b><span class="small mute">réponses justes</span></div><div class="stat"><b>${st.xp}</b><span class="small mute">XP</span></div></div>
+<p class="small mute" style="margin:0">Une question est acquise quand tu y réponds juste deux fois de suite. Niveaux :</p>
+<div class="scale"><span class="badge" style="--mc:var(--line)">Découverte : moins de 25 %</span><span class="badge" style="--mc:var(--line)">En progression : 25 à 49 %</span><span class="badge" style="--mc:var(--line)">Acquis : 50 à 79 %</span><span class="badge" style="--mc:var(--line)">Maîtrisé : 80 % et plus</span></div>
+<div class="mods">${list.map(m=>{const p=mastery(m.id);return `<section class="card mod pm" style="--mc:${m.c}"><div class="lvl"><h2>${m.n}</h2><b>${p} %</b></div><span class="badge" style="align-self:flex-start">${label(p)}</span><div class="bar"><i style="width:${p}%"></i></div>
+${m.id==="go"?goProg():LV.map((nm,i)=>{const qs=qsOf(m.id,i+1),a=qs.reduce((s,q)=>s+Math.min((st.q[q.id]||{}).k||0,2),0),pp=qs.length?Math.round(100*a/(2*qs.length)):0;return `<div class="lvrow"><span>${nm}</span><div class="bar"><i style="width:${pp}%"></i></div><span>${pp} %</span></div>`}).join("")}
+<p class="small" style="margin:2px 0${m.id==="go"?";display:none":""}">Défi chrono : ${st.ch[m.id]!=null?`record <b>${fmt(st.ch[m.id])}/20</b>`:"pas encore tenté"}</p>
+<div class="row">${m.id==="go"?'<button class="btn sec" data-gotrain>S\'entraîner à l\'oral</button>':`<button class="btn sec" data-go="${m.id}|1">S'entraîner</button>`}<button class="btn sec" data-fmod="${m.id}">Fiches</button></div></section>`}).join("")}</div>`}
+
+/* ---------- paramètres et admin ---------- */
+function renderSet(){let s=`<div class="set"><section class="card"><h2>Ton enseignant</h2>${guidePick(true)}<p class="mute small">Le guide change l'avatar et la voix de la lecture audio.</p></section>
+<section class="card"><h2>Mes spécialités</h2><p class="mute small">Choisis tes deux spécialités de Terminale : elles s'afficheront en premier.</p><div class="filt">${MODS.filter(m=>m.g==="spe").map(m=>`<button class="chip" data-mine="${m.id}" aria-pressed="${P.mine.includes(m.id)}">${m.n}</button>`).join("")}</div></section>
+<section class="card"><h2>Audio</h2><div class="row">${[[.85,"Lente"],[1,"Normale"],[1.2,"Rapide"]].map(([r,n])=>`<button class="chip" data-rate="${r}" aria-pressed="${P.rate===r}">${n}</button>`).join("")}<button class="chip" data-auto aria-pressed="${P.auto}">Lecture auto des questions</button></div></section>
+<section class="card"><h2>Progression</h2>`;
+s+=admin?`<p class="mute small">Indisponible en mode Admin.</p>`:resetAsk?`<p class="fb">Effacer XP, niveaux et progression ?</p><div class="row"><button class="btn" data-reset="2">Oui, tout effacer</button><button class="btn sec" data-reset="0">Annuler</button></div>`:`<button class="btn sec" data-reset="1">Réinitialiser ma progression</button>`;
+s+=`</section><section class="card"><h2>Mode Admin</h2>`;
+s+=admin?`<p>Mode Admin actif : tous les niveaux sont débloqués et la banque de questions est consultable.</p><div class="row"><button class="btn" data-adm="bank">Banque de questions</button><button class="btn sec" data-adm="exit">Revenir à ma progression</button></div>`
+:`<p class="mute small">Saisis le code pour tout débloquer et consulter toutes les questions avec leurs réponses, sans toucher à ta progression.</p><div class="row"><input id="code" type="password" autocomplete="off" aria-label="Code admin" placeholder="Code"><button class="btn" data-adm="enter">Valider</button></div>${codeErr?`<p class="fb bad">Code incorrect.</p>`:""}`;
+view.innerHTML=s+`</section></div>`}
+function renderBank(){if(!admin){tab="set";return renderSet()}
+view.innerHTML=`<div class="filt">${MODS.map(m=>`<button class="chip" data-bf="${m.id}" aria-pressed="${bankF===m.id}">${m.n}</button>`).join("")}</div><p class="small mute">${qsOf(bankF).length} questions. La bonne réponse est en gras.</p>
+<div class="bank">${qsOf(bankF).map((q,i)=>`<article class="card"><p class="small mute">Niveau ${q[1]} · ${LV[q[1]-1]} · fiche ${q[5]+1}</p><p><b>${i+1}. ${q[2]}</b></p>${q[6]?`<figure class="fig qdoc">${q[6]}</figure>`:""}<ol type="A">${q[3].map((o,k)=>`<li${k?"":' class="good"'}>${o}</li>`).join("")}</ol><p class="small">${q[4]}</p></article>`).join("")}</div>`}
+function render(){["play","fiches","syn","prog"].forEach(t=>$("tb-"+t).setAttribute("aria-selected",String(t===tab||(t==="syn"&&tab==="bac"))));$("xp").textContent=st.xp+" XP";
+$("adm").hidden=!admin;$("gear").setAttribute("aria-pressed",String(tab==="set"));$("logo").innerHTML=P.av?maSvg("hello",{logo:true}):"";
+$("audio").hidden=!(tab==="play"||tab==="fiches")||!P.av;renderAudio();
+if(!P.av)return chooser();
+tab==="play"?renderPlay():tab==="fiches"?renderFiches():tab==="syn"?renderSyn():tab==="gotrain"?renderGo():tab==="bac"?renderBacSetup():tab==="set"?renderSet():tab==="bank"?renderBank():renderProg();
+if(admin&&tab!=="set")view.innerHTML=`<div class="banner"><span>Mode Admin : tout est débloqué. Ta progression habituelle est intacte.</span><div class="row">${tab==="bank"?"":`<button class="btn sec" data-adm="bank">Banque de questions</button>`}<button class="btn sec" data-adm="exit">Revenir à ma progression</button></div></div>`+view.innerHTML}
+function adminEnter(){const el=$("code"),v=(el&&el.value||"").trim();
+if(v.toLowerCase()!==ADMIN_CODE.toLowerCase()){codeErr=true;render();return}
+codeErr=false;admin=true;st=fresh();ses=null;clearInterval(timer);resetAsk=false;tab="play";render();window.scrollTo(0,0)}
+function adminExit(){admin=false;st=SB;ses=null;clearInterval(timer);codeErr=false;tab="play";render();window.scrollTo(0,0)}
+
+/* ---------- synthèse, bac blanc et diplôme ---------- */
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>';
+const BAC_N=10;
+let bacSel=null;
+function lvChip(m,l){const ok=unlocked(m,l),b=st.bestP[m+l];
+if(!ok)return `<span class="lv lock" title="Se débloque à 75 % au niveau ${l-1}">${LOCK}N${l}</span>`;
+return `<button class="lv${b>=75?" done":""}" data-go="${m}|${l}" title="Niveau ${l} · ${LV[l-1]}">${b>=75?CHECK:""}N${l}${b!=null?" · "+b+" %":""}</button>`}
+const bacList=()=>st.bac||[];
+const bacBest=()=>bacList().filter(x=>!x.partial).reduce((b,x)=>!b||x.avg>b.avg?x:b,null);
+function mention(a){return a>=18?"Très bien avec félicitations du jury":a>=16?"Très bien":a>=14?"Bien":a>=12?"Assez bien":a>=10?"Admis, sans mention":a>=8?"Oral de rattrapage":"Ajourné"}
+const grade=x=>x>=6000?"Légende":x>=3000?"Expert":x>=1200?"Confirmé":x>=300?"Apprenti":"Débutant";
+function renderSyn(){const list=P.mine.length?MODS.filter(m=>m.g!=="spe"||P.mine.includes(m.id)):MODS,glob=Math.round(list.reduce((s,m)=>s+mastery(m.id),0)/list.length);
+const MQ=MODS.filter(m=>m.id!=="go"),unl=MQ.reduce((s,m)=>s+[1,2,3].filter(l=>unlocked(m.id,l)).length,0),val=MQ.reduce((s,m)=>s+[1,2,3].filter(l=>(st.bestP[m.id+l]||0)>=75).length,0),bb=bacBest();
+let h=`<div class="stats"><div class="stat"><b>${glob} %</b><span class="small mute">acquisition ${P.mine.length?"de mes épreuves":"globale"}</span></div><div class="stat"><b>${unl}/${MQ.length*3}</b><span class="small mute">niveaux débloqués</span></div><div class="stat"><b>${val}</b><span class="small mute">niveaux validés (75 %)</span></div><div class="stat"><b>${bb?fmt(bb.avg)+"/20":"—"}</b><span class="small mute">meilleur bac blanc</span></div></div>`;
+h+=dipCard()+bacCard();
+const row=m=>{const p=mastery(m.id);return `<div class="synr" style="--mc:${m.c}"><div><h3>${m.n}${P.mine.includes(m.id)?' <span class="badge">Ma spé</span>':""}</h3><span class="small mute">${label(p)}${st.ch[m.id]!=null?" · chrono "+fmt(st.ch[m.id])+"/20":""}</span></div><div class="synb"><div class="bar"><i style="width:${p}%"></i></div><b>${p} %</b></div><div class="lvs">${m.id==="go"?goChip():[1,2,3].map(l=>lvChip(m.id,l)).join("")}</div></div>`};
+h+=`<p class="small mute" style="margin:14px 0 0">${CHECK.replace('<svg','<svg width="12" height="12"')} niveau validé · ${LOCK.replace('<svg','<svg width="12" height="12"')} niveau verrouillé : il s'ouvre à 75 % au niveau précédent. Touche un niveau ouvert pour lancer une série.</p>`;
+GRPS.forEach(g=>{let ms=MODS.filter(m=>m.g===g.id);if(g.id==="spe")ms=ms.filter(m=>P.mine.includes(m.id)).concat(ms.filter(m=>!P.mine.includes(m.id)));h+=`<h2 class="grp">${g.n}</h2><div class="synt">${ms.map(row).join("")}</div>`});
+view.innerHTML=h}
+
+/* bac blanc */
+function bacCard(){const a=bacList();return `<section class="card bacc"><div><h2>Mode examen : bac blanc de Terminale</h2><p class="small mute" style="margin:4px 0 0">Tes 2 spécialités (coef 16 chacune) et la philosophie (coef 8) en QCM : ${BAC_N} questions par épreuve, 1 minute par question, correction à la fin. Le Grand oral (coef 8) reprend la note de ton dernier entraînement à l'oral.</p>${a.length?`<p class="small" style="margin:6px 0 0">${a.length} bac${a.length>1?"s":""} blanc${a.length>1?"s":""} passé${a.length>1?"s":""} · dernier : <b>${fmt(a[a.length-1].avg)}/20</b>, ${mention(a[a.length-1].avg)}</p>`:""}</div><button class="btn" data-bac>Passer un bac blanc</button></section>`}
+function renderBacSetup(){const sel=bacSel||(bacSel=P.mine.slice(0,2));
+const spes=MODS.filter(m=>m.g==="spe"),rows=[["ph",8],...sel.map(s=>[s,16]),["go",8]];
+view.innerHTML=`<section class="card"><h2 style="margin-top:0">Bac blanc de Terminale</h2>${maBlock("hello",sel.length===2?`Tu passes ${modOf(sel[0]).n} et ${modOf(sel[1]).n}, avec la philosophie et le grand oral. Concentre-toi : je ne corrige qu'à la fin, comme le jour J.`:"Choisis tes deux spécialités de Terminale. La philosophie et le grand oral sont communs à tous.")}
+<h3>1. Tes deux spécialités</h3><div class="filt">${spes.map(m=>`<button class="chip" data-bsel="${m.id}" aria-pressed="${sel.includes(m.id)}">${m.n}</button>`).join("")}</div>
+<h3>2. Ton sujet</h3><div class="synt">${rows.map(([id,c])=>{const m=modOf(id);return `<div class="synr" style="--mc:${m.c}"><div><h3>${m.n}</h3><span class="small mute">${m.g==="spe"?"Spécialité":"Tronc commun"}</span></div><div class="small">${id==="go"?(goLast()?"Auto-évaluation : "+goLast().note+"/20":"Pas encore d'auto-évaluation"):BAC_N+" QCM · "+BAC_N+" min"}</div><div class="lvs"><span class="badge">coef ${c}</span></div></div>`}).join("")}</div>
+<p class="small mute">QCM tirés des trois niveaux (environ 3 de bases, 4 d'application, 3 de niveau bac), y compris des questions à document. Durée : ${BAC_N*3} minutes. Le Grand oral reprend ta dernière auto-évaluation${goLast()?"":" : sans elle, ta moyenne sera provisoire et ne comptera pas pour le diplôme"}. La note simule les seules épreuves finales de Terminale : le vrai bac compte aussi le contrôle continu (40 %) et les épreuves anticipées de Première.</p>
+<div class="row"><button class="btn" data-bacgo${sel.length===2?"":" disabled"}>${sel.length===2?"Commencer le bac blanc":"Choisis 2 spécialités"}</button>${goLast()?"":`<button class="btn sec" data-gotrain>D'abord m'entraîner au Grand oral</button>`}<button class="btn sec" data-tab="syn">Retour à la synthèse</button></div></section>`}
+function bacPick(m){const ids=new Set(),out=[],add=a=>{for(const q of a){if(out.length>=BAC_N)break;if(!ids.has(q.id)){ids.add(q.id);out.push(q)}}};
+[[1,3],[2,4],[3,3]].forEach(([l,n])=>add(shuffle(qsOf(m,l)).slice(0,n)));add(shuffle(qsOf(m)));return shuffle(out)}
+function bacStart(spes){if(!spes||spes.length!==2)return;clearInterval(timer);
+const parts=[{m:"ph",c:8},{m:spes[0],c:16},{m:spes[1],c:16},{m:"go",c:8}],list=parts.filter(p=>p.m!=="go").flatMap(p=>bacPick(p.m));
+ses={m:spes[0],l:"x",list,i:0,score:0,ans:null,opts:null,parts,spes:spes.slice(),picks:[]};
+ses.end=Date.now()+list.length*60000;ses.t0=Date.now();timer=setInterval(tick,1000);tab="play";render();window.scrollTo(0,0);if(P.auto)readQ()}
+function bacAnswer(i){const q=curQ(),ok=ses.opts[i].c,r=st.q[q.id]||{n:0,ok:0,k:0};r.n++;if(ok){r.ok++;r.k++;ses.score++;st.xp+=10}else r.k=0;st.q[q.id]=r;ses.picks[ses.i]={ok,t:ses.opts[i].t};save();
+if(ses.i+1<ses.list.length){ses.i++;ses.opts=null;renderQ();window.scrollTo(0,0);$("xp").textContent=st.xp+" XP";if(P.auto)readQ()}else finish()}
+function bacFinish(){ses.used=Math.min(ses.list.length*60,Math.round((Date.now()-ses.t0)/1000));
+ses.notes=ses.parts.map(p=>{if(p.m==="go"){const g=goLast();return g?{m:"go",c:p.c,src:1,note:g.note}:null}const idx=ses.list.map((q,i)=>i).filter(i=>ses.list[i][0]===p.m),ok=idx.filter(i=>ses.picks[i]&&ses.picks[i].ok).length;return{m:p.m,c:p.c,ok,n:idx.length,note:idx.length?ok/idx.length*20:0}}).filter(Boolean);ses.partial=!ses.notes.some(x=>x.m==="go");
+const tc=ses.notes.reduce((s,x)=>s+x.c,0);ses.avg=Math.round(10*ses.notes.reduce((s,x)=>s+x.note*x.c,0)/tc)/10;
+st.bac=bacList().concat([{t:Date.now(),avg:ses.avg,spes:ses.spes,notes:ses.notes.map(x=>[x.m,Math.round(x.note*10)/10]),partial:ses.partial}]).slice(-20)}
+function renderBacEnd(){const a=ses.avg,mt=mention(a),pass=a>=10,bb=bacBest();
+const errs=ses.list.map((q,i)=>[q,ses.picks[i]]).filter(x=>!x[1]||!x[1].ok);
+view.innerHTML=`<section class="card end"><p class="mute">Bac blanc de Terminale · ${mmss(ses.used)} utilisées</p><div class="big">${fmt(a)}<small>/20</small></div><p><span class="badge" style="--mc:${pass?"var(--okb)":"var(--kob)"};font-size:.95rem">${mt}</span></p>
+<div style="text-align:left">${maBlock(pass?"joy":a>=8?"think":"oops",pass?`Félicitations ! Avec ${fmt(a)}/20, tu obtiens la mention « ${mt} ».${bb&&bb.t===bacList()[bacList().length-1].t?" Ton diplôme est à jour dans la synthèse.":""}`:a>=8?"Tu irais à l'oral de rattrapage. Revois tes erreurs ci-dessous, puis retente : tu y es presque.":"Pas encore. Repère l'épreuve la plus faible, travaille ses fiches et ses séries, puis repasse le bac blanc.")}</div>
+<div class="synt" style="text-align:left">${ses.notes.map(x=>{const m=modOf(x.m);return `<div class="synr" style="--mc:${m.c}"><div><h3>${m.n}</h3><span class="small mute">coef ${x.c} · ${x.src?"auto-évaluation de ton dernier oral":x.ok+"/"+x.n+" bonnes réponses"}</span></div><div class="synb"><div class="bar"><i style="width:${x.note*5}%"></i></div><b>${fmt(x.note)}/20</b></div><div class="lvs">${x.src?`<button class="lv" data-gotrain>Oral</button>`:`<button class="lv" data-fmod="${x.m}">Fiches</button>`}</div></div>`}).join("")}</div>
+<p class="small mute">${ses.partial?"<b>Moyenne provisoire, sans Grand oral</b> : fais un entraînement à l'oral avec auto-évaluation pour un bac blanc complet, qui compte pour le diplôme. ":""}Moyenne coefficientée des épreuves finales de Terminale (spécialités coef 16, philosophie et Grand oral coef 8). Le vrai bac ajoute le contrôle continu et les épreuves anticipées.</p>
+${errs.length?`<details class="corr"><summary>Revoir mes ${errs.length} erreur${errs.length>1?"s":""} avec la correction</summary>${errs.map(([q,p])=>`<div class="ce"><p class="small mute">${modOf(q[0]).n}</p><p><b>${q[2]}</b></p>${q[6]?`<figure class="fig qdoc">${q[6]}</figure>`:""}<p class="fb bad">${p?"Ta réponse : "+p.t:"Pas de réponse (temps écoulé)"}</p><p class="fb good">Bonne réponse : ${q[3][0]}</p><p class="small">${q[4]}</p></div>`).join("")}</details>`:""}
+<div class="row"><button class="btn" data-bacagain>Repasser un bac blanc</button>${pass&&!ses.partial?`<button class="btn" data-tab="syn">Voir mon diplôme</button>`:""}${ses.partial?`<button class="btn" data-gotrain>M'entraîner au Grand oral</button>`:""}<button class="btn sec" data-tab="syn">Synthèse</button></div></section>`}
+
+/* diplôme */
+function dipNum(b){let h=0;const s=(P.name||"")+b.t;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return "BS-"+new Date(b.t).getFullYear()+"-"+String(h%100000).padStart(5,"0")}
+function avIn(a,x,y,s){return maSvg("joy",{av:a}).replace(/^<svg/,`<svg x="${x}" y="${y}" width="${s}" height="${s}"`)}
+function dipSvg(b,locked){const name=esc((P.name||"").trim()||"Ton prénom"),mt=b?mention(b.avg):"Mention à conquérir",sp=b?b.spes.map(s=>modOf(s).n).join(" et "):"tes deux spécialités";
+const dist=MODS.filter(m=>mastery(m.id)>=80).map(m=>m.n).slice(0,4),date=b?new Date(b.t).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}):"—";
+const gold="#B8862B",ink="#1E3B30",ser="Georgia,'Times New Roman',serif";let g="";
+for(let k=0;k<24;k++){const a=k*Math.PI/12,r1=k%2?40:47;g+=(k?"L":"M")+(680+r1*Math.cos(a)).toFixed(1)+" "+(450+r1*Math.sin(a)).toFixed(1)}
+const corner=(x,y,sx,sy)=>`<path transform="translate(${x} ${y}) scale(${sx} ${sy})" d="M0 40Q0 0 40 0M10 40Q10 10 40 10M0 18h12M18 0v12" fill="none" stroke="${gold}" stroke-width="2"/>`;
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Diplôme Student"${locked?' class="dlock"':""}>
+<rect width="800" height="560" fill="#FBF6E8"/><rect x="14" y="14" width="772" height="532" fill="none" stroke="${ink}" stroke-width="6"/><rect x="26" y="26" width="748" height="508" fill="none" stroke="${gold}" stroke-width="2"/>
+${corner(36,36,1,1)}${corner(764,36,-1,1)}${corner(36,524,1,-1)}${corner(764,524,-1,-1)}
+<text x="400" y="78" text-anchor="middle" font-family="${ser}" font-size="17" letter-spacing="6" fill="${gold}">RÉPUBLIQUE DES RÉVISIONS · BIGOUD STUDENT</text>
+<text x="400" y="130" text-anchor="middle" font-family="${ser}" font-size="42" font-weight="700" fill="${ink}">Diplôme du Baccalauréat Bigoud</text>
+<path d="M250 148H550" stroke="${gold}" stroke-width="1.5"/><circle cx="400" cy="148" r="4" fill="${gold}"/>
+<text x="400" y="186" text-anchor="middle" font-family="${ser}" font-size="17" font-style="italic" fill="#4A4A40">Le jury des enseignants Bigoud certifie que</text>
+<text x="400" y="240" text-anchor="middle" font-family="${ser}" font-size="44" font-style="italic" fill="${ink}">${name}</text>
+<text x="400" y="282" text-anchor="middle" font-family="${ser}" font-size="17" fill="#4A4A40">a réussi le bac blanc de Terminale, spécialités ${esc(sp)},</text>
+<text x="400" y="312" text-anchor="middle" font-family="${ser}" font-size="17" fill="#4A4A40">avec une moyenne de <tspan font-weight="700" fill="${ink}">${b?fmt(b.avg)+" / 20":"—"}</tspan></text>
+<text x="400" y="352" text-anchor="middle" font-family="${ser}" font-size="26" font-weight="700" fill="${gold}">Mention ${esc(mt)}</text>
+<text x="400" y="384" text-anchor="middle" font-family="${ser}" font-size="14" fill="#4A4A40">Grade : ${grade(st.xp)} · ${st.xp} XP${dist.length?" · Distinctions : "+esc(dist.join(", ")):""}</text>
+${avIn("aros",180,400,74)}
+<path d="M180 486H270" stroke="#8A8A7A" stroke-width="1"/>
+<text x="225" y="503" text-anchor="middle" font-family="${ser}" font-size="13" font-style="italic" fill="${ink}">Aros 🐾</text>
+<text x="470" y="440" font-family="${ser}" font-size="13" fill="#4A4A40">Fait le ${date}</text><text x="470" y="462" font-family="${ser}" font-size="13" fill="#4A4A40">N° ${b?dipNum(b):"—"}</text>
+<path d="${g}Z" fill="${gold}"/><circle cx="680" cy="450" r="36" fill="#C9302C"/><circle cx="680" cy="450" r="29" fill="none" stroke="#F4D58D" stroke-width="1.5"/>
+<text x="680" y="446" text-anchor="middle" font-family="${ser}" font-size="11" font-weight="700" fill="#F4D58D">BAC</text><text x="680" y="461" text-anchor="middle" font-family="${ser}" font-size="11" font-weight="700" fill="#F4D58D">BIGOUD</text>
+<path d="M660 482l-10 40 16-10 6 16 8-44M700 482l10 40-16-10-6 16-8-44" fill="#C9302C"/>
+</svg>`}
+function dipCard(){const b=bacBest(),ok=b&&b.avg>=10;
+if(!ok)return `<section class="card dipc"><h2>Mon diplôme</h2><div class="dipw lockd">${dipSvg(null,true)}<div class="dipov">${LOCK.replace('<svg','<svg width="40" height="40"')}<b>Diplôme verrouillé</b><span>Obtiens au moins 10/20 à un bac blanc complet, Grand oral compris.${b?` Ton meilleur : ${fmt(b.avg)}/20.`:""}</span><button class="btn" data-bac>Passer un bac blanc</button></div></div></section>`;
+return `<section class="card dipc"><h2>Mon diplôme</h2><p class="small mute" style="margin:0 0 8px">Établi d'après ton meilleur bac blanc. Il se met à jour si tu fais mieux, et tes distinctions arrivent avec les épreuves maîtrisées à 80 %.</p>
+<div class="row" style="margin-bottom:8px"><label class="small" for="dipname">Ton nom sur le diplôme</label><input id="dipname" maxlength="40" value="${esc(P.name||"")}" placeholder="Prénom Nom" autocomplete="off"></div>
+<div class="dipw" id="dip">${dipSvg(b)}</div><div class="row"><button class="btn" data-dippng>Télécharger en image</button><button class="btn sec" data-dipprint>Imprimer</button></div></section>`}
+function dipPng(){const el=$("dip");if(!el)return;const s=el.querySelector("svg").outerHTML,img=new Image();
+img.onload=()=>{try{const c=document.createElement("canvas");c.width=1600;c.height=1120;c.getContext("2d").drawImage(img,0,0,1600,1120);c.toBlob(async bl=>{const fn="diplome-student.png";let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){}if(dl){try{const r=await dl.save({filename:fn,data:bl});if(r&&r.status==="saved")toast("Diplôme enregistré.")}catch(e){if(!e||e.code!=="declined")toast("Le téléchargement n'est pas disponible ici : utilise Imprimer.")}return}if(window.claude){toast("Le téléchargement n'est pas disponible ici : utilise Imprimer.");return}const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=fn;document.body.appendChild(a);a.click();a.remove();toast("Diplôme téléchargé.")})}catch(e){toast("Le téléchargement n'est pas disponible ici : utilise Imprimer.")}};
+img.onerror=()=>toast("Le téléchargement n'est pas disponible ici : utilise Imprimer.");img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)}
+document.addEventListener("input",e=>{if(e.target.id==="dipname"){P.name=e.target.value;saveP();const b=bacBest(),d=$("dip");if(d&&b)d.innerHTML=dipSvg(b)}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.bac!=null){stop();clearInterval(timer);ses=null;bacSel=null;tab="bac";render();window.scrollTo(0,0)}
+else if(d.bsel){const s=bacSel||(bacSel=P.mine.slice(0,2)),i=s.indexOf(d.bsel);if(i>=0)s.splice(i,1);else{s.push(d.bsel);if(s.length>2)s.shift()}render()}
+else if(d.bacgo!=null)bacStart(bacSel);
+else if(d.bacagain!=null){bacSel=ses&&ses.spes?ses.spes.slice():null;ses=null;tab="bac";render();window.scrollTo(0,0)}
+else if(d.tab){stop();if(ses&&ses.done)ses=null;tab=d.tab;render();window.scrollTo(0,0)}
+else if(d.dippng!=null)dipPng();
+else if(d.dipprint!=null){document.body.classList.add("pdip");setTimeout(()=>{try{window.print()}catch(e){toast("L'impression n'est pas disponible ici.")}document.body.classList.remove("pdip")},50)}});
+
+/* ---------- Grand oral : entraînement à l'oral et auto-évaluation ---------- */
+FI.go.push({t:"Les pièges du Grand oral",r:["Lire ses notes : le jury attend une parole en continu, avec seulement quelques mots-clés sous les yeux.","Réciter un exposé appris par cœur : au premier imprévu, tout s'écroule. Retiens le plan et les idées, pas les phrases.","Une question trop large (« Le climat ») ou fermée (réponse oui/non) : formule une vraie problématique liée à tes spécialités.","Dépasser les 5 minutes ou finir en 2 minutes : chronomètre-toi pendant l'année.","Inventer une réponse ou se braquer : reconnais ce que tu ne sais pas, puis raisonne à voix haute.","Un projet d'orientation flou ou plaqué : relie-le sincèrement à ta question et à ton parcours."],m:["S'entraîner à voix haute, debout, face à quelqu'un, et se chronométrer.","Préparer pour chaque question trois relances probables du jury et ta réponse."],p:["Confondre le support (non noté) avec un exposé écrit à lire."]});
+FI.go.push({t:"La grille d'évaluation du jury",r:["Le jury apprécie cinq critères : la qualité orale, la prise de parole en continu, la qualité des connaissances, la qualité de l'interaction et la qualité de l'argumentation.","Chaque critère se situe sur quatre niveaux : très insuffisant, insuffisant, satisfaisant, très satisfaisant.","La note sur 20 reflète l'ensemble : une voix assurée ne compense pas un fond fragile, et inversement."],m:["Après chaque entraînement, situe-toi honnêtement sur chaque critère, puis travaille le plus faible en priorité."],p:["Croire que seules les connaissances comptent : l'oral et l'échange pèsent autant."]});
+const GO_CRIT=[
+["Qualité orale","Voix, débit, clarté, présence",["Difficilement audible, débit inadapté, peu de présence","Voix parfois hésitante, débit irrégulier","Voix claire, débit adapté, présence correcte","Voix posée et expressive, vraie présence, regard vers le jury"]],
+["Prise de parole en continu","L'exposé de 5 minutes",["Exposé très court ou lu, sans structure visible","Exposé en partie lu, plan peu perceptible","Exposé construit, peu de notes, durée respectée","Exposé fluide et structuré, sans lecture, rythme maîtrisé"]],
+["Qualité des connaissances","Solidité du fond",["Connaissances erronées ou absentes","Connaissances imprécises ou superficielles","Connaissances justes et maîtrisées","Connaissances précises, riches, mises en perspective"]],
+["Qualité de l'interaction","L'échange avec le jury",["Réponses absentes ou hors sujet","Réponses brèves, peu d'écoute","Écoute réelle, réponses pertinentes","Échange riche : rebondit, nuance, prend l'initiative"]],
+["Qualité de l'argumentation","Construction du raisonnement",["Simples affirmations, sans justification","Arguments peu développés ou mal reliés","Raisonnement construit et justifié","Raisonnement solide, nuancé, qui intègre les objections"]]];
+const GO_LV=["Très insuffisant","Insuffisant","Satisfaisant","Très satisfaisant"];
+const GO_TIPS=["Entraîne-toi à voix haute, debout, en t'enregistrant : réécoute-toi pour corriger le débit et les « euh ».","Réduis tes notes à 5 ou 6 mots-clés et refais l'exposé trois fois, chronomètre en main.","Reprends les fiches de tes spécialités liées à ta question et prépare deux exemples précis et chiffrés.","Fais-toi interroger par un proche : écoute la question jusqu'au bout, reformule-la, puis réponds.","Structure chaque réponse : une idée, une justification, un exemple, et pense à la limite de ton raisonnement."];
+const GO_REL=["Pourquoi avez-vous choisi cette question ?","Pouvez-vous définir précisément le terme central de votre question ?","Quel exemple concret illustre le mieux votre propos ?","Quelle est, selon vous, la principale limite de votre raisonnement ?","Que répondriez-vous à quelqu'un qui soutient la position inverse ?","Sur quelles sources vous êtes-vous appuyé ?","Quel lien faites-vous entre votre question et vos deux spécialités ?","Pouvez-vous revenir sur le passage où vous avez parlé de chiffres ? D'où viennent-ils ?","Si vous deviez reformuler votre question aujourd'hui, que changeriez-vous ?","Quel enjeu actuel votre question éclaire-t-elle ?","Votre conclusion est-elle valable partout et tout le temps ?","Pouvez-vous expliquer cette notion comme à un élève de Seconde ?","Quel auteur, chercheur ou acteur cite-t-on souvent sur ce sujet ?","Quelles conséquences concrètes en tirez-vous ?","Votre réponse serait-elle la même il y a cinquante ans ?","Qu'avez-vous appris de plus surprenant en préparant cette question ?","Quelle partie de votre exposé développeriez-vous avec plus de temps ?","Comment pourrait-on mesurer ou vérifier ce que vous affirmez ?","Ce sujet fait-il débat ? Entre qui, et sur quoi ?","Quel lien voyez-vous avec un autre domaine que vos spécialités ?"];
+const GO_ORI=["En quoi votre question est-elle liée à votre projet d'orientation ?","Quelles formations visez-vous après le bac, et pourquoi celles-là ?","Qu'avez-vous fait pour vous renseigner : salons, immersions, rencontres ?","Votre projet a-t-il évolué depuis la Seconde ? Qu'est-ce qui l'a fait évoluer ?","Quelles qualités pensez-vous avoir pour réussir dans cette voie ?","Avez-vous un plan B si votre premier vœu ne se réalise pas ?","Quel métier vous attire, et à quoi ressemblerait une journée de travail ?","Quelle matière de vos spécialités vous servira le plus dans la suite de vos études ?"];
+const GO_STEPS=[[0,"Tes questions"],[1,"Préparation · 20 min"],[2,"Exposé · 5 min"],[3,"Échange · 10 min"],[4,"Orientation · 5 min"],[5,"Auto-évaluation"]];
+let gs=null,goTimer=null;
+const goList=()=>st.go||[];
+const goLast=()=>{const a=goList();return a.length?a[a.length-1]:null};
+const goNoteOf=c=>c.reduce((s,v)=>s+v,0);
+function goTick(){if(!gs||!gs.end){clearInterval(goTimer);return}const el=$("gotmr");if(!el)return;const s=Math.round((gs.end-Date.now())/1000);el.textContent=s>=0?mmss(s):"+"+mmss(-s);el.classList.toggle("warn",s<=30)}
+function goPhase(step,min){gs.step=step;gs.t0=Date.now();gs.end=min?Date.now()+min*60000:null;clearInterval(goTimer);if(min)goTimer=setInterval(goTick,1000);render();window.scrollTo(0,0)}
+function goJury(kind){const bank=kind==="o"?GO_ORI:GO_REL,k=kind==="o"?"oi":"ri";gs[k]=(gs[k]==null?-1:gs[k])+1;const q=gs.ord[kind][gs[k]%bank.length];gs.cur=q;say(q)}
+function goStart(){const a=($("goq1")||{}).value||"",b=($("goq2")||{}).value||"";P.goQ=[a.trim(),b.trim()];saveP();
+if(!P.goQ[0]&&!P.goQ[1]){toast("Écris au moins une question.");return}
+const qs=P.goQ.filter(Boolean);gs={qs,chosen:qs[Math.floor(Math.random()*qs.length)],notes:"",crit:[null,null,null,null,null],ord:{r:shuffle(GO_REL),o:shuffle(GO_ORI)},dur:{}};
+goPhase(1,P.goPrep===0?0:P.goPrep||20)}
+function goStepper(){return `<div class="gosteps">${GO_STEPS.map(([i,n])=>`<span class="${gs&&gs.step===i?"on":gs&&gs.step>i?"done":""}">${n}</span>`).join("")}</div>`}
+function renderGo(){const m=modOf("go");if(!gs||gs.step==null)gs={step:0};let h=`<section class="card" style="--mc:${m.c}"><div class="lvl"><h2 style="margin:0">Entraînement au Grand oral</h2><button class="chip" data-gox="quit">Quitter</button></div>${goStepper()}`;
+const tmr=gs.end?`<div class="gotm"><span class="timer" id="gotmr">${mmss(Math.max(0,Math.round((gs.end-Date.now())/1000)))}</span></div>`:"";
+const qbox=gs.chosen?`<div class="goq"><span class="small mute">Question choisie par le jury</span><b>${esc(gs.chosen)}</b></div>`:"";
+if(gs.step===0){const q=P.goQ||["",""];
+h+=maBlock("hello",`Je joue le jury. Le jour J, tu présentes deux questions et le jury en choisit une. Tu as ensuite 20 minutes de préparation, 5 minutes d'exposé sans notes, 10 minutes d'échange et 5 minutes sur ton orientation. Parle à voix haute, comme devant le vrai jury !`)+`
+<label class="small" for="goq1"><b>Question 1</b> (liée à une ou deux de tes spécialités)</label><textarea id="goq1" rows="2" maxlength="220" placeholder="Ex. : Les inégalités de revenus fragilisent-elles la démocratie ?">${esc(q[0]||"")}</textarea>
+<label class="small" for="goq2"><b>Question 2</b></label><textarea id="goq2" rows="2" maxlength="220" placeholder="Ex. : Peut-on prévoir un séisme ?">${esc(q[1]||"")}</textarea>
+<p class="small" style="margin:10px 0 4px"><b>Préparation</b></p><div class="row">${[[20,"20 min (comme le jour J)"],[5,"5 min"],[0,"Sans préparation"]].map(([v,n])=>`<button class="chip" data-goprep="${v}" aria-pressed="${(P.goPrep==null?20:P.goPrep)===v}">${n}</button>`).join("")}</div>
+<div class="row" style="margin-top:12px"><button class="btn" data-gox="start">Le jury choisit ma question</button><button class="btn sec" data-fmod="go">Lire les fiches</button></div>`}
+else if(gs.step===1){h+=qbox+tmr+maBlock("think","Prépare ton exposé. Note seulement un plan et quelques mots-clés : tu devras parler sans lire. Tu peux aussi préparer un support pour le jury (un schéma, un plan), qui n'est pas noté.")+`<label class="small" for="gonotes"><b>Mes notes de préparation</b></label><textarea id="gonotes" rows="6" placeholder="Accroche… / Problématique… / I. … / II. … / Conclusion et ouverture…">${esc(gs.notes)}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-gox="expo">Je suis prêt(e) : commencer l'exposé</button></div>`}
+else if(gs.step===2){h+=qbox+tmr+maBlock("hello","Je vous écoute. Vous disposez de 5 minutes pour présenter votre question et y répondre. Levez les yeux de vos notes !")+(gs.notes?`<details class="qfig"><summary>Jeter un œil à mes mots-clés</summary><p class="small" style="white-space:pre-wrap">${esc(gs.notes)}</p></details>`:"")+`<p class="small mute">Le chronomètre tourne : l'idéal est de finir entre 4 min 30 et 5 min. Au-delà, il affiche le dépassement.</p><div class="row"><button class="btn" data-gox="ech">J'ai terminé mon exposé</button></div>`}
+else if(gs.step===3||gs.step===4){const o=gs.step===4;h+=qbox+tmr+maBlock("think",gs.cur?gs.cur:o?"Parlons maintenant de votre projet d'orientation.":"Merci. Je vais maintenant vous poser quelques questions.")+`<p class="small mute">${o?"Réponds à voix haute, puis passe à la question suivante. Relie ton projet à ta question et à ton parcours.":"Réponds à voix haute à chaque question, en prenant le temps de réfléchir. Puis demande la suivante."}</p>
+<div class="row"><button class="btn" data-gox="${o?"nexto":"nextr"}">${gs.cur?"Question suivante":"Première question du jury"}</button>${gs.cur?`<button class="btn sec" data-gox="reread">Réécouter</button>`:""}<button class="btn sec" data-gox="${o?"eval":"orient"}">${o?"Terminer l'épreuve":"Passer à l'orientation"}</button></div>`}
+else if(gs.step===5){const c=gs.crit,done=c.every(v=>v!=null),n=goNoteOf(c.map(v=>v||0));
+h+=maBlock("hello","Situe-toi honnêtement sur chaque critère de la grille du jury. Ta note sur 20 servira au bac blanc. Sois exigeant : c'est ce qui te fera progresser.")+(gs.dur.expo?`<p class="small">Durée de ton exposé : <b>${mmss(gs.dur.expo)}</b>${gs.dur.expo<240?" (un peu court)":gs.dur.expo>315?" (trop long)":" (bien calibré)"}.</p>`:"")+
+`<div class="grille">${GO_CRIT.map((cr,i)=>`<div class="gcrit"><h3>${cr[0]}</h3><p class="small mute">${cr[1]}</p><div class="glv">${cr[2].map((d,k)=>`<button class="gopt" data-gcrit="${i}|${k+1}" aria-pressed="${c[i]===k+1}"><b>${GO_LV[k]} · ${k+1} pt${k?"s":""}</b><span>${d}</span></button>`).join("")}</div></div>`).join("")}</div>
+<div class="gnote"><span>Ma note</span><b>${done?n:"—"}<small>/20</small></b></div><p class="small mute">Barème : de 1 à 4 points par critère. La grille officielle du jury n'attribue pas de points par critère ; ce barème t'aide à te situer.</p>
+<div class="row"><button class="btn" data-gox="save"${done?"":" disabled"}>${done?"Enregistrer mon auto-évaluation":"Évalue les 5 critères"}</button></div>`}
+else if(gs.step===6){const e=goLast(),c=e.crit,w=c.indexOf(Math.min(...c));
+h+=`<div class="end" style="padding:6px 0"><p class="mute">Auto-évaluation du Grand oral</p><div class="big">${e.note}<small>/20</small></div></div>`+maBlock(e.note>=14?"joy":e.note>=10?"think":"oops",`${e.note>=14?"Très belle prestation !":e.note>=10?"C'est une base solide.":"Pas encore, mais tout se travaille à l'oral."} Ton point à travailler : ${GO_CRIT[w][0].toLowerCase()}. ${GO_TIPS[w]}`)+
+`<div class="synt">${GO_CRIT.map((cr,i)=>`<div class="synr" style="--mc:${m.c}"><div><h3>${cr[0]}</h3><span class="small mute">${GO_LV[c[i]-1]}</span></div><div class="synb"><div class="bar"><i style="width:${c[i]*25}%"></i></div><b>${c[i]}/4</b></div><div></div></div>`).join("")}</div>
+<p class="small mute">Cette note est reprise comme note de Grand oral dans ton prochain bac blanc.</p><div class="row"><button class="btn" data-gox="again">Nouvel entraînement</button><button class="btn sec" data-bac>Passer un bac blanc</button><button class="btn sec" data-tab="syn">Synthèse</button></div>`}
+if(goList().length&&gs.step!==5){h+=`<h3 style="margin-top:18px">Mes entraînements</h3><div class="synt">${goList().slice(-5).reverse().map(x=>`<div class="synr" style="--mc:${m.c}"><div><h3>${esc(x.q)}</h3><span class="small mute">${new Date(x.t).toLocaleDateString("fr-FR")}</span></div><div class="synb"><div class="bar"><i style="width:${x.note*5}%"></i></div><b>${x.note}/20</b></div><div></div></div>`).join("")}</div>`}
+view.innerHTML=h+`</section>`}
+document.addEventListener("input",e=>{if(e.target.id==="gonotes"&&gs)gs.notes=e.target.value});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.gotrain!=null){stop();ses=null;clearInterval(timer);gs=null;tab="gotrain";render();window.scrollTo(0,0)}
+else if(d.goprep!=null){const a=$("goq1"),c=$("goq2");P.goQ=[a?a.value:"",c?c.value:""];P.goPrep=+d.goprep;saveP();render()}
+else if(d.gcrit){const[i,v]=d.gcrit.split("|");gs.crit[+i]=+v;const y=window.scrollY;render();window.scrollTo(0,y)}
+else if(d.gox){const x=d.gox;stop();
+if(x==="quit"){clearInterval(goTimer);gs=null;tab="syn";render();window.scrollTo(0,0)}
+else if(x==="start")goStart();
+else if(x==="expo"){goPhase(2,5);say("Je vous écoute. Vous disposez de 5 minutes.")}
+else if(x==="ech"){gs.dur.expo=Math.round((Date.now()-gs.t0)/1000);gs.cur=null;goPhase(3,10);say("Merci. Je vais maintenant vous poser quelques questions.")}
+else if(x==="nextr"){goJury("r");render()}
+else if(x==="nexto"){goJury("o");render()}
+else if(x==="reread"){if(gs.cur)say(gs.cur)}
+else if(x==="orient"){gs.cur=null;goPhase(4,5);say("Parlons maintenant de votre projet d'orientation.")}
+else if(x==="eval"){gs.cur=null;goPhase(5,0)}
+else if(x==="save"){if(gs.crit.some(v=>v==null))return;const n=goNoteOf(gs.crit);st.go=goList().concat([{t:Date.now(),q:gs.chosen,note:n,crit:gs.crit.slice(),expo:gs.dur.expo||null}]).slice(-30);st.xp+=50;save();gs.step=6;render();window.scrollTo(0,0)}
+else if(x==="again"){gs=null;render();window.scrollTo(0,0)}}});
+function goCard(m){const g=goLast(),p=mastery("go"),fi=(FI.go||[]).length;
+return `<section class="card mod" style="--mc:${m.c}"><div class="lvl"><h2>${m.n}</h2><span class="badge">${g?g.note+"/20":"À t'entraîner"}</span></div><p class="mute small">Exposé, échange avec le jury, projet d'orientation : on s'entraîne à voix haute, puis on s'auto-évalue sur la grille du jury.</p><p class="ep">${m.ep}</p>
+<div class="bar" aria-label="Dernière auto-évaluation ${p} %"><i style="width:${p}%"></i></div><p class="small mute" style="margin-top:-4px">${g?`Dernière auto-évaluation : ${g.note}/20 · ${goList().length} entraînement${goList().length>1?"s":""}`:"Pas encore d'entraînement"} · ${fi} fiches</p>
+<div class="lvb"><button class="btn" data-gotrain><span>S'entraîner à l'oral avec le jury</span><b>20 + 20 min</b></button><button class="btn sec" data-fmod="go"><span>Lire les fiches</span><b>${fi}</b></button></div></section>`}
+function goProg(){const g=goLast();return `<p class="small" style="margin:2px 0">${g?`Dernière auto-évaluation : <b>${g.note}/20</b> (${goList().length} entraînement${goList().length>1?"s":""})`:"Pas encore d'entraînement à l'oral"}</p>`}
+function goChip(){const g=goLast();return `<button class="lv${g&&g.note>=10?" done":""}" data-gotrain>${g?"Oral · "+g.note+"/20":"S'entraîner à l'oral"}</button>`}
+
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-toc]");if(!a)return;e.preventDefault();const el=$("fi-"+a.dataset.toc);if(el){el.scrollIntoView({block:"start",behavior:"smooth"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}});
+/* ---------- événements ---------- */
+$("tb-play").onclick=()=>{tab="play";stop();render()};
+$("tb-fiches").onclick=()=>{tab="fiches";stop();render()};
+$("tb-prog").onclick=()=>{tab="prog";stop();render()};
+$("tb-syn").onclick=()=>{tab="syn";stop();render();window.scrollTo(0,0)};
+$("gear").onclick=()=>{tab=tab==="set"?"play":"set";stop();render()};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+if(d.go){const[m,l]=d.go.split("|");stop();start(m,l)}
+else if(d.opt!=null)answer(+d.opt);
+else if(d.next!=null)next();
+else if(d.quit!=null){stop();clearInterval(timer);ses=null;renderPlay();window.scrollTo(0,0)}
+else if(d.home!=null){ses=null;tab="play";render();window.scrollTo(0,0)}
+else if(d.readq!=null)readQ();
+else if(d.reade!=null){const q=curQ();say("La bonne réponse est : "+q[3][0]+". "+q[4])}
+else if(d.fiche){const[m,i]=d.fiche.split("|");stop();fMod=m;fFocus=+i;tab="fiches";render()}
+else if(d.fmod){stop();fMod=d.fmod;if(ses&&ses.done)ses=null;tab="fiches";render();window.scrollTo(0,0)}
+else if(d.readf!=null){const f=FI[fMod][+d.readf];say(f.t+". "+(f.d?"Définitions : "+f.d.join(". ")+". ":"")+"À retenir : "+f.r.join(". ")+(f.x?". Exemple : "+f.x.join(". "):"")+(f.m?". Méthode : "+f.m.join(". "):"")+(f.p?". Pièges : "+f.p.join(". "):""))}
+else if(d.mine){const i=P.mine.indexOf(d.mine);if(i>=0)P.mine.splice(i,1);else{P.mine.push(d.mine);if(P.mine.length>2)P.mine.shift()}saveP();render()}
+else if(d.rate){P.rate=+d.rate;saveP();tab==="set"?render():renderAudio()}
+else if(d.auto!=null){P.auto=!P.auto;saveP();tab==="set"?render():renderAudio()}
+else if(d.av){P.av=d.av;saveP();render()}
+else if(d.avvoice)say(`Bonjour, je suis ${AVN[d.avvoice]}. Je t'accompagne jusqu'au bac.`,d.avvoice);
+else if(d.masay!=null)say(MA.say);
+else if(d.adm==="enter")adminEnter();
+else if(d.adm==="exit")adminExit();
+else if(d.adm==="bank"){tab="bank";ses=null;render();window.scrollTo(0,0)}
+else if(d.bf){bankF=d.bf;render()}
+else if(d.stop!=null)stop();
+else if(d.reset==="1"){resetAsk=true;render()}
+else if(d.reset==="0"){resetAsk=false;render()}
+else if(d.reset==="2"){SB=fresh();st=SB;ses=null;resetAsk=false;save();render();toast("Progression remise à zéro.")}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="code"){adminEnter();return}if(tab!=="play"||!ses||ses.done)return;if(ses.ans==null&&/^[1-4a-dA-D]$/.test(e.key)){const i=/\d/.test(e.key)?+e.key-1:"abcd".indexOf(e.key.toLowerCase());answer(i)}else if(ses.ans!=null&&e.key==="Enter"){e.preventDefault();next()}});
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
