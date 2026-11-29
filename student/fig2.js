@@ -144,8 +144,8 @@ add("svt","Dynamique de la lithosphère : chaînes de montagnes",[old("svt",2),q
 (function(){var g=G({x:[0,800],y:[0,2.5],xl:"température (°C)",yl:"pression (GPa)",p:32,grid:0});
  g.f(function(t){return t/650},0,800,K.t,2,"5 4").f(function(t){return t/220},0,550,K.m,2.4);
  g.add(T(g.X(660),g.Y(.55),"géotherme normal",{a:"middle",c:K.t,s:10})+T(g.X(30),g.Y(1.7),"subduction (froide)",{c:K.m,s:10,w:1}));
- g.add(T(g.X(350),g.Y(.9),"schistes bleus",{a:"middle",c:K.m,s:10,w:1})+T(g.X(540),g.Y(1.9),"éclogites",{a:"middle",c:K.m,s:10,w:1}));
- add("svt","Dynamique de la lithosphère : chaînes de montagnes",[{s:g.out(),c:"Métamorphisme de haute pression : en subduction, les roches s'enfoncent plus vite qu'elles ne se réchauffent (gradient froid) et traversent le domaine des schistes bleus puis des éclogites ; le géotherme normal est beaucoup plus chaud à pression égale."}])})();
+ g.add(T(g.X(420),g.Y(1.25),"schistes bleus",{a:"middle",c:K.m,s:10,w:1})+T(g.X(420),g.Y(1.25)+11,"glaucophane, lawsonite",{a:"middle",c:K.t,s:9})+T(g.X(540),g.Y(1.9),"éclogites",{a:"middle",c:K.m,s:10,w:1})+T(g.X(540),g.Y(1.9)+11,"grenat, omphacite",{a:"middle",c:K.t,s:9}));
+ add("svt","Dynamique de la lithosphère : chaînes de montagnes",[{s:g.out(),c:"Métamorphisme de haute pression : en subduction, les roches s'enfoncent plus vite qu'elles ne se réchauffent (gradient froid) et traversent le domaine des schistes bleus puis des éclogites ; le géotherme normal est beaucoup plus chaud à pression égale. Minéraux caractéristiques : glaucophane et lawsonite (schistes bleus) ; grenat et omphacite (éclogites)."}])})();
 (function(){var g=G({x:[0,450],y:[-1,1.3],xl:"",yl:"température (écart)",p:32}),a=[];
  for(var t=0;t<=450;t+=2){var p=(t%100)/100;a.push([t,p<.12?1-p/.12*1.8:-.8+(p-.12)/.88*1.6])}poly(g,a,K.m,1.6);[0,100,200,300,400].forEach(function(t){g.add(T(g.X(t),g.Y(-1)+14,t,{a:"middle",c:K.t,s:9}))});g.add(T(g.X(450),g.Y(-1)+28,"milliers d'années avant aujourd'hui",{a:"end",c:K.t,s:9,i:1}));
  g.add(T(g.X(8),g.Y(1.15),"interglaciaire actuel",{c:K.r,s:10})+T(g.X(30),g.Y(-.9),"glaciaire",{c:K.a,s:10}));
