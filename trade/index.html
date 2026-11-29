@@ -22,7 +22,7 @@
 <style>:root{color-scheme:light dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>window.addEventListener("error",function(e){try{if(!e.message)return;var d=document.getElementById("errbox");if(!d){d=document.createElement("pre");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2000;margin:0;padding:10px;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+="Erreur : "+e.message+" (ligne "+(e.lineno||"?")+")\n"}catch(x){}});</script>
 <noscript><p style="padding:20px;font:16px sans-serif">Trade a besoin de JavaScript pour fonctionner.</p></noscript>
-<title>Trade</title>
+<title>Aros Trade</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* Mise en page : en-tête avec solde de XP, trois onglets (Jouer, Lexique, Progression), cartes de niveaux puis sessions de 10 questions */
@@ -323,7 +323,7 @@ figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-al
 .nearg .nearc b{display:block;font-size:.82rem;margin-top:4px;text-align:center}
 </style>
 </head><body><svg class="gfdef" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="bt-gf" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.9864 1.5049 -0.0063 0 -2.4283  0.6772 2.6168 0.1216 0 -2.3846  0.7255 1.4917 1.2272 0 -2.4038  0 0 0 1 0"/></filter></defs></svg>
-<header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
+<header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Aros Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
 <div class="wrap">
 <nav role="tablist" id="nav" aria-label="Sections">
 <button role="tab" id="t-play" data-tab="play" aria-selected="true">Jouer</button>
@@ -1730,7 +1730,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 55";
+const APP_VERSION="29/11/2026 · 56";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2574,7 +2574,7 @@ const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));retu
 function head(){
  $("#cr").textContent=S.cr+L(" XP"," XP");
  $("#adm").hidden=!P.admin;
- $("#ttl").textContent="Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
+ $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
  $("#t-play").textContent=L("Jouer","Play");$("#t-course").textContent=L("Cours","Course");$("#t-lex").textContent=L("Lexique","Lexicon");$("#t-prog").textContent=L("Progression","Progress");$("#t-dash").innerHTML=`<span class="lg">${L("Tableau de bord","Dashboard")}</span><span class="sm">${L("Bilan","Stats")}</span>`;
  $("#gear").setAttribute("aria-label",L("Paramètres","Settings"));$("#gear").setAttribute("title",L("Paramètres","Settings"));$("#gear").setAttribute("aria-pressed",String(tab==="set"));
  $("#foot").textContent=L("Application sérieuse pour s’entraîner à la bourse, dans la bonne humeur. Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.","A serious app to train for the stock market, with a smile. Educational tool, not financial advice. A single pattern has limited predictive power: context and confirmation matter just as much.");
