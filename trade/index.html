@@ -103,6 +103,10 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .opt{padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;text-align:left;cursor:pointer;line-height:1.4}
 .opt.ok{background:var(--ok);border-color:var(--up)}
 .opt.ko{background:var(--ko);border-color:var(--dn)}
+.ohit{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ahead{flex:none;width:46px;height:46px;margin:-6px -4px -6px 0;border-radius:50%;background:#fff;border:2px solid var(--up);overflow:hidden;display:block}
+.ahead svg{width:100%;height:100%;display:block;background:transparent;border-radius:0}
+.opt.img .cap .ahead{display:inline-block;vertical-align:middle;width:42px;height:42px;margin:-6px 0 -6px 8px}
 .opt[disabled]{cursor:default}
 .opts.imgs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .opt.img{padding:8px;display:flex;flex-direction:column;gap:6px}
@@ -1711,7 +1715,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 45";
+const APP_VERSION="29/11/2026 · 46";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2078,11 +2082,11 @@ function question(){
  const imgs=q.opts.some(o=>o.img);
  h+=`<p class="qp">${q.prompt}</p><div class="opts${imgs?" imgs":""}">`;
  q.opts.forEach((o,i)=>{
-  let c="opt"+(imgs?" img":""),mk="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`}}
+  let c="opt"+(imgs?" img":""),mk="",hd="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===g.ans){c+=" hit";hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`}}
   const letter="ABCD"[i];
   h+=imgs
-   ?`<button class="${c}" data-a="${i}" aria-label="${L("Graphique","Chart")} ${letter}" ${done?"disabled":""}><span class="letter">${letter}</span>${o.img}${done?`<span class="cap">${mk}${o.cap}</span>`:""}</button>`
-   :`<button class="${c}" data-a="${i}" ${done?"disabled":""}>${mk}${o.t}</button>`;
+   ?`<button class="${c}" data-a="${i}" aria-label="${L("Graphique","Chart")} ${letter}" ${done?"disabled":""}><span class="letter">${letter}</span>${o.img}${done?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
+   :`<button class="${c}" data-a="${i}" ${done?"disabled":""}>${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</button>`;
  });
  h+="</div>";
  if(done){
