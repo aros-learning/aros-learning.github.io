@@ -341,14 +341,14 @@ figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-al
 const LEVELS={
  1:{t:"Bougies simples",d:"Une seule bougie : marteau, doji, marubozu, toupie…",cost:0,pts:10},
  2:{t:"Figures à 2 bougies",d:"Avalements, harami, pénétrante, nuage noir, pinces.",cost:200,pts:10},
- 3:{t:"Figures à 3 bougies",d:"Étoiles du matin et du soir, soldats, corbeaux, lignes de frappe.",cost:300,pts:10},
- 4:{t:"Contexte",d:"Même figure, tendance différente : savoir quand elle compte vraiment.",cost:400,pts:10},
- 5:{t:"Lire le long terme",d:"Tendance de fond, corrections, supports, moyennes mobiles, échelles de temps.",cost:400,pts:10},
- 6:{t:"Mesurer une variation",d:"Pourcentages, prix après une variation, retour au point de départ, variations successives.",cost:500,pts:10},
- 7:{t:"Le levier",d:"Exposition, gains et pertes amplifiés, vente à découvert, seuil de liquidation.",cost:500,pts:10},
- 8:{t:"Les dérivés",d:"Calls, puts, futures : profils de gain et de perte à l’échéance.",cost:600,pts:10},
- 9:{t:"Gérer le risque",d:"Taille de position, ratio gain/risque, espérance, stops, séries de pertes.",cost:600,pts:10},
- 10:{t:"Mise en pratique",d:"Plans de trade complets : figure, contexte, levier et risque.",cost:700,pts:10}
+ 3:{t:"Figures à 3 bougies",d:"Étoiles du matin et du soir, soldats, corbeaux, lignes de frappe.",cost:200,pts:10},
+ 4:{t:"Contexte",d:"Même figure, tendance différente : savoir quand elle compte vraiment.",cost:200,pts:10},
+ 5:{t:"Lire le long terme",d:"Tendance de fond, corrections, supports, moyennes mobiles, échelles de temps.",cost:200,pts:10},
+ 6:{t:"Mesurer une variation",d:"Pourcentages, prix après une variation, retour au point de départ, variations successives.",cost:200,pts:10},
+ 7:{t:"Le levier",d:"Exposition, gains et pertes amplifiés, vente à découvert, seuil de liquidation.",cost:200,pts:10},
+ 8:{t:"Les dérivés",d:"Calls, puts, futures : profils de gain et de perte à l’échéance.",cost:200,pts:10},
+ 9:{t:"Gérer le risque",d:"Taille de position, ratio gain/risque, espérance, stops, séries de pertes.",cost:200,pts:10},
+ 10:{t:"Mise en pratique",d:"Plans de trade complets : figure, contexte, levier et risque.",cost:200,pts:10}
 };
 const NLEV=10,SESSION=10,REVIEW=0.1;
 
@@ -1730,7 +1730,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 48";
+const APP_VERSION="29/11/2026 · 49";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
