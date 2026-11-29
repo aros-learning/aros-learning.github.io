@@ -105,6 +105,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .opt.ko{background:var(--ko);border-color:var(--dn)}
 .ohit{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .ahead{flex:none;width:46px;height:46px;margin:-6px -4px -6px 0;border-radius:50%;background:#fff;border:2px solid var(--up);overflow:hidden;display:block}
+.ahead.sad{border-color:var(--dn)}
 .ahead svg{width:100%;height:100%;display:block;background:transparent;border-radius:0}
 .opt.img .cap .ahead{display:inline-block;vertical-align:middle;width:42px;height:42px;margin:-6px 0 -6px 8px}
 .opt[disabled]{cursor:default}
@@ -1715,7 +1716,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 46";
+const APP_VERSION="29/11/2026 · 47";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2082,7 +2083,7 @@ function question(){
  const imgs=q.opts.some(o=>o.img);
  h+=`<p class="qp">${q.prompt}</p><div class="opts${imgs?" imgs":""}">`;
  q.opts.forEach((o,i)=>{
-  let c="opt"+(imgs?" img":""),mk="",hd="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===g.ans){c+=" hit";hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`}}
+  let c="opt"+(imgs?" img":""),mk="",hd="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===g.ans){c+=" hit";hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`;hd=`<span class="ahead sad" aria-hidden="true">${ar3Svg("trade","cry",{logo:true,label:""})}</span>`}}
   const letter="ABCD"[i];
   h+=imgs
    ?`<button class="${c}" data-a="${i}" aria-label="${L("Graphique","Chart")} ${letter}" ${done?"disabled":""}><span class="letter">${letter}</span>${o.img}${done?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
@@ -2410,6 +2411,11 @@ function ar3Svg(outfit,mood,o){
   lids=ar3Lid("M102 120Q116 118 130 108")+ar3Lid("M150 108Q164 118 178 120");
   mouth='<path d="M140 157L140 163" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 170Q133.5 164 140 168Q146.5 172 153 166" fill="none" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/>';
   extra='<path class="sweat" d="M198 108q-6 9 0 14q6-5 0-14z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>';
+ }else if(mood==="cry"){
+  eyes=ar3Eye(116,0,2,5.6,10)+ar3Eye(164,0,2,5.6,10);
+  lids=ar3Lid("M102 122Q116 120 130 110")+ar3Lid("M150 110Q164 120 178 122");
+  mouth='<path d="M140 157L140 162" stroke="#E88FA0" stroke-width="1.8" stroke-linecap="round"/><path d="M127 176Q140 160 153 176" fill="none" stroke="#E88FA0" stroke-width="2.2" stroke-linecap="round"/>';
+  extra='<path class="sweat" d="M108 146q-8 12 0 19q8-7 0-19z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/><path class="sweat" d="M172 146q-8 12 0 19q8-7 0-19z" fill="#7CC3F0" stroke="#1F5D96" stroke-width="1"/>';
  }else if(mood==="think"){
   eyes=ar3Eye(116,2.6,-2.6,3.6,9.2)+ar3Eye(164,2.6,-2.6,3.6,9.2);
   lids=ar3Lid("M102 126Q116 112 130 124")+ar3Lid("M152 108Q166 96 180 108");
