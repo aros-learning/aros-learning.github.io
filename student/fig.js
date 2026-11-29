@@ -114,10 +114,10 @@ function set(m,i,arr){if(FI[m]&&FI[m][i])FI[m][i].g=arr}
  b+=T(14,81,"lithosphère océanique",{s:10});
  b+=P("M165 64L190 56L230 42L250 24L262 42L320 42L320 140L250 130C228 100 205 80 175 70Z",K.i,1.6,"var(--card)");
  b+=T(282,70,"plaque",{a:"middle",s:10})+T(282,83,"continentale",{a:"middle",s:10});
- b+=P("M250 24L256 12L262 42",K.r,1.6)+T(256,8,"volcan",{a:"middle",c:K.r,s:10});
+ b+=P("M250 24L256 12L262 42",K.r,1.6)+T(256,8,"volcan",{a:"middle",c:K.r,s:10});b+=T(236,20,"relief : chaîne de montagnes",{a:"end",c:K.m,s:10,w:1});
  b+=P("M226 132C238 100 248 70 256 30",K.r,1.4,null,"3 3")+O(226,134,6,K.r,"var(--ko)")+T(200,146,"fusion partielle",{a:"end",c:K.r,s:10});
  b+=T(163,58,"fosse",{a:"end",c:K.t,s:10})+A(60,110,130,110,K.m,2)+T(60,126,"la plaque plonge",{c:K.m,s:10});
- set("svt",2,[{s:S(b),c:"Subduction : la lithosphère océanique, ancienne et dense, plonge sous la plaque continentale ; sa déshydratation provoque la fusion partielle du manteau sus-jacent et un volcanisme explosif."}])})();
+ set("svt",2,[{s:S(b),c:"Subduction : la lithosphère océanique, ancienne et dense, plonge sous la plaque continentale ; sa déshydratation provoque la fusion partielle du manteau sus-jacent, un volcanisme explosif et l'épaississement de la marge, qui se soulève : c'est une chaîne de montagnes de type andin (Andes)."}])})();
 (function(){var b="";
  b+=O(30,28,15,K.a,"var(--acc)")+T(52,32,"Soleil",{c:K.t,s:10});
  b+=R(0,150,320,50,"none","var(--prisoft)",0,0)+L(0,150,320,150,K.m,2)+T(160,182,"Surface terrestre",{a:"middle",w:1});

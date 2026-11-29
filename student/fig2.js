@@ -132,6 +132,14 @@ add("svt","Brassages génétiques et accidents",[old("svt",0),qs("Test-cross d'u
 add("svt","Phylogénie et classification",[old("svt",1)]);
 add("svt","De la plante sauvage à la plante domestiquée",[qs("Coupe schématique d'une fleur. Que désigne l'élément 2","Coupe de fleur : 1 ovaire (futur fruit), 2 étamine (pollen), 3 pétale.")]);
 add("svt","Datation relative et absolue",[qs("Les couches 1 à 4 sont recoupées par la faille","Principe de recoupement : couches, puis faille, puis filon."),qs("Deux droites isochrones Rb-Sr","Isochrones : plus la pente est forte, plus la roche est ancienne.")]);
+(function(){var b="";
+ b+=R(0,150,320,50,"none","var(--prisoft)",0,0)+T(10,190,"manteau",{c:K.t,s:10});
+ b+=P("M0 100L120 100L150 60L170 30L190 60L230 100L320 100L320 130L230 130L180 175L160 175L110 130L0 130Z",K.i,1.6,"var(--card)");
+ b+=T(12,118,"plaque A",{s:10})+T(308,118,"plaque B",{a:"end",s:10});
+ b+=P("M60 100L100 100L135 65M260 100L220 100L190 65",K.r,1.6,null,"4 3");
+ b+=A(10,88,90,88,K.m,2)+A(310,88,230,88,K.m,2)+T(160,20,"chaîne de montagnes (Alpes, Himalaya)",{a:"middle",c:K.m,s:10,w:1});
+ b+=T(160,193,"racine crustale",{a:"middle",c:K.r,s:10})+T(160,142,"croûte épaissie",{a:"middle",s:10});
+ add("svt","Dynamique de la lithosphère : chaînes de montagnes",[{s:S(b),c:"Collision : deux lithosphères continentales se rapprochent après la fermeture d'un océan. La compression raccourcit et épaissit la croûte (plis, failles inverses, charriages) : elle forme un relief élevé et une racine crustale (Alpes, Himalaya)."}])})();
 add("svt","Dynamique de la lithosphère : chaînes de montagnes",[old("svt",2),qs("Coupe dans une chaîne de montagnes","Chevauchement : des couches plus anciennes reposent sur des couches plus récentes, signe de compression.")]);
 (function(){var g=G({x:[0,450],y:[-1,1.3],xl:"",yl:"température (écart)",p:32}),a=[];
  for(var t=0;t<=450;t+=2){var p=(t%100)/100;a.push([t,p<.12?1-p/.12*1.8:-.8+(p-.12)/.88*1.6])}poly(g,a,K.m,1.6);[0,100,200,300,400].forEach(function(t){g.add(T(g.X(t),g.Y(-1)+14,t,{a:"middle",c:K.t,s:9}))});g.add(T(g.X(450),g.Y(-1)+28,"milliers d'années avant aujourd'hui",{a:"end",c:K.t,s:9,i:1}));
