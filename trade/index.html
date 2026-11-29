@@ -90,6 +90,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .lv .btn:not(:disabled):active{transform:scale(.98)}
 .lv.locked .btn:not(:disabled){background:linear-gradient(180deg,#FFD34D,var(--sun));color:#0E2342;border-color:transparent;box-shadow:0 6px 14px -6px rgba(242,183,5,.8)}
 .lv.locked .btn:disabled{opacity:.55}
+.xpr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.xp{border-radius:14px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;gap:2px;border:1px solid transparent}
+.xp b{font:800 1.45rem var(--f-head);font-variant-numeric:tabular-nums}
+.xp span{font-size:.82rem;font-weight:600}
+.xp.up{background:var(--ok);color:var(--up);border-color:var(--up)}
+.xp.dn{background:var(--ko);color:var(--dn);border-color:var(--dn)}
 .qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--mute);margin-bottom:8px}
 .qcard svg{width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:var(--bg);border-radius:10px}
 .qp{font-weight:600;margin:10px 0 4px}
@@ -1657,7 +1663,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 42";
+const APP_VERSION="29/11/2026 · 43";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1999,7 +2005,7 @@ document.addEventListener("click",async e=>{
 function home(){
  gate();
  const U=S.unlocked;
- const hm=homeMsg();let h=maBlock(hm.mood,hm.text,"",{big:true})+`${noteBox()}${installCard()}<div class="card intro"><p><b>${L("Comment ça marche","How it works")}</b></p><p class="small">${L(`${SESSION} questions par session. Bonne réponse : +${LEVELS[1].pts} XP. Erreur : −${PENALTY} XP. Atteins le seuil d’un niveau pour débloquer le suivant.`,`${SESSION} questions per session. Right answer: +${LEVELS[1].pts} XP. Mistake: −${PENALTY} XP. Reach a level’s threshold to unlock the next one.`)}</p></div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvs">`;
+ const hm=homeMsg();let h=maBlock(hm.mood,hm.text,"",{big:true})+`${noteBox()}${installCard()}<div class="card intro"><p><b>${L("Comment ça marche","How it works")}</b></p><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant.","Reach a level’s threshold to unlock the next one.")}</p></div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvs">`;
  for(let n=1;n<=NLEV;n++){
   if(n===5)h+=`</div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 10)","Part 2 · Markets, leverage and risk (levels 5 to 10)")}</h2><div class="lvs">`;
   const L_=LEVELS[n],p=pct(S.lv[n]);
