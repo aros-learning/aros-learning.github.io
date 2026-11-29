@@ -1,4 +1,4 @@
-/* Bigoud Learning : spécialités EPPCS, biologie-écologie, arts */
+/* Aros Learning : spécialités EPPCS, biologie-écologie, arts */
 FI.eps=[
 {t:"Physiologie de l'effort",r:["Trois filières produisent l'ATP : anaérobie alactique (quelques secondes, efforts explosifs), anaérobie lactique (effort intense jusqu'à une minute ou deux environ), aérobie (efforts longs).","Les filières fonctionnent en même temps ; c'est leur part relative qui change selon l'effort.","VO₂max : consommation maximale d'oxygène, indicateur de l'endurance.","Fréquence cardiaque maximale théorique : environ 220 − âge."],p:["Croire qu'une seule filière fonctionne à la fois."]},
 {t:"Principes de l'entraînement",r:["Progressivité : augmenter peu à peu la charge.","Surcharge : solliciter l'organisme au-delà de l'habitude pour provoquer une adaptation.","Spécificité : s'entraîner selon les exigences de l'activité visée.","Récupération et surcompensation : après le repos, le niveau dépasse le niveau initial.","L'échauffement élève la température musculaire et réduit le risque de blessure."]},

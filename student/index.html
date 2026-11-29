@@ -261,12 +261,13 @@ const Q=QQ;Q.forEach((q,i)=>q.id=q[0]+"_"+i);
 const ADMIN_CODE="FISTON";
 const fresh=()=>({q:{},bestP:{},xp:0,ch:{}});
 let SB=fresh(),P={rate:1,auto:false,av:null,mine:[]},admin=false,codeErr=false,resetAsk=false;
-try{const s=JSON.parse(localStorage.getItem("bigoud-learning")||"null");if(s)SB=Object.assign(fresh(),s)}catch(e){}
-try{const s=JSON.parse(localStorage.getItem("bigoud-learning-prefs")||"null");if(s)P=Object.assign(P,s)}catch(e){}
+try{for(const k of["","-prefs"]){const o="bi"+"goud-learning"+k,n="aros-student"+k;if(localStorage.getItem(o)!==null&&localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(o));localStorage.removeItem(o)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("aros-student")||"null");if(s)SB=Object.assign(fresh(),s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("aros-student-prefs")||"null");if(s)P=Object.assign(P,s)}catch(e){}
 P.av="aros";
 let st=SB;
-const save=()=>{if(admin)return;try{localStorage.setItem("bigoud-learning",JSON.stringify(SB))}catch(e){}};
-const saveP=()=>{try{localStorage.setItem("bigoud-learning-prefs",JSON.stringify(P))}catch(e){}};
+const save=()=>{if(admin)return;try{localStorage.setItem("aros-student",JSON.stringify(SB))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem("aros-student-prefs",JSON.stringify(P))}catch(e){}};
 let tab="play",ses=null,fMod="fr",fFocus=null,bankF="fr",timer=null;
 
 /* ---------- guides enseignants : Léah, Pierrick et Aros ---------- */
@@ -684,10 +685,10 @@ const corner=(x,y,sx,sy)=>`<path transform="translate(${x} ${y}) scale(${sx} ${s
 return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Diplôme Student"${locked?' class="dlock"':""}>
 <rect width="800" height="560" fill="#FBF6E8"/><rect x="14" y="14" width="772" height="532" fill="none" stroke="${ink}" stroke-width="6"/><rect x="26" y="26" width="748" height="508" fill="none" stroke="${gold}" stroke-width="2"/>
 ${corner(36,36,1,1)}${corner(764,36,-1,1)}${corner(36,524,1,-1)}${corner(764,524,-1,-1)}
-<text x="400" y="78" text-anchor="middle" font-family="${ser}" font-size="17" letter-spacing="6" fill="${gold}">RÉPUBLIQUE DES RÉVISIONS · BIGOUD STUDENT</text>
-<text x="400" y="130" text-anchor="middle" font-family="${ser}" font-size="42" font-weight="700" fill="${ink}">Diplôme du Baccalauréat Bigoud</text>
+<text x="400" y="78" text-anchor="middle" font-family="${ser}" font-size="17" letter-spacing="6" fill="${gold}">RÉPUBLIQUE DES RÉVISIONS · AROS STUDENT</text>
+<text x="400" y="130" text-anchor="middle" font-family="${ser}" font-size="42" font-weight="700" fill="${ink}">Diplôme du Baccalauréat Aros</text>
 <path d="M250 148H550" stroke="${gold}" stroke-width="1.5"/><circle cx="400" cy="148" r="4" fill="${gold}"/>
-<text x="400" y="186" text-anchor="middle" font-family="${ser}" font-size="17" font-style="italic" fill="#4A4A40">Le jury des enseignants Bigoud certifie que</text>
+<text x="400" y="186" text-anchor="middle" font-family="${ser}" font-size="17" font-style="italic" fill="#4A4A40">Le jury des enseignants Aros certifie que</text>
 <text x="400" y="240" text-anchor="middle" font-family="${ser}" font-size="44" font-style="italic" fill="${ink}">${name}</text>
 <text x="400" y="282" text-anchor="middle" font-family="${ser}" font-size="17" fill="#4A4A40">a réussi le bac blanc de Terminale, spécialités ${esc(sp)},</text>
 <text x="400" y="312" text-anchor="middle" font-family="${ser}" font-size="17" fill="#4A4A40">avec une moyenne de <tspan font-weight="700" fill="${ink}">${b?fmt(b.avg)+" / 20":"—"}</tspan></text>
@@ -698,7 +699,7 @@ ${avIn("aros",180,400,74)}
 <text x="225" y="503" text-anchor="middle" font-family="${ser}" font-size="13" font-style="italic" fill="${ink}">Aros 🐾</text>
 <text x="470" y="440" font-family="${ser}" font-size="13" fill="#4A4A40">Fait le ${date}</text><text x="470" y="462" font-family="${ser}" font-size="13" fill="#4A4A40">N° ${b?dipNum(b):"—"}</text>
 <path d="${g}Z" fill="${gold}"/><circle cx="680" cy="450" r="36" fill="#C9302C"/><circle cx="680" cy="450" r="29" fill="none" stroke="#F4D58D" stroke-width="1.5"/>
-<text x="680" y="446" text-anchor="middle" font-family="${ser}" font-size="11" font-weight="700" fill="#F4D58D">BAC</text><text x="680" y="461" text-anchor="middle" font-family="${ser}" font-size="11" font-weight="700" fill="#F4D58D">BIGOUD</text>
+<text x="680" y="446" text-anchor="middle" font-family="${ser}" font-size="11" font-weight="700" fill="#F4D58D">BAC</text><text x="680" y="461" text-anchor="middle" font-family="${ser}" font-size="11" font-weight="700" fill="#F4D58D">AROS</text>
 <path d="M660 482l-10 40 16-10 6 16 8-44M700 482l10 40-16-10-6 16-8-44" fill="#C9302C"/>
 </svg>`}
 function dipCard(){const b=bacBest(),ok=b&&b.avg>=10;

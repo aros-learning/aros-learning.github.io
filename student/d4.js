@@ -1,4 +1,4 @@
-/* Bigoud Learning : spécialités NSI, sciences de l'ingénieur, LLCA */
+/* Aros Learning : spécialités NSI, sciences de l'ingénieur, LLCA */
 FI.nsi=[
 {t:"Structures de données",r:["Pile (LIFO) : le dernier élément entré est le premier sorti (empiler, dépiler).","File (FIFO) : le premier entré est le premier sorti (enfiler, défiler).","Dictionnaire : associe des clés à des valeurs, accès rapide par clé.","Arbre : structure hiérarchique ; graphe : sommets reliés par des arêtes."],m:["Distingue l'interface (ce qu'on peut faire) de l'implémentation (comment c'est codé)."]},
 {t:"Programmation",r:["Une fonction récursive s'appelle elle-même et doit avoir un cas de base qui arrête les appels.","Programmation orientée objet : une classe définit des attributs et des méthodes ; un objet en est une instance.","En Python, __init__ est le constructeur, self désigne l'objet courant.","Tester son code : jeux de tests, assertions, cas limites."],p:["Une récursion sans cas de base provoque un dépassement de pile (RecursionError)."]},

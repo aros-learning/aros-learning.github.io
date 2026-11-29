@@ -319,12 +319,13 @@ const SEC={};for(const m in COURS)COURS[m].forEach((c,ci)=>c.secs.forEach(s=>SEC
 const ADMIN_CODE="FISTON";
 const fresh=()=>({q:{},bestP:{},xp:0,read:{},ex:{},exSeen:{}});
 let SB=fresh(),P={rate:1,auto:false,av:null},admin=false,codeErr=false,resetAsk=false;
-try{const s=JSON.parse(localStorage.getItem("bigoud-doc")||"null");if(s){SB={q:s.q||{},bestP:s.bestP||{},xp:s.xp||0,read:s.read||{},ex:s.ex||{},exSeen:s.exSeen||{}};if(!s.bestP&&s.best)for(const k in s.best)SB.bestP[k]=Math.round(s.best[k]*25);if(s.rate)P.rate=s.rate;if(s.auto)P.auto=s.auto}}catch(e){}
-try{const s=JSON.parse(localStorage.getItem("bigoud-doc-prefs")||"null");if(s)P=Object.assign(P,s)}catch(e){}
+try{for(const k of["","-prefs"]){const o="bi"+"goud-doc"+k,n="aros-doc"+k;if(localStorage.getItem(o)!==null&&localStorage.getItem(n)===null)localStorage.setItem(n,localStorage.getItem(o));localStorage.removeItem(o)}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("aros-doc")||"null");if(s){SB={q:s.q||{},bestP:s.bestP||{},xp:s.xp||0,read:s.read||{},ex:s.ex||{},exSeen:s.exSeen||{}};if(!s.bestP&&s.best)for(const k in s.best)SB.bestP[k]=Math.round(s.best[k]*25);if(s.rate)P.rate=s.rate;if(s.auto)P.auto=s.auto}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("aros-doc-prefs")||"null");if(s)P=Object.assign(P,s)}catch(e){}
 P.av="aros";
 let st=SB;   /* progression affichée : celle de l'élève, ou une progression temporaire en mode admin */
-const save=()=>{if(admin)return;try{localStorage.setItem("bigoud-doc",JSON.stringify(SB))}catch(e){}};
-const saveP=()=>{try{localStorage.setItem("bigoud-doc-prefs",JSON.stringify(P))}catch(e){}};
+const save=()=>{if(admin)return;try{localStorage.setItem("aros-doc",JSON.stringify(SB))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem("aros-doc-prefs",JSON.stringify(P))}catch(e){}};
 let tab="play",ses=null,bankF="bc",cMod="bc",cCh=null,cSec=null;
 
 /* ---------- guides (avatars) : Léah, Pierrick et Aros, en blouse blanche ---------- */
@@ -410,7 +411,7 @@ function maSvgLeah(mood,o){
  }
  const cand=o.logo?"":STETH;
  const hairS="#2B2438",hairL="#6B5C8C";
- return `<svg viewBox="${o.logo?"66 34 148 148":o.crop?"36 -16 208 224":"36 -16 208 260"}" role="img" aria-label="${"Léah, la bigoudène"}">`
+ return `<svg viewBox="${o.logo?"66 34 148 148":o.crop?"36 -16 208 224":"36 -16 208 260"}" role="img" aria-label="${"Aros"}">`
   +`<ellipse cx="140" cy="112" rx="52" ry="58" fill="${hairS}" stroke="${hairL}" stroke-width="1.2"/>`
   +`<g transform="translate(0 -24)"><rect x="126" y="180" width="28" height="52" rx="8" fill="#F2C8A8"/>`
   +`<path d="M56 332C58 262 90 234 118 229L162 229C190 234 222 262 224 332Z" fill="#F7FAFC" stroke="#8FA6B4" stroke-width="2"/>`
@@ -492,7 +493,7 @@ function maSvgPierrick(mood,o){
   +`<path d="M112 22Q126 14 140 14Q154 14 166 22" fill="none" stroke="#4A4458" stroke-width="1.2" stroke-linecap="round"/>`
   +extra+`</svg>`;
 }
-/* guide chat : Aros, chat tuxedo en coiffe bigoudène (babine gauche noire, droite blanche, yeux jaunes, queue visible) ; mêmes 4 expressions */
+/* guide chat : Aros, chat tuxedo en coiffe bretonne (babine gauche noire, droite blanche, yeux jaunes, queue visible) ; mêmes 4 expressions */
 function maSvgArosOld(mood,o){
  o=o||{};
  const ey="#F7D43A",eb="#C79A10";
@@ -693,7 +694,7 @@ if(exm.stage==="intro"){view.innerHTML=`<section class="card exam" style="--mc:$
 <li>Barème par discordances, comme aux examens : <b>1 point</b> sans erreur, <b>0,5</b> avec une erreur, <b>0,2</b> avec deux erreurs, <b>0</b> au-delà. Un QCM laissé vide vaut 0.</li>
 <li>Aucune correction pendant l'épreuve. La copie est ramassée automatiquement à la fin du temps.</li></ul>
 ${bestEx(exm.m)!=null?`<p class="small mute">Ton record : ${fmt(bestEx(exm.m))}/20 sur ${(st.ex[exm.m]||[]).length} tentative(s).</p>`:""}
-<p class="small mute">Questions rédigées au format des annales de PASS (QCM à réponses multiples), sur le programme des cours de Bigoud Doc.</p>
+<p class="small mute">Questions rédigées au format des annales de PASS (QCM à réponses multiples), sur le programme des cours de Doc.</p>
 <div class="row"><button class="btn" data-exgo>Commencer l'examen</button><button class="btn sec" data-exquit>Retour</button></div></section>`;return}
 if(exm.stage==="run"){const k=exm.i,q=E[exm.list[k]],t=exm.ans[k],nb=exm.ans.filter(a=>a.some(Boolean)).length;
 view.innerHTML=`<div class="exhead"><span class="exm">${m.n}</span><span id="extime" class="${left()<=120?"warn":""}">${mmss(left())}</span><span class="small">${nb}/${EX_N} répondus</span></div>

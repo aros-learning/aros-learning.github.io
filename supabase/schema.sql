@@ -1,4 +1,4 @@
--- Bigoud Trade : achat unique (niveaux 5 à 10)
+-- Aros Trade : achat unique (niveaux 5 à 10)
 -- À coller dans Supabase > SQL Editor > Run. Sans danger si relancé.
 
 create table if not exists public.entitlements (
