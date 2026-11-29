@@ -1638,7 +1638,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 40";
+const APP_VERSION="29/11/2026 · 41";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1989,7 +1989,7 @@ function home(){
    h+=`<section class="card lv"><div><span class="tag haussier">${L("Débloqué","Unlocked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><p class="small">${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p><div class="act"><button class="btn" data-play="${n}">${L("Jouer le niveau","Play level")} ${n}</button><button class="btn sec" data-copen="${n}">${L("Lire le cours","Read the course")}</button></div></section>`;
   }else if(n===U+1){
    const cur=xpIn(n-1),miss=Math.max(0,L_.cost-cur),w=Math.min(100,Math.round(cur/L_.cost*100));
-   h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p>${gaugeHtml(cur,L_.cost)}<div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer","Unlock")}</button></div></section>`;
+   h+=`<section class="card lv locked"><div><span class="tag gold">${L("Seuil","Threshold")} : ${L_.cost} XP ${L("au niveau","at level")} ${n-1}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p>${gaugeHtml(cur,L_.cost)}<p class="small">${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div></section>`;
   }else{
    h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</p></section>`;
   }
@@ -2471,7 +2471,7 @@ function applyPrefs(){
  try{r.setAttribute("lang",P.lang)}catch(e){}
 }
 const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L10 14l-5 3 1.2-5.6L1.9 7.6l5.7-.6z" fill="#F2B705" stroke="#9A6B00" stroke-width="1" stroke-linejoin="round"/></svg>';
-const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost} XP</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
+const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
 function head(){
  $("#cr").textContent=S.cr+L(" XP"," XP");
  $("#adm").hidden=!P.admin;
