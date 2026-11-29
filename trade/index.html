@@ -54,6 +54,15 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--up)}
 .bar.gold i{background:var(--gold)}
+.bar.gold{height:14px}
+.gauge{margin:8px 0 4px}
+.gauge .gl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;font:700 .95rem var(--f-head);font-variant-numeric:tabular-nums}
+.gauge .gl span{display:inline-flex;align-items:center;gap:6px}
+.gauge .gl svg{width:18px;height:18px;flex:none}
+.gauge .gb{height:20px;border-radius:99px;background:var(--line);overflow:hidden}
+.gauge .gb i{display:block;height:100%;min-width:6px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#FFD34D);transition:width .6s ease}
+.gauge.full .gb{box-shadow:0 0 0 2px var(--gold)}
+@media (prefers-reduced-motion:reduce){.gauge .gb i{transition:none}}
 .stack{display:grid;gap:12px}
 .intro p{margin:4px 0}
 .lvs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
@@ -1629,7 +1638,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 31";
+const APP_VERSION="29/11/2026 · 32";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1980,7 +1989,7 @@ function home(){
    h+=`<section class="card lv"><div><span class="tag haussier">${L("Débloqué","Unlocked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><p class="small">${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p><div class="act"><button class="btn" data-play="${n}">${L("Jouer le niveau","Play level")} ${n}</button><button class="btn sec" data-copen="${n}">${L("Lire le cours","Read the course")}</button></div></section>`;
   }else if(n===U+1){
    const miss=Math.max(0,L_.cost-S.cr),w=Math.min(100,Math.round(S.cr/L_.cost*100));
-   h+=`<section class="card lv locked"><div><span class="tag gold">${L("À débloquer","To unlock")} · ${L_.cost} ${L("croquettes","treats")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><div class="bar gold" role="img" aria-label="${w} %"><i style="width:${w}%"></i></div><p class="small">${miss?L(`Il manque ${miss} croquettes`,`${miss} treats missing`):L("Tu as assez de croquettes","You have enough treats")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer","Unlock")} (${L_.cost} ${L("croquettes","treats")})</button></div></section>`;
+   h+=`<section class="card lv locked"><div><span class="tag gold">${L("À débloquer","To unlock")} · ${L_.cost} ${L("croquettes","treats")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p>${gaugeHtml(S.cr,L_.cost)}<p class="small">${miss?L(`Il manque ${miss} croquettes`,`${miss} treats missing`):L("Tu as assez de croquettes","You have enough treats")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer","Unlock")} (${L_.cost} ${L("croquettes","treats")})</button></div></section>`;
   }else{
    h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</p></section>`;
   }
@@ -2461,6 +2470,8 @@ function applyPrefs(){
  try{if(P.cb)r.setAttribute("data-cb","1");else r.removeAttribute("data-cb")}catch(e){}
  try{r.setAttribute("lang",P.lang)}catch(e){}
 }
+const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c4 0 7.5 3 7.5 8S14 18 10 18 2.5 15 2.5 10 6 2 10 2z" fill="#C98A3B" stroke="#8A5A1E" stroke-width="1.2"/><circle cx="7" cy="8" r="1.1" fill="#8A5A1E"/><circle cx="12.5" cy="7" r="1" fill="#8A5A1E"/><circle cx="11" cy="12.5" r="1.1" fill="#8A5A1E"/></svg>';
+const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
 function head(){
  $("#cr").textContent=S.cr+L(" croquettes"," treats");
  $("#adm").hidden=!P.admin;
