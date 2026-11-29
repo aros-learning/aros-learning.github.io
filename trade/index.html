@@ -460,14 +460,14 @@ const FIGS=[
 {id:"avH",lv:2,n:"Avalement haussier",s:"haussier",x:"down",near:["avB","haramiH","penet"],
  form:"Une bougie rouge est suivie d’une verte dont le corps englobe entièrement celui de la rouge.",
  psy:"Les acheteurs reprennent brutalement le contrôle et effacent entièrement la séance précédente.",
- lim:"Le corps vert doit englober tout le corps rouge : un simple dépassement des mèches ne suffit pas.",
- lq:"Un simple dépassement des mèches ne suffit pas : le corps vert doit englober le rouge",
+ lim:"Seuls les corps comptent, pas les mèches : le corps de la bougie verte doit recouvrir entièrement le corps de la rouge. Si seules ses mèches dépassent, ce n’est pas un avalement.",
+ lq:"Les mèches ne comptent pas : c’est le corps de la verte qui doit recouvrir tout le corps de la rouge",
  det:"La figure compte deux bougies : une rouge, puis une verte dont le corps englobe entièrement celui de la rouge (ouverture plus basse, clôture plus haute). Elle montre que les acheteurs ont non seulement repris la main, mais effacé la séance précédente. Plus la verte est grande et le volume élevé, plus le signal pèse. Elle est plus convaincante en bas d’une baisse nette, sur un support."},
 {id:"avB",lv:2,n:"Avalement baissier",s:"baissier",x:"up",near:["avH","haramiB","nuage"],
  form:"Une bougie verte est suivie d’une rouge dont le corps englobe entièrement celui de la verte.",
  psy:"Les vendeurs prennent le contrôle d’un coup et effacent entièrement la séance précédente.",
- lim:"Le corps rouge doit englober tout le corps vert : un simple dépassement des mèches ne suffit pas.",
- lq:"Un simple dépassement des mèches ne suffit pas : le corps rouge doit englober le vert",
+ lim:"Seuls les corps comptent, pas les mèches : le corps de la bougie rouge doit recouvrir entièrement le corps de la verte. Si seules ses mèches dépassent, ce n’est pas un avalement.",
+ lq:"Les mèches ne comptent pas : c’est le corps de la rouge qui doit recouvrir tout le corps de la verte",
  det:"La figure compte deux bougies : une verte, puis une rouge dont le corps englobe entièrement celui de la verte (ouverture plus haute, clôture plus basse). Les vendeurs effacent d’un coup le gain de la séance précédente. Elle est plus convaincante en haut d’une hausse nette, sur une résistance, avec un volume élevé. Confirmation : une bougie suivante qui ne reprend pas le haut de la rouge."},
 {id:"haramiH",lv:2,n:"Harami haussier",s:"haussier",x:"down",near:["avH","toupie","penet"],
  form:"Une grande bougie rouge est suivie d’une petite bougie dont le corps est entièrement contenu dans celui de la rouge.",
@@ -654,14 +654,14 @@ toupie:{n:"Spinning top",
 avH:{n:"Bullish engulfing",
  form:"A red candle is followed by a green one whose body completely engulfs the red one’s body.",
  psy:"Buyers abruptly take control and fully erase the previous session.",
- lim:"The green body must engulf the whole red body: merely exceeding the wicks is not enough.",
-  lq:"Exceeding the wicks is not enough: the green body must engulf the red one",
+ lim:"Only bodies count, not wicks: the green candle’s body must fully cover the red candle’s body. If only its wicks stick out, it is not an engulfing.",
+  lq:"Wicks do not count: the green candle’s body must fully cover the red candle’s body",
  det:"The pattern has two candles: a red one, then a green one whose body completely engulfs the red’s (lower open, higher close). It shows buyers have not only taken control back but erased the previous session. The larger the green candle and the higher the volume, the more weight the signal carries. It is more convincing at the bottom of a clear decline, on a support."},
 avB:{n:"Bearish engulfing",
  form:"A green candle is followed by a red one whose body completely engulfs the green one’s body.",
  psy:"Sellers take control at once and fully erase the previous session.",
- lim:"The red body must engulf the whole green body: merely exceeding the wicks is not enough.",
-  lq:"Exceeding the wicks is not enough: the red body must engulf the green one",
+ lim:"Only bodies count, not wicks: the red candle’s body must fully cover the green candle’s body. If only its wicks stick out, it is not an engulfing.",
+  lq:"Wicks do not count: the red candle’s body must fully cover the green candle’s body",
  det:"The pattern has two candles: a green one, then a red one whose body completely engulfs the green’s (higher open, lower close). Sellers erase the previous session’s gain in one go. It is more convincing at the top of a clear rise, on a resistance, with high volume. Confirmation: a next candle that does not recover the top of the red one."},
 haramiH:{n:"Bullish harami",
  form:"A large red candle is followed by a small candle whose body is entirely contained within the red one’s body.",
@@ -1730,7 +1730,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 53";
+const APP_VERSION="29/11/2026 · 54";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
