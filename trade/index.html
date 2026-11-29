@@ -296,15 +296,15 @@ figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-al
 /* ===== Données : niveaux, bougies, fiches, scénarios ===== */
 const LEVELS={
  1:{t:"Bougies simples",d:"Une seule bougie : marteau, doji, marubozu, toupie…",cost:0,pts:10},
- 2:{t:"Figures à 2 bougies",d:"Avalements, harami, pénétrante, nuage noir, pinces.",cost:300,pts:15},
- 3:{t:"Figures à 3 bougies",d:"Étoiles du matin et du soir, soldats, corbeaux, lignes de frappe.",cost:600,pts:20},
- 4:{t:"Contexte",d:"Même figure, tendance différente : savoir quand elle compte vraiment.",cost:1000,pts:25},
- 5:{t:"Lire le long terme",d:"Tendance de fond, corrections, supports, moyennes mobiles, échelles de temps.",cost:1200,pts:30},
- 6:{t:"Mesurer une variation",d:"Pourcentages, prix après une variation, retour au point de départ, variations successives.",cost:1500,pts:35},
- 7:{t:"Le levier",d:"Exposition, gains et pertes amplifiés, vente à découvert, seuil de liquidation.",cost:1800,pts:40},
- 8:{t:"Les dérivés",d:"Calls, puts, futures : profils de gain et de perte à l’échéance.",cost:2200,pts:45},
- 9:{t:"Gérer le risque",d:"Taille de position, ratio gain/risque, espérance, stops, séries de pertes.",cost:2600,pts:50},
- 10:{t:"Mise en pratique",d:"Plans de trade complets : figure, contexte, levier et risque.",cost:3000,pts:60}
+ 2:{t:"Figures à 2 bougies",d:"Avalements, harami, pénétrante, nuage noir, pinces.",cost:200,pts:10},
+ 3:{t:"Figures à 3 bougies",d:"Étoiles du matin et du soir, soldats, corbeaux, lignes de frappe.",cost:500,pts:10},
+ 4:{t:"Contexte",d:"Même figure, tendance différente : savoir quand elle compte vraiment.",cost:900,pts:10},
+ 5:{t:"Lire le long terme",d:"Tendance de fond, corrections, supports, moyennes mobiles, échelles de temps.",cost:1300,pts:10},
+ 6:{t:"Mesurer une variation",d:"Pourcentages, prix après une variation, retour au point de départ, variations successives.",cost:1800,pts:10},
+ 7:{t:"Le levier",d:"Exposition, gains et pertes amplifiés, vente à découvert, seuil de liquidation.",cost:2300,pts:10},
+ 8:{t:"Les dérivés",d:"Calls, puts, futures : profils de gain et de perte à l’échéance.",cost:2900,pts:10},
+ 9:{t:"Gérer le risque",d:"Taille de position, ratio gain/risque, espérance, stops, séries de pertes.",cost:3500,pts:10},
+ 10:{t:"Mise en pratique",d:"Plans de trade complets : figure, contexte, levier et risque.",cost:4200,pts:10}
 };
 const NLEV=10,SESSION=10,REVIEW=0.1;
 
@@ -1638,7 +1638,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 37";
+const APP_VERSION="29/11/2026 · 38";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1858,8 +1858,8 @@ function nextQ(){
  for(let k=0;k<30&&!q;k++){const c=genQ(pickLevel(G.mode));if(!G.used.has(c.id)||k===29)q=c}
  G.n++;G.cur=q;G.used.add(q.id);G.ans=null;
 }
-/* XP : une mauvaise réponse retire PENALTY XP ; chaque niveau ne rapporte au total que lvCap(n) XP (le coût du niveau suivant) */
-const PENALTY=7,lvCap=n=>n<NLEV?LEVELS[n+1].cost:LEVELS[NLEV].cost;
+/* XP : +10 par bonne réponse, une mauvaise réponse retire PENALTY XP ; le coût (cost) d'un niveau est un SEUIL d'XP cumulée (l'XP n'est pas dépensée) ; chaque niveau ne rapporte au total que lvCap(n) XP (l'écart avec le seuil suivant) */
+const PENALTY=7,lvCap=n=>n<NLEV?LEVELS[n+1].cost-LEVELS[n].cost:LEVELS[NLEV].cost-LEVELS[NLEV-1].cost;
 function answer(i){
  const g=G;if(!g||g.ans!==null||!g.cur.opts[i])return;
  const q=g.cur,ok=q.opts[i].ok;g.ans=i;
@@ -1928,7 +1928,7 @@ function sayExpl(q,wrong){
 function unlock(n){
  const c=LEVELS[n]&&LEVELS[n].cost;
  if(!c||(n>FREE_MAX&&!isPrem())||n!==S.unlocked+1||S.cr<c)return;
- S.cr-=c;S.unlocked=n;save();render(false);
+ S.unlocked=n;save();render(false);
 }
 
 /* ----- onglet Jouer ----- */
@@ -1980,7 +1980,7 @@ document.addEventListener("click",async e=>{
 function home(){
  gate();
  const U=S.unlocked;
- const hm=homeMsg();let h=maBlock(hm.mood,hm.text,"",{big:true})+`${noteBox()}${installCard()}<div class="card intro"><p><b>${L("Comment ça marche","How it works")}</b></p><p class="small">${L(`Une session compte ${SESSION} questions. Chaque bonne réponse rapporte de l’XP selon le niveau (${LEVELS[1].pts} à ${LEVELS[NLEV].pts}), mais une mauvaise réponse en retire ${PENALTY}. Chaque niveau ne rapporte qu’une quantité limitée d’XP (celle qu’il faut pour débloquer le suivant) : pour avancer, il faut progresser de niveau en niveau. L’XP sert à débloquer le niveau suivant. En niveau N, environ 1 question sur 10 revient d’un niveau inférieur.`,`A session has ${SESSION} questions. Each correct answer earns XP depending on the level (${LEVELS[1].pts} to ${LEVELS[NLEV].pts}), but a wrong answer removes ${PENALTY}. Each level only earns a limited amount of XP (what it takes to unlock the next one): to move forward you have to progress level by level. XP unlocks the next level. In level N, about 1 question in 10 comes from a lower level.`)}</p></div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvs">`;
+ const hm=homeMsg();let h=maBlock(hm.mood,hm.text,"",{big:true})+`${noteBox()}${installCard()}<div class="card intro"><p><b>${L("Comment ça marche","How it works")}</b></p><p class="small">${L(`Une session compte ${SESSION} questions. Chaque bonne réponse rapporte ${LEVELS[1].pts} XP et chaque erreur en retire ${PENALTY}. Quand ton XP atteint le seuil du niveau suivant, tu peux le débloquer (sans perdre d’XP). Chaque niveau ne rapporte qu’une quantité limitée d’XP : pour avancer, il faut progresser de niveau en niveau. En niveau N, environ 1 question sur 10 revient d’un niveau inférieur.`,`A session has ${SESSION} questions. Each correct answer earns ${LEVELS[1].pts} XP and each mistake removes ${PENALTY}. When your XP reaches the next level’s threshold, you can unlock it (you don’t lose any XP). Each level only earns a limited amount of XP: to move forward you have to progress level by level. In level N, about 1 question in 10 comes from a lower level.`)}</p></div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvs">`;
  for(let n=1;n<=NLEV;n++){
   if(n===5)h+=`</div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 10)","Part 2 · Markets, leverage and risk (levels 5 to 10)")}</h2><div class="lvs">`;
   const L_=LEVELS[n],p=pct(S.lv[n]);
@@ -1989,7 +1989,7 @@ function home(){
    h+=`<section class="card lv"><div><span class="tag haussier">${L("Débloqué","Unlocked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><p class="small">${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p><div class="act"><button class="btn" data-play="${n}">${L("Jouer le niveau","Play level")} ${n}</button><button class="btn sec" data-copen="${n}">${L("Lire le cours","Read the course")}</button></div></section>`;
   }else if(n===U+1){
    const miss=Math.max(0,L_.cost-S.cr),w=Math.min(100,Math.round(S.cr/L_.cost*100));
-   h+=`<section class="card lv locked"><div><span class="tag gold">${L("À débloquer","To unlock")} · ${L_.cost} ${L("XP","XP")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p>${gaugeHtml(S.cr,L_.cost)}<p class="small">${miss?L(`Il manque ${miss} XP`,`${miss} XP missing`):L("Tu as assez d’XP","You have enough XP")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer","Unlock")} (${L_.cost} ${L("XP","XP")})</button></div></section>`;
+   h+=`<section class="card lv locked"><div><span class="tag gold">${L("Seuil","Threshold")} : ${L_.cost} XP</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p>${gaugeHtml(S.cr,L_.cost)}<p class="small">${miss?L(`Il manque ${miss} XP`,`${miss} XP missing`):L("Tu as assez d’XP","You have enough XP")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div></section>`;
   }else{
    h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</p></section>`;
   }
@@ -2077,7 +2077,7 @@ function prog(){
  for(let n=1;n<=NLEV;n++){
   const lp=pct(S.lv[n]);
   h+=`<div class="card" style="margin-top:12px"><p class="sub">${L("Niveau","Level")} ${n} · ${lt(n)}</p>`;
-  if(n>S.unlocked){h+=`<p class="mute small">${L("Verrouillé","Locked")}${n>FREE_MAX&&!isPrem()?L(` : achat unique de ${PRICE} (onglet Jouer)`,`: one-time purchase of ${PRICE} (Play tab)`):n===S.unlocked+1?L(` : ${LEVELS[n].cost} XP pour le débloquer`,`: ${LEVELS[n].cost} XP to unlock`):""}.</p></div>`;continue}
+  if(n>S.unlocked){h+=`<p class="mute small">${L("Verrouillé","Locked")}${n>FREE_MAX&&!isPrem()?L(` : achat unique de ${PRICE} (onglet Jouer)`,`: one-time purchase of ${PRICE} (Play tab)`):n===S.unlocked+1?L(` : seuil de ${LEVELS[n].cost} XP pour le débloquer`,`: ${LEVELS[n].cost} XP threshold to unlock`):""}.</p></div>`;continue}
   h+=`<p class="mute small">${L("XP gagnée dans ce niveau","XP earned in this level")} : ${Math.min(lvCap(n),(S.lp&&S.lp[n])||0)}/${lvCap(n)}</p><p class="mute small">${L("Cours","Course")} : ${readCount(n)}/${COURS[n].lessons.length} ${L("lues","read")}</p><p class="mute small">${lp===null?L("Pas encore joué","Not played yet"):L(`${lp} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${lp}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p>`;
   const items=n>=5?TOPICS[n].map(x=>({name:L(x.n[0],x.n[1]),k:"t:"+x.id})):n===4?SCEN.map(x=>({name:L("Scénario ","Scenario ")+x.id.slice(1),k:"sc:"+x.id})):FIGS.filter(f=>f.lv===n).map(f=>({name:fn(f),k:f.id})).concat(n===1?ANATIT():[]);
   h+=items.map(it=>{
@@ -2406,7 +2406,7 @@ function homeMsg(){
  const U=S.unlocked;let lowN=0,lowP=101;
  for(let n=1;n<=U;n++){const t=S.lv[n];if(t&&t.s>=5){const p=pct(t);if(p<60&&p<lowP){lowP=p;lowN=n}}}
  if(P.admin)return{mood:"hello",text:L("Mode Admin : tous les niveaux sont ouverts. Choisis celui que tu veux tester.","Admin mode: every level is open. Pick the one you want to test.")};
- if(!S.sessions&&!Object.keys(S.lv).length)return{mood:"hello",text:L("Bonjour, je suis "+MAN()+"\u00a0! Je te guide de niveau en niveau. Une session compte 10 questions : chaque bonne réponse rapporte de l’XP, et l’XP ouvre le niveau suivant. Si tu débutes, lis d’abord le cours du niveau 1. "+hum("hi")[0],"Hello, I’m "+MAN()+"! I’ll guide you from level to level. A session has 10 questions: each right answer earns XP, and XP opens the next stop. If you’re new, read the level 1 course first. "+hum("hi")[1])};
+ if(!S.sessions&&!Object.keys(S.lv).length)return{mood:"hello",text:L("Bonjour, je suis "+MAN()+"\u00a0! Je te guide de niveau en niveau. Une session compte 10 questions : chaque bonne réponse rapporte 10 XP, une erreur en retire 7, et le niveau suivant s’ouvre quand ton XP atteint son seuil. Si tu débutes, lis d’abord le cours du niveau 1. "+hum("hi")[0],"Hello, I’m "+MAN()+"! I’ll guide you from level to level. A session has 10 questions: each right answer earns 10 XP, a mistake removes 7, and the next stop opens when your XP reaches its threshold. If you’re new, read the level 1 course first. "+hum("hi")[1])};
  if(U<NLEV&&S.cr>=LEVELS[U+1].cost)return{mood:"joy",text:L(`Très bien ! Tu as assez d’XP : le niveau ${U+1} (${lt(U+1)}) t’attend. Débloque-le quand tu veux.`,`Very good! You have enough XP: level ${U+1} (${lt(U+1)}) is waiting. Unlock it whenever you like.`)};
  if(lowN)return{mood:"think",text:L(`Le niveau ${lowN} te résiste (${lowP} % de réussite). Relis son cours, puis rejoue une session : ça paie vite.`,`Level ${lowN} is giving you trouble (${lowP}% correct). Reread its course, then play another session: it pays off fast.`)};
  if(U<NLEV){const miss=LEVELS[U+1].cost-S.cr;return{mood:"hello",text:L(`Il te manque ${miss} XP pour le niveau ${U+1}. Une session complète du niveau ${U} peut en rapporter jusqu’à ${SESSION*LEVELS[U].pts}.`,`You are ${miss} XP short of level ${U+1}. A full level ${U} session can earn up to ${SESSION*LEVELS[U].pts}.`)}}
