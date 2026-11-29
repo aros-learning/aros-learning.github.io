@@ -23,7 +23,7 @@
 <script>window.addEventListener("error",function(e){try{if(!e.message)return;var d=document.getElementById("errbox");if(!d){d=document.createElement("pre");d.id="errbox";d.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:2000;margin:0;padding:10px;background:#fff;color:#b00;font:12px/1.4 monospace;white-space:pre-wrap;max-height:40vh;overflow:auto";(document.body||document.documentElement).appendChild(d)}d.textContent+="Erreur : "+e.message+" (ligne "+(e.lineno||"?")+")\n"}catch(x){}});</script>
 <noscript><p style="padding:20px;font:16px sans-serif">Trade a besoin de JavaScript pour fonctionner.</p></noscript>
 <title>Trade</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Bricolage+Grotesque:wght@500;600;800&display=swap">
+<link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 /* Mise en page : en-tête avec solde de crédits, trois onglets (Jouer, Lexique, Progression), cartes de niveaux puis sessions de 10 questions */
 :root{--bg:#ECF1F6;--card:#fff;--ink:#0E2342;--mute:#566780;--line:#CDD7E3;--up:#12906a;--dn:#d3443c;--acc:#16396E;--onacc:#fff;--accbg:rgba(22,57,110,.10);--ok:#dff3ea;--ko:#fbe4e2;--gold:#8a5300;--goldbg:rgba(242,183,5,.18);--sun:#F2B705;--hd:#0E2342;--hdink:#F4F7FB;--f-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--f-head:"Bricolage Grotesque",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -1629,7 +1629,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="28/11/2026 · 26";
+const APP_VERSION="29/11/2026 · 27";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
