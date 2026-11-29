@@ -198,7 +198,7 @@ pic("pic-trade","trade",T.aTrade);pic("pic-doc","doc",T.aDoc);pic("pic-stu","stu
  var a=document.getElementById("inst"),n=document.getElementById("instn");
  if(a)a.textContent=en?"📲 Install the app (Aros Trade)":"📲 Installer l’application (Aros Trade)";
  if(n)n.textContent=en?"Free, no store needed: it installs from your browser in one tap.":"Gratuit, sans passer par un magasin : elle s’installe depuis ton navigateur en un geste.";
- try{var ph=/android|iphone|ipad|ipod/i.test(navigator.userAgent),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(!ph||sa){var p=a&&a.parentNode;if(p)p.remove();if(n)n.remove()}}catch(e){}
+ try{var ph=/android|iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;if(!ph||sa){var p=a&&a.parentNode;if(p)p.remove();if(n)n.remove()}}catch(e){}
 })();
 </script>
 <script>

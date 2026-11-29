@@ -1638,7 +1638,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 36";
+const APP_VERSION="29/11/2026 · 37";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2705,7 +2705,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();BIP=e;if(ta
 window.addEventListener("appinstalled",()=>{BIP=null;if(tab==="set"||tab==="play")render(false)});
 function installCard(){
  if(isStandalone())return "";
- const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),and=/android/i.test(navigator.userAgent);
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/android/i.test(navigator.userAgent);
  if(!ios&&!and)return "";
  let h=`<section class="card" id="pwa-card"><h2>${L("Installer sur mon téléphone","Install on my phone")}</h2>`;
  if(BIP)h+=`<p class="mute small">${L("Ajoute Aros Trade à ton écran d’accueil : l’appli s’ouvre en plein écran, comme une vraie appli, sans passer par un magasin.","Add Aros Trade to your home screen: it opens full screen like a real app, no app store needed.")}</p><div class="row2"><button class="btn" data-pwa="install">${L("Installer l’appli","Install the app")}</button></div>`;
