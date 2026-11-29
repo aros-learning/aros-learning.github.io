@@ -71,6 +71,25 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .lv p{margin:0}
 .lv .act{margin-top:auto;display:grid;gap:6px}
 .lv.locked{background:transparent;border-style:dashed}
+.card.lv{position:relative;overflow:hidden;border-radius:18px;padding:18px 18px 16px;gap:10px;box-shadow:0 1px 2px rgba(14,35,66,.06),0 8px 22px -12px rgba(14,35,66,.28)}
+.card.lv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--sun),#E08A00)}
+.card.lv.locked{background:linear-gradient(160deg,var(--card),var(--bg));border:1px dashed var(--line);box-shadow:none}
+.card.lv.locked::before{background:linear-gradient(180deg,var(--line),transparent)}
+.lv h2{font-size:1.2rem;letter-spacing:-.01em}
+.lv .tag{font-weight:600;letter-spacing:.02em;padding:3px 11px}
+.lv .tag.gold{background:var(--goldbg);border-color:transparent}
+.lv .tag:not(.gold):not(.haussier):not(.baissier){background:var(--ok);border-color:transparent;color:var(--up)}
+.lv.locked .tag:not(.gold){background:var(--accbg);color:var(--mute)}
+.gauge{margin:10px 0 6px;padding:10px 12px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.gauge .gl{font-size:1rem;margin-bottom:8px}
+.gauge .gl span:last-child{color:var(--gold);font-size:.9rem}
+.gauge .gb{height:16px;box-shadow:inset 0 1px 3px rgba(14,35,66,.18)}
+.gauge .gb i{background:linear-gradient(90deg,#E08A00,var(--sun) 55%,#FFE08A);box-shadow:0 0 10px rgba(242,183,5,.55)}
+.gauge.full{border-color:var(--sun)}
+.lv .btn{border-radius:12px;padding:12px 16px;font-weight:700;transition:transform .12s ease,box-shadow .12s ease}
+.lv .btn:not(:disabled):active{transform:scale(.98)}
+.lv.locked .btn:not(:disabled){background:linear-gradient(180deg,#FFD34D,var(--sun));color:#0E2342;border-color:transparent;box-shadow:0 6px 14px -6px rgba(242,183,5,.8)}
+.lv.locked .btn:disabled{opacity:.55}
 .qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.88rem;color:var(--mute);margin-bottom:8px}
 .qcard svg{width:100%;max-width:440px;height:auto;display:block;margin:8px auto;background:var(--bg);border-radius:10px}
 .qp{font-weight:600;margin:10px 0 4px}
@@ -1638,7 +1657,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 41";
+const APP_VERSION="29/11/2026 · 42";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
