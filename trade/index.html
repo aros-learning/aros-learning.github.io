@@ -496,14 +496,14 @@ const FIGS=[
 {id:"pinceB",lv:2,n:"Pinces basses",s:"haussier",x:"down",near:["penet","avH","pinceH"],
  form:"Deux bougies consécutives qui atteignent à peu près le même plus bas, souvent une rouge puis une verte, en bas d’une baisse.",
  psy:"Le même niveau de prix est testé deux fois et tenu deux fois : les vendeurs n’arrivent pas à le franchir, un support se dessine.",
- lim:"Les deux bougies ne touchent jamais exactement le même prix bas : à partir de quel écart dit-on « le même niveau » ? C’est une question d’appréciation. La figure ne compte que si ce niveau est déjà un support visible sur le graphique.",
- lq:"Les deux bougies ne touchent jamais exactement le même prix : sans support déjà visible, la figure ne prouve rien",
+ lim:"Les deux bougies ne touchent jamais exactement le même prix bas : à partir de quel écart dit-on « le même niveau » ? C’est une question d’appréciation. La figure ne compte que si le prix avait déjà rebondi à ce niveau auparavant (on parle alors de support : un plancher où la baisse s’est déjà arrêtée).",
+ lq:"Les deux bougies ne touchent jamais exactement le même prix : si le prix n’avait pas déjà rebondi là avant, la figure ne prouve rien",
  det:"En anglais « tweezer bottom », littéralement « pince à épiler » : les deux mèches basses ont la même pointe. La figure signale qu’un niveau a été testé, puis défendu par les acheteurs. Plus ce niveau correspond à un support connu, plus la figure compte. Confirmation : bougie suivante verte qui clôture au-dessus des deux bougies. Elle devient invalide si le prix casse le plus bas commun."},
 {id:"pinceH",lv:2,n:"Pinces hautes",s:"baissier",x:"up",near:["nuage","avB","pinceB"],
  form:"Deux bougies consécutives qui atteignent à peu près le même plus haut, souvent une verte puis une rouge, en haut d’une hausse.",
  psy:"Le même niveau de prix est testé deux fois et repoussé deux fois : les acheteurs n’arrivent pas à le franchir, une résistance se dessine.",
- lim:"Les deux bougies ne montent jamais exactement au même prix : à partir de quel écart dit-on « le même niveau » ? C’est une question d’appréciation. La figure ne compte que si ce niveau est déjà une résistance visible sur le graphique.",
- lq:"Les deux bougies ne montent jamais exactement au même prix : sans résistance déjà visible, la figure ne prouve rien",
+ lim:"Les deux bougies ne montent jamais exactement au même prix : à partir de quel écart dit-on « le même niveau » ? C’est une question d’appréciation. La figure ne compte que si le prix avait déjà été repoussé à ce niveau auparavant (on parle alors de résistance : un plafond où la hausse s’est déjà arrêtée).",
+ lq:"Les deux bougies ne montent jamais exactement au même prix : si le prix n’avait pas déjà été repoussé là avant, la figure ne prouve rien",
  det:"En anglais « tweezer top » : les deux mèches hautes ont la même pointe. La figure signale qu’un niveau a été testé, puis défendu par les vendeurs. Plus ce niveau correspond à une résistance connue, plus la figure compte. Confirmation : bougie suivante rouge qui clôture sous les deux bougies. Elle devient invalide si le prix franchit le plus haut commun."},
 /* ----- Niveau 3 : figures à 3 bougies ----- */
 {id:"matin",lv:3,n:"Étoile du matin",s:"haussier",x:"down",near:["soir","avH","haramiH"],
@@ -690,14 +690,14 @@ nuage:{n:"Dark cloud cover",
 pinceB:{n:"Tweezer bottom",
  form:"Two consecutive candles reaching roughly the same low, often a red then a green, at the bottom of a decline.",
  psy:"The same price level is tested twice and held twice: sellers cannot break through, a support is forming.",
- lim:"The two candles never reach exactly the same low price: how close must they be to count as “the same level”? That is a judgment call. The pattern only matters if that level is already a visible support on the chart.",
-  lq:"The two candles never reach exactly the same price: without an already visible support, the pattern proves nothing",
+ lim:"The two candles never reach exactly the same low price: how close must they be to count as “the same level”? That is a judgment call. The pattern only matters if the price had already bounced at that level before (that is called a support: a floor where a decline has already stopped).",
+  lq:"The two candles never reach exactly the same price: if the price had not already bounced there before, the pattern proves nothing",
  det:"Literally “tweezers”: the two lower wicks have the same tip. The pattern shows a level was tested, then defended by buyers. The more this level matches a known support, the more the pattern counts. Confirmation: green next candle closing above both candles. It is invalid if the price breaks the shared low."},
 pinceH:{n:"Tweezer top",
  form:"Two consecutive candles reaching roughly the same high, often a green then a red, at the top of a rise.",
  psy:"The same price level is tested twice and rejected twice: buyers cannot break through, a resistance is forming.",
- lim:"The two candles never reach exactly the same high price: how close must they be to count as “the same level”? That is a judgment call. The pattern only matters if that level is already a visible resistance on the chart.",
-  lq:"The two candles never reach exactly the same price: without an already visible resistance, the pattern proves nothing",
+ lim:"The two candles never reach exactly the same high price: how close must they be to count as “the same level”? That is a judgment call. The pattern only matters if the price had already been pushed back at that level before (that is called a resistance: a ceiling where a rise has already stopped).",
+  lq:"The two candles never reach exactly the same price: if the price had not already been pushed back there before, the pattern proves nothing",
  det:"The two upper wicks have the same tip. The pattern shows a level was tested, then defended by sellers. The more this level matches a known resistance, the more the pattern counts. Confirmation: red next candle closing below both candles. It is invalid if the price breaks above the shared high."},
 matin:{n:"Morning star",
  form:"A large red candle, a small candle gapping down, then a large green candle that climbs back past the middle of the first.",
@@ -1730,7 +1730,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 51";
+const APP_VERSION="29/11/2026 · 52";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
