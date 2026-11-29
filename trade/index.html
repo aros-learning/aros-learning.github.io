@@ -160,6 +160,12 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .note .k{font:700 .72rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;opacity:.85}
 .note p{margin:0;color:var(--ink)}.note .t{font:600 1.02rem/1.45 var(--f-head)}
 .note.sm2{margin:12px 0 4px}
+.note.hero{position:relative;overflow:hidden;margin:6px 0 26px;padding:20px 20px 20px 22px;border-radius:18px;border:1px solid rgba(242,183,5,.38);color:#F4F7FB;background:radial-gradient(120% 140% at 100% 0%,rgba(242,183,5,.22) 0,rgba(242,183,5,0) 55%),linear-gradient(135deg,#0E2342 0%,#16396E 100%);box-shadow:0 10px 26px rgba(14,35,66,.25)}
+.note.hero::before{content:"";position:absolute;right:8px;bottom:6px;width:128px;height:78px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 80'><g stroke-width='2' stroke-linecap='round'><path d='M14 52v28M14 60v14' stroke='%23ff6e66'/><path d='M38 40v34M38 46v24' stroke='%232fcf9b'/><path d='M62 30v34M62 36v22' stroke='%232fcf9b'/><path d='M86 36v30M86 42v18' stroke='%23ff6e66'/><path d='M110 12v40M110 18v28' stroke='%232fcf9b'/></g><g><rect x='9' y='60' width='10' height='14' rx='2' fill='%23ff6e66'/><rect x='33' y='46' width='10' height='24' rx='2' fill='%232fcf9b'/><rect x='57' y='36' width='10' height='22' rx='2' fill='%232fcf9b'/><rect x='81' y='42' width='10' height='18' rx='2' fill='%23ff6e66'/><rect x='105' y='18' width='10' height='28' rx='2' fill='%232fcf9b'/></g></svg>") no-repeat center/contain;opacity:.22;pointer-events:none}
+.note.hero .k{position:relative;display:inline-flex;align-items:center;gap:7px;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:rgba(242,183,5,.16);border:1px solid rgba(242,183,5,.5);color:#F7C93B;font:700 .68rem var(--f-head);letter-spacing:.09em;text-transform:uppercase;opacity:1}
+.note.hero .k::before{content:"✦";font-size:.85rem;color:#F2B705}
+.note.hero p.t{position:relative;color:#F4F7FB;font:600 1.05rem/1.5 var(--f-head)}
+.note.hero.sm2{margin:12px 0 4px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;text-align:center}
 .stats b{display:block;font:700 1.4rem var(--f-head);font-variant-numeric:tabular-nums}
 .prow{margin:10px 0}
@@ -1730,7 +1736,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="29/11/2026 · 56";
+const APP_VERSION="29/11/2026 · 57";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2192,7 +2198,7 @@ function dashMsg(s,p){
  const j=L("Je surveille ça de très près, surtout quand il y a de la ficelle.","I keep a close eye on it, especially when there is string involved.");
  return{mood:p>=70?"joy":p>=50?"hello":"oops",text:L(`Voici ton bilan : ${p} % de réussite sur ${s} questions. `,`Here is your overview: ${p}% correct over ${s} questions. `)+j};
 }
-function noteBox(sm){return `<div class="note${sm?" sm2":""}"><p class="k">${L("Une application sérieuse, mais pas ennuyeuse","A serious app, but never dull")}</p><p class="t">${L("Ici, les erreurs ne coûtent rien et les progrès valent de l’or : entraîne-toi à lire les marchés en t’amusant, et laisse Aros te guider jusqu’au prochain niveau.","Here, mistakes cost nothing and progress is worth its weight in gold: train to read the markets while having fun, and let Aros guide you to the next level.")}</p></div>`}
+function noteBox(sm){return `<div class="note hero${sm?" sm2":""}"><p class="k">${L("Une application sérieuse, mais pas ennuyeuse","A serious app, but never dull")}</p><p class="t">${L("Ici, les erreurs ne coûtent rien et les progrès valent de l’or : entraîne-toi à lire les marchés en t’amusant, et laisse Aros te guider jusqu’au prochain niveau.","Here, mistakes cost nothing and progress is worth its weight in gold: train to read the markets while having fun, and let Aros guide you to the next level.")}</p></div>`}
 /* progression = éléments maîtrisés (réussis à 80 % ou plus après au moins 2 questions) ; réussite = part de bonnes réponses */
 const masteredIn=n=>{const it=dashItems(n);return{m:it.filter(x=>{const t=S.st[x.k];return t&&t.s>=2&&t.ok/t.s>=.8}).length,t:it.length}};
 
