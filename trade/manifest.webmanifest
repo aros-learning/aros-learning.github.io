@@ -1,6 +1,6 @@
 {
-  "name": "Trade",
-  "short_name": "Trade",
+  "name": "Aros Trade",
+  "short_name": "Aros Trade",
   "description": "Entraîne-toi à lire les bougies japonaises, les pourcentages et le levier.",
   "lang": "fr",
   "start_url": "./",
