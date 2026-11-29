@@ -191,4 +191,28 @@ set("go",T.go);(function(){var l=document.getElementById("legal");if(l)l.innerHT
 pic("pic-trade","trade",T.aTrade);pic("pic-doc","doc",T.aDoc);pic("pic-stu","student",T.aStu);
 })();
 </script>
+<script>
+/* Doc et Student : verrouillés pour le public, ouverts avec le code administrateur (même code que Trade) */
+(function(){
+ var H="2a216c7017f0c2f1fa76dad590ad3a163415715eb4edb9ed04a9cf0995fe3efa",K="aros-admin",en=/^en/i.test(navigator.language||"");
+ function ok(){try{return localStorage.getItem(K)===H}catch(e){return false}}
+ var cards=document.querySelectorAll('a.card[href="doc/"],a.card[href="student/"]'),lg=document.getElementById("legal");
+ function lock(){cards.forEach(function(c){c.setAttribute("data-href",c.getAttribute("href"));c.removeAttribute("href");c.classList.remove("live");c.classList.add("soon");c.setAttribute("aria-disabled","true");var t=c.querySelector(".tag");if(t){t.className="tag soon";t.textContent=en?"Coming soon":"Bientôt"}var g=c.querySelector(".go");if(g)g.textContent=""})}
+ function unlock(){cards.forEach(function(c){var h=c.getAttribute("data-href");if(h){c.setAttribute("href",h);c.removeAttribute("data-href");c.removeAttribute("aria-disabled");c.classList.remove("soon");c.classList.add("live");var t=c.querySelector(".tag");if(t){t.className="tag on";t.textContent=en?"Preview":"Aperçu"}var g=c.querySelector(".go");if(g)g.textContent=en?"Open →":"Ouvrir →"}})}
+ function link(txt,fn){var a=document.createElement("a");a.href="#";a.textContent=txt;a.addEventListener("click",function(e){e.preventDefault();fn(a)});lg.appendChild(document.createTextNode(" · "));lg.appendChild(a);return a}
+ if(!ok())lock();
+ if(!lg)return;
+ if(ok()){link(en?"Leave admin":"Quitter l’admin",function(){try{localStorage.removeItem(K)}catch(e){}location.reload()})}
+ else{link("Admin",function(a){
+  if(document.getElementById("adm-f"))return;
+  var f=document.createElement("form");f.id="adm-f";f.style.cssText="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap";
+  f.innerHTML='<input type="password" autocomplete="off" placeholder="'+(en?"Admin code":"Code administrateur")+'" style="font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:inherit;min-width:0;flex:1 1 160px"><button type="submit" style="font:inherit;padding:8px 14px;border-radius:8px;border:0;background:var(--acc);color:var(--onacc);font-weight:700">OK</button><span class="e" style="flex-basis:100%;color:#e5484d"></span>';
+  lg.parentNode.insertBefore(f,lg.nextSibling);
+  f.querySelector("input").focus();
+  f.addEventListener("submit",function(ev){ev.preventDefault();var v=(f.querySelector("input").value||"").trim().toLowerCase();
+   crypto.subtle.digest("SHA-256",new TextEncoder().encode(v)).then(function(b){var hx=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+    if(hx===H){try{localStorage.setItem(K,H)}catch(e){}location.reload()}else{f.querySelector(".e").textContent=en?"Wrong code.":"Code incorrect."}})})
+ })}
+})();
+</script>
 </body></html>
