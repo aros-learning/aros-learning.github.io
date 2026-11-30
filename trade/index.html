@@ -1223,15 +1223,15 @@ function ciChart(d,t){
  for(let v=0;v<=ymax+1e-9;v+=st){s+=`<line x1="${Lm}" x2="${R}" y1="${fx(Y(v))}" y2="${fx(Y(v))}" stroke-width="1" style="stroke:var(--line,#d5dbe6)"/><text x="${Lm-6}" y="${fx(Y(v)+3.5)}" text-anchor="end" style="font-size:10px;fill:var(--mute)">${ciK(v)}</text>`}
  [0,Math.round(n/2),n].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{s+=`<text x="${fx(X(i))}" y="${B+15}" text-anchor="${i===0?"start":i===n?"end":"middle"}" style="font-size:10px;fill:var(--mute)">${i}</text>`});
  s+=`<text x="${(Lm+R)/2}" y="${H-5}" text-anchor="middle" style="font-size:10px;fill:var(--mute)">${L("Années","Years")}</text>`;
- const line=(arr,col,w)=>`<polyline fill="none" stroke-width="${w}" stroke-linejoin="round" points="${arr.map((v,i)=>fx(X(i))+","+fx(Y(v))).join(" ")}" style="stroke:${col}"/>`;
- s+=line(d.a,"var(--mute)",1.8);if(f>0)s+=line(d.h,"var(--dn)",1.8);s+=line(d.g,"var(--acc)",2.2);
+ const line=(arr,col,w)=>`<polyline fill="none" stroke-width="${w}" stroke-linejoin="round"${col==="#14A3A3"?' stroke-dasharray="6 4"':""} points="${arr.map((v,i)=>fx(X(i))+","+fx(Y(v))).join(" ")}" style="stroke:${col}"/>`;
+ s+=line(d.a,"#14A3A3",2);if(f>0)s+=line(d.h,"var(--dn)",1.8);s+=line(d.g,"var(--acc)",2.2);
  s+=`<line x1="${fx(X(t))}" x2="${fx(X(t))}" y1="${T}" y2="${B}" stroke-width="1" stroke-dasharray="4 3" style="stroke:var(--ink)"/>`;
- [[d.a,"var(--mute)"],[d.g,"var(--acc)"]].concat(f>0?[[d.h,"var(--dn)"]]:[]).forEach(([arr,c])=>{s+=`<circle cx="${fx(X(t))}" cy="${fx(Y(arr[t]))}" r="3.5" style="fill:${c}"/>`});
+ [[d.a,"#14A3A3"],[d.g,"var(--acc)"]].concat(f>0?[[d.h,"var(--dn)"]]:[]).forEach(([arr,c])=>{s+=`<circle cx="${fx(X(t))}" cy="${fx(Y(arr[t]))}" r="3.5" style="fill:${c}"/>`});
  return s+"</svg>";
 }
 function ciHtml(){
  const g=(id,lab,min,max,step,v)=>`<label for="${id}"><span>${lab}</span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
- return `<section class="card sim" style="margin-top:14px"><h2 class="sub">${L("À toi de jouer : simulateur d’intérêts composés","Your turn: compound interest simulator")}</h2><p class="small mute">${L("Bouge les curseurs et regarde l’écart entre l’addition simple (gris) et la composition (bleu). Ajoute des frais pour voir leur effet (rouge). Argent fictif, rendement constant : en vrai, rien n’est garanti.","Move the sliders and watch the gap between simple addition (grey) and compounding (blue). Add fees to see their effect (red). Play money, constant return: in real life, nothing is guaranteed.")}</p><div class="simgrid">${g("ci-c",`${L("Capital de départ","Starting capital")} : <b id="ci-cv"></b>`,100,10000,100,CIS.c)}${g("ci-r",`${L("Rendement par an","Return per year")} : <b id="ci-rv"></b>`,0,15,.5,CIS.r)}${g("ci-n",`${L("Durée","Duration")} : <b id="ci-nv"></b>`,1,40,1,CIS.n)}${g("ci-f",`${L("Frais par an","Fees per year")} : <b id="ci-fv"></b>`,0,3,.1,CIS.f)}${g("ci-t",`${L("Regarder à l’année","Look at year")} : <b id="ci-tv"></b>`,0,CIS.n,1,CIS.t==null?CIS.n:CIS.t)}</div><div id="ci-out" aria-live="polite"></div></section>`;
+ return `<section class="card sim" style="margin-top:14px"><h2 class="sub">${L("À toi de jouer : simulateur d’intérêts composés","Your turn: compound interest simulator")}</h2><p class="small mute">${L("Bouge les curseurs et regarde l’écart entre l’addition simple (turquoise) et la composition (bleu). Ajoute des frais pour voir leur effet (rouge). Argent fictif, rendement constant : en vrai, rien n’est garanti.","Move the sliders and watch the gap between simple addition (teal) and compounding (blue). Add fees to see their effect (red). Play money, constant return: in real life, nothing is guaranteed.")}</p><div class="simgrid">${g("ci-c",`${L("Capital de départ","Starting capital")} : <b id="ci-cv"></b>`,100,10000,100,CIS.c)}${g("ci-r",`${L("Rendement par an","Return per year")} : <b id="ci-rv"></b>`,0,15,.5,CIS.r)}${g("ci-n",`${L("Durée","Duration")} : <b id="ci-nv"></b>`,1,40,1,CIS.n)}${g("ci-f",`${L("Frais par an","Fees per year")} : <b id="ci-fv"></b>`,0,3,.1,CIS.f)}${g("ci-t",`${L("Regarder à l’année","Look at year")} : <b id="ci-tv"></b>`,0,CIS.n,1,CIS.t==null?CIS.n:CIS.t)}</div><div id="ci-out" aria-live="polite"></div></section>`;
 }
 function ciUpdate(){
  const out=$("#ci-out");if(!out)return;
@@ -1240,7 +1240,7 @@ function ciUpdate(){
  const t=CIS.t==null?CIS.n:CIS.t,d=ciCalc(),{r,f}=CIS;
  $("#ci-cv").textContent=ciEu(CIS.c);$("#ci-rv").textContent=pc(r);$("#ci-nv").textContent=CIS.n+" "+L("ans","years");$("#ci-fv").textContent=pc(f);$("#ci-tv").textContent=t;
  const row=(col,lab,v)=>`<div class="cirow"><span class="cisw" style="background:${col}"></span><span>${lab}</span><b>${ciEu(v)}</b></div>`;
- let h=ciChart(d,t)+`<div class="cirows">`+row("var(--mute)",L("Addition simple","Simple addition"),d.a[t])+row("var(--acc)",L("Intérêts composés","Compound interest"),d.g[t])+(f>0?row("var(--dn)",L("Composés, après frais","Compound, after fees"),d.h[t]):"")+`</div>`;
+ let h=ciChart(d,t)+`<div class="cirows">`+row("#14A3A3",L("Addition simple","Simple addition"),d.a[t])+row("var(--acc)",L("Intérêts composés","Compound interest"),d.g[t])+(f>0?row("var(--dn)",L("Composés, après frais","Compound, after fees"),d.h[t]):"")+`</div>`;
  const extra=[];
  extra.push(L(`La composition ajoute ${ciEu(d.g[t]-d.a[t])} par rapport à l’addition simple.`,`Compounding adds ${ciEu(d.g[t]-d.a[t])} compared with simple addition.`));
  if(r>0)extra.push(L(`Règle des 72 : le capital double en ${N1(72/r)} ans environ (72 ÷ ${N1(r)}).`,`Rule of 72: the capital doubles in about ${N1(72/r)} years (72 ÷ ${N1(r)}).`));
@@ -1872,7 +1872,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 83";
+const APP_VERSION="30/11/2026 · 84";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
