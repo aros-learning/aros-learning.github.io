@@ -1760,7 +1760,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 74";
+const APP_VERSION="30/11/2026 · 75";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1790,7 +1790,7 @@ function svgOf(b,aria){
   const x=m+i*st+st/2,k=c.c>=c.o?"u":"d";
   s+=`<line class="wk ${k}" x1="${x}" x2="${x}" y1="${y(c.h)}" y2="${y(c.l)}" stroke-width="1.5"/><rect class="bd ${k}" x="${x-w/2}" y="${y(Math.max(c.o,c.c))}" width="${w}" height="${Math.max(1.5,Math.abs(y(c.o)-y(c.c)))}" rx="1"/>`;
  });
- (b.lines||[]).forEach(l=>{const pts=l.v.map((v,i)=>v==null?null:`${(m+i*st+st/2).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean);s+=`<polyline fill="none" stroke-width="2" points="${pts.join(" ")}" style="stroke:var(--acc)"/>`});
+ (b.lines||[]).forEach(l=>{const pts=l.v.map((v,i)=>v==null?null:`${(m+i*st+st/2).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean);s+=`<polyline fill="none" stroke-width="${l.w||2}" stroke-linejoin="round" points="${pts.join(" ")}" style="stroke:var(--acc)"/>`});
  (b.marks||[]).forEach(k=>{const x=(m+k.i*st+st/2).toFixed(1),yy=y(k.v);s+=k.k==="b"?`<path d="M${x} ${(yy+3).toFixed(1)}l-5 9h10z" style="fill:var(--up);stroke:var(--card);stroke-width:1"/>`:`<path d="M${x} ${(yy-3).toFixed(1)}l-5 -9h10z" style="fill:var(--dn);stroke:var(--card);stroke-width:1"/>`});
  (b.hl||[]).forEach(h=>{const yy=y(h.v).toFixed(1);s+=`<line x1="${m}" x2="${W-m}" y1="${yy}" y2="${yy}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:var(--mute)"/>`+(h.label?`<text x="${m+2}" y="${(y(h.v)-4).toFixed(1)}" text-anchor="start" style="font-size:11px;font-weight:700;fill:var(--ink)">${h.label}</text>`:"")});
  return s+"</svg>";
@@ -3133,7 +3133,7 @@ function simHist(){try{return JSON.parse(localStorage.getItem(TSIM.KEY)||"[]")}c
 function simChart(s,full){
  const end=full?s.cs.length-1:s.i,start=full?0:Math.max(0,end-44),cs=s.cs.slice(start,end+1);
  const lines=[];
- if(s.ma||full){const cl=s.cs.map(x=>x.c),m=sma(cl,10);lines.push({v:m.slice(start,end+1)})}
+ if(s.ma||full){const cl=s.cs.map(x=>x.c),m=sma(cl,10);lines.push({v:m.slice(start,end+1),w:1.1})}
  const marks=s.trades.filter(t=>t.i>=start&&t.i<=end).map(t=>({i:t.i-start,v:t.k==="b"?s.cs[t.i].l:s.cs[t.i].h,k:t.k}));
  return svgOf({cs,from:0,to:0,lines,marks},L("Graphique du simulateur","Simulator chart"));
 }
