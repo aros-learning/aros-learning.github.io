@@ -255,7 +255,7 @@ figure.cimg{margin:12px 0}
 figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-align:center}
 .take{border-left:4px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:14px 0}
 .take p{margin:2px 0}
-nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;line-height:1.15}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;line-height:1.15}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.cintro{display:flex;gap:14px;align-items:center}.cbook{flex:none;width:118px;margin:-6px 0 -10px -8px}.cbook svg{width:100%;height:auto;display:block}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
@@ -1760,7 +1760,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 73";
+const APP_VERSION="30/11/2026 · 74";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2403,7 +2403,7 @@ function courseView(){
   V.innerHTML=h+`</div>`;return;
  }
  CRS.lv=null;
- let h=`<div class="card intro"><p><b>${L("Les cours","Courses")}</b></p><p class="small">${L("Un cours par niveau, à lire à ton rythme : chaque leçon explique les notions du niveau, avec des illustrations. Le cours d’un niveau s’ouvre quand le niveau est débloqué. Le lexique reste disponible à tout moment pour une définition rapide.","One course per level, to read at your own pace: each lesson explains the level’s notions with illustrations. A level’s course opens once the level is unlocked. The lexicon remains available at any time for a quick definition.")}</p></div><div class="cl" style="margin-top:12px">`;
+ let h=`<div class="card intro cintro"><div class="cbook" aria-hidden="true">${maSvg("hello",{body:true,book:true})}</div><div><p><b>${L("Les cours","Courses")}</b></p><p class="small">${L("Un cours par niveau, à lire à ton rythme : chaque leçon explique les notions du niveau, avec des illustrations. Le cours d’un niveau s’ouvre quand le niveau est débloqué. Le lexique reste disponible à tout moment pour une définition rapide.","One course per level, to read at your own pace: each lesson explains the level’s notions with illustrations. A level’s course opens once the level is unlocked. The lexicon remains available at any time for a quick definition.")}</p></div></div><div class="cl" style="margin-top:12px">`;
  for(let k=1;k<=NLEV;k++){
   const C=COURS[k],N=C.lessons.length;
   if(k<=S.unlocked){
@@ -2444,6 +2444,7 @@ var AR3={t:{"trade": "<g class=\"cat\"><g class=\"tail\"><path class=\"tailO\" d
 function ar3Lite(){try{return matchMedia("(pointer:coarse)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}}
 function ar3Eye(cx,dx,dy,pw,ph){return '<g class="eye"><ellipse class="eyeY" cx="'+cx+'" cy="130" rx="12" ry="13"/><path class="eyeB" d="M'+(cx-11)+' 134Q'+cx+' 150 '+(cx+11)+' 134Q'+cx+' 141 '+(cx-11)+' 134Z"/><path class="eyeL" d="M'+(cx-10)+' 124Q'+cx+' 116 '+(cx+10)+' 124Q'+cx+' 120 '+(cx-10)+' 124Z"/><g transform="translate('+dx+' '+dy+')"><g class="pg"><ellipse class="pupil" cx="'+cx+'" cy="130" rx="'+pw+'" ry="'+ph+'"/><circle class="hl" cx="'+(cx-4.5)+'" cy="124.5" r="3.4"/><circle class="hl" cx="'+(cx+4.5)+'" cy="137" r="1.6"/></g></g></g>'}
 function ar3Lid(d){return '<path d="'+d+'" fill="none" stroke="#8576AE" stroke-width="2" stroke-linecap="round"/>'}
+const AR3_BOOK='<g class="abook"><path d="M101 270L140 279L179 270L179 326L140 335L101 326Z" fill="#16396E" stroke="#0C2347" stroke-width="1.5" stroke-linejoin="round"/><path d="M106 272.5L138 280.5L138 330L106 322Z" fill="#fff" stroke="#BFCBE0" stroke-width="1"/><path d="M174 272.5L142 280.5L142 330L174 322Z" fill="#fff" stroke="#BFCBE0" stroke-width="1"/><path d="M112 284L132 289M112 292L132 297M112 300L132 305M112 308L126 312M168 284L148 289M168 292L148 297M168 300L148 305M168 308L154 312" stroke="#9FB0CC" stroke-width="1.8" stroke-linecap="round"/><path d="M140 280.5V332" stroke="#BFCBE0" stroke-width="1.2"/><ellipse cx="108" cy="326" rx="12" ry="7.5" fill="#fff" stroke="#CDC7E6" stroke-width="1.2"/><ellipse cx="172" cy="326" rx="12" ry="7.5" fill="#fff" stroke="#CDC7E6" stroke-width="1.2"/></g>';
 function ar3Svg(outfit,mood,o){
  o=o||{};outfit=AR3.t[outfit]?outfit:"trade";mood=mood||"hello";
  var ey="#FFD21F",eyes=ar3Eye(116,0,0,3.6,9.2)+ar3Eye(164,0,0,3.6,9.2),lids=ar3Lid("M102 126Q116 112 130 124")+ar3Lid("M150 124Q164 112 178 126"),extra="";
@@ -2475,7 +2476,7 @@ function ar3Svg(outfit,mood,o){
  var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
  var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
  var fr="";if(o.frame){var q=vb.split(" ").map(Number);fr='<rect x="'+q[0]+'" y="'+q[1]+'" width="'+q[2]+'" height="'+q[3]+'" fill="'+o.frame+'"/>'}
- return '<svg class="ar3r" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+'</g></svg>';
+ return '<svg class="ar3r" viewBox="'+vb+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+(o.label||"Aros")+'"><defs>'+AR3.defs+'</defs>'+st+fr+'<g class="'+cls+(o.noanim?" still":"")+'">'+body+(o.book?AR3_BOOK:"")+'</g></svg>';
 }
 (function(){
  if(typeof document==="undefined")return;
@@ -2494,7 +2495,7 @@ function ar3Svg(outfit,mood,o){
 /* guide chat : Aros, chat tuxedo semi-3D animé, sans coiffe ; 4 expressions (hello, joy, oops, think) avec réactions animées (saut de joie, tête baissée, point d'interrogation) */
 function maSvgAros(mood,o){
  o=o||{};
- return ar3Svg("trade",mood,{frame:(o.inline||!o.logo)?null:"#E6ECF6",logo:o.logo,body:o.body,vb:o.vb||(o.logo?"62 30 156 160":null),inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:L("Aros, le chat","Aros, the cat")});
+ return ar3Svg("trade",mood,{frame:(o.inline||!o.logo)?null:"#E6ECF6",logo:o.logo,body:o.body,book:o.book,vb:o.vb||(o.logo?"62 30 156 160":null),inline:o.inline,noanim:o.noanim,lite:o.lite!=null?o.lite:(function(){try{return matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){return false}})(),label:L("Aros, le chat","Aros, the cat")});
 }
 
 const AVN={aros:"Aros"};
