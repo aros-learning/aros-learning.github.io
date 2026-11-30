@@ -917,6 +917,53 @@ function g5e(kind){
   L("Une moyenne mobile lisse les clôtures : sa pente donne la direction de fond, et la position du prix par rapport à elle donne le biais. Elle réagit toujours avec retard.","A moving average smooths the closes: its slope gives the underlying direction, and the price’s position against it gives the bias. It always lags."));
 }
 
+function g5f(){
+ const kind=pick(["up","down","range"]),c=closesOf(kind,64),cs=candlesOf(c,1);
+ const sm=pick([5,6,8]),bg=pick([20,25,30]),shortSolid=rnd()<.5;
+ const a={v:sma(c,sm)},b={v:sma(c,bg),d:"6 4"};
+ const lines=shortSolid?[a,b]:[{v:sma(c,bg)},{v:sma(c,sm),d:"6 4"}];
+ const known=shortSolid?L("pleine","solid"):L("pointillée","dotted"),other=shortSolid?L("pointillée","dotted"):L("pleine","solid");
+ return mkQ("5f",5,L(`Deux moyennes mobiles du même prix sont tracées. La ligne ${known} est calculée sur N = ${sm} clôtures. Quelle valeur de N est la plus plausible pour la ligne ${other} ?`,`Two moving averages of the same price are drawn. The ${known} line uses N = ${sm} closes. Which value of N is the most plausible for the ${other} line?`),
+  svgOf({cs,from:0,to:0,lines},AR()),
+  numOpts(bg,[sm,2,1],x=>"N = "+x,1),
+  L(`Une moyenne calculée sur plus de clôtures lisse davantage : la ligne ${other} est nettement plus lisse et en retard sur le prix, donc son N est plus grand (ici ${bg}). Avec N = 1, la « moyenne » serait le prix lui-même.`,`An average over more closes is smoother: the ${other} line is clearly smoother and lags the price, so its N is larger (here ${bg}). With N = 1, the “average” would be the price itself.`));
+}
+function g5g(){
+ const kind=pick(["up","down","range"]),c=closesOf(kind,64),cs=candlesOf(c,1);
+ const lo=pick([5,8,10]),hi=pick([20,25,30]),up=rnd()<.5,from=up?lo:hi,to=up?hi:lo;
+ const lines=[{v:sma(c,from),d:"6 4"},{v:sma(c,to)}];
+ const smooth=L("Elle devient plus lisse, mais réagit plus tard aux changements de direction","It becomes smoother, but reacts later to changes of direction");
+ const nerv=L("Elle devient plus nerveuse : elle colle au prix et réagit plus vite, avec plus de fausses alertes","It becomes more nervous: it hugs the price and reacts faster, with more false alerts");
+ const wr=[L("Elle devient plus précise : elle prédit mieux le prix de demain","It becomes more accurate: it predicts tomorrow’s price better"),
+  L("Elle monte ou descend d’un bloc, sans changer de forme","It shifts up or down as a block, without changing shape"),
+  L("Rien ne change : N modifie seulement la couleur de la ligne","Nothing changes: N only changes the line’s color")];
+ return mkQ("5g",5,L(`On passe une moyenne mobile de N = ${from} (ligne pointillée) à N = ${to} (ligne pleine). Que se passe-t-il pour la ligne ?`,`A moving average goes from N = ${from} (dotted line) to N = ${to} (solid line). What happens to the line?`),
+  svgOf({cs,from:0,to:0,lines},AR()),
+  txtOpts(up?smooth:nerv,[up?nerv:smooth].concat(shuffle(wr).slice(0,2))),
+  up?L(`Avec N = ${to}, chaque point moyenne plus de clôtures : la ligne est plus lisse, mais elle suit le prix avec plus de retard. C’est le compromis de N : lisse et lent, ou nerveux et rapide.`,`With N = ${to}, each point averages more closes: the line is smoother but follows price with more lag. That is the trade-off of N: smooth and slow, or nervous and fast.`)
+   :L(`Avec N = ${to}, chaque point moyenne moins de clôtures : la ligne colle davantage au prix et réagit plus vite, mais elle donne plus de fausses alertes. C’est le compromis de N.`,`With N = ${to}, each point averages fewer closes: the line hugs price and reacts faster, but gives more false alerts. That is the trade-off of N.`));
+}
+function g5h(){
+ const bull=rnd()<.5,piv=28;
+ // série : baisse puis hausse (bull) ou hausse puis baisse (bear)
+ const cl=Array.from({length:64},(_,i)=>{const t=i<piv?-.9*i:-.9*piv+1.05*(i-piv);return 120+(bull?1:-1)*t+noise(1.1)}).map((v,i)=>bull?v:240-v);
+ const cs=candlesOf(cl,1),sh=sma(cl,5),lg=sma(cl,20);
+ const o={bull:{ok:L("Les prix récents montent plus vite que les anciens : la dynamique devient haussière, mais avec du retard","Recent prices rise faster than older ones: momentum turns bullish, but with a lag"),
+   wr:[L("Un signal de vente : le marché va baisser","A sell signal: the market will fall"),L("La garantie que le prix va continuer à monter","A guarantee that price will keep rising"),L("Rien : les moyennes se croisent au hasard","Nothing: averages cross at random")]},
+  bear:{ok:L("Les prix récents baissent plus vite que les anciens : la dynamique devient baissière, mais avec du retard","Recent prices fall faster than older ones: momentum turns bearish, but with a lag"),
+   wr:[L("Un signal d’achat : le marché va monter","A buy signal: the market will rise"),L("La garantie que le prix va continuer à baisser","A guarantee that price will keep falling"),L("Rien : les moyennes se croisent au hasard","Nothing: averages cross at random")]}}[bull?"bull":"bear"];
+ return mkQ("5h",5,L(`La moyenne courte (N = 5, ligne pleine) passe ${bull?"au-dessus de":"sous"} la moyenne longue (N = 20, ligne pointillée). Que cela indique-t-il le plus raisonnablement ?`,`The short average (N = 5, solid line) crosses ${bull?"above":"below"} the long average (N = 20, dotted line). What does it most reasonably suggest?`),
+  svgOf({cs,from:0,to:0,lines:[{v:sh},{v:lg,d:"6 4"}]},AR()),txtOpts(o.ok,o.wr),
+  L(`La moyenne courte réagit vite, la longue lentement. Quand la courte passe ${bull?"au-dessus":"sous"} la longue, les derniers prix ${bull?"montent":"baissent"} plus vite que les anciens. C’est un indice de changement de dynamique, jamais une garantie : le signal arrive avec du retard et peut être faux.`,`The short average reacts fast, the long one slowly. When the short one crosses ${bull?"above":"below"} the long one, recent prices are ${bull?"rising":"falling"} faster than older ones. It hints at a change of momentum, never a guarantee: the signal comes late and can be false.`));
+}
+function g5i(){
+ const v=Array.from({length:5},()=>ri(94,110)),w=v.slice(1),m=w.reduce((a,b)=>a+b,0)/4,old=v.slice(0,4).reduce((a,b)=>a+b,0)/4,all=v.reduce((a,b)=>a+b,0)/5;
+ return mkQ("5i",5,L(`Une moyenne mobile sur N = 4 clôtures est suivie. Les 4 dernières clôtures étaient ${v.slice(0,4).join(", ")}. Une nouvelle clôture arrive : ${v[4]}. Quelle est la nouvelle moyenne mobile ?`,`A moving average over N = 4 closes is tracked. The last 4 closes were ${v.slice(0,4).join(", ")}. A new close arrives: ${v[4]}. What is the new moving average?`),
+  barsSvg(v.map((x,i)=>({v:x,label:i<4?String(i+1):L("Nouvelle","New"),top:String(x),cls:i<4?"m":(x>=v[3]?"u":"d")})),AR()),
+  numOpts(m,[old,all,v[4]],x=>N1(x),1),
+  L(`La fenêtre glisse : on retire la plus ancienne clôture (${v[0]}) et on ajoute la nouvelle (${v[4]}). Nouvelle moyenne = (${w.join(" + ")}) ÷ 4 = ${N1(m)}. La moyenne reste calculée sur N = 4 clôtures seulement.`,`The window slides: the oldest close (${v[0]}) drops out and the new one (${v[4]}) comes in. New average = (${w.join(" + ")}) ÷ 4 = ${N1(m)}. The average is always over exactly N = 4 closes.`));
+}
+
 /* ===== Niveau 6 : mesurer une variation ===== */
 function g6a(P0,p){
  P0=P0||pick([20,25,40,50,80,100,125,200]);p=p||pick([10,20,25,40,50,-10,-20,-25,-40,-50]);
@@ -1139,7 +1186,7 @@ function g10d(conf){
 
 /* ----- table des sujets : [nom FR, nom EN] ----- */
 const TOPICS={
- 5:[{id:"5a",n:["Tendance de fond","Underlying trend"],g:g5a},{id:"5b",n:["Correction ou retournement","Pullback or reversal"],g:g5b},{id:"5c",n:["Support et résistance","Support and resistance"],g:g5c},{id:"5d",n:["Échelles de temps","Timeframes"],g:g5d},{id:"5e",n:["Moyenne mobile","Moving average"],g:g5e}],
+ 5:[{id:"5a",n:["Tendance de fond","Underlying trend"],g:g5a},{id:"5b",n:["Correction ou retournement","Pullback or reversal"],g:g5b},{id:"5c",n:["Support et résistance","Support and resistance"],g:g5c},{id:"5d",n:["Échelles de temps","Timeframes"],g:g5d},{id:"5e",n:["Moyenne mobile","Moving average"],g:g5e},{id:"5f",n:["Moyenne courte ou longue (N)","Short or long average (N)"],g:g5f},{id:"5g",n:["Effet de N sur la moyenne","Effect of N on the average"],g:g5g},{id:"5h",n:["Croisement de moyennes","Average crossover"],g:g5h},{id:"5i",n:["Calcul d’une moyenne glissante","Rolling average calculation"],g:g5i}],
  6:[{id:"6a",n:["Calculer une variation","Computing a change"],g:g6a},{id:"6b",n:["Prix après une variation","Price after a change"],g:g6b},{id:"6c",n:["Revenir au point de départ","Getting back to the start"],g:g6c},{id:"6d",n:["Variations successives","Successive changes"],g:g6d}],
  7:[{id:"7a",n:["Gains et pertes avec levier","Gains and losses with leverage"],g:g7a},{id:"7b",n:["Exposition et capital","Exposure and capital"],g:g7b},{id:"7c",n:["Seuil de liquidation","Liquidation threshold"],g:g7c},{id:"7d",n:["Effet d’amplification","Amplification effect"],g:g7d},{id:"7e",n:["Vente à découvert","Short selling"],g:g7e}],
  8:[{id:"8a",n:["Reconnaître un profil d’option","Recognizing an option payoff"],g:g8a},{id:"8b",n:["Résultat d’une option","Option result"],g:g8b},{id:"8c",n:["Future ou option","Future or option"],g:g8c},{id:"8d",n:["Perte maximale","Maximum loss"],g:g8d}],
@@ -1760,7 +1807,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 76";
+const APP_VERSION="30/11/2026 · 77";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -1790,7 +1837,7 @@ function svgOf(b,aria){
   const x=m+i*st+st/2,k=c.c>=c.o?"u":"d";
   s+=`<line class="wk ${k}" x1="${x}" x2="${x}" y1="${y(c.h)}" y2="${y(c.l)}" stroke-width="1.5"/><rect class="bd ${k}" x="${x-w/2}" y="${y(Math.max(c.o,c.c))}" width="${w}" height="${Math.max(1.5,Math.abs(y(c.o)-y(c.c)))}" rx="1"/>`;
  });
- (b.lines||[]).forEach(l=>{const pts=l.v.map((v,i)=>v==null?null:`${(m+i*st+st/2).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean);s+=`<polyline fill="none" stroke-width="${l.w||2}" stroke-linejoin="round" points="${pts.join(" ")}" style="stroke:var(--acc)"/>`});
+ (b.lines||[]).forEach(l=>{const pts=l.v.map((v,i)=>v==null?null:`${(m+i*st+st/2).toFixed(1)},${y(v).toFixed(1)}`).filter(Boolean);s+=`<polyline fill="none" stroke-width="${l.w||2}" stroke-linejoin="round"${l.d?` stroke-dasharray="${l.d}"`:""} points="${pts.join(" ")}" style="stroke:var(--acc)"/>`});
  (b.marks||[]).forEach(k=>{const x=(m+k.i*st+st/2).toFixed(1),yy=y(k.v);s+=k.k==="b"?`<path d="M${x} ${(yy+3).toFixed(1)}l-5 9h10z" style="fill:var(--up);stroke:var(--card);stroke-width:1"/>`:`<path d="M${x} ${(yy-3).toFixed(1)}l-5 -9h10z" style="fill:var(--dn);stroke:var(--card);stroke-width:1"/>`});
  (b.hl||[]).forEach(h=>{const yy=y(h.v).toFixed(1);s+=`<line x1="${m}" x2="${W-m}" y1="${yy}" y2="${yy}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:var(--mute)"/>`+(h.label?`<text x="${m+2}" y="${(y(h.v)-4).toFixed(1)}" text-anchor="start" style="font-size:11px;font-weight:700;fill:var(--ink)">${h.label}</text>`:"")});
  return s+"</svg>";
