@@ -827,10 +827,10 @@ function polySvg(o){
  (o.zones||[]).forEach(z=>{s+=`<rect x="${Lm}" y="${f(Y(Math.max(z.y1,z.y2)))}" width="${R-Lm}" height="${f(Math.abs(Y(z.y1)-Y(z.y2)))}" style="fill:${COL[z.cls]};opacity:.15"/>`});
  if(o.zero)s+=`<line x1="${Lm}" x2="${R}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke-width="1" style="stroke:var(--mute)"/>`;
  (o.vl||[]).forEach(v=>{const x=f(X(v.x));s+=`<line x1="${x}" x2="${x}" y1="${T-8}" y2="${B}" stroke-width="1" stroke-dasharray="4 3" style="stroke:var(--mute)"/><text x="${x}" y="${T-12}" text-anchor="${v.a||"middle"}" style="font-size:11px;fill:var(--ink)">${v.label}</text>`});
- (o.hl||[]).forEach(h=>{const y=f(Y(h.y));s+=`<line x1="${Lm}" x2="${R}" y1="${y}" y2="${y}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:${COL[h.cls||"m"]}"/>`+(h.label?`<text x="${R}" y="${f(y-4)}" text-anchor="end" style="font-size:11px;font-weight:600;fill:var(--ink)">${h.label}</text>`:"")});
+ (o.hl||[]).forEach(h=>{const y=f(Y(h.y));s+=`<line x1="${Lm}" x2="${R}" y1="${y}" y2="${y}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:${COL[h.cls||"m"]}"/>`+(h.label?`<text x="${h.a==="start"?Lm+2:R}" y="${f(y-4)}" text-anchor="${h.a==="start"?"start":"end"}" style="font-size:11px;font-weight:600;fill:var(--ink)">${h.label}</text>`:"")});
  o.series.forEach(se=>{
   s+=`<polyline fill="none" stroke-width="${se.w||2.2}" ${se.dash?'stroke-dasharray="6 4" ':""}points="${se.pts.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" style="stroke:${COL[se.cls||"a"]}"/>`;
-  se.pts.forEach(p=>{if(p[2]){const x=f(X(p[0])),y=f(Y(p[1])),anchor=x<50?"start":x>W-50?"end":"middle",k=se.pts.indexOf(p),endSide=p[3]==="D"?"D":(anchor==="end"&&k===se.pts.length-1&&k>0)?(se.pts[k-1][1]<p[1]?"u":"d"):p[3];s+=`<circle cx="${x}" cy="${y}" r="3.5" style="fill:${COL[se.cls||"a"]}"/><text x="${x}" y="${endSide==="D"?f(y+28):endSide==="d"?f(y+16):f(y-8)}" text-anchor="${anchor}" style="font-size:11px;fill:var(--ink)">${p[2]}</text>`}});
+  se.pts.forEach(p=>{if(p[2]){const x=f(X(p[0])),y=f(Y(p[1])),anchor=x<50?"start":x>W-50?"end":"middle",k=se.pts.indexOf(p),endSide=p[3]==="D"?"D":(anchor==="end"&&k===se.pts.length-1&&k>0)?(se.pts[k-1][1]<p[1]?"u":"d"):(anchor==="start"&&k===0&&se.pts.length>1)?(se.pts[1][1]>p[1]?"d":"u"):p[3];s+=`<circle cx="${x}" cy="${y}" r="3.5" style="fill:${COL[se.cls||"a"]}"/><text x="${x}" y="${endSide==="D"?f(y+28):endSide==="d"?f(y+16):f(y-8)}" text-anchor="${anchor}" style="font-size:11px;fill:var(--ink)">${p[2]}</text>`}});
  });
  if(o.xl)s+=`<text x="${o.R?W/2:(Lm+R)/2}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${o.xl}</text>`;
  if(o.yl)s+=`<text x="4" y="12" style="font-size:11px;fill:var(--mute)">${o.yl}</text>`;
@@ -1302,7 +1302,7 @@ const NIMG={
  drawdown:()=>polySvg({aria:AR(),series:[{cls:"a",pts:[100,108,115,125,118,110,102,95,104,112].map((v,i)=>[i,v,i===7?L("−24 %","−24%"):null,"d"])}],hl:[{y:125,cls:"u",label:L("sommet","peak")}]}),
  leverage:()=>polySvg({aria:AR(),zero:true,series:[{cls:"m",pts:[[-10,-10],[10,10,"×1","u"]]},{cls:"a",pts:[[-10,-50,"×5","d"],[10,50,"×5","u"]]}],xl:L("Variation du prix (%)","Price change (%)"),yl:L("Résultat (% du capital)","Result (% of capital)")}),
  liquidation:()=>polySvg({aria:AR(),zero:true,series:[{cls:"a",pts:[[-16,-160],[16,160]]}],hl:[{y:-100,cls:"d",label:L("−100 % du capital","−100% of capital")}],xl:L("Variation du prix (%), levier ×10","Price change (%), ×10 leverage"),yl:L("Résultat (% du capital)","Result (% of capital)")}),
- marginCall:()=>polySvg({aria:AR(),series:[{cls:"a",pts:[[0,100,"100","u"],[1,85],[2,70],[3,55],[4,42],[5,30]]}],hl:[{y:50,cls:"m",label:L("appel de marge","margin call")},{y:25,cls:"d",label:L("liquidation","liquidation")}],yl:L("Capital + résultat (%)","Capital + result (%)")}),
+ marginCall:()=>polySvg({aria:AR(),series:[{cls:"a",pts:[[0,100,"100","u"],[1,85],[2,70],[3,55],[4,42],[5,30]]}],hl:[{y:50,cls:"m",a:"start",label:L("appel de marge","margin call")},{y:25,cls:"d",a:"start",label:L("liquidation","liquidation")}],yl:L("Capital + résultat (%)","Capital + result (%)")}),
  short:()=>polySvg({aria:AR(),series:[{cls:"u",pts:[[0,100,L("Vente 100","Sale 100"),"u"],[1,85,L("Rachat 85","Buyback 85"),"d"]]}],yl:L("Prix","Price")}),
  gap:()=>polySvg({aria:AR(),series:[{cls:"d",pts:[[0,100,"100","u"],[1,99.2],[2,92,L("exécuté ≈ 92","filled ≈ 92"),"d"]]}],hl:[{y:97,cls:"d",label:"Stop 97"}],yl:L("Prix","Price")}),
  option:()=>polySvg({aria:AR(),zero:true,series:[{cls:"u",pts:[[70,-5],[100,-5],[130,25,"Call","u"]]},{cls:"d",pts:[[70,25,"Put","u"],[100,-5],[130,-5]]}],vl:[{x:100,label:"Strike 100"}],...AX()}),
@@ -1872,7 +1872,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 84";
+const APP_VERSION="30/11/2026 · 86";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
