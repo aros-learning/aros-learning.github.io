@@ -1559,6 +1559,8 @@ function lineSvg(o){
   const OFF=dy<0?[-8,16,-20,28,-32,40]:[16,-8,28,-20,40,-32],cd=[];OFF.forEach(o2=>{cd.push([x+dx,yy+o2,an])});OFF.forEach(o2=>{cd.push([x-dx,yy+o2,an2])});
   const pc=lab?put(cd,lab,null):null;
   s+=`<g opacity="1">${aShow(tOf(k.i),D)}<circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="4" style="fill:var(--ink)"/>${lab?`<text x="${pc[0].toFixed(1)}" y="${pc[1].toFixed(1)}" text-anchor="${pc[2]}" style="font-size:11px;font-weight:600;fill:var(--ink);">${lab}</text>`:""}</g>`});
+ (o.gaps||[]).forEach(g=>{const v=o.ser[g.s||0].v[g.i],x=X(g.i),y1=Y(v)+5,y2=Y(g.v0)-1;if(y2-y1<8)return;
+  s+=`<g opacity="1">${aShow(tOf(g.i)+.02,D)}<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(y1+6).toFixed(1)}" y2="${y2.toFixed(1)}" stroke-width="2" style="stroke:var(--up)"/><path d="M${x.toFixed(1)} ${y1.toFixed(1)}l-4 7h8z" style="fill:var(--up)"/></g>`});
  if(o.xlab)s+=`<text x="${Lm}" y="${AH-36}" style="font-size:10.5px;fill:var(--mute)">${o.xlab[0]}</text><text x="${AW-m}" y="${AH-36}" text-anchor="end" style="font-size:10.5px;fill:var(--mute)">${o.xlab[1]}</text>`;
  const steps=(o.steps||[]).map(([r,fr,en])=>[aRt(r,tOf),fr,en]);
  return s+aCaps(steps,D)+"</svg>";
@@ -1637,7 +1639,7 @@ Object.assign(ANIMS,{
   cap:["Les points marquent les swing hauts et swing bas qui dessinent la structure.","The dots mark the swing highs and swing lows that draw the structure."],
   say:[["La tendance de fond est la direction dominante malgré les petits replis. On la lit dans sa structure : en hausse, chaque sommet et chaque creux dépasse le précédent.","Les swing hauts et swing bas sont les sommets et creux locaux qui dessinent cette structure."],["The underlying trend is the dominant direction despite small pullbacks. You read it in its structure: in an uptrend, every high and every low exceeds the previous one.","Swing highs and swing lows are the local peaks and troughs that draw this structure."]]},
  n5b:{svg:()=>aWrap([
-   lineSvg({title:L("Correction","Pullback"),ser:[{v:[10,11,10.5,12,11.2,13,12.1,14,13,15,14.2,16,15,16.8,15.9,17.5,16.5,17.2,18,19]}],hl:[{v:15.9,fr:"Dernier creux",en:"Last low",at:14}],marks:[{i:16}],steps:[["f0.1","La tendance monte","The trend climbs"],[16,"Le repli reste au-dessus du dernier creux :|simple correction","The pullback stays above the last low:|a simple correction"]]}),
+   lineSvg({title:L("Correction","Pullback"),ser:[{v:[10,11,10.5,12,11.2,13,12.1,14,13,15,14.2,16,15,16.8,15.9,18.4,17.4,18.1,18.9,19.8]}],hl:[{v:15.9,fr:"Dernier creux",en:"Last low",at:14}],marks:[{i:16,fr:"Nouveau creux",en:"New low"}],gaps:[{i:16,v0:15.9}],steps:[["f0.1","La tendance monte","The trend climbs"],[16,"Le nouveau creux est plus haut que le dernier :|simple correction","The new low is higher than the last one:|a simple correction"]]}),
    lineSvg({title:L("Cassure","Breakout"),ser:[{v:[98,101,99,102,98.5,101.5,99,102,100,103.5,106,108,107.2,109.5]}],hl:[{v:102,fr:"Résistance",en:"Resistance",at:1}],marks:[{i:9}],steps:[["f0.1","Le prix bute sur un niveau","Price stalls at a level"],[9,"Clôture au-dessus du niveau :|cassure (à confirmer)","A close above the level:|breakout (to be confirmed)"]]})]),
   cap:["Un repli qui garde le dernier creux est une correction ; une clôture au-delà d’un niveau est une cassure.","A pullback that holds the last low is a correction; a close beyond a level is a breakout."],
   say:[["Un repli qui ne casse pas le dernier creux est une correction : la tendance reste intacte. Si le prix passe sous ce creux, la structure est remise en cause et un retournement devient possible.","Une cassure est crédible avec une clôture au-delà du niveau, mais on ne saura jamais à l’avance si elle tiendra : c’est le risque de fausse cassure."],["A pullback that does not break the last low is a correction: the trend stays intact. If price falls below that low, the structure is in doubt and a reversal becomes possible.","A breakout is credible with a close beyond the level, but you never know in advance whether it will hold: that is the risk of a false breakout."]]},
@@ -1736,7 +1738,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 59";
+const APP_VERSION="30/11/2026 · 60";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
