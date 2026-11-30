@@ -255,7 +255,7 @@ figure.cimg{margin:12px 0}
 figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-align:center}
 .take{border-left:4px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:14px 0}
 .take p{margin:2px 0}
-nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;line-height:1.15}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.cintro{display:flex;gap:14px;align-items:center}.cbook{flex:none;width:118px;margin:-6px 0 -10px -8px}.cbook svg{width:100%;height:auto;display:block}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;line-height:1.15}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.cintro{display:flex;gap:14px;align-items:center}.cbook{flex:none;width:118px;margin:-6px 0 -10px -8px}.cbook svg{width:100%;height:auto;display:block}.cirows{margin-top:6px}.cirow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}.cirow b{margin-left:auto}.cisw{width:12px;height:12px;border-radius:3px;flex:none}#ci-out svg{display:block;width:100%;height:auto}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
@@ -830,7 +830,7 @@ function polySvg(o){
  (o.hl||[]).forEach(h=>{const y=f(Y(h.y));s+=`<line x1="${Lm}" x2="${R}" y1="${y}" y2="${y}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:${COL[h.cls||"m"]}"/>`+(h.label?`<text x="${R}" y="${f(y-4)}" text-anchor="end" style="font-size:11px;font-weight:600;fill:var(--ink)">${h.label}</text>`:"")});
  o.series.forEach(se=>{
   s+=`<polyline fill="none" stroke-width="${se.w||2.2}" ${se.dash?'stroke-dasharray="6 4" ':""}points="${se.pts.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" style="stroke:${COL[se.cls||"a"]}"/>`;
-  se.pts.forEach(p=>{if(p[2]){const x=f(X(p[0])),y=f(Y(p[1])),anchor=x<50?"start":x>W-50?"end":"middle";s+=`<circle cx="${x}" cy="${y}" r="3.5" style="fill:${COL[se.cls||"a"]}"/><text x="${x}" y="${p[3]==="d"?f(y+16):f(y-8)}" text-anchor="${anchor}" style="font-size:11px;fill:var(--ink)">${p[2]}</text>`}});
+  se.pts.forEach(p=>{if(p[2]){const x=f(X(p[0])),y=f(Y(p[1])),anchor=x<50?"start":x>W-50?"end":"middle",k=se.pts.indexOf(p),endSide=p[3]==="D"?"D":(anchor==="end"&&k===se.pts.length-1&&k>0)?(se.pts[k-1][1]<p[1]?"u":"d"):p[3];s+=`<circle cx="${x}" cy="${y}" r="3.5" style="fill:${COL[se.cls||"a"]}"/><text x="${x}" y="${endSide==="D"?f(y+28):endSide==="d"?f(y+16):f(y-8)}" text-anchor="${anchor}" style="font-size:11px;fill:var(--ink)">${p[2]}</text>`}});
  });
  if(o.xl)s+=`<text x="${o.R?W/2:(Lm+R)/2}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${o.xl}</text>`;
  if(o.yl)s+=`<text x="4" y="12" style="font-size:11px;fill:var(--mute)">${o.yl}</text>`;
@@ -1205,6 +1205,45 @@ function simUpdate(){
  $("#sim-xv").textContent=x;$("#sim-mv").textContent=(m>0?"+":"")+m+" %";
  out.innerHTML=`<p><b>${L("Exposition","Exposure")} :</b> ${eu(exp)}</p><p><b>${L("Résultat","Result")} :</b> ${dead?L("capital liquidé : "+seu(-C)+" (perte limitée au capital, hors frais)","capital liquidated: "+seu(-C)+" (loss limited to capital, before fees)"):seu(pnl)+" ("+spc(pp)+L(" du capital)"," of capital)")}</p><p class="mute">${L("Seuil de liquidation théorique : le prix ","Theoretical liquidation threshold: price ")}${SIM.side==="long"?L("baisse de ","falls by "):L("monte de ","rises by ")}${pc(liq)}${L(" (hors frais et marge de maintien)."," (before fees and maintenance margin).")}</p>`;
 }
+
+/* ===== Simulateur d'intérêts composés (cours niveau 6) ===== */
+const CIS={c:1000,r:5,n:20,f:0,t:null};
+function ciCalc(){const{c,r,n,f}=CIS,a=[],g=[],h=[];for(let i=0;i<=n;i++){a.push(c*(1+r/100*i));g.push(c*Math.pow(1+r/100,i));h.push(c*Math.pow(1+(r-f)/100,i))}return{a,g,h}}
+const ciK=v=>v>=1e6?(Math.round(v/1e5)/10)+" M€":v>=1e4?Math.round(v/1e3)+" k€":v>=1e3?(Math.round(v/100)/10)+" k€":Math.round(v)+" €";
+const ciEu=v=>nf(Math.round(v),0)+" €";
+function ciChart(d,t){
+ const{n,f}=CIS,W=320,H=210,Lm=52,R=W-14,T=14,B=H-34,ymax0=Math.max(...d.g,...d.a,...d.h);
+ const raw=ymax0/3,mag=Math.pow(10,Math.floor(Math.log10(raw||1))),st=[1,2,5,10].map(m=>m*mag).find(v=>v>=raw)||mag*10,ymax=Math.ceil(ymax0/st)*st||st;
+ const X=i=>Lm+i/n*(R-Lm),Y=v=>B-v/ymax*(B-T),fx=v=>Math.round(v*10)/10;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Graphique des intérêts composés","Compound interest chart")}">`;
+ for(let v=0;v<=ymax+1e-9;v+=st){s+=`<line x1="${Lm}" x2="${R}" y1="${fx(Y(v))}" y2="${fx(Y(v))}" stroke-width="1" style="stroke:var(--line,#d5dbe6)"/><text x="${Lm-6}" y="${fx(Y(v)+3.5)}" text-anchor="end" style="font-size:10px;fill:var(--mute)">${ciK(v)}</text>`}
+ [0,Math.round(n/2),n].filter((v,i,a)=>a.indexOf(v)===i).forEach(i=>{s+=`<text x="${fx(X(i))}" y="${B+15}" text-anchor="${i===0?"start":i===n?"end":"middle"}" style="font-size:10px;fill:var(--mute)">${i}</text>`});
+ s+=`<text x="${(Lm+R)/2}" y="${H-5}" text-anchor="middle" style="font-size:10px;fill:var(--mute)">${L("Années","Years")}</text>`;
+ const line=(arr,col,w)=>`<polyline fill="none" stroke-width="${w}" stroke-linejoin="round" points="${arr.map((v,i)=>fx(X(i))+","+fx(Y(v))).join(" ")}" style="stroke:${col}"/>`;
+ s+=line(d.a,"var(--mute)",1.8);if(f>0)s+=line(d.h,"var(--dn)",1.8);s+=line(d.g,"var(--acc)",2.2);
+ s+=`<line x1="${fx(X(t))}" x2="${fx(X(t))}" y1="${T}" y2="${B}" stroke-width="1" stroke-dasharray="4 3" style="stroke:var(--ink)"/>`;
+ [[d.a,"var(--mute)"],[d.g,"var(--acc)"]].concat(f>0?[[d.h,"var(--dn)"]]:[]).forEach(([arr,c])=>{s+=`<circle cx="${fx(X(t))}" cy="${fx(Y(arr[t]))}" r="3.5" style="fill:${c}"/>`});
+ return s+"</svg>";
+}
+function ciHtml(){
+ const g=(id,lab,min,max,step,v)=>`<label for="${id}"><span>${lab}</span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
+ return `<section class="card sim" style="margin-top:14px"><h2 class="sub">${L("À toi de jouer : simulateur d’intérêts composés","Your turn: compound interest simulator")}</h2><p class="small mute">${L("Bouge les curseurs et regarde l’écart entre l’addition simple (gris) et la composition (bleu). Ajoute des frais pour voir leur effet (rouge). Argent fictif, rendement constant : en vrai, rien n’est garanti.","Move the sliders and watch the gap between simple addition (grey) and compounding (blue). Add fees to see their effect (red). Play money, constant return: in real life, nothing is guaranteed.")}</p><div class="simgrid">${g("ci-c",`${L("Capital de départ","Starting capital")} : <b id="ci-cv"></b>`,100,10000,100,CIS.c)}${g("ci-r",`${L("Rendement par an","Return per year")} : <b id="ci-rv"></b>`,0,15,.5,CIS.r)}${g("ci-n",`${L("Durée","Duration")} : <b id="ci-nv"></b>`,1,40,1,CIS.n)}${g("ci-f",`${L("Frais par an","Fees per year")} : <b id="ci-fv"></b>`,0,3,.1,CIS.f)}${g("ci-t",`${L("Regarder à l’année","Look at year")} : <b id="ci-tv"></b>`,0,CIS.n,1,CIS.t==null?CIS.n:CIS.t)}</div><div id="ci-out" aria-live="polite"></div></section>`;
+}
+function ciUpdate(){
+ const out=$("#ci-out");if(!out)return;
+ CIS.n=Math.max(1,Math.min(40,CIS.n|0));
+ const tEl=$("#ci-t");if(tEl){tEl.max=CIS.n;if(CIS.t!=null&&CIS.t>CIS.n)CIS.t=null;tEl.value=CIS.t==null?CIS.n:CIS.t}
+ const t=CIS.t==null?CIS.n:CIS.t,d=ciCalc(),{r,f}=CIS;
+ $("#ci-cv").textContent=ciEu(CIS.c);$("#ci-rv").textContent=pc(r);$("#ci-nv").textContent=CIS.n+" "+L("ans","years");$("#ci-fv").textContent=pc(f);$("#ci-tv").textContent=t;
+ const row=(col,lab,v)=>`<div class="cirow"><span class="cisw" style="background:${col}"></span><span>${lab}</span><b>${ciEu(v)}</b></div>`;
+ let h=ciChart(d,t)+`<div class="cirows">`+row("var(--mute)",L("Addition simple","Simple addition"),d.a[t])+row("var(--acc)",L("Intérêts composés","Compound interest"),d.g[t])+(f>0?row("var(--dn)",L("Composés, après frais","Compound, after fees"),d.h[t]):"")+`</div>`;
+ const extra=[];
+ extra.push(L(`La composition ajoute ${ciEu(d.g[t]-d.a[t])} par rapport à l’addition simple.`,`Compounding adds ${ciEu(d.g[t]-d.a[t])} compared with simple addition.`));
+ if(r>0)extra.push(L(`Règle des 72 : le capital double en ${N1(72/r)} ans environ (72 ÷ ${N1(r)}).`,`Rule of 72: the capital doubles in about ${N1(72/r)} years (72 ÷ ${N1(r)}).`));
+ if(f>0&&d.g[t]>0)extra.push(L(`Les frais retirent ${ciEu(d.g[t]-d.h[t])} (${pc((d.g[t]-d.h[t])/d.g[t]*100)} du capital final).`,`Fees remove ${ciEu(d.g[t]-d.h[t])} (${pc((d.g[t]-d.h[t])/d.g[t]*100)} of the final capital).`));
+ h+=`<p class="small" style="margin:8px 0 0">${extra.join("<br>")}</p>`;
+ out.innerHTML=h;
+}
 /* ===== Lexique de la partie 2 : notions, illustrations fixes, formules ===== */
 /* Chargé après p4.js, avant p3.js. Rien n'est exécuté au chargement. */
 
@@ -1254,7 +1293,7 @@ const NIMG={
  pct:()=>barsSvg([{v:100,label:L("Départ","Start"),top:"100",cls:"m"},{v:125,label:L("Après","After"),top:"125 (+25 %)",cls:"u"}],AR()),
  recover:()=>polySvg({aria:AR(),series:[{cls:"d",pts:[[0,100,"100","u"],[1,50,"50","d"]]},{cls:"u",dash:true,pts:[[1,50],[2,100,L("+100 %","+100%"),"u"]]}]}),
  compose:()=>polySvg({aria:AR(),series:[{cls:"a",pts:[[0,100,"100","u"],[1,150,"+50 %","u"],[2,75,L("−50 % → 75","−50% → 75"),"d"]]}]}),
- compound:()=>polySvg({aria:AR(),series:[{cls:"m",pts:growth(8,20).map(p=>[p[0],100+8*p[0]])},{cls:"a",pts:growth(8,20).map((p,i)=>i===20?[p[0],p[1],L("composé ","compound ")+N1(p[1]),"u"]:p)}],xl:L("Années","Years")}),
+ compound:()=>polySvg({aria:AR(),series:[{cls:"m",pts:growth(8,20).map(p=>[p[0],100+8*p[0]])},{cls:"a",pts:growth(8,20).map((p,i)=>i===20?[p[0],p[1],L("composé ","compound ")+Math.round(p[1]),"u"]:p)}],xl:L("Années","Years")}),
  compound3:()=>barsSvg([{v:1000,label:L("Départ","Start"),top:"1 000",cls:"m"},{v:1050,label:L("An 1","Year 1"),top:"1 050",cls:"u"},{v:1102.5,label:L("An 2","Year 2"),top:"1 102,50",cls:"u"},{v:1157.63,label:L("An 3","Year 3"),top:"1 157,63",cls:"u"}],AR()),
  drawdown:()=>polySvg({aria:AR(),series:[{cls:"a",pts:[100,108,115,125,118,110,102,95,104,112].map((v,i)=>[i,v,i===7?L("−24 %","−24%"):null,"d"])}],hl:[{y:125,cls:"u",label:L("sommet","peak")}]}),
  leverage:()=>polySvg({aria:AR(),zero:true,series:[{cls:"m",pts:[[-10,-10],[10,10,"×1","u"]]},{cls:"a",pts:[[-10,-50,"×5","d"],[10,50,"×5","u"]]}],xl:L("Variation du prix (%)","Price change (%)"),yl:L("Résultat (% du capital)","Result (% of capital)")}),
@@ -1278,7 +1317,7 @@ const NIMG={
  hedge:()=>polySvg({aria:AR(),zero:true,series:[{cls:"m",pts:[[70,-30,L("Action seule","Stock alone"),"d"],[130,30]]},{cls:"a",pts:[[70,-8,L("Action + put","Stock + put"),"u"],[95,-8],[130,27]]}],vl:[{x:95,label:L("Strike du put 95","Put strike 95")}],xl:L("Prix de l’action à l’échéance","Stock price at expiry"),yl:L("Gain / perte","Gain / loss")}),
  rmult:()=>polySvg({aria:AR(),series:[],hl:[{y:104,cls:"u",label:"+2 R"},{y:100,cls:"a",label:L("Entrée","Entry")},{y:98,cls:"d",label:"−1 R"}],zones:[{y1:100,y2:98,cls:"d"},{y1:100,y2:104,cls:"u"}],H:170}),
  ruin:()=>polySvg({aria:AR(),series:[{cls:"d",pts:Array.from({length:11},(_,i)=>[i,100*Math.pow(.9,i),i===0?"100":i===10?pc(100*Math.pow(.9,10)):null,"d"])}],xl:L("Pertes de 10 % consécutives","Consecutive 10% losses"),yl:L("Capital (%)","Capital (%)")}),
- fees:()=>polySvg({aria:AR(),series:[{cls:"a",pts:growth(8,20).map((p,i)=>i===20?[p[0],p[1],L("8 % par an : ","8% a year: ")+N1(p[1]),"u"]:p)},{cls:"d",pts:growth(6,20).map((p,i)=>i===20?[p[0],p[1],L("6 % par an : ","6% a year: ")+N1(p[1]),"d"]:p)}],xl:L("Années (2 points de frais par an)","Years (2 points of fees a year)")})
+ fees:()=>polySvg({aria:AR(),series:[{cls:"a",pts:growth(8,20).map((p,i)=>i===20?[p[0],p[1],L("8 % : ","8%: ")+Math.round(p[1]),"u"]:p)},{cls:"d",pts:growth(6,20).map((p,i)=>i===20?[p[0],p[1],L("6 % : ","6%: ")+Math.round(p[1]),"D"]:p)}],xl:L("Années (2 points de frais par an)","Years (2 points of fees a year)")})
 };
 
 /* notions : lv, nom, description, limite, illustration facultative (clé de NIMG) */
@@ -1449,7 +1488,7 @@ const COURS={
   p:[["Une variation en pourcentage se calcule par rapport au prix de départ : (nouveau − ancien) ÷ ancien. Passer de 80 à 100 est +25 % ; redescendre de 100 à 80 est −20 %, pas −25 %, car la base a changé.","A percentage change is measured against the starting price: (new − old) ÷ old. Going from 80 to 100 is +25%; going back from 100 to 80 is −20%, not −25%, because the base has changed."],
      ["C’est pourquoi une perte demande un gain plus grand pour être effacée : après −X %, il faut X ÷ (100 − X). −50 % exige +100 %, −75 % exige +300 %.","That is why a loss needs a larger gain to be erased: after −X%, you need X ÷ (100 − X). −50% requires +100%, −75% requires +300%."]],
   take:["Le point de départ change à chaque variation : −50 % puis +50 % ne ramène pas à zéro.","The starting point changes with every move: −50% then +50% does not bring you back to zero."]},
- {id:"l2",t:["Composer les variations","Compounding changes"],imgs:[["compose",["+50 % puis −50 % laisse 75, soit −25 %.","+50% then −50% leaves 75, i.e. −25%."]],["compound",["À 8 % par an, la composition (bleu) dépasse nettement l’addition simple (gris).","At 8% a year, compounding (blue) clearly beats simple addition (grey)."]],["compound3",["1 000 € à 5 % par an : chaque année, le gain est calculé sur un capital plus gros.","€1,000 at 5% a year: each year, the gain is computed on a bigger capital."]],["fees",["Même départ, 20 ans : 8 % par an (bleu) contre 6 % après 2 % de frais (rouge).","Same start, 20 years: 8% a year (blue) against 6% after 2% fees (red)."]]],
+ {id:"l2",widget:"ci",t:["Composer les variations","Compounding changes"],imgs:[["compose",["+50 % puis −50 % laisse 75, soit −25 %.","+50% then −50% leaves 75, i.e. −25%."]],["compound",["À 8 % par an, la composition (bleu) dépasse nettement l’addition simple (gris).","At 8% a year, compounding (blue) clearly beats simple addition (grey)."]],["compound3",["1 000 € à 5 % par an : chaque année, le gain est calculé sur un capital plus gros.","€1,000 at 5% a year: each year, the gain is computed on a bigger capital."]],["fees",["Même départ, 20 ans : 8 % par an (bleu) contre 6 % après 2 % de frais (rouge).","Same start, 20 years: 8% a year (blue) against 6% after 2% fees (red)."]]],
   p:[["Des pourcentages successifs se multiplient, ils ne s’additionnent pas : +50 % puis −50 % donne 1,5 × 0,5 = 0,75, soit −25 %. La moyenne arithmétique (0 %) est trompeuse.","Successive percentages multiply, they do not add: +50% then −50% gives 1.5 × 0.5 = 0.75, i.e. −25%. The arithmetic average (0%) is misleading."],
      ["Les intérêts composés, ce sont des intérêts sur les intérêts : chaque année, le gain est calculé sur tout le capital déjà accumulé, gains passés compris. Exemple à 5 % par an sur 1 000 € : année 1, 1 000 × 1,05 = 1 050 € ; année 2, 1 050 × 1,05 = 1 102,50 € ; année 3, 1 102,50 × 1,05 = 1 157,63 €. Sans composition, on gagnerait 50 € fixes par an, soit 1 150 € au bout de 3 ans.","Compound interest means interest on interest: each year, the gain is computed on the whole capital built up so far, past gains included. Example at 5% a year on €1,000: year 1, 1,000 × 1.05 = €1,050; year 2, 1,050 × 1.05 = €1,102.50; year 3, 1,102.50 × 1.05 = €1,157.63. Without compounding, you would earn a flat €50 a year, i.e. €1,150 after 3 years."],
      ["La formule : capital final = capital de départ × (1 + taux)^nombre de périodes. À 8 % par an pendant 20 ans : 100 × 1,08^20 ≈ 466, contre 100 + 8 × 20 = 260 sans composition. L’écart est faible au début et énorme à la fin : c’est le temps qui travaille, d’où l’intérêt de commencer tôt.","The formula: final capital = starting capital × (1 + rate)^number of periods. At 8% a year for 20 years: 100 × 1.08^20 ≈ 466, against 100 + 8 × 20 = 260 without compounding. The gap is small at first and huge at the end: time does the work, hence the value of starting early."],
@@ -1811,7 +1850,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 78";
+const APP_VERSION="30/11/2026 · 80";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2437,6 +2476,7 @@ function lessonBody(le){
  if(le.html==="anat")h+=anH+ANAT();
  else h+=`<h2>${L(le.t[0],le.t[1])}</h2>`+anH+le.p.map((x,i)=>`<p>${L(x[0],x[1])}</p>`+((le.pimg&&le.pimg[i])||[]).map(([k,c])=>`<figure class="cimg">${NIMG[k]()}<figcaption>${L(c[0],c[1])}</figcaption></figure>`).join("")).join("");
  if(le.imgs)h+=le.imgs.map(([k,c])=>{const fn_=COURSEIMG[k]||NIMG[k];return `<figure class="cimg">${fn_()}<figcaption>${L(c[0],c[1])}</figcaption></figure>`}).join("");
+ if(le.widget==="ci"){h+=ciHtml();setTimeout(ciUpdate,0)}
  if(le.ctx3&&!an){const f=FB[le.ctx3];h+=`<div class="cfigs">`+["down","range","up"].map(c=>`<div class="cfig">${svgOf(build(f.id,c,null),CH())}<h3>${CTXN()[c]}</h3></div>`).join("")+`</div>`}
  if(le.figs)h+=`<div class="cfigs">${le.figs.map(figCard).join("")}</div>`;
  const tq=true;
@@ -2757,6 +2797,7 @@ document.addEventListener("input",e=>{
  if(id==="q"){F.q=e.target.value;lexUpdate()}
  if(id==="certname"){CERT.name=e.target.value.slice(0,40);saveCert();const pv=$("#certprev");if(pv)pv.innerHTML=certSvg()}
  else if(id==="sim-c"||id==="sim-x"||id==="sim-m"){SIM[id.slice(4)]=+e.target.value||0;simUpdate()}
+ else if(/^ci-[crnft]$/.test(id)){const k=id.slice(3),v=+e.target.value;if(k==="t")CIS.t=v>=CIS.n?null:v;else CIS[k]=v;ciUpdate()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="code")adminEnter()});
 
