@@ -154,8 +154,6 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .end{text-align:center}
 .end .big{font:700 2rem/1.1 var(--f-head);margin:6px 0}
 .end .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-#t-dash .sm{display:none}
-@media (max-width:640px){#t-dash .lg{display:none}#t-dash .sm{display:inline}}
 .note{margin:6px 0 26px;padding:16px 16px 16px 18px;border-radius:14px;background:rgba(242,183,5,.14);color:var(--ink);border:1px solid rgba(242,183,5,.55);border-left:5px solid var(--sun);position:relative}
 .note .k{font:700 .72rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;opacity:.85}
 .note p{margin:0;color:var(--ink)}.note .t{font:600 1.02rem/1.45 var(--f-head)}
@@ -257,7 +255,7 @@ figure.cimg{margin:12px 0}
 figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-align:center}
 .take{border-left:4px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:14px 0}
 .take p{margin:2px 0}
-nav .sm{display:none}@media(max-width:640px){nav .lg{display:none}nav .sm{display:inline}}nav button.lockd{opacity:.55}nav button.lockd small{display:block;font-size:.66em;font-weight:500;line-height:1.1;margin-top:1px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+nav button .ic{display:block;font-size:1.15em;line-height:1.1}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
@@ -341,14 +339,11 @@ nav .sm{display:none}@media(max-width:640px){nav .lg{display:none}nav .sm{displa
 <header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Aros Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
 <div class="wrap">
 <nav role="tablist" id="nav" aria-label="Sections">
-<button role="tab" id="t-play" data-tab="play" aria-selected="true">Jouer</button>
-<button role="tab" id="t-course" data-tab="course" aria-selected="false">Cours</button>
-<button role="tab" id="t-lex" data-tab="lex" aria-selected="false">Lexique</button>
-<button role="tab" id="t-prog" data-tab="prog" aria-selected="false">Progression</button>
-<button role="tab" id="t-dash" data-tab="dash" aria-selected="false">Tableau de bord</button>
-<button role="tab" id="t-chal" data-tab="chal" aria-selected="false">Défi</button>
-<button role="tab" id="t-sim" data-tab="sim" aria-selected="false">Simulateur</button>
+<button role="tab" id="g-game" data-grp="game" aria-selected="true">Jeu</button>
+<button role="tab" id="g-cont" data-grp="cont" aria-selected="false">Contenu</button>
+<button role="tab" id="g-prof" data-grp="prof" aria-selected="false">Profil</button>
 </nav>
+<div id="subnav" class="chseg" role="tablist" aria-label="Sous-sections"></div>
 <main id="view"></main>
 <p class="foot" id="foot">Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.</p>
 </div>
@@ -1765,7 +1760,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 71";
+const APP_VERSION="30/11/2026 · 72";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2618,21 +2613,30 @@ function applyPrefs(){
 }
 const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L10 14l-5 3 1.2-5.6L1.9 7.6l5.7-.6z" fill="#F2B705" stroke="#9A6B00" stroke-width="1" stroke-linejoin="round"/></svg>';
 const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
+const GRP={play:"game",chal:"game",sim:"game",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
+const GLEAF={game:["play","chal","sim"],cont:["course","lex"],prof:["rec","prog","dash"]};
+const LASTT={};
 function head(){
  $("#cr").textContent=S.cr+L(" XP"," XP");
  $("#adm").hidden=!P.admin;
  $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
- $("#t-play").textContent=L("Jouer","Play");$("#t-course").textContent=L("Cours","Course");$("#t-lex").textContent=L("Lexique","Lexicon");$("#t-prog").textContent=L("Progression","Progress");$("#t-dash").innerHTML=`<span class="lg">${L("Tableau de bord","Dashboard")}</span><span class="sm">${L("Bilan","Stats")}</span>`;
- for(const[id,fr,en,sh]of[["#t-chal","Défi","Challenge","Défi"],["#t-sim","Simulateur","Simulator","Simul."]]){const cb=$(id);if(cb){const o=chOpen();cb.hidden=false;cb.classList.toggle("lockd",!o);cb.setAttribute("aria-disabled",String(!o));cb.innerHTML=(id==="#t-sim"?`<span class="lg">${L(fr,en)}</span><span class="sm">${sh}</span>`:L(fr,en))+(o?"":`<small>${L("(niveau 10)","(level 10)")}</small>`)}}
+ $("#g-game").innerHTML=`<span class="ic">🎮</span>${L("Jeu","Play")}`;$("#g-cont").innerHTML=`<span class="ic">📚</span>${L("Contenu","Learn")}`;$("#g-prof").innerHTML=`<span class="ic">👤</span>${L("Profil","Profile")}`;
+ {const g=GRP[tab],sub=$("#subnav");
+  if(!g)sub.hidden=true;
+  else{
+   sub.hidden=false;
+   const o=chOpen(),lab={play:L("Par niveau","By level"),chal:L("Défi","Challenge"),sim:L("Simulateur","Simulator"),course:L("Cours","Course"),lex:L("Lexique","Lexicon"),rec:L("Mon profil","My profile"),prog:L("Progression","Progress"),dash:L("Tableau de bord","Dashboard")};
+   sub.innerHTML=GLEAF[g].map(k=>{const lk=(k==="chal"||k==="sim")&&!o;return `<button role="tab" class="chip${tab===k?" on":""}${lk?" lockd":""}" data-tab="${k}" aria-selected="${tab===k}"${lk?` aria-disabled="true"`:""}>${lab[k]}${lk?`<small>${L("(niveau 10)","(level 10)")}</small>`:""}</button>`}).join("")+(g==="game"?`<button class="chip" data-play="all" ${S.unlocked<2?"disabled":""}>${L("Tous niveaux (ALL)","All levels (ALL)")}</button>`:"");
+  }}
  $("#gear").setAttribute("aria-label",L("Paramètres","Settings"));$("#gear").setAttribute("title",L("Paramètres","Settings"));$("#gear").setAttribute("aria-pressed",String(tab==="set"));
  $("#foot").textContent=L("Application sérieuse pour s’entraîner à la bourse, dans la bonne humeur. Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.","A serious app to train for the stock market, with a smile. Educational tool, not financial advice. A single pattern has limited predictive power: context and confirmation matter just as much.");
  try{document.title="Trade"}catch(e){}
 }
 function render(top){
- document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab])LASTT[GRP[tab]]=tab;
  applyPrefs();head();
  if(!P.av){chooser();return}
- if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else prog();
+ if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="rec")recView();else prog();
  if(P.admin&&tab!=="set")V.innerHTML=`<div class="banner"><span>${L("Mode Admin : tout est débloqué. Ta progression de base est intacte.","Admin mode: everything is unlocked. Your base progress is intact.")}</span><button class="btn sec" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button></div>`+V.innerHTML;
  if(top){try{window.scrollTo(0,0)}catch(e){}}
 }
@@ -2646,8 +2650,9 @@ function adminExit(){P.admin=false;S=SB;G=null;codeErr=false;tab="play";render(t
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||t.disabled)return;
  const d=t.dataset;
- if(TTS&&(d.tab||d.cn||d.copen||d.cgo||d.play||d.next!==undefined||d.back!==undefined)){stopVoice()}
- if(d.tab){tab=d.tab;render(true)}
+ if(TTS&&(d.tab||d.grp||d.cn||d.copen||d.cgo||d.play||d.next!==undefined||d.back!==undefined)){stopVoice()}
+ if(d.grp){tab=LASTT[d.grp]||GLEAF[d.grp][0];render(true)}
+ else if(d.tab){tab=d.tab;render(true)}
  else if(d.vpause!==undefined){try{if(TTSS==="paused")TTS.resume();else TTS.pause()}catch(err){}}
  else if(d.vstop!==undefined){stopVoice()}
  else if(d.xsay){if(G&&G.cur)sayExpl(G.cur,G.ans!==null&&!G.cur.opts[G.ans].ok)}
@@ -2661,7 +2666,7 @@ document.addEventListener("click",e=>{
  else if(d.copen){const n=+d.copen;if(n>=1&&n<=S.unlocked&&COURS[n]){tab="course";CRS.lv=n;CRS.i=0;render(true)}}
  else if(d.cn){if(d.cn==="list")CRS.lv=null;else if(d.cn==="next")CRS.i++;else if(d.cn==="prev")CRS.i--;render(true)}
  else if(d.cgo){const n=+d.cgo;tab="play";CRS.lv=null;if(n<=S.unlocked){startSession(String(n))}render(true)}
- else if(d.play){startSession(d.play);render(true)}
+ else if(d.play){tab="play";startSession(d.play);render(true)}
  else if(d.unlock){unlock(+d.unlock)}
  else if(d.a!==undefined){answer(+d.a)}
  else if(d.next!==undefined){nextQ();render(true)}
@@ -2989,7 +2994,7 @@ async function chProfLoad(force){
  CHL.load.prof=1;
  try{const{data,error}=await CL.c.rpc("my_daily_profile");if(error)throw error;CHL.prof=data;CHL.profErr=""}
  catch(e){CHL.prof=null;CHL.profErr=chErr(e)}
- CHL.load.prof=0;if(tab==="chal")chalView();
+ CHL.load.prof=0;if(tab==="chal")chalView();else if(tab==="rec")recView();
 }
 async function chSubmit(r){
  if(CHL.sending)return;CHL.sending=true;
@@ -3208,6 +3213,27 @@ function simTab(){
  V.innerHTML=`<div class="chseg" role="group" aria-label="${L("Sections du simulateur","Simulator sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.ssub===k?" on":""}" data-sims="${k}">${t}</button>`).join("")+`</div>`+(CHL.ssub==="board"?simBoard():simView());
  if(CHL.ssub==="board")simBLoad(CHL.sper);
  else{const r=simRunLoad();if(r&&r.done&&!r.sent&&!CHL.ssending&&!P.admin){CHL.sim=CHL.sim||r;simSubmit(r)}if(!CHL.sim&&CL.user)simBLoad("day")}
+}
+
+/* ===== Profil : récapitulatif ===== */
+function recView(){
+ const U=S.unlocked,nick=P.admin?L("Admin","Admin"):(CL.user?(pseudoOf(CL.user)||L("Joueur","Player")):L("Joueur","Player"));
+ const p=CHL.prof,tr=(p&&p.trophies)||{},o=chOpen(),h=simHist(),n=h.length;
+ const medals=["day","week","month"].map(k=>({day:L("Journaliers","Daily"),week:L("Hebdomadaires","Weekly"),month:L("Mensuels","Monthly")}[k]+` : 🥇 ${(tr[k]||{}).gold||0} · 🥈 ${(tr[k]||{}).silver||0} · 🥉 ${(tr[k]||{}).bronze||0}`));
+ let html=`<section class="card"><div class="rechd"><div class="recav">${maSvg("joy",{logo:true})}</div><div><h2>${esc(nick)}</h2><p class="small mute">${L("Niveau","Level")} ${U}/${NLEV} · ${S.cr} XP</p></div></div></section>`;
+ html+=`<section class="card"><h2>${L("Défi du jour","Daily challenge")}</h2>`;
+ if(!o)html+=`<p class="mute small">🔒 ${L("Médailles et série : disponibles au niveau 10.","Medals and streak: available at level 10.")}</p>`;
+ else if(!CL.user&&!P.admin)html+=`<p class="mute small">${L("Connecte-toi pour garder tes médailles.","Sign in to keep your medals.")}</p>`;
+ else if(!p)html+=`<p class="mute small">${CHL.profErr||L("Chargement…","Loading…")}</p>`;
+ else html+=`<div class="chstats"><div><b>🔥 ${p.streak||0}</b><span>${L("série en cours","current streak")}</span></div><div><b>${p.best_streak||0}</b><span>${L("meilleure série","best streak")}</span></div><div><b>${p.days||0}</b><span>${L("jours joués","days played")}</span></div></div><p class="small" style="margin:10px 0 0">${medals.join("<br>")}</p><div class="act"><button class="btn sec" data-chs="board">${L("Voir les classements","See rankings")}</button></div>`;
+ html+=`</section><section class="card"><h2>${L("Simulateur","Simulator")}</h2>`;
+ if(!o)html+=`<p class="mute small">🔒 ${L("Disponible au niveau 10.","Available at level 10.")}</p>`;
+ else if(!n)html+=`<p class="mute small">${L("Aucune partie jouée pour l’instant.","No game played yet.")}</p><div class="act"><button class="btn sec" data-tab="sim">${L("Ouvrir le simulateur","Open the simulator")}</button></div>`;
+ else{const best=Math.max(...h.map(x=>x.p)),avg=h.reduce((a,x)=>a+x.p,0)/n;
+  html+=`<div class="chstats"><div><b>${n}</b><span>${L("parties","games")}</span></div><div><b>${pctS(best)}</b><span>${L("meilleure","best")}</span></div><div><b>${pctS(avg)}</b><span>${L("moyenne","average")}</span></div></div><p class="small mute" style="margin:10px 0 4px">${L("Dernières parties","Latest games")}</p><div class="brows">`+h.slice(-5).reverse().map(x=>{const K=SIMK[x.k];return `<div class="brow"><span class="nm">${K?L(K.fr,K.en):x.k}</span><span class="sc" style="color:var(${x.p>=0?"--up":"--dn"})">${pctS(x.p)}</span><span class="tm">${fmtDay(x.d,{day:"numeric",month:"short"})}</span></div>`}).join("")+`</div><div class="act"><button class="btn sec" data-tab="sim">${L("Ouvrir le simulateur","Open the simulator")}</button></div>`}
+ html+=`</section>`;
+ V.innerHTML=html;
+ if(o&&CL.user&&!p&&!P.admin)chProfLoad();
 }
 
 /* ===== vue de l'onglet Défi ===== */
