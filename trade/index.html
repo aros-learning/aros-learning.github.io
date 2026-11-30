@@ -255,7 +255,7 @@ figure.cimg{margin:12px 0}
 figure.cimg figcaption{font-size:.88rem;color:var(--mute);margin-top:4px;text-align:center}
 .take{border-left:4px solid var(--gold);background:var(--card);border-radius:8px;padding:10px 12px;margin:14px 0}
 .take p{margin:2px 0}
-nav button .ic{display:block;font-size:1.15em;line-height:1.1}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;line-height:1.15}#subnav{margin:0 0 14px}#subnav .chip{padding:8px 13px;font-size:.9rem;text-align:center}#subnav .chip.lockd{opacity:.55}#subnav .chip small{display:block;font-size:.72em;font-weight:500;line-height:1.1}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
@@ -1760,7 +1760,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 72";
+const APP_VERSION="30/11/2026 · 73";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2616,11 +2616,15 @@ const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));retu
 const GRP={play:"game",chal:"game",sim:"game",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
 const GLEAF={game:["play","chal","sim"],cont:["course","lex"],prof:["rec","prog","dash"]};
 const LASTT={};
+const NAVI=(()=>{const w=d=>`<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;return{
+ game:w('<path d="M6 3v3M6 15v3M12 6v2M12 17v4M18 2v3M18 13v4"/><rect x="4" y="6" width="4" height="9" rx="1"/><rect x="10" y="8" width="4" height="9" rx="1"/><rect x="16" y="5" width="4" height="8" rx="1"/>'),
+ cont:w('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M7 8h2M15 8h2M7 11h2M15 11h2"/>'),
+ prof:w('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/>')}})();
 function head(){
  $("#cr").textContent=S.cr+L(" XP"," XP");
  $("#adm").hidden=!P.admin;
  $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
- $("#g-game").innerHTML=`<span class="ic">🎮</span>${L("Jeu","Play")}`;$("#g-cont").innerHTML=`<span class="ic">📚</span>${L("Contenu","Learn")}`;$("#g-prof").innerHTML=`<span class="ic">👤</span>${L("Profil","Profile")}`;
+ $("#g-game").innerHTML=NAVI.game+L("Jeu","Play");$("#g-cont").innerHTML=NAVI.cont+L("Contenu<br>pédagogique","Learning<br>content");$("#g-prof").innerHTML=NAVI.prof+L("Profil","Profile");
  {const g=GRP[tab],sub=$("#subnav");
   if(!g)sub.hidden=true;
   else{
