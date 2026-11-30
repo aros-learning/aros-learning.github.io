@@ -1760,7 +1760,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 75";
+const APP_VERSION="30/11/2026 · 76";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2388,7 +2388,7 @@ function lessonBody(le){
  if(le.imgs)h+=le.imgs.map(([k,c])=>{const fn_=COURSEIMG[k]||NIMG[k];return `<figure class="cimg">${fn_()}<figcaption>${L(c[0],c[1])}</figcaption></figure>`}).join("");
  if(le.ctx3&&!an){const f=FB[le.ctx3];h+=`<div class="cfigs">`+["down","range","up"].map(c=>`<div class="cfig">${svgOf(build(f.id,c,null),CH())}<h3>${CTXN()[c]}</h3></div>`).join("")+`</div>`}
  if(le.figs)h+=`<div class="cfigs">${le.figs.map(figCard).join("")}</div>`;
- const tq=/\?/.test(le.take[0]);
+ const tq=true;
  h+=`<div class="take${tq?" q":""}">${tq?`<span class="tq">${maSvg("think",{logo:true,vb:"62 22 184 168"})}</span>`:""}<div><p><b>${L("À retenir","Key takeaway")}</b></p><p>${L(le.take[0],le.take[1])}</p></div></div>`;
  return h;
 }
