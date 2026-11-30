@@ -807,9 +807,9 @@ const mkQ=(id,lv,prompt,chart,opts,expl)=>({id:id+":"+ri(0,999999),key:"t:"+id,l
 const txtOpts=(correct,wrongs)=>[{t:correct,ok:true}].concat(wrongs.map(t=>({t,ok:false})));
 
 /* ----- graphiques génériques : courbes, lignes de niveau, barres ----- */
-const COL={a:"var(--acc)",u:"var(--up)",d:"var(--dn)",m:"var(--mute)"};
+const COL={a:"var(--acc)",u:"var(--up)",d:"var(--dn)",m:"var(--mute)",o:"var(--sun)"};
 function polySvg(o){
- const W=320,H=o.H||180,Lm=30,R=W-14,T=o.T||34,B=H-(o.xl?30:18),f=v=>Math.round(v*10)/10;
+ const W=320,H=o.H||180,Lm=30,R=o.R||W-14,T=o.T||34,B=H-(o.xl?30:18),f=v=>Math.round(v*10)/10;
  let xs=[],ys=[];
  o.series.forEach(s=>s.pts.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));
  (o.hl||[]).forEach(h=>ys.push(h.y));(o.vl||[]).forEach(v=>xs.push(v.x));(o.zones||[]).forEach(z=>{ys.push(z.y1,z.y2)});
@@ -824,13 +824,13 @@ function polySvg(o){
  (o.vl||[]).forEach(v=>{const x=f(X(v.x));s+=`<line x1="${x}" x2="${x}" y1="${T-8}" y2="${B}" stroke-width="1" stroke-dasharray="4 3" style="stroke:var(--mute)"/><text x="${x}" y="${T-12}" text-anchor="${v.a||"middle"}" style="font-size:11px;fill:var(--ink)">${v.label}</text>`});
  (o.hl||[]).forEach(h=>{const y=f(Y(h.y));s+=`<line x1="${Lm}" x2="${R}" y1="${y}" y2="${y}" stroke-width="1.4" stroke-dasharray="5 3" style="stroke:${COL[h.cls||"m"]}"/>`+(h.label?`<text x="${R}" y="${f(y-4)}" text-anchor="end" style="font-size:11px;font-weight:600;fill:var(--ink)">${h.label}</text>`:"")});
  o.series.forEach(se=>{
-  s+=`<polyline fill="none" stroke-width="2.2" ${se.dash?'stroke-dasharray="6 4" ':""}points="${se.pts.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" style="stroke:${COL[se.cls||"a"]}"/>`;
+  s+=`<polyline fill="none" stroke-width="${se.w||2.2}" ${se.dash?'stroke-dasharray="6 4" ':""}points="${se.pts.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" style="stroke:${COL[se.cls||"a"]}"/>`;
   se.pts.forEach(p=>{if(p[2]){const x=f(X(p[0])),y=f(Y(p[1])),anchor=x<50?"start":x>W-50?"end":"middle";s+=`<circle cx="${x}" cy="${y}" r="3.5" style="fill:${COL[se.cls||"a"]}"/><text x="${x}" y="${p[3]==="d"?f(y+16):f(y-8)}" text-anchor="${anchor}" style="font-size:11px;fill:var(--ink)">${p[2]}</text>`}});
  });
- if(o.xl)s+=`<text x="${(Lm+R)/2}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${o.xl}</text>`;
+ if(o.xl)s+=`<text x="${o.R?W/2:(Lm+R)/2}" y="${H-6}" text-anchor="middle" style="font-size:11px;fill:var(--mute)">${o.xl}</text>`;
  if(o.yl)s+=`<text x="4" y="12" style="font-size:11px;fill:var(--mute)">${o.yl}</text>`;
  if(o.yl2)s+=`<text x="4" y="25" style="font-size:11px;fill:var(--mute)">${o.yl2}</text>`;
- (o.tx||[]).forEach(t=>{s+=`<text x="${f(X(t.x))}" y="${f(Y(t.y)+(t.dy||0))}" text-anchor="${t.a||"middle"}" style="font-size:11px;font-weight:600;fill:var(--ink)">${t.t}</text>`});
+ (o.tx||[]).forEach(t=>{s+=`<text x="${f(X(t.x))}" y="${f(Y(t.y)+(t.dy||0))}" text-anchor="${t.a||"middle"}" style="font-size:11px;font-weight:700;fill:${t.c||"var(--ink)"}">${t.t}</text>`});
  return s+"</svg>";
 }
 function barsSvg(items,aria){
@@ -1193,7 +1193,7 @@ const NIMG={
  maTouchDown:()=>{const d=[1.5,2,1.8,0,1.5,1.8,1.2,0,1.5,1.5,1];return polySvg({aria:L("Le prix remonte toucher la moyenne mobile puis rechute","Price rises to touch the moving average, then falls again"),series:[{cls:"a",pts:Array.from({length:11},(_,i)=>[i,20-i])},{cls:"m",pts:d.map((x,i)=>[i,20-i-x,i===3||i===7?L("contact","touch"):null])}],yl:L("Bleu : moyenne mobile qui descend · Gris : prix","Blue: falling moving average · Grey: price"),xl:L("le prix bute sur la moyenne : elle sert de résistance","price stalls at the average: it acts as a resistance")})},
  maShortLong:()=>{const v=Array.from({length:44},(_,i)=>i<30?100+.7*i+dn(i)*2.4:100+.7*29-1.3*(i-29)+dn(i)*2.4),pts=a=>a.map((y,i)=>y==null?null:[i,y]).filter(Boolean);
   return polySvg({T:44,aria:L("Moyenne mobile courte (N = 5) et longue (N = 20)","Short (N = 5) and long (N = 20) moving average"),series:[{cls:"m",pts:pts(v)},{cls:"d",pts:pts(sma(v,5))},{cls:"a",pts:pts(sma(v,20))}],yl:L("Gris : prix · Rouge : MM courte, N = 5","Grey: price · Red: short MA, N = 5"),yl2:L("Bleu : MM longue, N = 20","Blue: long MA, N = 20"),xl:L("après le retournement, la courte réagit tôt, la longue tard","after the reversal, the short one reacts early, the long one late")})},
- maRange:()=>polySvg({T:44,aria:L("Un range : le prix oscille entre un bas et un haut, la moyenne est plate","A range: price swings between a low and a high, the average is flat"),zones:[{y1:97,y2:103,cls:"m"}],series:[{cls:"m",pts:[102,98,103,97,102,98,103,97,101].map((v,i)=>[i,v])}],hl:[{y:103,cls:"m"},{y:97,cls:"m"},{y:100,cls:"a"}],tx:[{x:4,y:103,dy:-6,t:L("haut du range (résistance)","top of the range (resistance)")},{x:4,y:97,dy:15,t:L("bas du range (support)","bottom of the range (support)")}],yl:L("Zone grise : le range · Pointillé bleu : moyenne plate","Grey zone: the range · Blue dashes: flat average"),xl:L("le prix croise la moyenne sans cesse : ses signaux trompent","price crosses the average all the time: its signals mislead")}),
+ maRange:()=>polySvg({T:44,R:244,aria:L("Un range : le prix oscille entre un bas et un haut, la moyenne est plate","A range: price swings between a low and a high, the average is flat"),zones:[{y1:97,y2:103,cls:"m"}],hl:[{y:103,cls:"m"},{y:97,cls:"m"}],series:[{cls:"o",w:3.4,pts:[[0,100],[8,100]]},{cls:"m",pts:[102,98,103,97,102,98,103,97,101].map((v,i)=>[i,v])}],tx:[{x:4,y:103,dy:-6,t:L("haut du range (résistance)","top of the range (resistance)")},{x:4,y:97,dy:15,t:L("bas du range (support)","bottom of the range (support)")},{x:8.18,y:100,dy:-2,a:"start",c:"var(--gold)",t:L("moyenne","average")},{x:8.18,y:100,dy:11,a:"start",c:"var(--gold)",t:L("plate","flat")}],yl:L("Zone grise : le range","Grey zone: the range"),yl2:L("Trait orange : la moyenne mobile (plate)","Orange line: the moving average (flat)"),xl:L("le prix la croise sans cesse : faux signaux","price crosses it all the time: false signals")}),
  volBreak:()=>{const c=[];for(let i=0;i<30;i++)c.push(Math.min(110,100+10*(1-Math.abs((i%10)/5-1))+dn(i)*.8));c.push(111.5,113,114,115);const vs=c.map((_,i)=>i===30?95:i===31?80:i>31?58:26+Math.abs(dn(i+7))*14);
   return svgOf({cs:detCandles(c),from:0,to:0,hl:[{v:110,label:L("résistance","resistance")}]},AR())+volStrip(vs,[30,31],L("Volume : fort au moment de la cassure","Volume: heavy at the breakout"))},
  volFade:()=>{const c=detC("up",34),vs=c.map((_,i)=>Math.max(14,92-2.2*i+dn(i)*6));return svgOf({cs:detCandles(c),from:0,to:0},AR())+volStrip(vs,[],L("Volume : il s’éteint pendant la hausse","Volume: it fades during the rise"))},
@@ -1755,7 +1755,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 64";
+const APP_VERSION="30/11/2026 · 65";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
