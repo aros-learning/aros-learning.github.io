@@ -1755,7 +1755,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="30/11/2026 · 65";
+const APP_VERSION="30/11/2026 · 66";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2527,7 +2527,7 @@ function maBlock(mood,text,extra,o){
 }
 
 /* accueil : conseil adapté à la progression */
-function homeMsg(){
+function homeMsg0(){
  const U=S.unlocked;let lowN=0,lowP=101;
  for(let n=1;n<=U;n++){const t=S.lv[n];if(t&&t.s>=5){const p=pct(t);if(p<60&&p<lowP){lowP=p;lowN=n}}}
  if(P.admin)return{mood:"hello",text:L("Mode Admin : tous les niveaux sont ouverts. Choisis celui que tu veux tester.","Admin mode: every level is open. Pick the one you want to test.")};
@@ -2538,6 +2538,16 @@ function homeMsg(){
  return{mood:"joy",text:L("Bravo ! Tous les niveaux sont ouverts ! Le mode ALL mélange tous les niveaux : c’est le meilleur test.","Bravo! Every level is open! ALL mode mixes every level: it is the best test.")};
 }
 
+/* accueil : salutation + fiches à revoir (éléments vus au moins 2 fois et réussis à moins de 60 %) */
+function homeMsg(){
+ const m=homeMsg0();
+ if(P.admin||(!S.sessions&&!Object.keys(S.lv).length))return m;
+ const h=new Date().getHours(),hi=h>=18||h<5?L("Bonsoir","Good evening"):L("Bonjour","Hello"),weak=[];
+ for(let n=1;n<=S.unlocked;n++)dashItems(n).forEach(it=>{const t=S.st[it.k];if(t&&t.s>=2&&t.ok/t.s<.6)weak.push({name:it.name,r:t.ok/t.s,s:t.s})});
+ weak.sort((a,b)=>a.r-b.r||b.s-a.s);
+ const w=weak.slice(0,2).map(x=>"« "+x.name+" »"),tip=w.length?L(` À revoir en priorité : ${w.join(" et ")} (relis leur fiche).`,` Worth reviewing first: ${w.join(" and ")} (reread their sheet).`):"";
+ return{mood:m.mood,text:hi+L("\u00a0! ","! ")+m.text+tip};
+}
 /* réaction à chaque réponse */
 const HUM={
  aros:{ok:[["Bonne réponse ! Je ronronne, c’est officiel.","Right answer! I am purring, it is official."],["Parfait. Je n’ai même pas eu besoin de sortir les griffes.","Perfect. I did not even need to unsheathe my claws."],["Exact ! Tu as l’œil… presque aussi bon que le mien, la nuit.","Exactly! You have an eye almost as good as mine at night."]],
