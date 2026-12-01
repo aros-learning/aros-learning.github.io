@@ -1261,7 +1261,7 @@ function o4Chart(d,S_){
 }
 function o4Html(){
  setTimeout(o4Update,0);
- return `<section class="card sim o4" style="margin:12px 0"><label for="o4-s" style="display:grid;gap:4px;font-size:.9rem"><span>${L("Prix de l’action à l’échéance","Share price at expiry")} : <b id="o4-sv"></b></span><input id="o4-s" type="range" min="40" max="160" step="1" value="${O4.s}"></label><p class="small mute" style="margin:6px 0 10px">${L("Strike 100 €, prime 5 €, résultat par action.","Strike 100, premium 5, result per share.")}</p><div class="o4g" id="o4-g"></div><div class="o4m" id="o4-m"></div></section>`;
+ return `<section class="card sim o4" style="margin:12px 0"><label for="o4-s" style="display:grid;gap:4px;font-size:.9rem"><span>${L("Prix de l’action à l’échéance","Share price at expiry")} : <b id="o4-sv"></b></span><input id="o4-s" type="range" min="40" max="160" step="1" value="${O4.s}"></label><p class="small mute" style="margin:6px 0 4px">${L("Strike 100 €, prime 5 €, résultat par action.","Strike 100, premium 5, result per share.")}</p><p class="small" style="margin:0 0 10px"><b>${L("Lire les graphiques","Reading the charts")}</b> : ${L("à l’horizontale, le prix de l’action à l’échéance ; à la verticale, ton gain (au-dessus de la ligne grise) ou ta perte (en dessous). Le point est ton résultat au prix choisi.","horizontal: the share price at expiry; vertical: your gain (above the grey line) or your loss (below it). The dot is your result at the chosen price.")}</p><div class="o4g" id="o4-g"></div><div class="o4m" id="o4-m"></div></section>`;
 }
 function o4Update(){
  const g=$("#o4-g");if(!g)return;
@@ -2017,7 +2017,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 100";
+const APP_VERSION="01/12/2026 · 101";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
