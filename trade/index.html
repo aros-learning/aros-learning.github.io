@@ -271,7 +271,7 @@ nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;lin
 .simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.simbtns .btn{padding-left:6px;padding-right:6px}
 .take.q{display:flex;gap:14px;align-items:center}.take.q>div{min-width:0}.take .tq{flex:0 0 88px;width:88px;height:80px;border-radius:14px;overflow:hidden;display:block}.take .tq svg{display:block;width:100%;height:100%}
 .cnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
-.cnav.top{margin:0 0 12px}
+.cnav.cnt{margin:0 0 12px}
 .animgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 
 /* ===== Trade : thème marine et jaune ===== */
@@ -2135,7 +2135,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 114";
+const APP_VERSION="01/12/2026 · 115";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2781,7 +2781,7 @@ function courseView(){
   const C=COURS[n],N=C.lessons.length,i=Math.max(0,Math.min(N-1,CRS.i));
   markRead(n,i);
   const nav=(i>0?`<button class="btn sec" data-cn="prev">← ${L("Précédente","Previous")}</button>`:`<span></span>`)+(i<N-1?`<button class="btn" data-cn="next">${L("Suivante","Next")} →</button>`:`<button class="btn" data-cgo="${n}">${L("Jouer le niveau","Play level")} ${n}</button>`);
-  let h=`<div class="chead"><button class="btn sec" data-cn="list">← ${L("Cours","Courses")}</button><span class="mute small">${L("Niveau","Level")} ${n} · ${lt(n)} · ${L("Leçon","Lesson")} ${i+1}/${N}</span></div><div class="cdots" role="img" aria-label="${L("Leçon","Lesson")} ${i+1}/${N}">${C.lessons.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><div class="cnav top">${nav}</div><section class="card cles">${lessonBody(C.lessons[i])}</section><div class="cnav">${nav}</div>`;
+  let h=`<div class="chead"><button class="btn sec" data-cn="list">← ${L("Cours","Courses")}</button><span class="mute small">${L("Niveau","Level")} ${n} · ${lt(n)} · ${L("Leçon","Lesson")} ${i+1}/${N}</span></div><div class="cdots" role="img" aria-label="${L("Leçon","Lesson")} ${i+1}/${N}">${C.lessons.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><div class="cnav cnt">${nav}</div><section class="card cles">${lessonBody(C.lessons[i])}</section><div class="cnav">${nav}</div>`;
   V.innerHTML=h;return;
  }
  CRS.lv=null;
