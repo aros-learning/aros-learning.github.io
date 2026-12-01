@@ -1919,7 +1919,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 87";
+const APP_VERSION="01/12/2026 · 88";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2570,7 +2570,7 @@ function courseView(){
    const r=readCount(k);
    h+=`<section class="card"><div><span class="tag ${r===N?"haussier":""}">${r===N?L("Terminé","Done"):`${r}/${N} ${L("lues","read")}`}</span></div><h2>${L("Niveau","Level")} ${k} · ${lt(k)}</h2><p class="small mute">${L(C.intro[0],C.intro[1])}</p><p class="small">${N} ${L("leçons","lessons")}</p><button class="btn" data-copen="${k}">${r?L("Reprendre","Resume"):L("Commencer","Start")}</button></section>`;
   }else{
-   h+=`<section class="card locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${k} · ${lt(k)}</h2><p class="small mute">${L("Débloque ce niveau pour accéder à son cours.","Unlock this level to open its course.")}</p></section>`;
+   h+=`<section class="card locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${k} · ${lt(k)}</h2><p class="small mute">${L("Débloque ce niveau pour accéder à son cours.","Unlock this level to open its course.")}</p>${(()=>{const c=LEVELS[k].cost;if(k!==S.unlocked+1)return "";if(k>FREE_MAX&&!isPrem())return `<p class="small">${L(`Inclus dans l’achat unique de ${PRICE} (onglet Jeu).`,`Included in the one-time purchase of ${PRICE} (Play tab).`)}</p>`;const cur=xpIn(k-1),miss=Math.max(0,c-cur);return gaugeHtml(cur,c)+`<p class="small">${miss?L(`Il manque ${miss} XP au niveau ${k-1}`,`${miss} XP missing at level ${k-1}`):L("Tu as assez d’XP","You have enough XP")}</p><div class="act"><button class="btn" data-unlock="${k}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${k}</button></div>`})()}</section>`;
   }
  }
  V.innerHTML=h+`</div>`;
