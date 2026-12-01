@@ -1278,6 +1278,82 @@ function o4Update(){
  const a=o4Pay(o4Def[0],S_),b=o4Pay(o4Def[2],S_),c=o4Pay(o4Def[1],S_),e=o4Pay(o4Def[3],S_);
  $("#o4-m").innerHTML=L(`Acheteur et vendeur du même call : ${opEu(a)} et ${opEu(b)}, total ${opEu(a+b)}. Pour le put : ${opEu(c)} et ${opEu(e)}, total ${opEu(c+e)}. Ce que l’un gagne, l’autre le perd.`,`Buyer and seller of the same call: ${opEu(a)} and ${opEu(b)}, total ${opEu(a+b)}. For the put: ${opEu(c)} and ${opEu(e)}, total ${opEu(c+e)}. What one gains, the other loses.`);
 }
+/* ===== simulateur "Futures, CFD et couverture" ===== */
+const FH={m:"fut",S:100,K:100,p:5,side:"buy",ot:"call",lev:5,mar:1000,k2:95,p2:3};
+const fhE=v=>(v>0.004?"+":v<-0.004?"−":"")+nf(Math.abs(v),Math.abs(v)%1>.004?1:0)+" €";
+const fhCol=v=>v>0.004?"var(--up)":v<-0.004?"var(--dn)":"var(--ink)";
+function fhCurves(){
+ const{m,K,p,side,ot,lev,mar,k2,p2}=FH,sg=side==="buy"?1:-1;
+ if(m==="fut")return[{n:L("Future","Future"),c:"var(--acc)",f:x=>(x-K)*sg}];
+ if(m==="opt")return[{n:L("Future (même prix)","Future (same price)"),c:"var(--mute)",f:x=>ot==="call"?x-K:K-x,d:1},{n:L("Option achetée","Bought option"),c:"var(--acc)",f:x=>(ot==="call"?Math.max(x-K,0):Math.max(K-x,0))-p}];
+ if(m==="cfd")return[{n:"CFD",c:"var(--acc)",f:x=>Math.max(-mar,mar*lev/K*(x-K)*sg)}];
+ return[{n:L("Action seule","Share alone"),c:"var(--mute)",f:x=>x-K},{n:L("Action + put","Share + put"),c:"var(--acc)",f:x=>x-K+Math.max(k2-x,0)-p2}];
+}
+function fhSliders(){
+ const{m}=FH,g=(k,lab,min,max,step,u)=>`<label for="fh-${k}"><span>${lab} : <b id="fh-v-${k}">${FH[k]}${u}</b></span><input id="fh-${k}" type="range" min="${min}" max="${max}" step="${step}" value="${FH[k]}"></label>`;
+ let h=g("S",L("Prix à l’échéance","Price at expiry"),50,150,1," €");
+ if(m==="fut")h+=g("K",L("Prix fixé du future","Fixed price of the future"),80,120,1," €");
+ if(m==="opt")h+=g("K","Strike",80,120,1," €")+g("p",L("Prime payée","Premium paid"),0,15,1," €");
+ if(m==="cfd")h+=g("K",L("Prix d’entrée","Entry price"),80,120,1," €")+g("lev",L("Levier","Leverage"),1,10,1,"×")+g("mar",L("Marge déposée","Margin posted"),500,5000,500," €");
+ if(m==="hedge")h+=g("K",L("Prix d’achat de l’action","Share purchase price"),80,120,1," €")+g("k2",L("Strike du put","Put strike"),70,120,1," €")+g("p2",L("Prime du put","Put premium"),0,10,1," €");
+ return h;
+}
+function fhBuild(){
+ const el=$("#fh");if(!el)return;
+ const M=[["fut","Future"],["opt",L("Option","Option")],["cfd","CFD"],["hedge",L("Couverture","Hedge")]];
+ let seg=M.map(([k,l])=>`<button type="button" class="chip" data-fhm="${k}" aria-pressed="${FH.m===k}">${l}</button>`).join("");
+ let sub="";
+ if(FH.m==="fut"||FH.m==="cfd")sub=[["buy",L("Acheteur","Buyer")],["sell",L("Vendeur","Seller")]].map(([k,l])=>`<button type="button" class="chip" data-fhs="side:${k}" aria-pressed="${FH.side===k}">${l}</button>`).join("");
+ if(FH.m==="opt")sub=[["call","Call"],["put","Put"]].map(([k,l])=>`<button type="button" class="chip" data-fhs="ot:${k}" aria-pressed="${FH.ot===k}">${l}</button>`).join("");
+ $("#fh-seg").innerHTML=seg;$("#fh-sub").innerHTML=sub;$("#fh-sl").innerHTML=fhSliders();
+ fhUpdate();
+}
+function fhUpdate(){
+ const el=$("#fh-g");if(!el)return;
+ const{m,S:S_,K,p,side,ot,lev,mar,k2,p2}=FH,cs=fhCurves(),sg=side==="buy"?1:-1;
+ ["S","K","p","lev","mar","k2","p2"].forEach(k=>{const v=$("#fh-v-"+k);if(v)v.textContent=FH[k]+(k==="lev"?"×":" €")});
+ const x0=50,x1=150,W=320,H=210,Lm=46,R=W-14,T=22,B=H-34,fx=v=>Math.round(v*10)/10,ys=[];
+ cs.forEach(c=>{for(let x=x0;x<=x1;x++)ys.push(c.f(x))});
+ let lo=Math.min(0,...ys),hi=Math.max(0,...ys);const pad=Math.max((hi-lo)*.1,1);lo-=pad;hi+=pad;
+ const X=v=>Lm+(v-x0)/(x1-x0)*(R-Lm),Y=v=>B-(v-lo)/(hi-lo)*(B-T),tx="font-size:10px;fill:var(--mute)";
+ let g=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Gain ou perte selon le prix à l’échéance","Gain or loss depending on the price at expiry")}">`;
+ const nice=v=>{const a=Math.abs(v);if(a<5)return Math.round(v);const st=a<50?10:a<200?50:a<1000?100:500;return Math.round(v/st)*st};
+ [[nice(hi-pad),1],[0,1],[nice(lo+pad),1]].forEach(([v])=>{const y=fx(Y(v));if(y<T-4||y>B+2)return;g+=`<text x="${Lm-5}" y="${fx(y+3.5)}" text-anchor="end" style="${tx}">${v>0?"+"+v:v<0?"−"+Math.abs(v):0}</text>`+(v?`<line x1="${Lm}" x2="${R}" y1="${y}" y2="${y}" stroke-width=".6" style="stroke:var(--line)"/>`:"")});
+ [[x0,"start"],[100,"middle"],[x1,"end"]].forEach(([v,a])=>{g+=`<text x="${fx(X(v))}" y="${B+13}" text-anchor="${a}" style="${tx}">${v}</text>`});
+ g+=`<text x="2" y="11" style="${tx};font-weight:700">${L("Gain / perte (€)","Gain / loss (€)")}</text><text x="${fx((Lm+R)/2)}" y="${H-4}" text-anchor="middle" style="${tx};font-weight:700">${L("Prix à l’échéance (€)","Price at expiry (€)")}</text>`;
+ g+=`<line x1="${Lm}" x2="${R}" y1="${fx(Y(0))}" y2="${fx(Y(0))}" stroke-width="1.2" style="stroke:var(--mute)"/>`;
+ const kv=m==="hedge"?k2:K,kl=m==="hedge"?L("put ","put ")+k2:m==="opt"?"strike "+K:m==="cfd"?L("entrée ","entry ")+K:K;
+ g+=`<line x1="${fx(X(kv))}" x2="${fx(X(kv))}" y1="${T-6}" y2="${B}" stroke-width="1" stroke-dasharray="4 3" style="stroke:var(--mute)"/><text x="${fx(X(kv))}" y="${T-9}" text-anchor="middle" style="${tx}">${kl}</text>`;
+ cs.forEach(c=>{const pts=[];for(let x=x0;x<=x1;x++)pts.push(fx(X(x))+","+fx(Y(c.f(x))));g+=`<polyline fill="none" stroke-width="${c.d?1.8:2.5}" ${c.d?'stroke-dasharray="5 3" ':""}stroke-linejoin="round" points="${pts.join(" ")}" style="stroke:${c.c}"/>`});
+ g+=`<line x1="${fx(X(S_))}" x2="${fx(X(S_))}" y1="${T}" y2="${B}" stroke-width="1" stroke-dasharray="2 3" style="stroke:var(--ink)"/>`;
+ cs.forEach(c=>{const v=c.f(S_);g+=`<circle cx="${fx(X(S_))}" cy="${fx(Y(v))}" r="4.5" style="fill:${c.d?"var(--mute)":v>=0?"var(--up)":"var(--dn)"}"/>`});
+ g+="</svg>";
+ const lg=cs.length>1?`<p class="small" style="margin:0 0 6px">${cs.map(c=>`<span style="color:${c.c};font-weight:700">${c.d?"- - ":m==="hedge"&&c.c==="var(--mute)"?"— ":"— "}${c.n}</span>`).join(" &nbsp; ")}</p>`:"";
+ let res="",txt="";
+ const main=cs[cs.length-1].f(S_);
+ if(m==="fut"){
+  const u=100,gar=K*u*.1,gain=main*u,left=gar+gain;
+  res=`${fhE(main)} <span class="small mute">${L("par unité","per unit")}</span>`;
+  txt=L(`Sur un contrat de 100 unités : ${fhE(gain)}, soit ${nf(gain/gar*100)} % de la garantie (marge) de ${nf(gar)} € déposée à 10 %. ${left>=0?`Il reste ${nf(left)} € de garantie.`:`Tu as perdu plus que la garantie : il manque ${nf(-left)} €.`} ${left<gar/2?"Attention : la garantie fond, la bourse va réclamer de l’argent (appel de marge).":"Sans protection : la perte peut continuer tant que le prix évolue contre toi."}`,`On a contract of 100 units: ${fhE(gain)}, i.e. ${nf(gain/gar*100)}% of the ${nf(gar)} guarantee (margin) posted at 10%. ${left>=0?`${nf(left)} of guarantee is left.`:`You lost more than the guarantee: ${nf(-left)} is missing.`} ${left<gar/2?"Careful: the guarantee is melting, the exchange will ask for more money (margin call).":"No protection: the loss can keep growing as long as the price moves against you."}`);
+ }else if(m==="opt"){
+  const be=ot==="call"?K+p:K-p,ex=ot==="call"?S_>K:S_<K;
+  res=`${fhE(main)} <span class="small mute">${L("par unité","per unit")}</span>`;
+  txt=L(`${ex?"L’option est exercée.":"L’option n’est pas exercée : tu perds seulement la prime."} Perte maximale : ${nf(p)} € (la prime). Seuil de rentabilité : ${be} €. À côté, le future au même prix donnerait ${fhE(cs[0].f(S_))}.`,`${ex?"The option is exercised.":"The option is not exercised: you only lose the premium."} Maximum loss: ${nf(p)} (the premium). Break-even: ${be}. By comparison, the future at the same price would give ${fhE(cs[0].f(S_))}.`);
+ }else if(m==="cfd"){
+  const ex=mar*lev,un=ex/K,raw=un*(S_-K)*sg,out=raw<=-mar;
+  res=`${fhE(main)} <span class="small mute">${L("sur ta marge de","on your margin of")} ${nf(mar)} €</span>`;
+  txt=L(`Exposition : ${nf(mar)} € × ${lev} = ${nf(ex)} €, soit ${nf(un,un%1?1:0)} unités. Résultat : ${nf(main/mar*100)} % de ta marge. ${out?"Ta marge est épuisée : la position est fermée. En Europe, la perte est en principe plafonnée à la marge ; ailleurs, elle peut la dépasser.":"Plus le levier est grand, plus un petit mouvement du prix fait fondre la marge."} Non inclus : écart achat/vente et frais de financement.`,`Exposure: ${nf(mar)} × ${lev} = ${nf(ex)}, i.e. ${nf(un,un%1?1:0)} units. Result: ${nf(main/mar*100)}% of your margin. ${out?"Your margin is used up: the position is closed. In Europe the loss is in principle capped at the margin; elsewhere it can exceed it.":"The higher the leverage, the faster a small price move melts the margin."} Not included: buy/sell gap and financing fees.`);
+ }else{
+  const a=cs[0].f(S_),worst=-(K-k2)-p2;
+  res=`${fhE(main)} <span class="small mute">${L("avec le put, contre","with the put, versus")} ${fhE(a)}</span>`;
+  txt=L(`Perte maximale avec le put : ${fhE(worst)} (l’écart entre ton prix d’achat et le strike, plus la prime). Si le prix monte, tu gagnes comme sans put, moins la prime de ${nf(p2)} € : c’est le prix de l’assurance.`,`Maximum loss with the put: ${fhE(worst)} (the gap between your purchase price and the strike, plus the premium). If the price rises, you gain as without the put, minus the ${nf(p2)} premium: the price of the insurance.`);
+ }
+ el.innerHTML=`${lg}${g}<p class="o4v" style="color:${fhCol(main)};margin:6px 0 2px">${res}</p><p class="small mute" style="margin:0">${txt}</p>`;
+}
+function fhHtml(){
+ setTimeout(fhBuild,0);
+ return `<section class="card sim" id="fh" style="margin:12px 0"><h2 class="sub">${L("À toi de jouer : future, option, CFD et couverture","Your turn: future, option, CFD and hedge")}</h2><p class="small mute">${L("Choisis un produit, change les paramètres avec les curseurs : le point montre ton gain ou ta perte au prix choisi à l’échéance. Argent fictif.","Pick a product and change the parameters with the sliders: the dot shows your gain or loss at the chosen price at expiry. Play money.")}</p><div class="opseg" id="fh-seg"></div><div class="opseg" id="fh-sub" style="margin-top:6px"></div><div class="simgrid" id="fh-sl"></div><div id="fh-g"></div></section>`;
+}
 const OPS={type:"call",side:"buy",k:100,p:5,s:100};
 const opEu=v=>(v>0.5?"+":v<-0.5?"−":"")+nf(Math.abs(Math.round(v)),0)+" €";
 const opPay=S_=>{const{type,side,k,p}=OPS,iv=type==="call"?Math.max(S_-k,0):Math.max(k-S_,0);return side==="buy"?iv-p:p-iv};
@@ -1708,6 +1784,7 @@ const COURS={
      3:()=>`<div class="ordt">`+FTAB([L("Produit","Product"),L("Ce que tu fais","What you do"),L("Perte maximale","Maximum loss"),L("Ce que tu paies","What you pay")],[[L("Option achetée","Bought option"),L("Tu as un droit","You hold a right"),L("La prime","The premium"),L("La prime","The premium")],[L("Future","Future"),L("Tu t’engages","You commit"),L("Très élevée, sans plafond à la vente","Very high, no cap when selling"),L("Une marge (garantie)","A margin (guarantee)")],[L("CFD","CFD"),L("Tu suis le prix","You track the price"),L("Parfois plus que la marge","Sometimes more than the margin"),L("Marge, écart achat/vente, frais de financement","Margin, buy/sell gap, financing fees")]])+`</div>`,
      4:()=>`<p class="opbox">${L("Exemple : <b>action achetée 100 €</b> et <b>put de strike 95 €</b> acheté pour <b>3 €</b> de prime","Example: <b>share bought at 100</b> and <b>put with strike 95</b> bought for a <b>premium of 3</b>")}</p><div class="ordt">`+FTAB([L("Prix à l’échéance","Price at expiry"),L("Action seule","Share alone"),L("Action + put 95","Share + put 95")],[["70","−30 €","−8 €"],["100","0 €","−3 €"],["130","+30 €","+27 €"]])+`</div>`},
   pimg:{1:[["future",["Le future (gris) suit le prix sans plafond de perte ; le call (pointillés) limite la perte à la prime de 5 €.","The future (grey) follows the price with no cap on the loss; the call (dashed) limits the loss to the premium of 5."]]],4:[["hedge",["Action + put : un plancher sous le strike, au prix de la prime.","Stock + put: a floor below the strike, at the cost of the premium."]]]},
+  widget:"fh",
   take:["Obligation (future) ou droit (option) : la différence est dans la perte maximale.","Obligation (future) or right (option): the difference is in the maximum loss."]},
  {id:"l4",t:["Future ou call : un exemple chiffré","Future or call: a worked example"],
   p:[["Un actif cote 100 € aujourd’hui et tu penses qu’il va monter. Tu as deux façons de parier dessus. Le future : tu t’engages à acheter l’actif à 100 € à l’échéance, quoi qu’il arrive, et cela ne coûte rien au départ. Le call : tu paies 5 € maintenant pour avoir le droit d’acheter à 100 € à l’échéance. Si le marché est en dessous, tu ne l’exerces pas.","An asset trades at 100 today and you think it will rise. You have two ways to bet on it. The future: you commit to buy the asset at 100 at expiry, whatever happens, and it costs nothing upfront. The call: you pay 5 now for the right to buy at 100 at expiry. If the market is below, you do not exercise it."],
@@ -2058,7 +2135,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 113";
+const APP_VERSION="01/12/2026 · 114";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2691,6 +2768,7 @@ function lessonBody(le){
  if(le.imgs)h+=le.imgs.map(([k,c])=>{const fn_=COURSEIMG[k]||NIMG[k];return `<figure class="cimg">${fn_()}<figcaption>${L(c[0],c[1])}</figcaption></figure>`}).join("");
  if(le.widget==="ci"){h+=ciHtml();setTimeout(ciUpdate,0)}
  if(le.widget==="op"){h+=opHtml();setTimeout(opUpdate,0)}
+ if(le.widget==="fh")h+=fhHtml();
  if(le.ctx3&&!an){const f=FB[le.ctx3];h+=`<div class="cfigs">`+["down","range","up"].map(c=>`<div class="cfig">${svgOf(build(f.id,c,null),CH())}<h3>${CTXN()[c]}</h3></div>`).join("")+`</div>`}
  if(le.figs)h+=`<div class="cfigs">${le.figs.map(figCard).join("")}</div>`;
  const tq=true;
@@ -2972,6 +3050,8 @@ document.addEventListener("click",e=>{
   const lg=EN_()?"en":"fr",ls=ANIMS[d.speak].say[EN_()?1:0].map(x=>({text:x,language:lg,voice:P.voice}));
   TTS.speak(ls).catch(()=>{})}catch(err){}}
  else if(d.apause){try{const as=[...document.querySelectorAll(".canim")];const pz=as[0].animationsPaused();as.forEach(a=>pz?a.unpauseAnimations():a.pauseAnimations())}catch(err){}}
+ else if(d.fhm){FH.m=d.fhm;fhBuild()}
+ else if(d.fhs){const[k,v]=d.fhs.split(":");FH[k]=v;fhBuild()}
  else if(d.optype||d.opside){if(d.optype)OPS.type=d.optype;if(d.opside)OPS.side=d.opside;opUpdate()}
  else if(d.lexc){const [a_,b_]=d.lexc.split(":").map(Number);if(COURS[a_]&&a_<=S.unlocked){tab="course";CRS.lv=a_;CRS.i=b_;render(true)}}
  else if(d.copen){const n=+d.copen;if(n>=1&&n<=S.unlocked&&COURS[n]){tab="course";CRS.lv=n;CRS.i=0;render(true)}}
@@ -3013,6 +3093,7 @@ document.addEventListener("input",e=>{
  if(id==="certname"){CERT.name=e.target.value.slice(0,40);saveCert();const pv=$("#certprev");if(pv)pv.innerHTML=certSvg()}
  else if(id==="sim-c"||id==="sim-x"||id==="sim-m"){SIM[id.slice(4)]=+e.target.value||0;simUpdate()}
  else if(id==="o4-s"){O4.s=+e.target.value;o4Update()}
+ else if(/^fh-[A-Za-z0-9]+$/.test(id)&&!id.startsWith("fh-v")){FH[id.slice(3)]=+e.target.value;fhUpdate()}
  else if(/^op-[kps]$/.test(id)){OPS[id.slice(3)]=+e.target.value;opUpdate()}
  else if(/^ci-[crnft]$/.test(id)){const k=id.slice(3),v=+e.target.value;if(k==="t")CIS.t=v>=CIS.n?null:v;else CIS[k]=v;ciUpdate()}
 });
