@@ -1449,7 +1449,7 @@ const NIMG={
  },
  fcall:()=>polySvg({aria:AR(),zero:true,H:200,series:[{cls:"m",pts:[[80,-20,"−20 €","d"],[120,20]]},{cls:"a",dash:true,pts:[[80,-5,"−5 €","B"],[100,-5],[120,15]]}],R:262,vl:[{x:100,label:"Strike 100",a:"end"},{x:105,label:L("Seuil 105","Break-even 105"),a:"start"}],tx:[{x:80,y:0,t:"0",a:"start",dy:-5},{x:120,y:20,t:"\u00a0\u00a0+20 €",a:"start",dy:-1},{x:120,y:15,t:"\u00a0\u00a0+15 €",a:"start",dy:7}],...AX()}),
      future:()=>polySvg({aria:AR(),zero:true,series:[{cls:"m",pts:[[70,-30,"Future","d"],[130,30,"Future","u"]]},{cls:"a",dash:true,pts:[[70,-5,"Call","B"],[100,-5],[130,25]]}],vl:[{x:100,label:L("Prix fixé / strike","Fixed price / strike")}],...AX()}),
- hedge:()=>polySvg({aria:AR(),zero:true,series:[{cls:"m",pts:[[70,-30,L("Action seule","Stock alone"),"d"],[130,30]]},{cls:"a",pts:[[70,-8,L("Action + put","Stock + put"),"u"],[95,-8],[130,27]]}],vl:[{x:95,label:L("Strike du put 95","Put strike 95")}],xl:L("Prix de l’action à l’échéance","Stock price at expiry"),yl:L("Gain / perte","Gain / loss")}),
+ hedge:()=>polySvg({aria:AR(),zero:true,series:[{cls:"m",pts:[[70,-30,L("Action seule","Stock alone"),"d"],[130,30]]},{cls:"a",pts:[[70,-8],[95,-8],[130,27]]}],tx:[{x:70,y:0,t:L("Action + put","Stock + put"),a:"start",dy:-6,c:"var(--acc)"}],vl:[{x:95,label:L("Strike du put 95","Put strike 95")}],xl:L("Prix de l’action à l’échéance","Stock price at expiry"),yl:L("Gain / perte","Gain / loss")}),
  rmult:()=>polySvg({aria:AR(),series:[],hl:[{y:104,cls:"u",label:"+2 R"},{y:100,cls:"a",label:L("Entrée","Entry")},{y:98,cls:"d",label:"−1 R"}],zones:[{y1:100,y2:98,cls:"d"},{y1:100,y2:104,cls:"u"}],H:170}),
  ruin:()=>polySvg({aria:AR(),series:[{cls:"d",pts:Array.from({length:11},(_,i)=>[i,100*Math.pow(.9,i),i===0?"100":i===10?pc(100*Math.pow(.9,10)):null,"d"])}],xl:L("Pertes de 10 % consécutives","Consecutive 10% losses"),yl:L("Capital (%)","Capital (%)")}),
  fees:()=>polySvg({aria:AR(),series:[{cls:"a",pts:growth(8,20).map((p,i)=>i===20?[p[0],p[1],L("8 % : ","8%: ")+Math.round(p[1]),"u"]:p)},{cls:"d",pts:growth(6,20).map((p,i)=>i===20?[p[0],p[1],L("6 % : ","6%: ")+Math.round(p[1]),"D"]:p)}],xl:L("Années (2 points de frais par an)","Years (2 points of fees a year)")})
@@ -2057,7 +2057,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 111";
+const APP_VERSION="01/12/2026 · 112";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
