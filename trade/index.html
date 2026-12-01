@@ -1367,9 +1367,9 @@ const fhCol=v=>v>0.004?"var(--up)":v<-0.004?"var(--dn)":"var(--ink)";
 function fhCurves(){
  const{m,K,p,side,ot,lev,mar,k2,p2}=FH,sg=side==="buy"?1:-1;
  if(m==="fut")return[{n:L("Future","Future"),c:"var(--acc)",f:x=>(x-K)*sg}];
- if(m==="opt")return[{n:L("Future (même prix)","Future (same price)"),c:"var(--mute)",f:x=>ot==="call"?x-K:K-x,d:1},{n:L("Option achetée","Bought option"),c:"var(--acc)",f:x=>(ot==="call"?Math.max(x-K,0):Math.max(K-x,0))-p}];
+ if(m==="opt")return[{n:L("Future (même prix)","Future (same price)"),c:"var(--sun)",f:x=>ot==="call"?x-K:K-x,d:1},{n:L("Option achetée","Bought option"),c:"var(--acc)",f:x=>(ot==="call"?Math.max(x-K,0):Math.max(K-x,0))-p}];
  if(m==="cfd")return[{n:"CFD",c:"var(--acc)",f:x=>Math.max(-mar,mar*lev/K*(x-K)*sg)}];
- return[{n:L("Action seule","Share alone"),c:"var(--mute)",f:x=>x-K},{n:L("Action + put","Share + put"),c:"var(--acc)",f:x=>x-K+Math.max(k2-x,0)-p2}];
+ return[{n:L("Action seule","Share alone"),c:"var(--sun)",f:x=>x-K,d:1},{n:L("Action + put","Share + put"),c:"var(--acc)",f:x=>x-K+Math.max(k2-x,0)-p2}];
 }
 function fhSliders(){
  const{m}=FH,g=(k,lab,min,max,step,u)=>`<label for="fh-${k}"><span>${lab} : <b id="fh-v-${k}">${FH[k]}${u}</b></span><input id="fh-${k}" type="range" min="${min}" max="${max}" step="${step}" value="${FH[k]}"></label>`;
@@ -1408,9 +1408,9 @@ function fhUpdate(){
  g+=`<line x1="${fx(X(kv))}" x2="${fx(X(kv))}" y1="${T-6}" y2="${B}" stroke-width="1" stroke-dasharray="4 3" style="stroke:var(--mute)"/><text x="${fx(X(kv))}" y="${T-9}" text-anchor="middle" style="${tx}">${kl}</text>`;
  cs.forEach(c=>{const pts=[];for(let x=x0;x<=x1;x++)pts.push(fx(X(x))+","+fx(Y(c.f(x))));g+=`<polyline fill="none" stroke-width="${c.d?1.8:2.5}" ${c.d?'stroke-dasharray="5 3" ':""}stroke-linejoin="round" points="${pts.join(" ")}" style="stroke:${c.c}"/>`});
  g+=`<line x1="${fx(X(S_))}" x2="${fx(X(S_))}" y1="${T}" y2="${B}" stroke-width="1" stroke-dasharray="2 3" style="stroke:var(--ink)"/>`;
- cs.forEach(c=>{const v=c.f(S_);g+=`<circle cx="${fx(X(S_))}" cy="${fx(Y(v))}" r="4.5" style="fill:${c.d?"var(--mute)":v>=0?"var(--up)":"var(--dn)"}"/>`});
+ cs.forEach(c=>{const v=c.f(S_);g+=`<circle cx="${fx(X(S_))}" cy="${fx(Y(v))}" r="4.5" style="fill:${cs.length>1?c.c:v>=0?"var(--up)":"var(--dn)"};stroke:var(--card);stroke-width:2"/>`});
  g+="</svg>";
- const lg=cs.length>1?`<p class="small" style="margin:0 0 6px">${cs.map(c=>`<span style="color:${c.c};font-weight:700">${c.d?"- - ":m==="hedge"&&c.c==="var(--mute)"?"— ":"— "}${c.n}</span>`).join(" &nbsp; ")}</p>`:"";
+ const lg=cs.length>1?`<p class="small" style="margin:0 0 6px">${cs.map(c=>`<span style="color:${c.c};font-weight:700">${c.d?"╌╌ ":"━━ "}${c.n}</span>`).join(" &nbsp; ")}</p>`:"";
  let res="",txt="";
  const main=cs[cs.length-1].f(S_);
  if(m==="fut"){
@@ -2219,7 +2219,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 116";
+const APP_VERSION="01/12/2026 · 117";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
