@@ -1332,7 +1332,29 @@ const AX=()=>({xl:L("Prix à l’échéance","Price at expiry"),yl:L("Gain / per
 /* illustrations : une fonction par clé, appelée au rendu */
 const volStrip=(vs,hi,label)=>{const W=320,H=70,m=8,n=vs.length,st=(W-2*m)/n,w=st*.6,mx=Math.max(...vs);
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><line x1="${m}" x2="${W-m}" y1="${H-8}" y2="${H-8}" stroke-width="1" style="stroke:var(--mute)"/>`+vs.map((v,i)=>{const h=v/mx*44;return `<rect x="${(m+i*st+st/2-w/2).toFixed(1)}" y="${(H-8-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="1.5" style="fill:${hi.includes(i)?"var(--acc)":"var(--mute)"};opacity:${hi.includes(i)?1:.55}"/>`}).join("")+`<text x="${m+2}" y="12" style="font-size:11px;font-weight:600;fill:var(--ink)">${label}</text></svg>`};
+function opFour(){
+ const W=320,H=306,fx=v=>Math.round(v*10)/10,K=.5,pm=.12;
+ const pay=(t,sd,x)=>{const iv=t==="call"?Math.max(x-K,0):Math.max(K-x,0),v=iv-pm;return sd==="buy"?v:-v};
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Les quatre positions : acheter ou vendre un call, acheter ou vendre un put","The four positions: buy or sell a call, buy or sell a put")}">`;
+ const rows=[["buy",L("Acheteur : paie la prime, obtient le droit","Buyer: pays the premium, gets the right"),"var(--acc)",6],["sell",L("Vendeur : encaisse la prime, prend l’obligation","Seller: collects the premium, takes the obligation"),"#14A3A3",160]];
+ const cap={buy_call:[L("Perte max : la prime","Max loss: the premium"),L("Gain illimité","Unlimited gain")],sell_call:[L("Gain max : la prime","Max gain: the premium"),L("Perte illimitée","Unlimited loss")],buy_put:[L("Perte max : la prime","Max loss: the premium"),L("Gain jusqu’à zéro","Gain down to zero")],sell_put:[L("Gain max : la prime","Max gain: the premium"),L("Perte jusqu’à zéro","Loss down to zero")]};
+ rows.forEach(([sd,head,col,y0])=>{
+  s+=`<text x="${W/2}" y="${y0+10}" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--ink)">${head}</text>`;
+  [["call",8],["put",168]].forEach(([t,x0])=>{
+   const w=144,h=62,top=y0+34,ym=top+h/2,cx=x=>x0+x*w,cy=v=>ym-v*(h/2)/.55;
+   const pts=[];for(let i=0;i<=40;i++){const x=i/40;pts.push(fx(cx(x))+","+fx(cy(pay(t,sd,x))))}
+   s+=`<text x="${x0+w/2}" y="${y0+28}" text-anchor="middle" style="font-size:11px;fill:var(--ink)">${sd==="buy"?L("Acheter","Buy"):L("Vendre","Sell")} ${t==="call"?"call":"put"}</text>`;
+   s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" rx="6" style="fill:var(--bg);stroke:var(--line)"/>`;
+   s+=`<line x1="${x0}" x2="${x0+w}" y1="${fx(ym)}" y2="${fx(ym)}" stroke-width="1" style="stroke:var(--mute)"/><line x1="${fx(cx(K))}" x2="${fx(cx(K))}" y1="${top}" y2="${top+h}" stroke-width="1" stroke-dasharray="3 3" style="stroke:var(--mute)"/>`;
+   s+=`<polyline fill="none" stroke-width="2.4" stroke-linejoin="round" points="${pts.join(" ")}" style="stroke:${col}"/>`;
+   const c=cap[sd+"_"+t];
+   s+=`<text x="${x0+w/2}" y="${top+h+14}" text-anchor="middle" style="font-size:10px;fill:var(--mute)">${c[0]}</text><text x="${x0+w/2}" y="${top+h+27}" text-anchor="middle" style="font-size:10px;fill:var(--mute)">${c[1]}</text>`;
+  });
+ });
+ return s+"</svg>";
+}
 const NIMG={
+ opfour:()=>opFour(),
  trend:()=>svgOf({cs:detCandles(detC("up",44)),from:0,to:0},AR()),
  pullback:()=>{const p=detPull();return svgOf({cs:p.cs,from:0,to:0,hl:[{v:p.low,label:L("dernier creux","last low")}]},AR())},
  swing:()=>{const p=detPull();return svgOf({cs:p.cs,from:0,to:0,hl:[{v:p.high,label:L("swing haut","swing high")},{v:p.low,label:L("swing bas","swing low")}]},AR())},
@@ -1614,6 +1636,7 @@ const COURS={
      ["Un put est le droit de vendre : il sert à parier sur une baisse ou à s’assurer. Même exemple : put de strike 100, prime 5 €. Si l’action tombe à 80 €, tu vends à 100 € ce qui vaut 80 €, soit 20 € moins 5 € de prime, donc +15 €. Le gain maximal arrive si l’action tombe à zéro : 100 − 5 = +95 €. Si l’action monte, tu laisses expirer et tu perds les 5 €.","A put is the right to sell: it is used to bet on a fall or to insure. Same example: put with strike 100, premium 5. If the share drops to 80, you sell at 100 what is worth 80, so 20 minus the 5 premium, which is +15. The maximum gain comes if the share falls to zero: 100 − 5 = +95. If the share rises, you let it expire and lose the 5."],
      ["Il faut d’abord rentrer dans ses frais : le call ne gagne qu’au-dessus de 105 (strike + prime), le put qu’en dessous de 95 (strike − prime). Entre les deux, tu récupères une partie de la prime, mais tu es perdant. Dans tous les cas, l’acheteur ne perd jamais plus que ses 5 €.","You first have to recover your cost: the call only gains above 105 (strike + premium), the put only below 95 (strike − premium). In between you get back part of the premium but you are still a loser. In every case, the buyer never loses more than the 5."],
      ["Le vendeur est la contrepartie de l’acheteur, pour un call comme pour un put : ce que l’un gagne, l’autre le perd. Il encaisse les 5 € tout de suite et les garde si l’option expire sans valeur. Mais si l’action monte à 150 €, le vendeur du call doit fournir à 100 € ce qui vaut 150 € : −50 + 5 = −45 €, et plus le prix monte, plus la perte grandit, sans limite. Le vendeur d’un put perd au plus 95 € (action à zéro), ce qui reste lourd face aux 5 € encaissés.","The seller is the buyer’s counterparty, for a call as for a put: what one gains, the other loses. They collect the 5 right away and keep it if the option expires worthless. But if the share rises to 150, the call seller must deliver at 100 what is worth 150: −50 + 5 = −45, and the higher the price goes, the bigger the loss, with no limit. The put seller loses at most 95 (share at zero), which is still heavy compared with the 5 collected."]],
+  pimg:{1:[["opfour",["Les quatre positions, au même strike. La ligne pointillée verticale est le strike ; la ligne horizontale est le zéro.","The four positions, at the same strike. The vertical dashed line is the strike; the horizontal line is zero."]]]},
   pf:{2:()=>`<ol class="ostp"><li><b>${L("La Bourse propose une grille de strikes.","The exchange offers a grid of strikes.")}</b> ${L("Pour chaque actif et chaque échéance : 90, 95, 100, 105, 110…","For each asset and expiry: 90, 95, 100, 105, 110…")}</li><li><b>${L("Toi, tu choisis dans la liste.","You choose from the list.")}</b> ${L("Un strike proche du cours coûte plus cher (la prime est plus élevée) mais gagne plus facilement ; un strike éloigné coûte moins cher (la prime est plus faible) mais demande un grand mouvement du prix.","A strike close to the price costs more (the premium is higher) but wins more easily; a distant strike costs less (the premium is lower) but needs a big move.")}</li><li><b>${L("Le marché fixe la prime.","The market sets the premium.")}</b> ${L("Elle naît de la rencontre entre acheteurs et vendeurs, et dépend de la distance au strike, du temps restant et de l’agitation du prix. Une fois l’option achetée, le strike ne change plus.","It comes from buyers meeting sellers, and depends on the distance to the strike, the time left and how much the price swings. Once the option is bought, the strike no longer changes.")}</li></ol>`,
      4:()=>`<p class="opbox">${L("Options achetées : <b>strike 100 €</b>, <b>prime 5 €</b> (résultat par action)","Options bought: <b>strike 100</b>, <b>premium 5</b> (result per share)")}</p><div class="ordt">`+FTAB([L("Prix à l’échéance","Price at expiry"),L("Call acheté","Bought call"),L("Put acheté","Bought put")],[["80","−5 €","+15 €"],["95","−5 €","0 €"],["100","−5 €","−5 €"],["105","0 €","−5 €"],["120","+15 €","−5 €"]])+`</div>`,
      5:()=>FM(L("Call acheté = ","Bought call = ")+"max(S − K ; 0) − "+L("prime","premium"),L("Put acheté = ","Bought put = ")+"max(K − S ; 0) − "+L("prime","premium"),`<span class="lg">${L("S : prix à l’échéance ; K : strike. « max(…; 0) » veut dire : si le résultat est négatif, on compte 0.","S: price at expiry; K: strike. “max(…; 0)” means: if the result is negative, count 0.")}</span>`)},
@@ -1963,7 +1986,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="01/12/2026 · 95";
+const APP_VERSION="01/12/2026 · 96";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
