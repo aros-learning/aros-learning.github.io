@@ -223,6 +223,7 @@ Un soluté qui se **dissocie** en solution donne plusieurs particules. On utilis
 - NaCl → Na⁺ + Cl⁻ : i = 2.
 - CaCl₂ → Ca²⁺ + 2 Cl⁻ : i = 3.
 !E NaCl à 0,15 mol/L : osmolarité = 2 × 0,15 = 0,30 osmol/L = 300 mOsm/L.
+@diss
 L'osmolarité du **plasma** est d'environ **285 à 300 mOsm/L**. On l'estime en clinique par la formule : 2 × [Na⁺] + glycémie + urée (en mmol/L).
 !R Osmolarité = i × C. NaCl : i = 2. Plasma : environ 300 mOsm/L. Le sérum physiologique (NaCl 0,9 %) est iso-osmotique au plasma.
 !P Ne pas oublier la dissociation : 0,15 mol/L de NaCl ne fait pas 0,15 mais 0,30 osmol/L.
@@ -250,6 +251,7 @@ Comportement d'une **hématie** (globule rouge) :
 - solution **isotonique** (environ 300 mOsm/L d'osmoles efficaces, comme NaCl 0,9 %) : volume stable ;
 - solution **hypotonique** (moins concentrée) : l'eau entre, l'hématie **gonfle** et peut éclater : c'est l'**hémolyse** ;
 - solution **hypertonique** (plus concentrée) : l'eau sort, l'hématie **se ratatine** (on dit qu'elle est crénelée).
+@osmt
 !E Une hématie dans une solution d'urée à 300 mmol/L : la solution est iso-osmotique (300 mOsm/L), mais l'urée entre dans la cellule et l'eau la suit. Pour la cellule, tout se passe comme dans de l'eau pure : la solution est hypotonique, l'hématie gonfle et éclate.
 !R Tonicité = seulement les osmoles efficaces (qui ne traversent pas). Hypotonique : la cellule gonfle (hémolyse). Hypertonique : elle se ratatine.
 !P Iso-osmotique ne veut pas dire isotonique. Une solution d'urée iso-osmotique est hypotonique.
@@ -260,6 +262,7 @@ Le **débit Q** est le volume de fluide qui traverse une section par unité de t
 !F Q = S × v
 Pour un liquide incompressible, le **débit se conserve** le long d'un tuyau sans branchement : Q est le même partout. Donc **là où la section diminue, la vitesse augmente**.
 !E Si la section est divisée par 2 avec un débit constant, la vitesse double. C'est pour cela que le sang accélère au niveau d'un rétrécissement (sténose), ce qu'on entend parfois au stéthoscope (souffle).
+@deb
 
 En cas de branchements (par exemple l'aorte qui se divise en milliards de capillaires), c'est la **somme** des débits qui se conserve. La section totale des capillaires est énorme, donc le sang y circule très lentement, ce qui favorise les échanges.
 !R Q = S × v ; le débit se conserve ; section plus petite = vitesse plus grande.
@@ -268,11 +271,13 @@ Un fluide réel a une **viscosité η** (frottements internes). Pour un écoulem
 !F Q = (π × r⁴ × ΔP) / (8 × η × L)
 Le point essentiel : le débit est proportionnel à la **puissance 4 du rayon**.
 !E Rayon divisé par 2 : débit divisé par 2⁴ = 16. Rayon augmenté de 20 % : débit multiplié par 1,2⁴ ≈ 2.
+@pois
 On définit la **résistance à l'écoulement** R = 8ηL / (πr⁴), avec ΔP = R × Q (analogue de la loi d'Ohm). C'est par la vasoconstriction et la vasodilatation des petites artères (artérioles) que l'organisme règle les débits sanguins : une petite variation de rayon a un effet énorme.
 !R Poiseuille : Q proportionnel à r⁴. Rayon ÷ 2 → débit ÷ 16.
 ## Loi de Laplace {bp-laplace}
 La **loi de Laplace** relie la pression P à l'intérieur d'une structure creuse, son rayon r et la **tension T** de sa paroi.
 !F Pour un cylindre (vaisseau) : T = P × r. Pour une sphère (alvéole) : P = 2T / r.
+@lap
 Conséquences médicales :
 - **Anévrisme** : une zone de l'artère se dilate. À pression égale, si le rayon augmente, la tension de la paroi augmente, ce qui la dilate encore davantage. C'est un **cercle vicieux** qui peut aller jusqu'à la rupture.
 - **Alvéoles pulmonaires** : les petites alvéoles devraient avoir une pression plus forte et se vider dans les grandes. Le **surfactant** diminue la tension de surface et les stabilise. Son absence chez le grand prématuré provoque une détresse respiratoire.
@@ -288,9 +293,10 @@ Les ions sont répartis de façon inégale de part et d'autre de la membrane cel
 |Cl⁻|10|110|
 
 Prenons le K⁺, plus concentré dedans. Il tend à **sortir** selon son gradient de concentration. En sortant, il emporte des charges positives, et l'intérieur devient **négatif**. Ce potentiel négatif finit par retenir le K⁺. L'équilibre est atteint quand la force électrique compense exactement la force due à la concentration : c'est le **potentiel d'équilibre** de l'ion, donné par la **loi de Nernst**.
+@nernst
 !F E(ion) = (RT / zF) × ln(Cext / Cint), soit à 37 °C : E = (61,5 / z) × log(Cext / Cint) en mV
 z est la charge de l'ion (+1 pour K⁺ et Na⁺, −1 pour Cl⁻, +2 pour Ca²⁺).
-!E Pour K⁺ : E(K) = 61,5 × log(5 / 140) = 61,5 × (−1,45) ≈ −89 mV. Pour Na⁺ : E(Na) = 61,5 × log(145 / 15) ≈ +61 mV.
+!E Pour K⁺ : E(K) = 61,5 × log(5 / 140) = 61,5 × (−1,45) ≈ −89 mV. Pour Na⁺ : E(Na) = 61,5 × log(145 / 15) ≈ +61 mV. Pour Cl⁻ (z = −1) : E(Cl) = −61,5 × log(110 / 10) ≈ −64 mV.
 Interprétation : un ion pousse le potentiel de membrane vers **son** potentiel d'équilibre quand ses canaux sont ouverts. Le potentiel de repos (environ −70 mV) est proche de E(K), car au repos la membrane est surtout perméable au K⁺.
 !R Nernst à 37 °C : E = (61,5 / z) × log(Cext / Cint). E(K) ≈ −90 mV ; E(Na) ≈ +60 mV.
 !P Attention au sens du rapport : log(Cext / Cint). Si on écrit Cint / Cext, il faut changer le signe : E = −61,5 × log(Cint / Cext).
@@ -304,6 +310,7 @@ Certains noyaux sont instables : ils se transforment spontanément en émettant 
 - **β⁻** : un neutron devient proton, avec émission d'un électron.
 - **β⁺** : un proton devient neutron, avec émission d'un positon. Le positon s'annihile avec un électron en donnant deux photons de 511 keV : c'est la base de la **TEP** (tomographie par émission de positons).
 - **γ** : émission d'un photon par un noyau excité, sans changement de Z ni de A. Très pénétrant.
+@pen
 
 La désintégration d'un noyau donné est **aléatoire** : on ne peut pas prédire quand il se désintégrera, seulement une probabilité.
 ## Loi de décroissance et période {bp-decr}
@@ -341,13 +348,15 @@ Un faisceau de photons (rayons X, γ) qui traverse une épaisseur x de matière 
 La **couche de demi-atténuation (CDA)** est l'épaisseur qui divise l'intensité par 2 :
 !F CDA = ln 2 / μ
 Après n CDA, l'intensité transmise vaut I₀ / 2ⁿ.
+@att
 !E 2 CDA : 1/4 = 25 % transmis. 3 CDA : 12,5 %. Le faisceau n'est jamais totalement arrêté.
 !R CDA = ln 2 / μ ; n CDA → 1/2ⁿ transmis. Même logique que la période radioactive, mais avec une épaisseur au lieu d'un temps.
 ## Doses et radioprotection {bp-dose}
 - **Dose absorbée** : énergie déposée par kilogramme de matière, en **gray (Gy)** ; 1 Gy = 1 J/kg.
-- **Dose efficace** : tient compte du type de rayonnement et de la sensibilité des organes, en **sievert (Sv)**. L'exposition naturelle moyenne en France est d'environ 3 mSv par an.
+- **Dose efficace** : tient compte du type de rayonnement et de la sensibilité des organes, en **sievert (Sv)**. L'exposition naturelle moyenne en France est de l'ordre de 3 mSv par an (environ 4,5 mSv avec les examens médicaux).
 
 Les trois règles de la **radioprotection** : réduire le **temps** d'exposition, augmenter la **distance** à la source (la dose diminue comme le carré de la distance), interposer un **écran** (plomb, béton).
+@dist
 !R Gray = dose absorbée (J/kg). Sievert = dose efficace. Radioprotection : temps, distance, écran.
 `;
 COURS_SRC.ce=`

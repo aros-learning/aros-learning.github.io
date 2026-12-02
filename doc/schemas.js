@@ -341,3 +341,102 @@ ${lane(56,"pH < pHi","+",158,206,180)}${lane(88,"pH = pHi","0",218)}${lane(120,"
 <text x="104" y="166" class="at">Cathode (−)</text><text x="332" y="166" text-anchor="end" class="at">Anode (+)</text>
 <text x="104" y="182" class="s">vers elle : charge +</text><text x="332" y="182" text-anchor="end" class="s">vers elle : charge −</text></svg>`};
 CAP.elec="Au même acide aminé, trois pH : en dessous du pHi il est positif et va vers la cathode, au pHi il reste sur place, au-dessus il est négatif et va vers l'anode.";
+
+/* ===== biophysique : schémas ajoutés ===== */
+/* tonicité : trois hématies */
+S.osmt=()=>{
+const cols=[[60,"Hypotonique","< 300 mOsm/L"],[180,"Isotonique","≈ 300 mOsm/L"],[300,"Hypertonique","> 300 mOsm/L"]];
+let p="";cols.forEach(c=>p+=`<text x="${c[0]}" y="16" text-anchor="middle" style="font-weight:700">${c[1]}</text><text x="${c[0]}" y="31" text-anchor="middle" class="s">${c[2]}</text>`);
+const cy=96;
+p+=`<circle cx="60" cy="${cy}" r="34" class="soft"/>`+AR(60,46,60,58)+AR(60,146,60,134)+AR(10,cy,22,cy)+AR(110,cy,98,cy);
+p+=`<circle cx="180" cy="${cy}" r="26" class="soft"/>`+AR(150,cy-8,138,cy-8)+AR(138,cy+8,150,cy+8)+AR(210,cy-8,222,cy-8)+AR(222,cy+8,210,cy+8);
+let pts=[];for(let i=0;i<16;i++){const a=i*Math.PI/8,r=i%2?16:23;pts.push((300+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1))}
+p+=`<polygon points="${pts.join(" ")}" class="soft"/>`+AR(300,58,300,70)+AR(300,134,300,122)+AR(262,cy,274,cy)+AR(338,cy,326,cy);
+// l'eau sort : flèches inversées pour l'hypertonique
+p=p.replace(AR(300,58,300,70)+AR(300,134,300,122)+AR(262,cy,274,cy)+AR(338,cy,326,cy),AR(300,66,300,52)+AR(300,126,300,140)+AR(274,cy,262,cy)+AR(326,cy,338,cy));
+[[60,"L'eau entre","la cellule gonfle"],[180,"Pas de mouvement net","volume stable"],[300,"L'eau sort","cellule crénelée"]].forEach(c=>p+=`<text x="${c[0]}" y="168" text-anchor="middle" style="font-weight:600">${c[1]}</text><text x="${c[0]}" y="183" text-anchor="middle" class="s">${c[2]}</text>`);
+return `<svg viewBox="0 0 360 192" class="sv" role="img" aria-label="Hématie en solution hypotonique, isotonique et hypertonique">${p}</svg>`};
+CAP.osmt="Les flèches montrent le sens de l'eau. Hypotonique : l'eau entre et la cellule peut éclater (hémolyse). Hypertonique : l'eau sort et la cellule se ratatine.";
+
+/* débit et section */
+S.deb=()=>`<svg viewBox="0 0 360 196" class="sv" role="img" aria-label="Débit constant dans un tuyau qui se rétrécit">
+<polygon class="water" style="stroke:var(--ink);stroke-width:1.6" points="20,50 150,50 210,70 340,70 340,110 210,110 150,130 20,130"/>
+${AR(46,90,92,90)}${AR(232,90,326,90)}
+<text x="85" y="40" text-anchor="middle" style="font-weight:600">Section S₁ grande</text><text x="85" y="148" text-anchor="middle">vitesse v₁ petite</text>
+<text x="275" y="60" text-anchor="middle" style="font-weight:600">Section S₂ petite</text><text x="275" y="132" text-anchor="middle">vitesse v₂ grande</text>
+<text x="180" y="176" text-anchor="middle" class="at fx">S₁ × v₁ = S₂ × v₂ = Q</text></svg>`;
+CAP.deb="Le débit Q est le même partout : quand la section est divisée par 2, la vitesse double (flèche deux fois plus longue).";
+
+/* Poiseuille : Q en fonction de r */
+S.pois=()=>{const X=r=>40+r*170,Y=q=>180-q*24;let d="";for(let r=0;r<=1.6;r+=0.04)d+=(r?"L":"M")+X(r).toFixed(1)+","+Y(Math.pow(r,4)).toFixed(1);
+const pt=(r,l,dx,dy,an)=>`<line class="lead ds" x1="${X(r)}" y1="180" x2="${X(r)}" y2="${Y(Math.pow(r,4))}"/><line class="lead ds" x1="40" y1="${Y(Math.pow(r,4))}" x2="${X(r)}" y2="${Y(Math.pow(r,4))}"/><circle cx="${X(r)}" cy="${Y(Math.pow(r,4))}" r="4.5" class="pt"/><text x="${X(r)+dx}" y="${Y(Math.pow(r,4))+dy}" text-anchor="${an||"start"}" class="at fx" style="font-size:13px">${l}</text>`;
+return `<svg viewBox="0 0 360 212" class="sv" role="img" aria-label="Loi de Poiseuille : le débit varie comme la puissance 4 du rayon">
+<line class="ax" x1="40" y1="180" x2="345" y2="180"/><line class="ax" x1="40" y1="180" x2="40" y2="12"/>
+<path class="cv" d="${d}"/>
+${pt(0.5,"r ÷ 2 : Q ÷ 16",-77,-10)}${pt(1,"r = 1 : Q = 1",-8,-10,"end")}${pt(1.2,"r + 20 % : Q ≈ × 2",-8,-8,"end")}
+<text x="${X(0.5)}" y="196" text-anchor="middle" class="s">0,5</text><text x="${X(1)}" y="196" text-anchor="middle" class="s">1</text><text x="${X(1.5)}" y="196" text-anchor="middle" class="s">1,5</text>
+<text x="340" y="206" text-anchor="end" class="s">rayon r (relatif)</text><text x="46" y="20" class="s">débit Q (relatif)</text></svg>`};
+CAP.pois="Q = π r⁴ ΔP / (8 η L) : le débit suit la puissance 4 du rayon. Une petite variation de rayon change beaucoup le débit.";
+
+/* Laplace : paroi d'un vaisseau */
+S.lap=()=>{const v=(cx,cy,r,t,tl)=>`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:var(--prisoft);stroke:var(--pri);stroke-width:4"/><line class="ink" x1="${cx}" y1="${cy}" x2="${cx+r*0.71}" y2="${cy-r*0.71}"/><circle cx="${cx}" cy="${cy}" r="3" class="wd"/><text x="${cx+r*0.35-6}" y="${cy-r*0.35-10}" class="at" style="font-size:13px">r</text>${AR(cx-6,cy-r-14,cx-6-tl,cy-r-14,"hb")}${AR(cx+6,cy-r-14,cx+6+tl,cy-r-14,"hb")}<text x="${cx}" y="${cy-r-20}" text-anchor="middle" class="at fx" style="font-size:13px">${t}</text><text x="${cx}" y="${cy+6}" text-anchor="middle" class="s">P</text>`;
+return `<svg viewBox="0 0 360 206" class="sv" role="img" aria-label="Loi de Laplace : la tension de la paroi augmente avec le rayon">
+<text x="90" y="16" text-anchor="middle" style="font-weight:700">Artère normale</text><text x="260" y="16" text-anchor="middle" style="font-weight:700">Anévrisme</text>
+${v(90,110,32,"T",16)}${v(260,116,62,"T ×2",30)}
+<text x="90" y="170" text-anchor="middle">T = P × r</text><text x="260" y="198" text-anchor="middle">r double : T double</text></svg>`};
+CAP.lap="Pour une même pression P, une paroi plus large doit supporter une tension T plus grande : l'anévrisme s'aggrave de lui-même.";
+
+/* Nernst : équilibre du potassium */
+S.nernst=()=>{let d="";[[22,0],[34,0],[28,1]].forEach(a=>{});
+let out=[[60,40],[100,46],[130,38]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="5" class="pt"/>`).join("");
+let inn="";for(let r=0;r<3;r++)for(let c=0;c<6;c++)inn+=`<circle cx="${210+c*20}" cy="${34+r*12}" r="5" class="pt"/>`;
+return `<svg viewBox="0 0 360 200" class="sv" role="img" aria-label="Équilibre du potassium de part et d'autre de la membrane">
+<rect x="168" y="22" width="24" height="132" class="soft"/>
+<text x="90" y="16" text-anchor="middle" style="font-weight:700">Extérieur</text><text x="272" y="16" text-anchor="middle" style="font-weight:700">Intérieur</text>
+${out}${inn}
+<text x="90" y="80" text-anchor="middle" class="s">K⁺ : 5 mmol/L</text><text x="272" y="80" text-anchor="middle" class="s">K⁺ : 140 mmol/L</text><text x="180" y="170" text-anchor="middle" class="s">membrane</text>
+${AR(250,98,110,98)}<text x="102" y="102" text-anchor="end" style="font-size:11.5px">diffusion de K⁺</text>
+<text x="90" y="124" text-anchor="middle" class="at" style="fill:var(--acc)">+ + +</text><text x="272" y="124" text-anchor="middle" class="at" style="fill:var(--acc)">− − −</text>
+${AR(110,142,250,142,"hb")}<text x="258" y="146" style="font-size:11.5px">force électrique</text>
+<text x="180" y="192" text-anchor="middle" class="at fx">Équilibre : E(K) ≈ −89 mV</text></svg>`};
+CAP.nernst="Le K⁺ sort par diffusion, l'intérieur devient négatif et retient le K⁺. À l'équilibre, les deux forces se compensent : c'est le potentiel de Nernst.";
+
+/* pénétration des rayonnements */
+S.pen=()=>`<svg viewBox="0 0 360 190" class="sv" role="img" aria-label="Pénétration des rayonnements alpha, bêta et gamma">
+<text x="12" y="55" class="at">α</text><text x="12" y="105" class="at">β</text><text x="12" y="155" class="at">γ</text>
+<circle cx="40" cy="50" r="4" class="pt"/><circle cx="40" cy="100" r="4" class="pt"/><circle cx="40" cy="150" r="4" class="pt"/>
+${AR(44,50,96,50,"cv2")}<line class="ink" x1="100" y1="36" x2="100" y2="64" style="stroke-width:3"/><text x="100" y="30" text-anchor="middle" class="s">papier</text><text x="44" y="78" class="s">noyau d'hélium</text>
+${AR(44,100,186,100,"cv2")}<rect x="190" y="84" width="9" height="32" class="soft"/><text x="194" y="78" text-anchor="middle" class="s">aluminium</text><text x="44" y="128" class="s">électron</text>
+${AR(44,150,262,150,"cv2")}<rect x="266" y="134" width="26" height="32" style="fill:var(--ink);fill-opacity:.55"/><text x="279" y="128" text-anchor="middle" class="s">plomb épais</text><line class="cv2 ds" x1="296" y1="150" x2="342" y2="150" style="stroke-width:1.6;opacity:.6"/><text x="44" y="178" class="s">photon</text></svg>`;
+CAP.pen="α : arrêté par une feuille de papier. β : arrêté par quelques millimètres d'aluminium. γ : très pénétrant, seulement atténué par un écran épais (plomb, béton).";
+
+/* atténuation : couches de demi-atténuation */
+S.att=()=>{let p="";const bars=[[14,100,"100 %"],[84,50,"50 %"],[154,25,"25 %"],[224,12.5,"12,5 %"]];
+bars.forEach(b=>p+=`<rect x="${b[0]}" y="${150-b[1]}" width="22" height="${b[1]}" style="fill:var(--acc);fill-opacity:.85"/><text x="${b[0]+11}" y="168" text-anchor="middle" class="s">${b[2]}</text>`);
+[[44,"1 CDA"],[114,"2 CDA"],[184,"3 CDA"]].forEach(s=>p+=`<rect x="${s[0]}" y="50" width="30" height="100" class="soft"/><text x="${s[0]+15}" y="44" text-anchor="middle" class="s">${s[1]}</text>`);
+return `<svg viewBox="0 0 360 184" class="sv" role="img" aria-label="Atténuation d'un faisceau par des couches de demi-atténuation">
+${p}<line class="ax" x1="8" y1="150" x2="252" y2="150"/>
+<text x="258" y="86" class="s">Chaque CDA</text><text x="258" y="101" class="s">divise I par 2</text>
+<text x="258" y="130" class="s">n couches :</text><text x="258" y="150" class="at fx">I = I₀ / 2ⁿ</text></svg>`};
+CAP.att="Chaque couche de demi-atténuation (CDA) divise l'intensité du faisceau par 2 : 100 %, 50 %, 25 %, 12,5 %… Le faisceau n'est jamais totalement arrêté.";
+
+/* distance : loi en 1/d² */
+S.dist=()=>`<svg viewBox="0 0 360 180" class="sv" role="img" aria-label="La dose diminue comme l'inverse du carré de la distance">
+<polygon points="40,86 200,52 200,120" style="fill:var(--prisoft)"/>
+<line class="lead" x1="40" y1="86" x2="200" y2="52"/><line class="lead" x1="40" y1="86" x2="200" y2="120"/>
+<line class="cv" x1="120" y1="69" x2="120" y2="103"/><line class="cv2" x1="200" y1="52" x2="200" y2="120"/>
+<circle cx="40" cy="86" r="9" class="pt"/><text x="40" y="112" text-anchor="middle" class="s">source</text>
+<line class="ax" x1="40" y1="146" x2="200" y2="146"/><line class="ax" x1="40" y1="140" x2="40" y2="152"/><line class="ax" x1="120" y1="140" x2="120" y2="152"/><line class="ax" x1="200" y1="140" x2="200" y2="152"/>
+<text x="80" y="164" text-anchor="middle" class="at" style="font-size:13px">d</text><text x="160" y="164" text-anchor="middle" class="at" style="font-size:13px">d</text>
+<text x="120" y="60" text-anchor="middle" class="s">1 unité</text><text x="212" y="90" class="s">4 fois la surface</text>
+<text x="242" y="42" class="at">Distance × 2</text><text x="242" y="64" class="at aO">Dose ÷ 4</text><text x="242" y="130" class="s">La même énergie</text><text x="242" y="145" class="s">se répartit sur</text><text x="242" y="160" class="s">plus de surface.</text></svg>`;
+CAP.dist="À distance double, le même rayonnement se répartit sur une surface 4 fois plus grande : la dose est divisée par 4 (loi en 1/d²).";
+
+/* dissociation et osmolarité */
+S.diss=()=>{const col=(cx,name,parts,i,osm)=>{let p=`<text x="${cx}" y="18" text-anchor="middle" style="font-weight:700">${name}</text><text x="${cx}" y="33" text-anchor="middle" class="s">0,1 mol/L</text>${AR(cx,40,cx,62)}`;
+parts.forEach(a=>p+=`<circle cx="${cx+a[0]}" cy="88" r="${a[2]||15}" class="${a[3]||"soft"}"/>${a[1]?`<text x="${cx+a[0]}" y="92" text-anchor="middle" style="font-size:11px;font-weight:600">${a[1]}</text>`:""}`);
+return p+`<text x="${cx}" y="132" text-anchor="middle" class="at fx">i = ${i}</text><text x="${cx}" y="150" text-anchor="middle" style="font-weight:600">${osm}</text>`};
+return `<svg viewBox="0 0 360 176" class="sv" role="img" aria-label="Dissociation du glucose, du NaCl et du CaCl2 et osmolarité">
+${col(60,"Glucose",[[0,"",21,"pt"]],1,"0,1 osmol/L")}${col(180,"NaCl",[[-17,"Na⁺"],[17,"Cl⁻"]],2,"0,2 osmol/L")}${col(300,"CaCl₂",[[-32,"Cl⁻"],[0,"Ca²⁺"],[32,"Cl⁻"]],3,"0,3 osmol/L")}
+<text x="180" y="170" text-anchor="middle" class="s">Osmolarité = i × C</text></svg>`};
+CAP.diss="Pour la même concentration molaire, plus la molécule se dissocie en particules, plus l'osmolarité est grande : il faut compter les particules.";
