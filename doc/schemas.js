@@ -33,7 +33,7 @@ S.cell=()=>`<svg viewBox="0 0 400 240" class="sv" role="img" aria-label="Cellule
 <line class="lead" x1="232" y1="44" x2="212" y2="62"/><text x="226" y="38">REG</text>
 <line class="lead" x1="316" y1="128" x2="262" y2="126"/><text x="320" y="132">Golgi</text>
 <line class="lead" x1="316" y1="86" x2="286" y2="99"/><text x="320" y="88">Vésicule</text>
-<line class="lead" x1="316" y1="202" x2="220" y2="190"/><text x="320" y="206">Mitochondrie</text></svg>`;
+<line class="lead" x1="316" y1="202" x2="220" y2="190"/><text x="306" y="206">Mitochondrie</text></svg>`;
 S.cycle=()=>{const cx=180,cy=120,r=80,P=(a,R)=>[cx+R*Math.sin(a*Math.PI/180),cy-R*Math.cos(a*Math.PI/180)];
 const arc=(a0,a1,cl)=>{const[p,q]=[P(a0,r),P(a1,r)];return `<path d="M${p[0].toFixed(1)},${p[1].toFixed(1)} A${r},${r} 0 ${a1-a0>180?1:0} 1 ${q[0].toFixed(1)},${q[1].toFixed(1)}" fill="none" stroke="${cl}" stroke-width="22"/>`};
 const lab=(a,t,s,anc)=>{const p=P(a,118);return `<text x="${p[0].toFixed(0)}" y="${p[1].toFixed(0)}" text-anchor="${anc}" class="b">${t}</text><text x="${p[0].toFixed(0)}" y="${(p[1]+15).toFixed(0)}" text-anchor="${anc}" class="s">${s}</text>`};
@@ -47,7 +47,7 @@ return `<svg viewBox="0 0 360 210" class="sv" role="img" aria-label="Fourche de 
 <line class="ink" x1="20" y1="40" x2="210" y2="95"/><line class="ink" x1="20" y1="160" x2="210" y2="105"/><line class="ink" x1="210" y1="95" x2="340" y2="95"/><line class="ink" x1="210" y1="105" x2="340" y2="105"/>
 <line class="cv" x1="34" y1="56" x2="190" y2="101" marker-end="url(#ar1)"/>${lag}
 <text x="12" y="36" class="s">3'</text><text x="12" y="174" class="s">5'</text><text x="344" y="91" class="s">5'</text><text x="344" y="119" class="s">3'</text>
-<text x="40" y="24">brin précoce : continu</text><text x="40" y="200">brin tardif : fragments d'Okazaki</text><text x="250" y="80" class="s">la fourche avance →</text></svg>`};
+<text x="40" y="24">brin précoce : continu</text><text x="40" y="200">brin tardif : fragments d'Okazaki</text><text x="340" y="80" text-anchor="end" class="s">la fourche avance →</text></svg>`};
 S.osmo=()=>{const dots=[[80,150],[120,135],[150,165],[205,130],[225,160],[245,140],[265,165],[285,128],[300,152],[215,105],[262,110],[300,100]];
 return `<svg viewBox="0 0 360 214" class="sv" role="img" aria-label="Osmose entre deux compartiments">
 <rect x="40" y="92" width="140" height="88" class="water"/><rect x="180" y="72" width="140" height="108" class="water"/>
@@ -140,7 +140,7 @@ S.pep=()=>MOL(360,200,[[30,112,"H₂N"],[82,112,"C"],[82,80,"H"],[82,144,"R₁"]
 [[0,1],[1,2],[1,3],[1,4],[4,5,2],[4,6,"x"],[6,7],[6,8],[8,9],[8,10],[8,11]],
 `<rect x="112" y="58" width="92" height="104" rx="10" fill="none" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="180" y="26" text-anchor="middle" style="font-weight:600">AA₁ + AA₂ → dipeptide + H₂O</text><text x="158" y="182" text-anchor="middle" class="s" style="fill:var(--acc);font-weight:600">liaison peptidique</text>
-<text x="30" y="182" text-anchor="middle" class="s">N-terminal</text><text x="298" y="182" text-anchor="middle" class="s">C-terminal</text>`,"Dipeptide et liaison peptidique");
+<text x="34" y="182" text-anchor="middle" class="s">N-terminal</text><text x="298" y="182" text-anchor="middle" class="s">C-terminal</text>`,"Dipeptide et liaison peptidique");
 
 /* glucose et fructose en projection de Fischer */
 S.oses=()=>{const A=[],B=[];let ex="";
@@ -227,7 +227,7 @@ S.fonc=()=>{const A=[],B=[];let ex="";
 const cell=(k,name,kind)=>{const ox=(k%3)*120,oy=Math.floor(k/3)*100,o=A.length,y=oy+56;
 if(kind[0]==="-"){A.push([ox+30,y,"R"],[ox+80,y,kind.slice(1)]);B.push([o,o+1])}
 else{A.push([ox+18,y,"R"],[ox+56,y,"C"],[ox+56,y-34,"O"],[ox+96,y,kind]);B.push([o,o+1],[o+1,o+2,2],[o+1,o+3])}
-ex+=`<text x="${ox+60}" y="${oy+90}" text-anchor="middle" class="s" style="font-weight:600;fill:var(--ink)">${name}</text>`};
+ex+=`<text x="${ox+60}" y="${oy+90}" text-anchor="middle" class="s" style="font-weight:600;fill:var(--ink)${name.length>12?";font-size:10.5px":""}">${name}</text>`};
 [["Alcool","-OH"],["Aldéhyde","H"],["Cétone","R'"],["Acide carboxylique","OH"],["Ester","OR'"],["Amine","-NH₂"],["Amide","NH₂"]].forEach((x,k)=>cell(k,x[0],x[1]));
 return MOL(360,300,A,B,ex,"Les principales fonctions organiques")};
 CAP.zwit="La même molécule change de charge selon le pH : c'est ce qui fixe son sens de migration en électrophorèse.";
@@ -236,3 +236,108 @@ CAP.oses="Projection de Fischer : chaque croisement est un carbone. Seul le C1 (
 CAP.cyc="Le carbone 1 devient anomérique : l'OH dessiné en orange peut être en haut (β) ou en bas (α).";
 CAP.enan="Même formule, mêmes liaisons, mais images l'une de l'autre dans un miroir : non superposables.";
 CAP.sn2="Les substituants a, b et c se retournent comme un parapluie par grand vent.";
+
+/* ===== biochimie : schémas ajoutés ===== */
+var AR=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),bx=x2-7*Math.cos(a),by=y2-7*Math.sin(a),sx=3.6*Math.sin(a),sy=3.6*Math.cos(a);return `<line class="${c||"ink"}" x1="${x1}" y1="${y1}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/><polygon class="wd" points="${x2},${y2} ${(bx-sx).toFixed(1)},${(by+sy).toFixed(1)} ${(bx+sx).toFixed(1)},${(by-sy).toFixed(1)}"/>`};
+var BOX=(x,y,w,h,l1,l2,st)=>`<rect class="soft" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"${st?` style="${st}"`:""}/>`+(l2?`<text x="${x+w/2}" y="${y+h/2-3}" text-anchor="middle" style="font-weight:600">${l1}</text><text x="${x+w/2}" y="${y+h/2+11}" text-anchor="middle" class="s">${l2}</text>`:`<text x="${x+w/2}" y="${y+h/2+4}" text-anchor="middle" style="font-weight:600">${l1}</text>`);
+
+/* énergie d'activation */
+S.eact=()=>`<svg viewBox="0 0 360 212" class="sv" role="img" aria-label="Profil énergétique d'une réaction avec et sans enzyme">
+<line class="ax" x1="30" y1="185" x2="345" y2="185"/><line class="ax" x1="30" y1="185" x2="30" y2="12"/>
+<path class="cv" d="M40,110 H110 C150,110 150,30 195,30 C240,30 240,150 290,150 H335"/>
+<path class="cv2" d="M40,110 H110 C150,110 150,70 195,70 C240,70 240,150 290,150 H335"/>
+<line class="lead ds" x1="60" y1="30" x2="195" y2="30"/>
+${AR(60,110,60,30)}<text x="46" y="74" text-anchor="end" class="at">Ea</text>
+${AR(92,110,92,70,"hb")}<text x="98" y="94" class="at fx">Ea</text>
+${AR(312,110,312,150)}<line class="lead ds" x1="290" y1="110" x2="335" y2="110"/><text x="318" y="134" class="at">ΔG</text>
+<text x="40" y="128" class="s">Réactifs</text><text x="262" y="168" class="s">Produits</text>
+<line class="cv" x1="236" y1="14" x2="256" y2="14"/><text x="262" y="18">Sans enzyme</text>
+<line class="cv2" x1="236" y1="32" x2="256" y2="32"/><text x="262" y="36">Avec enzyme</text>
+<text x="190" y="203" text-anchor="middle" class="s">Avancement de la réaction</text><text x="36" y="22" class="s">Énergie</text></svg>`;
+CAP.eact="L'enzyme abaisse l'énergie d'activation (Ea) : la réaction est plus rapide. Les niveaux des réactifs et des produits, donc ΔG et l'équilibre, ne changent pas.";
+
+/* quatre niveaux de structure */
+S.niv=()=>{
+const blob=(cx,cy,s,cl,st)=>`<path class="${cl}"${st?` style="${st}"`:""} transform="translate(${cx},${cy}) scale(${s})" d="M-42,-8 C-42,-33 -8,-38 8,-25 C30,-35 50,-10 38,8 C50,28 18,38 0,25 C-20,40 -45,20 -32,6 C-50,2 -45,-3 -42,-8 Z" vector-effect="non-scaling-stroke"/>`;
+const T=(ox,oy,t,sub)=>`<text x="${ox+82}" y="${oy+12}" text-anchor="middle" style="font-weight:700">${t}</text><text x="${ox+82}" y="${oy+112}" text-anchor="middle" class="s">${sub}</text>`;
+let p="";
+// primaire
+{const ox=8,oy=4;p+=T(ox,oy,"1. Primaire","suite d'acides aminés");
+let pts=[];for(let i=0;i<7;i++)pts.push([ox+17+22*i,oy+60+(i%2?9:-9)]);
+p+=`<polyline class="ink" points="${pts.map(a=>a.join(",")).join(" ")}"/>`;
+pts.forEach((a,i)=>p+=`<circle cx="${a[0]}" cy="${a[1]}" r="8" class="${i%2?"pt":"soft"}"/>`);
+p+=`<text x="${ox+17}" y="${oy+36}" text-anchor="middle" class="s">N</text><text x="${ox+149}" y="${oy+36}" text-anchor="middle" class="s">C</text>`}
+// secondaire
+{const ox=188,oy=4;p+=T(ox,oy,"2. Secondaire","liaisons H du squelette");
+let d="";for(let x=0;x<=66;x+=2){const y=oy+58+17*Math.sin(x*2*Math.PI/22);d+=(x?"L":"M")+(ox+10+x)+","+y.toFixed(1)}
+p+=`<path class="cv" d="${d}"/><text x="${ox+43}" y="${oy+94}" text-anchor="middle">hélice α</text>`;
+[40,56,72].forEach((y,i)=>{p+=`<rect x="${ox+92}" y="${oy+y-5}" width="46" height="10" class="${i==1?"pt":"soft"}"/><polygon class="${i==1?"pt":"head"}" points="${ox+138},${oy+y-9} ${ox+152},${oy+y} ${ox+138},${oy+y+9}"/>`});
+[104,124].forEach(x=>p+=`<line class="hb" x1="${ox+x}" y1="${oy+45}" x2="${ox+x}" y2="${oy+67}"/>`);
+p+=`<text x="${ox+122}" y="${oy+94}" text-anchor="middle">feuillet β</text>`}
+// tertiaire
+{const ox=8,oy=124;p+=T(ox,oy,"3. Tertiaire","repliement global");
+p+=blob(ox+52,oy+60,.95,"soft");
+p+=`<circle cx="${ox+55}" cy="${oy+66}" r="11" style="fill:var(--acc);fill-opacity:.35"/>`;
+p+=`<line class="ink" x1="${ox+28}" y1="${oy+46}" x2="${ox+78}" y2="${oy+44}"/><circle cx="${ox+28}" cy="${oy+46}" r="3" class="wd"/><circle cx="${ox+78}" cy="${oy+44}" r="3" class="wd"/>`;
+p+=`<circle cx="${ox+112}" cy="${oy+52}" r="5" style="fill:var(--acc);fill-opacity:.5"/><text x="${ox+120}" y="${oy+56}" class="s">apolaires</text><line class="ink" x1="${ox+106}" y1="${oy+72}" x2="${ox+118}" y2="${oy+72}"/><text x="${ox+122}" y="${oy+76}" class="s">pont S–S</text>`}
+// quaternaire
+{const ox=188,oy=124;p+=T(ox,oy,"4. Quaternaire","plusieurs chaînes");
+[[ox+42,oy+42,0],[ox+104,oy+42,1],[ox+42,oy+82,1],[ox+104,oy+82,0]].forEach(a=>p+=blob(a[0],a[1],.62,"soft",a[2]?"fill:var(--acc);fill-opacity:.2;stroke:var(--acc)":""))}
+return `<svg viewBox="0 0 360 252" class="sv" role="img" aria-label="Les quatre niveaux de structure d'une protéine">${p}</svg>`};
+CAP.niv="De la séquence (1) au repliement local (2), global (3), puis à l'assemblage de plusieurs chaînes (4). La dénaturation détruit 2, 3 et 4, mais pas 1.";
+
+/* trois inhibitions en Lineweaver-Burk */
+S.inh=()=>{
+const defs=[["Compétitive",24,2,24,2,"Km ↑ · Vmax =","comp"],["Non compétitive",24,2,48,2,"Km = · Vmax ↓","nc"],["Incompétitive",24,1,48,1,"Km ↓ · Vmax ↓","inc"]];
+let p="";
+defs.forEach((d,i)=>{const ox=56+i*120,oy=152,x0=4+i*120;
+const ln=(yi,sl,cl)=>{const xs=-yi/sl,xe=36;return `<line class="${cl}" style="stroke-width:2.3" x1="${ox+xs}" y1="${oy}" x2="${ox+xe}" y2="${oy-(yi+sl*xe)}"/>`};
+p+=`<text x="${ox+4}" y="14" text-anchor="middle" style="font-weight:700">${d[0]}</text>`;
+p+=`<line class="ax" x1="${ox-52}" y1="${oy}" x2="${ox+46}" y2="${oy}"/><line class="ax" x1="${ox}" y1="${oy+22}" x2="${ox}" y2="26"/>`;
+p+=ln(24,1,"cv")+ln(d[3],d[4]===undefined?1:(i==0?2:(i==1?2:1)),"cv2");
+if(i==0)p+=`<circle cx="${ox}" cy="${oy-24}" r="4" class="pt"/>`;
+if(i==1)p+=`<circle cx="${ox-24}" cy="${oy}" r="4" class="pt"/>`;
+p+=`<text x="${ox+44}" y="${oy+16}" text-anchor="end" class="s">1/[S]</text><text x="${ox+5}" y="34" class="s">1/v</text>`;
+p+=`<text x="${ox+4}" y="196" text-anchor="middle" class="s" style="font-weight:600;fill:var(--ink)">${d[5]}</text>`});
+p+=`<line class="cv" x1="62" y1="212" x2="82" y2="212"/><text x="88" y="216">sans inhibiteur</text><line class="cv2" x1="190" y1="212" x2="210" y2="212"/><text x="216" y="216">avec inhibiteur</text>`;
+return `<svg viewBox="0 0 360 224" class="sv" role="img" aria-label="Lineweaver-Burk : inhibitions compétitive, non compétitive et incompétitive">${p}</svg>`};
+CAP.inh="Le point orange est l'endroit où les droites se coupent : sur l'axe des ordonnées (compétitive) ou des abscisses (non compétitive). En incompétitive, les droites sont parallèles.";
+
+/* bilan de la glycolyse */
+S.glyc=()=>`<svg viewBox="0 0 360 262" class="sv" role="img" aria-label="Bilan de la glycolyse">
+${BOX(90,6,180,32,"Glucose","6 carbones")}
+${AR(180,38,180,76)}
+<text x="172" y="54" text-anchor="end" class="s">hexokinase,</text><text x="172" y="67" text-anchor="end" class="s">PFK-1 (régulation)</text>
+<text x="190" y="54" class="s">Investissement</text><text x="190" y="70" class="at aO">− 2 ATP</text>
+${BOX(90,76,180,32,"2 trioses phosphates","3 carbones chacun")}
+${AR(180,108,180,146)}
+<text x="190" y="124" class="s">Rendement</text><text x="190" y="140" class="at aN">+ 4 ATP · + 2 NADH</text>
+${BOX(90,146,180,32,"2 pyruvates","3 carbones chacun")}
+<rect x="40" y="196" width="280" height="58" rx="9" style="fill:none;stroke:var(--acc);stroke-width:2"/>
+<text x="180" y="216" text-anchor="middle" class="at">Bilan net : 2 ATP + 2 NADH</text>
+<text x="180" y="233" text-anchor="middle" class="s">4 ATP produits − 2 ATP consommés</text><text x="180" y="247" text-anchor="middle" class="s">dans le cytosol, sans O₂</text></svg>`;
+CAP.glyc="Une molécule de glucose donne 2 pyruvates. Le gain net est de 2 ATP, car 2 ATP ont été investis au départ.";
+
+/* devenir du pyruvate */
+S.pyr=()=>`<svg viewBox="0 0 360 262" class="sv" role="img" aria-label="Devenir du pyruvate en présence ou en l'absence d'oxygène">
+${BOX(130,4,100,28,"Glucose")}${AR(180,32,180,52)}<text x="190" y="46" class="s">glycolyse</text>
+${BOX(130,52,100,28,"Pyruvate")}
+${AR(160,80,85,106)}${AR(200,80,275,106)}
+<text x="88" y="96" text-anchor="end" class="at aN">avec O₂</text><text x="272" y="96" class="at aO">sans O₂</text>
+${BOX(10,108,150,38,"Acétyl-CoA","dans la mitochondrie")}${AR(85,146,85,164)}
+${BOX(10,164,150,42,"Krebs + chaîne","respiratoire")}${AR(85,206,85,220)}
+${BOX(10,220,150,32,"≈ 30 à 32 ATP","","fill:var(--acc);fill-opacity:.22;stroke:var(--acc)")}
+${BOX(200,108,150,38,"Lactate","dans le cytosol")}${AR(275,146,275,164)}
+${BOX(200,164,150,42,"NAD⁺ régénéré","glycolyse continue")}${AR(275,206,275,220)}
+${BOX(200,220,150,32,"2 ATP en tout","","fill:var(--acc);fill-opacity:.22;stroke:var(--acc)")}</svg>`;
+CAP.pyr="Avec oxygène, le pyruvate est oxydé complètement. Sans oxygène, il est réduit en lactate : on ne gagne que les 2 ATP de la glycolyse, mais le NAD⁺ est régénéré.";
+
+/* électrophorèse */
+S.elec=()=>{const lane=(y,lab,sym,x,from,to)=>`<text x="88" y="${y+4}" text-anchor="end">${lab}</text>${from?AR(from,y,to,y):""}<circle cx="${x}" cy="${y}" r="11" class="soft"/><text x="${x}" y="${y+5}" text-anchor="middle" class="at">${sym}</text>`;
+return `<svg viewBox="0 0 360 190" class="sv" role="img" aria-label="Migration d'un acide aminé en électrophorèse selon le pH">
+<rect x="98" y="30" width="240" height="116" rx="7" style="fill:none;stroke:var(--mute);stroke-width:1.4"/>
+<line class="lead ds" x1="218" y1="30" x2="218" y2="146"/><text x="218" y="24" text-anchor="middle" class="s">dépôt</text>
+${lane(56,"pH < pHi","+",158,206,180)}${lane(88,"pH = pHi","0",218)}${lane(120,"pH > pHi","−",278,230,256)}
+<text x="104" y="166" class="at">Cathode (−)</text><text x="332" y="166" text-anchor="end" class="at">Anode (+)</text>
+<text x="104" y="182" class="s">vers elle : charge +</text><text x="332" y="182" text-anchor="end" class="s">vers elle : charge −</text></svg>`};
+CAP.elec="Au même acide aminé, trois pH : en dessous du pHi il est positif et va vers la cathode, au pHi il reste sur place, au-dessus il est négatif et va vers l'anode.";

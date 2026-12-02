@@ -624,7 +624,7 @@ ${fig(q[5],CAP[q[5]])}
 <p class="qp">${q[2]}</p><button class="btn spk" data-readq>${SPK}Écouter la question</button>
 <div class="opts">${ses.opts.map((o,i)=>`<button class="opt${a!=null?(o.c?" ok":i===a?" ko":""):""}" data-opt="${i}"${a!=null?" disabled":""}><span class="k">${"ABCD"[i]}</span><span>${o.t}</span></button>`).join("")}</div>
 ${a!=null?maBlock(ses.opts[a].c?"joy":"oops",ses.rx,`<p class="fb ${ses.opts[a].c?"good":"bad"}">${ses.opts[a].c?"Bonne réponse, +10 XP":"Mauvaise réponse"}</p>`)+`
-<div class="explain"><p><b>Réponse :</b> ${q[3][0]}</p><p>${q[4]}</p><div class="row"><button class="btn spk" data-reade>${SPK}Écouter l'explication</button><button class="btn spk" data-sec="${q.sec}">Revoir le cours : ${SEC[q.sec].t}</button></div></div>
+<div class="explain"><p><b>Réponse :</b> ${q[3][0]}</p><p>${q[4]}</p>${q[7]?fig(q[7],CAP[q[7]]):""}<div class="row"><button class="btn spk" data-reade>${SPK}Écouter l'explication</button><button class="btn spk" data-sec="${q.sec}">Revoir le cours : ${SEC[q.sec].t}</button></div></div>
 <button class="btn next" data-next>${ses.i+1<ses.list.length?"Question suivante":"Voir mon résultat"}</button>`:""}
 </article>`}
 function readQ(){const q=curQ();say(q[2]+". "+ses.opts.map((o,i)=>"Réponse "+"ABCD"[i]+" : "+o.t).join(". "))}

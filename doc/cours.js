@@ -51,6 +51,7 @@ Charge selon le pH :
 - **pH > pHi** : la charge globale est **négative**.
 
 En **électrophorèse**, on place les molécules dans un champ électrique. Une molécule positive migre vers la **cathode** (pôle −), une molécule négative migre vers l'**anode** (pôle +). À son pHi, une molécule ne migre pas.
+@elec
 !R Sous le pHi : charge positive, migration vers la cathode (−). Au-dessus du pHi : charge négative, migration vers l'anode (+).
 !P Moyen mnémotechnique : les cations vont à la cathode. Les deux mots commencent par « cat ».
 
@@ -71,6 +72,7 @@ Une chaîne d'acides aminés a un sens : elle commence par l'extrémité **N-ter
 - **Structure secondaire** : le repliement local du squelette en **hélice α** ou en **feuillet β**. Elle est stabilisée par des **liaisons hydrogène entre le C=O d'une liaison peptidique et le N–H d'une autre**. Les chaînes latérales n'y participent pas directement.
 - **Structure tertiaire** : le repliement global de la chaîne dans l'espace. Elle est stabilisée par des interactions entre **chaînes latérales** : interactions hydrophobes (les AA apolaires se regroupent au centre), liaisons hydrogène, liaisons ioniques et **ponts disulfure** (liaisons covalentes entre deux cystéines).
 - **Structure quaternaire** : l'association de plusieurs chaînes (sous-unités). Exemple : l'hémoglobine, formée de 4 sous-unités.
+@niv
 
 La **dénaturation** (chaleur, pH extrême, solvants) détruit les structures secondaire, tertiaire et quaternaire, mais pas la structure primaire. La protéine perd sa fonction.
 !R Secondaire = liaisons H du squelette (C=O et N–H). Tertiaire = interactions des chaînes latérales, dont les ponts disulfure.
@@ -110,7 +112,7 @@ Les **polyosides** sont de longues chaînes de glucose :
 Les lipides sont des molécules **insolubles dans l'eau**.
 - Les **acides gras** sont de longues chaînes carbonées terminées par un groupe COOH. Ils sont **saturés** (sans double liaison) ou **insaturés** (avec une ou plusieurs doubles liaisons, qui créent des coudes).
 - Les **triglycérides** associent un glycérol et trois acides gras : c'est la forme de **stockage** de l'énergie (tissu adipeux).
-- Les **phospholipides** associent deux acides gras et une tête phosphatée : ils sont **amphiphiles**, avec une tête hydrophile et deux queues hydrophobes. Ils forment spontanément des bicouches : ce sont les constituants principaux des **membranes**.
+- Les **phospholipides** associent un glycérol, deux acides gras et une tête phosphatée (phosphate + un petit groupe polaire) : ils sont **amphiphiles**, avec une tête hydrophile et deux queues hydrophobes. Ils forment spontanément des bicouches : ce sont les constituants principaux des **membranes**.
 @plip
 - Le **cholestérol** est un stérol : il module la fluidité des membranes et sert de précurseur aux hormones stéroïdes et à la vitamine D.
 !R Phospholipides = amphiphiles : tête hydrophile, queues hydrophobes. Ils forment les membranes.
@@ -120,6 +122,7 @@ Les lipides sont des molécules **insolubles dans l'eau**.
 Une **enzyme** est un catalyseur biologique, presque toujours une protéine. Elle accélère une réaction chimique, parfois d'un facteur un million ou plus.
 
 Comment ? Une réaction doit franchir une barrière d'énergie, l'**énergie d'activation**. L'enzyme **abaisse cette énergie d'activation** en offrant un chemin réactionnel plus facile.
+@eact
 
 Ce que l'enzyme **ne change pas** :
 - la variation d'énergie libre **ΔG** de la réaction (une réaction défavorable le reste) ;
@@ -171,6 +174,7 @@ Un **inhibiteur** diminue l'activité de l'enzyme. Il en existe trois grands typ
 |Compétitive|inchangée|augmente|se coupent sur l'axe des ordonnées|
 |Non compétitive pure|diminue|inchangé|se coupent sur l'axe des abscisses|
 |Incompétitive|diminue|diminue|parallèles|
+@inh
 !R Compétitive : Km augmente, Vmax inchangée. Non compétitive : Vmax diminue, Km inchangé. Incompétitive : droites parallèles.
 !P Ne pas inverser : « compétitive » joue sur Km (affinité apparente), « non compétitive » joue sur Vmax.
 
@@ -189,6 +193,7 @@ La **glycolyse** dégrade une molécule de glucose (6 carbones) en **deux moléc
 **Phase d'investissement** : la cellule **consomme 2 ATP** pour phosphoryler le glucose et le rendre réactif (enzyme clé : hexokinase, puis phosphofructokinase-1, principale enzyme régulatrice).
 
 **Phase de rendement** : elle **produit 4 ATP** et **2 NADH**.
+@glyc
 !F Bilan net : glucose + 2 NAD⁺ + 2 ADP + 2 Pi → 2 pyruvates + 2 NADH + 2 ATP
 !E 4 ATP produits − 2 ATP consommés = 2 ATP net par glucose.
 !R Glycolyse : cytosol, sans O₂. Bilan net par glucose : 2 pyruvates, 2 ATP, 2 NADH.
@@ -197,6 +202,7 @@ La **glycolyse** dégrade une molécule de glucose (6 carbones) en **deux moléc
 **En présence d'oxygène (aérobie)** : le pyruvate entre dans la **mitochondrie**, où il est transformé en **acétyl-CoA**. L'acétyl-CoA est oxydé dans le **cycle de Krebs** (matrice mitochondriale), qui produit du CO₂, des NADH, du FADH₂ et un peu d'ATP (ou GTP). Les NADH et FADH₂ alimentent la **chaîne respiratoire** (membrane interne mitochondriale) : c'est la **phosphorylation oxydative**, qui produit la majorité de l'ATP. L'oxygène est l'accepteur final des électrons et forme de l'eau. Bilan total : environ **30 à 32 ATP par glucose**.
 
 **En l'absence d'oxygène (anaérobie)** : le pyruvate est réduit en **lactate** (fermentation lactique, dans le muscle en effort intense ou dans les globules rouges, qui n'ont pas de mitochondries). Cette réaction ne produit pas d'ATP, mais elle **régénère le NAD⁺** indispensable pour que la glycolyse continue.
+@pyr
 !R Aérobie : pyruvate → acétyl-CoA → cycle de Krebs → chaîne respiratoire, environ 30-32 ATP par glucose. Anaérobie : pyruvate → lactate, seulement 2 ATP.
 `;
 
