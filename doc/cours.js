@@ -934,6 +934,7 @@ Une **variable** est une caractéristique mesurée sur des individus.
 - **Discrètes** : valeurs entières dénombrables (nombre d'enfants, nombre de crises par mois).
 - **Continues** : n'importe quelle valeur dans un intervalle (taille, poids, glycémie).
 
+@vars
 Le type de variable détermine les outils : on ne calcule pas de moyenne sur une variable qualitative, même ordinale. On décrit une variable qualitative par des **effectifs** et des **pourcentages**.
 !R Qualitative nominale (sans ordre), qualitative ordinale (ordonnée), quantitative discrète ou continue.
 !P Un stade codé par des chiffres (I, II, III, IV) reste une variable qualitative ordinale : la « moyenne des stades » n'a pas de sens.
@@ -941,6 +942,7 @@ Le type de variable détermine les outils : on ne calcule pas de moyenne sur une
 - La **moyenne** est la somme des valeurs divisée par leur nombre. Elle est **sensible aux valeurs extrêmes**.
 - La **médiane** est la valeur qui partage la série **ordonnée** en deux moitiés égales. Pour un nombre impair de valeurs, c'est la valeur centrale ; pour un nombre pair, la moyenne des deux valeurs centrales. Elle est **peu sensible** aux valeurs extrêmes.
 - Le **mode** est la valeur la plus fréquente.
+@pos
 !E Série 1 ; 3 ; 7 ; 8 ; 20. Médiane : la 3e valeur sur 5, soit 7. Moyenne : 39 / 5 = 7,8, tirée vers le haut par 20. Série 2 ; 4 ; 6 ; 8 : médiane = (4 + 6) / 2 = 5, moyenne = 5.
 !R La médiane est robuste aux valeurs extrêmes ; la moyenne ne l'est pas. Toujours ordonner la série avant de chercher la médiane.
 ## Paramètres de dispersion {bs-disp}
@@ -949,6 +951,8 @@ Le type de variable détermine les outils : on ne calcule pas de moyenne sur une
 !F Variance s² = Σ (xi − m)² / n ; écart-type s = √(variance)
 - L'**écart-type** s'exprime dans la **même unité** que les données : c'est la mesure de dispersion la plus utilisée.
 - Les **quartiles** Q1 et Q3 délimitent les 25 % les plus bas et les 25 % les plus hauts ; l'**écart interquartile** Q3 − Q1 contient la moitié centrale des données.
+@quart
+On les représente par une **boîte à moustaches** : la boîte va de Q1 à Q3, le trait central est la médiane, et les moustaches vont vers le minimum et le maximum (selon les logiciels, vers des limites calculées avec l'écart interquartile).
 
 Pour estimer la variance d'une population à partir d'un échantillon, on divise par **n − 1** au lieu de n.
 !R Écart-type = racine de la variance, même unité que les données.
@@ -961,11 +965,13 @@ Une **probabilité** est un nombre entre **0** (événement impossible) et **1**
 - Intersection (A **et** B) pour des événements **indépendants** (l'un n'influence pas l'autre) :
 !F P(A ∩ B) = P(A) × P(B)
 !E Deux lancers d'un dé équilibré : P(deux 6) = 1/6 × 1/6 = 1/36. P(au moins un 6) = 1 − P(aucun 6) = 1 − (5/6)² = 11/36.
+@venn
 !R Événements indépendants : P(A et B) = P(A) × P(B). « Au moins un » : passer par l'événement contraire.
 ## Probabilités conditionnelles {bs-cond}
 La probabilité de A **sachant** B (sachant que B est réalisé) est :
 !F P(A | B) = P(A ∩ B) / P(B)
 A et B sont indépendants si P(A | B) = P(A).
+@condv
 
 Le **théorème de Bayes** permet d'inverser le conditionnement : P(A | B) = P(B | A) × P(A) / P(B). C'est exactement ce qu'on fait pour passer de la sensibilité d'un test (P(test + | malade)) à sa valeur prédictive positive (P(malade | test +)).
 !R P(A|B) = P(A∩B)/P(B). Attention : P(A|B) est en général différent de P(B|A).
@@ -987,7 +993,8 @@ Il reste donc **2,5 %** des valeurs au-dessus de μ + 1,96σ et 2,5 % en dessous
 Pour comparer des valeurs, on les **centre** et on les **réduit** :
 !F Z = (X − μ) / σ
 Z suit la **loi normale centrée réduite** (moyenne 0, écart-type 1). Z indique de combien d'écarts-types une valeur s'éloigne de la moyenne.
-!E Taille moyenne 170 cm, écart-type 7 cm. Une personne de 184 cm : Z = (184 − 170) / 7 = 2. Elle fait partie d'environ 2,5 % des personnes les plus grandes.
+@z
+!E Taille moyenne 170 cm, écart-type 7 cm. Une personne de 184 cm : Z = (184 − 170) / 7 = 2. Elle fait partie d'environ 2,3 % des personnes les plus grandes (Z = 1,96 correspond à 2,5 %).
 
 # Estimation {bs-estim}
 ## Échantillon et population {bs-ech}
@@ -998,12 +1005,15 @@ La moyenne d'un échantillon m est une estimation de la moyenne de la population
 L'**erreur standard de la moyenne** (écart-type de la moyenne) mesure cette fluctuation :
 !F Erreur standard = σ / √n
 Plus l'échantillon est grand, plus la moyenne est précise.
+@es
 !P Ne pas confondre l'écart-type σ (dispersion des individus) et l'erreur standard σ/√n (précision de la moyenne).
 ## L'intervalle de confiance {bs-ic}
 L'**intervalle de confiance à 95 % (IC 95 %)** d'une moyenne est un intervalle qui contient la vraie moyenne μ avec une confiance de 95 % :
 !F IC 95 % = m ± 1,96 × σ / √n
+Si σ est inconnu, on le remplace par l'écart-type s de l'échantillon (avec la loi de Student pour les petits échantillons).
 Sa **largeur** est proportionnelle à **1/√n**.
 !E Pour diviser la largeur de l'IC par 2, il faut multiplier √n par 2, donc **n par 4**. Pour la diviser par 3, il faut multiplier n par 9.
+@ic
 Pour une **proportion** p observée sur n individus : IC 95 % = p ± 1,96 × √(p(1 − p) / n).
 !R IC 95 % = m ± 1,96 σ/√n. Largeur proportionnelle à 1/√n : n × 4 → largeur ÷ 2.
 
@@ -1027,6 +1037,7 @@ On calcule, en supposant H₀ vraie, la probabilité d'observer un résultat au 
 - Le **risque β** (deuxième espèce) : **ne pas rejeter H₀ alors qu'elle est fausse**, c'est-à-dire passer à côté d'une différence réelle (« faux négatif »).
 - La **puissance** = **1 − β** : la probabilité de mettre en évidence une différence qui existe vraiment. On vise souvent 80 % ou 90 %.
 
+@alpha
 La puissance **augmente** quand :
 - l'**effectif n** augmente (c'est le levier principal, d'où le calcul du nombre de sujets nécessaires avant un essai) ;
 - la **différence réelle** (taille de l'effet) est grande ;
@@ -1057,6 +1068,7 @@ Pour évaluer un test diagnostique, on l'applique à des malades et à des non-m
 **Spécificité (Sp)** : probabilité que le test soit **négatif chez un non-malade**.
 !F Sp = VN / (VN + FP)
 !E Avec le tableau : Se = 90 / (90 + 10) = 90 %. Sp = 860 / (860 + 40) ≈ 95,6 %.
+@t2se
 Sensibilité et spécificité sont des **qualités intrinsèques** du test : elles **ne dépendent pas de la prévalence** de la maladie.
 - Un test très **sensible** rate peu de malades (peu de FN) : utile pour **dépister** et pour **éliminer** une maladie quand il est négatif.
 - Un test très **spécifique** donne peu de fausses alertes (peu de FP) : utile pour **confirmer** une maladie quand il est positif.
@@ -1066,6 +1078,7 @@ Sensibilité et spécificité sont des **qualités intrinsèques** du test : ell
 Le patient, lui, se pose une autre question : « mon test est positif, quelle est la probabilité que je sois malade ? ». C'est la **valeur prédictive positive** (lecture du tableau en **ligne**).
 !F VPP = VP / (VP + FP) ; VPN = VN / (VN + FN)
 !E Avec le tableau : VPP = 90 / (90 + 40) = 90 / 130 ≈ 69 %. VPN = 860 / (860 + 10) ≈ 98,9 %.
+@t2vp
 - **VPP** : probabilité d'être malade quand le test est positif.
 - **VPN** : probabilité de ne pas être malade quand le test est négatif.
 !R VPP = VP/(VP+FP) : on lit la ligne « test positif ». VPN = VN/(VN+FN).
@@ -1076,6 +1089,7 @@ Reprenons le même test (Se = 90 %, Sp ≈ 95,6 %), mais dans une population de 
 - 100 malades : 90 VP et 10 FN ;
 - 9 900 non-malades : environ 440 FP (4,4 %) et 9 460 VN.
 !E VPP = 90 / (90 + 440) ≈ 17 %. Dans le tableau de départ (prévalence 10 %), elle était de 69 %.
+@prev
 Quand la maladie devient **rare**, les faux positifs, issus de l'immense groupe des non-malades, deviennent **nombreux par rapport aux vrais positifs** : la **VPP chute**. À l'inverse, la VPN augmente.
 
 C'est le **grand piège du dépistage** de masse : dans une population où la maladie est rare, la plupart des tests positifs sont des faux positifs, d'où la nécessité d'un **test de confirmation** très spécifique.

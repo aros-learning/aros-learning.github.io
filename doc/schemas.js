@@ -563,3 +563,104 @@ ${BOX(6,100,96,46,"Glycémie ↓","à jeun")}${AR(102,123,132,123)}${BOX(132,100
 <text x="180" y="172" text-anchor="middle" style="font-weight:600">Insuline : seule hormone hypoglycémiante</text>
 <text x="180" y="190" text-anchor="middle" class="s">Hyperglycémiants : glucagon, adrénaline, cortisol, GH</text></svg>`;
 CAP.gly="Deux hormones antagonistes du pancréas maintiennent la glycémie autour de 1 g/L : l'insuline (cellules β) la fait baisser, le glucagon (cellules α) la fait monter.";
+
+/* ---------- biostatistiques ---------- */
+S.vars=()=>`<svg viewBox="0 0 360 184" class="sv" role="img" aria-label="Les types de variables">
+${AR(180,34,91,56)}${AR(180,34,269,56)}${AR(91,86,47,116)}${AR(91,86,135,116)}${AR(269,86,225,116)}${AR(269,86,313,116)}
+${BOX(130,6,100,28,"Variable")}${BOX(31,58,120,28,"Qualitative")}${BOX(209,58,120,28,"Quantitative")}
+${BOX(6,116,82,28,"Nominale")}${BOX(94,116,82,28,"Ordinale")}${BOX(184,116,82,28,"Discrète")}${BOX(272,116,82,28,"Continue")}
+<text x="47" y="161" text-anchor="middle" class="s">sexe</text><text x="47" y="175" text-anchor="middle" class="s">sans ordre</text>
+<text x="135" y="161" text-anchor="middle" class="s">stade I à IV</text><text x="135" y="175" text-anchor="middle" class="s">ordonnées</text>
+<text x="225" y="161" text-anchor="middle" class="s">nb d'enfants</text><text x="225" y="175" text-anchor="middle" class="s">entières</text>
+<text x="313" y="161" text-anchor="middle" class="s">taille, poids</text><text x="313" y="175" text-anchor="middle" class="s">toute valeur</text></svg>`;
+CAP.vars="Qualitative : des catégories. Quantitative : des nombres mesurés.";
+
+S.pos=()=>{const X=v=>24+15.5*v;let d="";[1,3,7,8,20].forEach(v=>d+=`<circle cx="${X(v)}" cy="80" r="5" class="head"/><text x="${X(v)}" y="100" text-anchor="middle" class="s">${v}</text>`);
+return `<svg viewBox="0 0 360 144" class="sv" role="img" aria-label="Moyenne et médiane de la série 1, 3, 7, 8, 20">
+<line class="ax" x1="14" y1="80" x2="350" y2="80"/>${d}
+<polygon class="pt" points="${X(7)},72 ${X(7)-6},60 ${X(7)+6},60"/><text x="${X(7)}" y="52" text-anchor="middle" class="fx" style="font-weight:600">médiane = 7</text>
+<polygon class="wd" points="${X(7.8)},108 ${X(7.8)-6},120 ${X(7.8)+6},120"/><text x="${X(7.8)}" y="136" text-anchor="middle" style="font-weight:600">moyenne = 7,8</text>
+<line class="lead" x1="334" y1="58" x2="334" y2="72"/><text x="340" y="52" text-anchor="end" class="s">valeur extrême</text></svg>`};
+CAP.pos="La valeur extrême 20 tire la moyenne vers le haut ; la médiane reste au centre de la série.";
+
+S.quart=()=>`<svg viewBox="0 0 360 138" class="sv" role="img" aria-label="Boîte à moustaches : minimum, Q1, médiane, Q3, maximum">
+<line class="ink" x1="30" y1="62" x2="100" y2="62"/><line class="ink" x1="250" y1="62" x2="330" y2="62"/><line class="ink" x1="30" y1="52" x2="30" y2="72"/><line class="ink" x1="330" y1="52" x2="330" y2="72"/>
+<rect x="100" y="42" width="150" height="40" class="soft"/><line class="cv2" x1="160" y1="42" x2="160" y2="82"/>
+<text x="65" y="54" text-anchor="middle" class="s">25 %</text><text x="130" y="66" text-anchor="middle" class="s">25 %</text><text x="205" y="66" text-anchor="middle" class="s">25 %</text><text x="290" y="54" text-anchor="middle" class="s">25 %</text>
+<text x="30" y="100" text-anchor="middle">min</text><text x="100" y="100" text-anchor="middle">Q1</text><text x="160" y="100" text-anchor="middle">médiane</text><text x="250" y="100" text-anchor="middle">Q3</text><text x="330" y="100" text-anchor="middle">max</text>
+<path class="ax" d="M100,36 V30 H250 V36"/><text x="175" y="22" text-anchor="middle" style="font-weight:600">écart interquartile = Q3 − Q1</text>
+<path class="ax" d="M30,108 V114 H330 V108"/><text x="180" y="130" text-anchor="middle" style="font-weight:600">étendue = max − min</text></svg>`;
+CAP.quart="La boîte contient la moitié centrale des données ; chaque quart en contient 25 %.";
+
+var VEN=c=>`<svg viewBox="0 0 360 172" class="sv" role="img" aria-label="${c?"Probabilité conditionnelle : A sachant B":"Réunion et intersection de deux événements"}">
+<text x="180" y="18" text-anchor="middle" style="font-weight:600">${c?"P(A | B) = P(A ∩ B) / P(B)":"P(A ∪ B) = P(A) + P(B) − P(A ∩ B)"}</text>
+<circle cx="140" cy="85" r="55" class="soft"/><circle cx="210" cy="85" r="55" class="soft"${c?' style="fill:var(--acc);fill-opacity:.16;stroke:var(--acc);stroke-width:2.4"':""}/>
+<path d="M175,42.6 A55,55 0 0 0 175,127.4 A55,55 0 0 0 175,42.6 Z" style="fill:var(--acc);fill-opacity:${c?.55:.4}"/>
+<text x="112" y="91" text-anchor="middle" class="b">A</text><text x="238" y="91" text-anchor="middle" class="b">B</text>
+<line class="lead" x1="175" y1="100" x2="175" y2="150"/><text x="175" y="164" text-anchor="middle" class="s">A ∩ B</text>
+${c?'<text x="338" y="152" text-anchor="end" class="s">on se place dans B</text>':""}</svg>`;
+S.venn=()=>VEN(0);S.condv=()=>VEN(1);
+CAP.venn="Les cas où A et B se produisent ensemble sont comptés deux fois : on retire A ∩ B une fois.";
+CAP.condv="« Sachant B » : on ne regarde plus que B, et on cherche la part de B qui est aussi dans A.";
+
+S.z=()=>{const f=x=>150-110*Math.exp(-(((x-180)/40)**2)/2);let d="",t="M260,150";for(let x=60;x<=300;x+=4)d+=(d?"L":"M")+x+","+f(x).toFixed(1);for(let x=260;x<=300;x+=4)t+="L"+x+","+f(x).toFixed(1);t+="L300,150Z";
+let tk="";[["156","−2"],["163","−1"],["170","0"],["177","1"],["184","2"]].forEach((a,i)=>{const x=100+40*i;tk+=`<line class="ax" x1="${x}" y1="150" x2="${x}" y2="155"/><text x="${x}" y="168" text-anchor="middle" class="s">${a[0]}</text><text x="${x}" y="184" text-anchor="middle">${a[1]}</text>`});
+return `<svg viewBox="0 0 360 192" class="sv" role="img" aria-label="Loi normale : échelle des tailles et échelle Z">
+<text x="180" y="16" text-anchor="middle" style="font-weight:600">taille : μ = 170 cm, σ = 7 cm</text>
+<path class="area" d="${t}" style="fill:var(--acc)"/><path class="cv" d="${d}"/><line class="ax" x1="20" y1="150" x2="340" y2="150"/><line class="ax ds" x1="180" y1="40" x2="180" y2="150"/>${tk}
+<text x="4" y="168" class="s">X (cm)</text><text x="4" y="184" class="s">Z</text>
+<line class="lead" x1="305" y1="124" x2="280" y2="146"/><text x="312" y="118" text-anchor="middle" style="font-weight:600">≈ 2,3 %</text></svg>`};
+CAP.z="Z = (X − μ) / σ : nombre d'écarts-types entre la valeur et la moyenne. 184 cm correspond à Z = 2.";
+
+S.es=()=>{const g=(s,h)=>x=>150-h*Math.exp(-(((x-180)/s)**2)/2);const p=f=>{let d="";for(let x=40;x<=320;x+=4)d+=(d?"L":"M")+x+","+f(x).toFixed(1);return d};
+return `<svg viewBox="0 0 360 210" class="sv" role="img" aria-label="Dispersion des individus et dispersion des moyennes d'échantillons">
+<line class="ax" x1="20" y1="150" x2="340" y2="150"/><line class="ax ds" x1="180" y1="22" x2="180" y2="150"/>
+<path class="cv" d="${p(g(60,60))}"/><path class="cv2" d="${p(g(30,120))}"/>
+<text x="180" y="166" text-anchor="middle">μ</text>
+<line class="cv" x1="10" y1="184" x2="32" y2="184"/><text x="38" y="188">Valeurs individuelles : écart-type σ</text>
+<line class="cv2" x1="10" y1="200" x2="32" y2="200"/><text x="38" y="204">Moyennes d'échantillons : σ / √n</text></svg>`};
+CAP.es="Les moyennes d'échantillons varient moins que les individus : leur écart-type est σ / √n.";
+
+S.ic=()=>{const X=v=>24+(v-46)*38;let tk="";[46,48,50,52,54].forEach(v=>tk+=`<line class="ax" x1="${X(v)}" y1="122" x2="${X(v)}" y2="127"/><text x="${X(v)}" y="140" text-anchor="middle" class="s">${v}</text>`);
+const bar=(a,b,y,c,l,la,lb)=>`<line class="${c}" x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}"/><line class="${c}" x1="${X(a)}" y1="${y-6}" x2="${X(a)}" y2="${y+6}"/><line class="${c}" x1="${X(b)}" y1="${y-6}" x2="${X(b)}" y2="${y+6}"/><circle cx="${X(50)}" cy="${y}" r="4" class="pt"/><text x="8" y="${y+4}" style="font-weight:600">${l}</text><text x="${X(a)}" y="${y+22}" text-anchor="middle" class="s">${la}</text><text x="${X(b)}" y="${y+22}" text-anchor="middle" class="s">${lb}</text>`;
+return `<svg viewBox="0 0 360 148" class="sv" role="img" aria-label="Intervalles de confiance à 95 % pour n = 100 et n = 400">
+<line class="ax" x1="20" y1="122" x2="350" y2="122"/><line class="ax ds" x1="${X(50)}" y1="30" x2="${X(50)}" y2="122"/><text x="${X(50)}" y="22" text-anchor="middle" style="font-weight:600">m = 50</text>${tk}
+${bar(48.04,51.96,50,"cv","n = 100","48,04","51,96")}<text x="258" y="54" class="s">largeur 3,92</text>
+${bar(49.02,50.98,88,"cv2","n = 400","49,02","50,98")}<text x="221" y="92" class="s">largeur 1,96</text></svg>`};
+CAP.ic="Avec 4 fois plus de sujets, l'intervalle de confiance est 2 fois plus étroit (m = 50, σ = 10).";
+
+S.alpha=()=>{const g=c=>x=>160-100*Math.exp(-(((x-c)/36)**2)/2);const f0=g(120),f1=g(220);
+const path=(f,a,b)=>{let d="";for(let x=a;x<=b;x+=3)d+=(d?"L":"M")+x+","+f(x).toFixed(1);return d};
+const area=(f,a,b)=>{let d="M"+a+",160";for(let x=a;x<=b;x+=2)d+="L"+x+","+f(x).toFixed(1);return d+"L"+b+",160Z"};
+return `<svg viewBox="0 0 360 192" class="sv" role="img" aria-label="Erreurs alpha et bêta, puissance d'un test">
+<path d="${area(f0,178,226)}" style="fill:var(--pri);fill-opacity:.55"/><path d="${area(f1,114,178)}" style="fill:var(--acc);fill-opacity:.5"/>
+<path class="cv" d="${path(f0,14,226)}"/><path class="cv2" d="${path(f1,114,326)}"/><line class="ax" x1="8" y1="160" x2="350" y2="160"/>
+<line class="ax ds" x1="178" y1="70" x2="178" y2="160"/><text x="178" y="64" text-anchor="middle" class="s">seuil</text>
+<text x="120" y="48" text-anchor="middle" class="b" style="fill:var(--pri)">H₀</text><text x="220" y="48" text-anchor="middle" class="b" style="fill:var(--acc)">H₁</text>
+<text x="214" y="122" text-anchor="middle" class="at" style="fill:var(--pri)">α</text><line class="lead" x1="210" y1="128" x2="196" y2="150"/>
+<text x="156" y="155" text-anchor="middle" class="at" style="fill:var(--acc)">β</text>
+<text x="298" y="98" text-anchor="middle" style="font-weight:600">puissance</text><text x="298" y="112" text-anchor="middle" style="font-weight:600">= 1 − β</text><line class="lead" x1="278" y1="108" x2="254" y2="120"/>
+<text x="172" y="182" text-anchor="end" class="s">← ne pas rejeter H₀</text><text x="184" y="182" class="s">rejeter H₀ →</text></svg>`};
+CAP.alpha="α : rejeter H₀ alors qu'elle est vraie. β : ne pas rejeter H₀ alors qu'elle est fausse. Puissance = 1 − β.";
+
+S.prev=()=>{const hi="fill:var(--acc);fill-opacity:.25;stroke:var(--acc)";
+return `<svg viewBox="0 0 360 214" class="sv" role="img" aria-label="Test appliqué à 10 000 personnes avec une prévalence de 1 %">
+${AR(180,32,95,60)}${AR(180,32,265,60)}${AR(95,92,48,120)}${AR(95,92,132,120)}${AR(265,92,228,120)}${AR(265,92,312,120)}
+${BOX(110,6,140,26,"10 000 personnes")}${BOX(20,62,150,30,"100 malades (1 %)","Se = 90 %")}${BOX(190,62,150,30,"9 900 non-malades","Sp ≈ 95,6 %")}
+${BOX(10,122,76,32,"VP 90",0,hi)}${BOX(94,122,76,32,"FN 10")}${BOX(190,122,76,32,"FP 440",0,hi)}${BOX(274,122,76,32,"VN 9 460")}
+<path class="ax" d="M48,158 V168 H228 V158"/><text x="138" y="184" text-anchor="middle" class="s">tests positifs : 90 + 440 = 530</text>
+<text x="138" y="204" text-anchor="middle" style="font-weight:600">VPP = 90 / 530 ≈ 17 %</text></svg>`};
+CAP.prev="Même test (Se = 90 %, Sp ≈ 95,6 %) mais prévalence de 1 % : la plupart des tests positifs sont des faux positifs.";
+
+var T2X=m=>{const c=(x,y,t,b)=>`<text x="${x}" y="${y}" text-anchor="middle"${b?' style="font-weight:600"':""}>${t}</text>`;
+const hl=m?`<rect class="cv2" x="112" y="3" width="121" height="174" rx="5"/><rect class="cv" x="237" y="3" width="121" height="174" rx="5"/>`:`<rect class="cv2" x="3" y="42" width="354" height="46" rx="5"/><rect class="cv" x="3" y="92" width="354" height="46" rx="5"/>`;
+const l1=m?"Se = VP / (VP + FN) = 90 / 100 = 90 %":"VPP = VP / (VP + FP) = 90 / 130 ≈ 69 %",l2=m?"Sp = VN / (VN + FP) = 860 / 900 ≈ 95,6 %":"VPN = VN / (VN + FN) = 860 / 870 ≈ 98,9 %";
+return `<svg viewBox="0 0 360 232" class="sv" role="img" aria-label="${m?"Lecture de la sensibilité et de la spécificité":"Lecture des valeurs prédictives"}">
+<rect x="110" y="40" width="125" height="50" class="soft"/><rect x="235" y="90" width="125" height="50" class="soft"/>
+<path class="ax" d="M110,40 H360 M0,90 H360 M0,140 H360 M110,0 V180 M235,0 V180"/>
+${c(172,26,"Malades",1)}${c(297,26,"Non malades",1)}${c(55,70,"Test +",1)}${c(55,120,"Test −",1)}${c(55,166,"Total",1)}
+${c(172,70,"VP = 90")}${c(297,70,"FP = 40")}${c(172,120,"FN = 10")}${c(297,120,"VN = 860")}${c(172,166,"100")}${c(297,166,"900")}${hl}
+<text x="180" y="204" text-anchor="middle" class="fx" style="font-weight:600">${l1}</text><text x="180" y="222" text-anchor="middle" style="font-weight:600;fill:var(--pri)">${l2}</text></svg>`};
+S.t2se=()=>T2X(1);S.t2vp=()=>T2X(0);
+CAP.t2se="Sensibilité : on lit la colonne des malades. Spécificité : la colonne des non-malades.";
+CAP.t2vp="VPP : on lit la ligne « test + ». VPN : la ligne « test − ».";
