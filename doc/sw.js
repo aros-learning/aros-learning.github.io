@@ -1,5 +1,5 @@
 /* Aros Doc : copie hors ligne (la page est toujours rechargée en priorité depuis le réseau) */
-const CACHE = "aros-doc-v5";
+const CACHE = "aros-doc-v6";
 const FILES = ["./", "index.html", "cours.js", "schemas.js", "questions.js", "plus.js", "exam.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "../gate.js", "../fonts/fonts.css"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));

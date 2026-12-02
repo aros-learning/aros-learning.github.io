@@ -769,3 +769,88 @@ ${AR(180,36,180,56)}${AR(150,88,88,112)}${AR(210,88,272,112)}${AR(88,150,88,172)
 ${BOX(100,6,160,30,"Lésion de l'ADN")}${BOX(100,58,160,30,"p53 activée")}${BOX(8,114,160,36,"Arrêt en G1","via p21")}${BOX(192,114,160,36,"Apoptose","si lésions trop graves")}${BOX(8,174,160,30,"Réparation de l'ADN")}
 <text x="272" y="182" text-anchor="middle" class="s">p53 mutée : la cellule se</text><text x="272" y="196" text-anchor="middle" class="s">divise malgré l'ADN abîmé</text></svg>`;
 CAP.p53="p53, gardienne du génome : lésion de l'ADN → arrêt en G1 pour réparer, sinon apoptose.";
+
+/* ---------- chimie ---------- */
+S.atome=()=>{const at=(cx,p,n,t)=>{let e="";[0,180].forEach(a=>{const r=a*Math.PI/180;e+=`<circle cx="${(cx+30*Math.cos(r)).toFixed(1)}" cy="${(78+30*Math.sin(r)).toFixed(1)}" r="4" class="head"/>`});[45,135,225,315].forEach(a=>{const r=a*Math.PI/180;e+=`<circle cx="${(cx+52*Math.cos(r)).toFixed(1)}" cy="${(78+52*Math.sin(r)).toFixed(1)}" r="4" class="head"/>`});
+return `<circle cx="${cx}" cy="78" r="30" class="ax"/><circle cx="${cx}" cy="78" r="52" class="ax"/>${e}<circle cx="${cx}" cy="78" r="18" style="fill:var(--card);stroke:var(--acc);stroke-width:2.2"/>
+<text x="${cx}" y="77" text-anchor="middle" style="font-size:11px">${p} p</text><text x="${cx}" y="90" text-anchor="middle" style="font-size:11px">${n} n</text>
+<text x="${cx}" y="14" text-anchor="middle" style="font-weight:600">${t}</text>`};
+return `<svg viewBox="0 0 360 184" class="sv" role="img" aria-label="Carbone 12 et carbone 14 : deux isotopes">
+${at(82,6,6,"carbone 12")}${at(278,6,8,"carbone 14")}
+<text x="82" y="152" text-anchor="middle" style="font-weight:600">A = 12 ; Z = 6</text><text x="82" y="168" text-anchor="middle" class="s">N = A − Z = 6</text>
+<text x="278" y="152" text-anchor="middle" style="font-weight:600">A = 14 ; Z = 6</text><text x="278" y="168" text-anchor="middle" class="s">N = A − Z = 8</text>
+<text x="180" y="72" text-anchor="middle" class="fx" style="font-weight:600">isotopes :</text><text x="180" y="86" text-anchor="middle" class="s">même Z,</text><text x="180" y="100" text-anchor="middle" class="s">A différent</text></svg>`};
+CAP.atome="Isotopes : même nombre de protons (Z), nombre de neutrons différent, donc A différent. Mêmes propriétés chimiques.";
+
+S.eneg=()=>{const v=[["C",2.5],["N",3.0],["O",3.5],["F",4.0],["Si",1.9],["P",2.2],["S",2.6],["Cl",3.2]];let g="";v.forEach((a,i)=>{const x=70+70*(i%4),y=40+48*Math.floor(i/4);g+=BOX(x,y,66,40,a[0],a[1].toFixed(1).replace(".",","),`fill:var(--acc);fill-opacity:${((a[1]-1.5)/2.5*.6).toFixed(2)}`)});
+return `<svg viewBox="0 0 360 172" class="sv" role="img" aria-label="Électronégativité dans la classification périodique">
+${g}${AR(40,130,40,42,"cv2")}<text x="40" y="30" text-anchor="middle" class="fx" style="font-weight:600">augmente</text>
+${AR(70,144,346,144,"cv2")}<text x="208" y="164" text-anchor="middle" class="fx" style="font-weight:600">augmente</text></svg>`};
+CAP.eneg="L'électronégativité augmente vers la droite d'une période et vers le haut d'une colonne (échelle de Pauling).";
+
+S.polar=()=>`<svg viewBox="0 0 360 164" class="sv" role="img" aria-label="Liaison apolaire, polarisée et ionique">
+<circle cx="40" cy="60" r="20" class="soft"/><circle cx="76" cy="60" r="20" class="soft"/><circle cx="56" cy="60" r="2.6" class="pt"/><circle cx="60" cy="60" r="2.6" class="pt"/>
+<circle cx="150" cy="60" r="16" class="soft"/><circle cx="186" cy="60" r="22" class="soft"/><circle cx="173" cy="60" r="2.6" class="pt"/><circle cx="177" cy="60" r="2.6" class="pt"/>
+<text x="150" y="28" text-anchor="middle" style="font-weight:600">δ+</text><text x="186" y="28" text-anchor="middle" style="font-weight:600">δ−</text>
+<circle cx="282" cy="60" r="16" class="soft"/><circle cx="326" cy="60" r="24" class="soft"/><circle cx="324" cy="60" r="2.6" class="pt"/><circle cx="330" cy="60" r="2.6" class="pt"/>
+<text x="282" y="28" text-anchor="middle" style="font-weight:600">+</text><text x="326" y="26" text-anchor="middle" style="font-weight:600">−</text>
+<text x="58" y="104" text-anchor="middle" style="font-weight:600">Apolaire</text><text x="58" y="120" text-anchor="middle" class="s">C–C, H–H</text>
+<text x="170" y="104" text-anchor="middle" style="font-weight:600">Polarisée</text><text x="170" y="120" text-anchor="middle" class="s">O–H, N–H</text>
+<text x="304" y="104" text-anchor="middle" style="font-weight:600">Ionique</text><text x="304" y="120" text-anchor="middle" class="s">Na⁺ Cl⁻</text>
+${AR(20,138,340,138,"cv2")}<text x="180" y="158" text-anchor="middle" class="fx" style="font-weight:600">différence d'électronégativité croissante</text></svg>`;
+CAP.polar="Plus la différence d'électronégativité est grande, plus la paire d'électrons est attirée par un seul atome.";
+
+S.redox=()=>`<svg viewBox="0 0 360 160" class="sv" role="img" aria-label="Transfert d'électrons du réducteur vers l'oxydant">
+${BOX(10,20,120,44,"Réducteur","ex. NADH")}${BOX(230,20,120,44,"Oxydant","ex. O₂")}${AR(130,42,228,42,"cv2")}<text x="180" y="34" text-anchor="middle" class="fx" style="font-weight:600">e⁻</text>
+<text x="70" y="88" text-anchor="middle" style="font-weight:600">est oxydé</text><text x="70" y="104" text-anchor="middle" class="s">perd des électrons</text>
+<text x="290" y="88" text-anchor="middle" style="font-weight:600">est réduit</text><text x="290" y="104" text-anchor="middle" class="s">gagne des électrons</text>
+<text x="180" y="134" text-anchor="middle" class="s">Les électrons vont du couple de E° le plus bas</text><text x="180" y="150" text-anchor="middle" class="s">vers le couple de E° le plus haut.</text></svg>`;
+CAP.redox="Le réducteur cède des électrons (il s'oxyde) ; l'oxydant les capte (il se réduit).";
+
+S.cstar=()=>{const hi="fill:var(--acc);fill-opacity:.3;stroke:var(--acc)";
+const pan=(cx,t,b,l,r,c,st)=>`${BOX(cx-23,12,46,24,t,0,st)}${BOX(cx-23,96,46,24,b,0,st)}${BOX(cx-82,54,46,24,l)}${BOX(cx+36,54,46,24,r)}
+<line class="ink" x1="${cx}" y1="56" x2="${cx}" y2="36"/><line class="ink" x1="${cx}" y1="76" x2="${cx}" y2="96"/><line class="ink" x1="${cx-14}" y1="66" x2="${cx-36}" y2="66"/><line class="ink" x1="${cx+14}" y1="66" x2="${cx+36}" y2="66"/>
+<text x="${cx}" y="72" text-anchor="middle" class="b">${c}</text>`;
+return `<svg viewBox="0 0 360 170" class="sv" role="img" aria-label="Carbone asymétrique : alanine et glycine">
+${pan(90,"CH₃","H","NH₂","COOH","C*")}${pan(270,"H","H","NH₂","COOH","C",hi)}
+<text x="90" y="144" text-anchor="middle" style="font-weight:600">Alanine</text><text x="90" y="160" text-anchor="middle" class="s">4 substituants différents : C*</text>
+<text x="270" y="144" text-anchor="middle" style="font-weight:600">Glycine</text><text x="270" y="160" text-anchor="middle" class="s">2 H identiques : pas de C*</text></svg>`};
+CAP.cstar="Un carbone asymétrique (C*) porte quatre substituants tous différents : il rend la molécule chirale.";
+
+S.sn1=()=>`<svg viewBox="0 0 360 180" class="sv" role="img" aria-label="Mécanisme SN1 : carbocation plan et mélange racémique">
+${AR(98,78,134,78)}${AR(226,70,260,44)}${AR(226,86,260,112)}
+${BOX(6,58,92,40,"Substrat","C tertiaire")}${BOX(134,58,92,40,"Carbocation","plan")}${BOX(262,16,92,40,"Produit","énantiomère R")}${BOX(262,100,92,40,"Produit","énantiomère S")}
+<text x="116" y="116" text-anchor="middle" class="s">étape 1 : lente</text>
+<text x="300" y="11" text-anchor="middle" class="fx" style="font-weight:600">Nu⁻ par le haut</text><text x="300" y="156" text-anchor="middle" class="fx" style="font-weight:600">Nu⁻ par le bas</text>
+<text x="180" y="176" text-anchor="middle" style="font-weight:600">deux côtés : mélange racémique</text></svg>`;
+CAP.sn1="SN1 : le groupe partant s'en va d'abord (carbocation plan), puis le nucléophile attaque des deux côtés : mélange racémique.";
+
+S.pka=()=>{const X=d=>44+(d+3)*49.33,Y=f=>160-120*f;let a="",b="";for(let d=-3;d<=3.001;d+=.1){const f=1/(1+10**d);a+=(a?"L":"M")+X(d).toFixed(1)+","+Y(f).toFixed(1);b+=(b?"L":"M")+X(d).toFixed(1)+","+Y(1-f).toFixed(1)}
+return `<svg viewBox="0 0 360 186" class="sv" role="img" aria-label="Proportion de la forme acide et de la forme basique selon le pH">
+<line class="ax" x1="44" y1="160" x2="344" y2="160"/><line class="ax" x1="44" y1="40" x2="44" y2="160"/><line class="ax ds" x1="${X(0)}" y1="40" x2="${X(0)}" y2="160"/>
+<path class="cv" d="${a}"/><path class="cv2" d="${b}"/>
+<text x="40" y="44" text-anchor="end" class="s">100 %</text><text x="40" y="104" text-anchor="end" class="s">50 %</text><text x="40" y="164" text-anchor="end" class="s">0 %</text>
+<text x="${X(0)}" y="32" text-anchor="middle" style="font-weight:600">pH = pKa</text>
+<text x="66" y="62" class="at" style="fill:var(--pri)">AH</text><text x="322" y="62" text-anchor="end" class="at fx">A⁻</text>
+<text x="100" y="146" text-anchor="middle" class="s">AH domine</text><text x="288" y="146" text-anchor="middle" class="s">A⁻ domine</text>
+<text x="${X(-1)}" y="177" text-anchor="middle" class="s">pKa − 1</text><text x="${X(0)}" y="177" text-anchor="middle" class="s">pKa</text><text x="${X(1)}" y="177" text-anchor="middle" class="s">pKa + 1</text><text x="344" y="177" text-anchor="end" class="s">pH</text></svg>`};
+CAP.pka="À pH = pKa, AH et A⁻ sont à 50 / 50. À pH < pKa, AH domine ; à pH > pKa, A⁻ domine.";
+
+S.phs=()=>{let bar="",tk="";for(let i=0;i<14;i++){const c=i+.5,st=c<7?`fill:var(--acc);fill-opacity:${((7-c)/7*.55).toFixed(2)}`:`fill:var(--pri);fill-opacity:${((c-7)/7*.55).toFixed(2)}`;bar+=`<rect x="${(20+i*22.857).toFixed(1)}" y="60" width="22.9" height="26" style="${st}"/>`}
+for(let i=0;i<=14;i++)tk+=`<text x="${(20+i*22.857).toFixed(1)}" y="102" text-anchor="middle" class="s">${i}</text>`;
+const xs=20+7.4*22.857;
+return `<svg viewBox="0 0 360 160" class="sv" role="img" aria-label="Échelle de pH de 0 à 14">
+<rect x="20" y="60" width="320" height="26" rx="3" class="ax"/>${bar}
+<text x="70" y="77" text-anchor="middle">acide</text><text x="180" y="77" text-anchor="middle">neutre</text><text x="285" y="77" text-anchor="middle">basique</text>
+<polygon class="pt" points="${xs.toFixed(1)},58 ${(xs-6).toFixed(1)},44 ${(xs+6).toFixed(1)},44"/><text x="${xs.toFixed(1)}" y="36" text-anchor="middle" class="fx" style="font-weight:600">sang 7,4</text>${tk}
+<text x="6" y="128" class="s">[H₃O⁺] = 1 mol/L</text><text x="180" y="128" text-anchor="middle" class="s">10⁻⁷</text><text x="354" y="128" text-anchor="end" class="s">10⁻¹⁴</text>
+<text x="180" y="152" text-anchor="middle" style="font-weight:600">1 unité de pH = facteur 10 sur [H₃O⁺]</text></svg>`};
+CAP.phs="Une unité de pH correspond à un facteur 10 sur [H₃O⁺]. Le sang est légèrement basique : pH 7,4.";
+
+S.bic=()=>`<svg viewBox="0 0 360 168" class="sv" role="img" aria-label="Rapport bicarbonates sur CO2 dans le sang">
+<text x="180" y="16" text-anchor="middle" style="font-weight:600">pH = 6,1 + log ([HCO₃⁻] / [CO₂])</text>
+<text x="8" y="52">HCO₃⁻</text><rect x="70" y="38" width="200" height="18" rx="3" class="soft"/><text x="278" y="52">24 mmol/L</text>
+<text x="8" y="86">CO₂</text><rect x="70" y="72" width="10" height="18" rx="2" style="fill:var(--acc);fill-opacity:.5;stroke:var(--acc);stroke-width:1.5"/><text x="88" y="86">1,2 mmol/L</text>
+<text x="180" y="118" text-anchor="middle" style="font-weight:600">24 / 1,2 = 20 ; log 20 = 1,3 ; pH = 7,4</text>
+<text x="180" y="142" text-anchor="middle" class="s">CO₂ : réglé par les poumons (minutes)</text><text x="180" y="158" text-anchor="middle" class="s">HCO₃⁻ : réglé par les reins (jours)</text></svg>`;
+CAP.bic="Valeurs usuelles du sang artériel. Le rapport 20 / 1 donne pH 7,4, bien que le pKa du couple soit de 6,1.";

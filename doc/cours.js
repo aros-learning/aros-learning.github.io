@@ -570,6 +570,7 @@ Un atome est formé d'un **noyau** et d'**électrons**.
 On note un noyau avec A en haut et Z en bas à gauche du symbole, par exemple carbone 12 : A = 12, Z = 6.
 
 Les **isotopes** sont des atomes de **même Z** mais de **A différent** (nombre de neutrons différent) : carbone 12 et carbone 14, iode 127 et iode 131. Ils ont les mêmes propriétés chimiques.
+@atome
 !R Z = nombre de protons (il définit l'élément). A = protons + neutrons. Isotopes : même Z, A différent.
 ## Électrons et classification périodique {ch-elec}
 Les électrons se répartissent en **couches** (K, L, M…) et en sous-couches (s, p, d). Les électrons de la dernière couche, les **électrons de valence**, déterminent la réactivité chimique.
@@ -580,6 +581,7 @@ L'**électronégativité** mesure la capacité d'un atome à attirer vers lui le
 
 |Élément|F|O|N|Cl|C|H|
 |Électronégativité|4,0|3,5|3,0|3,2|2,5|2,1|
+@eneg
 !R Électronégativité : F > O > N ≈ Cl > C > H.
 
 # Les liaisons chimiques {ch-liai}
@@ -592,6 +594,7 @@ Si l'un est plus électronégatif, il attire davantage la paire d'électrons : l
 !E Dans O–H, l'oxygène (3,5) est bien plus électronégatif que l'hydrogène (2,1) : la densité électronique est attirée vers O, qui porte δ−, et H porte δ+. La molécule d'eau est donc polaire.
 @h2o
 Si la différence d'électronégativité est très grande (plus de 1,7 environ), un électron est carrément **transféré** : on obtient deux ions et une **liaison ionique** (Na⁺ Cl⁻).
+@polar
 !R Covalente = paire d'électrons partagée. Polarisée si les électronégativités diffèrent : δ− sur l'atome le plus électronégatif.
 ## Géométrie des molécules {ch-geo}
 Les paires d'électrons autour d'un atome se repoussent et s'écartent au maximum (théorie VSEPR) :
@@ -622,6 +625,7 @@ Le **pH** mesure l'acidité d'une solution aqueuse :
 L'eau se dissocie légèrement : **Ke = [H₃O⁺] × [OH⁻] = 10⁻¹⁴** à 25 °C, d'où pH + pOH = 14.
 
 Une solution est **acide** si pH < 7, **neutre** si pH = 7, **basique** si pH > 7. Une unité de pH correspond à un facteur **10** sur [H₃O⁺].
+@phs
 !R pH = −log[H₃O⁺]. Une unité de pH = facteur 10 de concentration en H₃O⁺.
 ## Force des acides : Ka et pKa {ch-pka}
 Un **acide fort** se dissocie **totalement** dans l'eau (HCl, HNO₃, H₂SO₄ pour sa première acidité). Un **acide faible** ne se dissocie que **partiellement** (acide acétique, acide carbonique, acides aminés).
@@ -629,6 +633,7 @@ Un **acide fort** se dissocie **totalement** dans l'eau (HCl, HNO₃, H₂SO₄ 
 La force d'un acide faible est mesurée par sa **constante d'acidité Ka** :
 !F Ka = [A⁻] × [H₃O⁺] / [AH], et pKa = −log Ka
 **Plus le pKa est petit, plus l'acide est fort.** Pour un couple donné : à pH < pKa, la forme acide AH domine ; à pH > pKa, la forme basique A⁻ domine ; à pH = pKa, les deux sont en quantités égales.
+@pka
 ## Calculer le pH d'une solution {ch-calc}
 |Solution (concentration C)|Formule du pH|
 |Acide fort|pH = −log C|
@@ -656,6 +661,7 @@ Lors du **titrage** d'un acide faible par une base forte :
 Le pH du sang artériel est maintenu entre **7,38 et 7,42**. Le principal tampon est le couple **CO₂ / HCO₃⁻** (dioxyde de carbone dissous / ion bicarbonate), de **pKa = 6,1** :
 !F pH = 6,1 + log ([HCO₃⁻] / [CO₂])
 !E À pH 7,4 : log ([HCO₃⁻]/[CO₂]) = 7,4 − 6,1 = 1,3, donc le rapport vaut 10^1,3 ≈ 20. Il y a 20 fois plus de bicarbonates que de CO₂ dissous.
+@bic
 Ce tampon est très efficace bien que son pKa soit loin de 7,4, parce que ses deux composantes sont **régulées** : le **CO₂ par les poumons** (ventilation, en quelques minutes) et les **bicarbonates par les reins** (en quelques jours).
 - **Acidose** (pH < 7,38) : respiratoire si le CO₂ augmente ; métabolique si les bicarbonates baissent.
 - **Alcalose** (pH > 7,42) : respiratoire si le CO₂ baisse (hyperventilation) ; métabolique si les bicarbonates augmentent.
@@ -673,6 +679,7 @@ Chaque oxydant forme avec son réducteur conjugué un **couple redox** : Ox + n 
 En biologie, le **NADH** est un **réducteur** : il cède ses électrons à la chaîne respiratoire et redevient NAD⁺ (forme oxydée). L'**oxygène** est l'oxydant final, réduit en eau.
 
 Le **potentiel standard E°** mesure le pouvoir oxydant d'un couple : plus E° est élevé, plus l'oxydant est fort. Les électrons vont spontanément du couple de plus bas E° vers le couple de plus haut E°.
+@redox
 !R Réducteur : cède des électrons et s'oxyde. Oxydant : capte des électrons et se réduit.
 !P Moyen mnémotechnique : « le réducteur réduit l'autre, donc lui-même s'oxyde ».
 
@@ -682,6 +689,7 @@ Une molécule est **chirale** si elle n'est **pas superposable à son image dans
 
 La cause la plus fréquente est un **carbone asymétrique** (noté C*) : un carbone lié à **quatre substituants tous différents**.
 !E Dans l'alanine, le carbone α porte H, CH₃, NH₂ et COOH : c'est un C*. Dans la glycine, il porte deux H : pas de C*.
+@cstar
 !R Carbone asymétrique : 4 substituants différents. Il rend la molécule chirale.
 ## Énantiomères et diastéréoisomères {ch-enan}
 Les **stéréoisomères** ont la même formule et les mêmes liaisons, mais une disposition différente dans l'espace.
@@ -736,6 +744,8 @@ Dans une **substitution nucléophile**, un nucléophile remplace un **groupe par
 - la vitesse ne dépend que du **substrat** : v = k [substrat], réaction d'**ordre 1** ;
 - le carbocation plan peut être attaqué des deux côtés : on obtient un **mélange racémique** (racémisation) ;
 - favorisée sur les carbones **tertiaires** (carbocation stabilisé) et dans les solvants polaires protiques.
+
+@sn1
 
 |Critère|SN1|SN2|
 |Étapes|2 (carbocation)|1|
