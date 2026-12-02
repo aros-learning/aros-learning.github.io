@@ -440,3 +440,126 @@ return `<svg viewBox="0 0 360 176" class="sv" role="img" aria-label="Dissociatio
 ${col(60,"Glucose",[[0,"",21,"pt"]],1,"0,1 osmol/L")}${col(180,"NaCl",[[-17,"Na⁺"],[17,"Cl⁻"]],2,"0,2 osmol/L")}${col(300,"CaCl₂",[[-32,"Cl⁻"],[0,"Ca²⁺"],[32,"Cl⁻"]],3,"0,3 osmol/L")}
 <text x="180" y="170" text-anchor="middle" class="s">Osmolarité = i × C</text></svg>`};
 CAP.diss="Pour la même concentration molaire, plus la molécule se dissocie en particules, plus l'osmolarité est grande : il faut compter les particules.";
+
+/* ===== physiologie : schémas ajoutés ===== */
+/* le neurone */
+S.neur=()=>{let sh="";[[110,140],[148,178],[186,216],[224,254],[262,292]].forEach(a=>sh+=`<rect x="${a[0]}" y="84" width="${a[1]-a[0]}" height="22" rx="8" class="soft"/>`);
+return `<svg viewBox="0 0 360 184" class="sv" role="img" aria-label="Structure d'un neurone">
+<g class="ink"><line x1="52" y1="80" x2="24" y2="54"/><line x1="24" y1="54" x2="10" y2="48"/><line x1="24" y1="54" x2="26" y2="38"/><line x1="48" y1="96" x2="12" y2="96"/><line x1="52" y1="112" x2="24" y2="140"/><line x1="24" y1="140" x2="10" y2="146"/><line x1="24" y1="140" x2="30" y2="156"/></g>
+<line class="ink" x1="94" y1="95" x2="302" y2="95"/>${sh}
+<circle cx="70" cy="95" r="26" class="soft"/><circle cx="70" cy="95" r="9" class="pt"/>
+<g class="ink"><line x1="302" y1="95" x2="330" y2="72"/><line x1="302" y1="95" x2="336" y2="95"/><line x1="302" y1="95" x2="330" y2="118"/></g>
+<circle cx="333" cy="70" r="5" class="pt"/><circle cx="339" cy="95" r="5" class="pt"/><circle cx="333" cy="120" r="5" class="pt"/>
+<text x="6" y="30" class="s">dendrites</text>
+<text x="70" y="176" text-anchor="middle">corps cellulaire</text><line class="lead" x1="70" y1="162" x2="70" y2="124"/>
+<text x="102" y="68" text-anchor="middle">axone</text><line class="lead" x1="102" y1="72" x2="102" y2="92"/>
+<text x="200" y="52" text-anchor="middle">gaine de myéline</text><line class="lead" x1="200" y1="57" x2="200" y2="82"/>
+<text x="176" y="142" text-anchor="middle">nœud de Ranvier</text><line class="lead" x1="164" y1="128" x2="163" y2="100"/>
+<text x="352" y="162" text-anchor="end">terminaisons axonales</text><text x="352" y="176" text-anchor="end" class="s">(synapses)</text></svg>`};
+CAP.neur="Le signal va des dendrites vers le corps cellulaire, puis le long de l'axone, jusqu'aux terminaisons qui touchent la cellule suivante.";
+
+/* les phases du potentiel d'action : ions et canaux */
+S.pacan=()=>{const col=(cx,t,v,dir,len,cl,l1,l2)=>{const y0=95,a=dir>0?y0-len/2:y0+len/2,b=dir>0?y0+len/2:y0-len/2;return `<text x="${cx}" y="16" text-anchor="middle" style="font-weight:700;font-size:11.5px">${t}</text><text x="${cx}" y="31" text-anchor="middle" class="s">${v}</text><rect x="${cx-40}" y="88" width="80" height="14" rx="4" class="soft"/>${AR(cx,a,cx,b,cl)}<text x="${cx}" y="158" text-anchor="middle" style="font-size:11.5px">${l1}</text><text x="${cx}" y="172" text-anchor="middle" style="font-size:11.5px">${l2}</text>`};
+return `<svg viewBox="0 0 360 190" class="sv" role="img" aria-label="Mouvements de Na+ et K+ pendant les phases du potentiel d'action">
+${col(45,"Seuil","−55 mV",1,40,"cv2","canaux Na⁺","s'ouvrent")}${col(135,"Dépolar.","→ +30 mV",1,90,"cv2","Na⁺ entre","massivement")}${col(225,"Repolar.","→ −70 mV",-1,90,"cv","K⁺ sort,","Na⁺ inactivés")}${col(315,"Hyperpolar.","≈ −80 mV",-1,40,"cv","K⁺ sort","encore")}
+<text x="6" y="62" class="s">ext.</text><text x="6" y="132" class="s">int.</text>
+<line class="cv2" x1="30" y1="186" x2="44" y2="186"/><text x="48" y="190" class="s">Na⁺</text><line class="cv" x1="84" y1="186" x2="98" y2="186"/><text x="102" y="190" class="s">K⁺</text></svg>`};
+CAP.pacan="Orange : le Na⁺ entre (dépolarisation). Bleu-vert : le K⁺ sort (repolarisation, puis hyperpolarisation). La longueur de la flèche indique l'importance du flux.";
+
+/* périodes réfractaires */
+S.refr=()=>`<svg viewBox="0 0 360 206" class="sv" role="img" aria-label="Potentiel d'action avec périodes réfractaires absolue et relative">
+<rect x="90" y="36" width="55" height="134" style="fill:var(--acc);fill-opacity:.2"/><rect x="145" y="36" width="72" height="134" style="fill:var(--pri);fill-opacity:.14"/>
+<line class="ax" x1="30" y1="190" x2="345" y2="190"/><line class="ax" x1="30" y1="190" x2="30" y2="20"/>
+<line class="lead ds" x1="30" y1="50" x2="345" y2="50"/><line class="lead ds" x1="30" y1="135" x2="345" y2="135"/><line class="lead ds" x1="30" y1="150" x2="345" y2="150"/>
+<path class="cv" d="M30,150 H70 C80,150 85,135 90,135 C95,100 100,50 110,50 C120,50 130,100 145,150 C155,162 175,166 190,160 C205,158 215,152 230,150 H340"/>
+<text x="29" y="54" text-anchor="end" class="s">+30</text><text x="29" y="139" text-anchor="end" class="s">−55</text><text x="29" y="156" text-anchor="end" class="s">−70</text><text x="34" y="18" class="s">mV</text>
+<text x="338" y="204" text-anchor="end" class="s">temps (ms)</text>
+<text x="117" y="184" text-anchor="middle" style="font-size:11px;font-weight:600">Absolue</text><text x="181" y="184" text-anchor="middle" style="font-size:11px;font-weight:600">Relative</text>
+<text x="117" y="30" text-anchor="middle" class="s">aucun PA</text><text x="150" y="16" class="s">relative : PA si stimulus fort</text></svg>`;
+CAP.refr="Zone orange : réfractaire absolue (canaux Na⁺ inactivés, aucun PA possible). Zone bleue : réfractaire relative (PA possible avec un stimulus plus fort).";
+
+/* conduction saltatoire */
+S.salt=()=>{let sh="";[[8,64],[84,140],[160,216],[236,292],[312,348]].forEach(a=>sh+=`<rect x="${a[0]}" y="59" width="56" height="22" rx="8" class="soft"/>`);
+let hop="";[74,150,226].forEach(x=>hop+=`<path class="cv2" d="M${x},56 Q${x+38},14 ${x+76},56"/><polygon class="pt" points="${x+76},58 ${x+69},46 ${x+82},48"/>`);
+let sm="";for(let x=24;x<=300;x+=40)sm+=AR(x,150,x+24,150,"cv2");
+return `<svg viewBox="0 0 360 178" class="sv" role="img" aria-label="Conduction saltatoire sur une fibre myélinisée et conduction continue sur une fibre non myélinisée">
+<text x="8" y="14" style="font-weight:700">Fibre myélinisée : jusqu'à 100 m/s</text>
+<line class="ink" x1="4" y1="70" x2="352" y2="70"/>${sh}${hop}
+<circle cx="74" cy="70" r="4" class="pt"/><circle cx="150" cy="70" r="4" class="pt"/><circle cx="226" cy="70" r="4" class="pt"/><circle cx="302" cy="70" r="4" class="pt"/>
+<text x="36" y="100" text-anchor="middle" class="s">myéline</text><text x="200" y="100" text-anchor="middle" class="s">nœud de Ranvier</text><line class="lead" x1="200" y1="88" x2="226" y2="74"/>
+<text x="8" y="124" style="font-weight:700">Fibre non myélinisée : 0,5 à 2 m/s</text>
+<line class="ink" x1="4" y1="150" x2="352" y2="150"/>${sm}
+<text x="180" y="174" text-anchor="middle" class="s">Avec myéline, le PA saute de nœud en nœud.</text></svg>`};
+CAP.salt="Dans une fibre myélinisée, le PA « saute » d'un nœud de Ranvier au suivant : conduction plus rapide et plus économe.";
+
+/* synapse chimique */
+S.syn=()=>{let ves="";[[84,44],[116,58],[148,40],[180,60],[212,42]].forEach(a=>ves+=`<circle cx="${a[0]}" cy="${a[1]}" r="9" class="soft"/><circle cx="${a[0]}" cy="${a[1]}" r="3" class="pt"/>`);
+return `<svg viewBox="0 0 360 226" class="sv" role="img" aria-label="Synapse chimique">
+<rect x="40" y="22" width="280" height="72" rx="14" style="fill:var(--prisoft);stroke:var(--pri);stroke-width:1.6"/>
+<text x="180" y="14" text-anchor="middle" style="font-weight:700">Terminaison présynaptique</text>
+${ves}<path d="M232,94 a9,9 0 0 1 18,0" class="soft"/>
+<rect x="276" y="91" width="22" height="7" class="cv2" style="fill:var(--acc)"/>${AR(287,52,287,88,"cv2")}<text x="287" y="46" text-anchor="middle" class="at fx" style="font-size:13px">Ca²⁺</text>
+<text x="112" y="82" text-anchor="middle" class="s">vésicules</text>
+<circle cx="228" cy="108" r="3" class="pt"/><circle cx="242" cy="114" r="3" class="pt"/><circle cx="254" cy="106" r="3" class="pt"/>
+${AR(228,110,228,126)}${AR(244,116,244,126)}${AR(256,108,256,126)}
+<text x="120" y="114" text-anchor="middle" class="s">fente synaptique</text>
+<rect x="40" y="128" width="280" height="22" rx="8" class="soft"/>
+<polygon class="wd" points="220,128 228,138 236,128"/><polygon class="wd" points="236,128 244,138 252,128"/><polygon class="wd" points="252,128 260,138 268,128"/>
+<text x="180" y="166" text-anchor="middle" style="font-weight:700">Cellule suivante (récepteurs)</text>
+<text x="8" y="188" class="s">1. Le PA ouvre les canaux Ca²⁺ : le Ca²⁺ entre.</text>
+<text x="8" y="203" class="s">2. Exocytose du neurotransmetteur.</text>
+<text x="8" y="218" class="s">3. Il se fixe sur les récepteurs de la cellule suivante.</text></svg>`};
+CAP.syn="Le calcium déclenche la libération du neurotransmetteur. Il est ensuite dégradé (acétylcholinestérase) ou recapté.";
+
+/* débit cardiaque */
+S.dcb=()=>`<svg viewBox="0 0 360 150" class="sv" role="img" aria-label="Débit cardiaque égal fréquence fois volume d'éjection">
+${BOX(8,20,104,56,"FC","≈ 70 /min")}<text x="126" y="54" text-anchor="middle" class="at" style="font-size:22px">×</text>
+${BOX(140,20,104,56,"VES","≈ 70 mL")}<text x="258" y="54" text-anchor="middle" class="at" style="font-size:22px">=</text>
+${BOX(272,20,80,56,"DC","≈ 5 L/min","fill:var(--acc);fill-opacity:.22;stroke:var(--acc)")}
+<text x="180" y="108" text-anchor="middle" class="s">70 × 70 = 4 900 mL/min ≈ 5 L/min au repos</text>
+<text x="180" y="130" text-anchor="middle" style="font-weight:600">À l'effort : 20 à 25 L/min</text></svg>`;
+CAP.dcb="Le débit cardiaque est le volume éjecté par chaque ventricule en une minute : fréquence cardiaque × volume d'éjection systolique.";
+
+/* loi de Starling */
+S.sta=()=>{const X=x=>40+x,Y=y=>180-y;let d="";for(let x=0;x<=285;x+=5)d+=(x?"L":"M")+X(x)+","+Y(135*(1-Math.exp(-x/80))).toFixed(1);
+const A=70,B=150,fa=135*(1-Math.exp(-A/80)),fb=135*(1-Math.exp(-B/80));
+return `<svg viewBox="0 0 360 214" class="sv" role="img" aria-label="Loi de Frank-Starling">
+<line class="ax" x1="40" y1="180" x2="345" y2="180"/><line class="ax" x1="40" y1="180" x2="40" y2="14"/>
+<path class="cv" d="${d}"/>
+<line class="lead ds" x1="${X(A)}" y1="180" x2="${X(A)}" y2="${Y(fa)}"/><line class="lead ds" x1="40" y1="${Y(fa)}" x2="${X(A)}" y2="${Y(fa)}"/>
+<line class="lead ds" x1="${X(B)}" y1="180" x2="${X(B)}" y2="${Y(fb)}"/><line class="lead ds" x1="40" y1="${Y(fb)}" x2="${X(B)}" y2="${Y(fb)}"/>
+<circle cx="${X(A)}" cy="${Y(fa)}" r="5" class="pt"/><circle cx="${X(B)}" cy="${Y(fb)}" r="5" class="pt"/>
+<text x="${X(A)+8}" y="${Y(fa)+18}" class="at fx" style="font-size:13px">repos</text><text x="${X(B)+8}" y="${Y(fb)+18}" class="at fx" style="font-size:13px">retour veineux ↑</text>
+<text x="190" y="206" text-anchor="middle" class="s">remplissage du ventricule (précharge)</text><text x="46" y="24" class="s">VES</text></svg>`};
+CAP.sta="Plus le ventricule est rempli en fin de diastole, plus ses fibres sont étirées et plus la contraction est forte : le volume d'éjection augmente.";
+
+/* équilibre acido-basique : bascules */
+S.acido=()=>{const p=(cx,t,a,rl,rr,pH,comp)=>`<text x="${cx}" y="16" text-anchor="middle" style="font-weight:700;font-size:11.5px">${t}</text><polygon points="${cx},108 ${cx-12},128 ${cx+12},128" class="wd"/><g transform="translate(${cx},100) rotate(${a})"><line class="ink" x1="-42" y1="0" x2="42" y2="0" style="stroke-width:3"/><circle cx="-38" cy="-${rl+2}" r="${rl}" class="pt"/><circle cx="38" cy="-${rr+2}" r="${rr}" class="soft"/></g><text x="${cx}" y="150" text-anchor="middle" style="font-weight:600">${pH}</text><text x="${cx}" y="166" text-anchor="middle" class="s">${comp}</text>`;
+return `<svg viewBox="0 0 360 206" class="sv" role="img" aria-label="Équilibre entre CO2 et bicarbonates">
+${p(60,"Normal",0,9,9,"pH 7,40","")}${p(180,"Acidose resp.",-14,15,8,"pH bas","reins : HCO₃⁻ ↑")}${p(300,"Alcalose resp.",14,6,12,"pH haut","reins : HCO₃⁻ ↓")}
+<circle cx="14" cy="190" r="6" class="pt"/><text x="24" y="194" class="s">CO₂ (acide, poumons)</text><circle cx="182" cy="190" r="6" class="soft"/><text x="192" y="194" class="s">HCO₃⁻ (base, reins)</text></svg>`};
+CAP.acido="Le plateau le plus lourd fait pencher la bascule. Trop de CO₂ (hypoventilation) : acidose respiratoire. Trop peu de CO₂ (hyperventilation) : alcalose respiratoire.";
+
+/* néphron */
+S.neph=()=>{const m=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="9" class="head"/><text x="${x}" y="${y+4}" text-anchor="middle" class="w" style="font-size:11px">${n}</text>`;
+return `<svg viewBox="0 0 360 312" class="sv" role="img" aria-label="Le néphron">
+<circle cx="60" cy="42" r="24" style="fill:none;stroke:var(--pri);stroke-width:2.5"/><circle cx="60" cy="42" r="13" class="soft"/>${AR(6,42,32,42)}
+<path class="cv" d="M60,66 C45,80 75,86 60,100 C45,114 75,120 60,134 L60,184 C60,206 110,206 110,184 L110,134 C120,118 150,128 160,110 C170,92 190,100 200,84 L250,84"/>
+<line class="cv" x1="250" y1="40" x2="250" y2="196" style="stroke-width:6"/>${AR(250,196,250,222)}
+${m(24,22,1)}${m(84,98,2)}${m(85,214,3)}${m(196,66,4)}${m(272,120,4)}${m(272,214,5)}
+<text x="8" y="244" class="s">1  Glomérule : filtration (120 mL/min)</text>
+<text x="8" y="259" class="s">2  Tubule proximal : réabsorption massive</text>
+<text x="8" y="274" class="s">3  Anse de Henlé : concentre l'urine</text>
+<text x="8" y="289" class="s">4  Tubule distal et collecteur : aldostérone, ADH</text>
+<text x="8" y="304" class="s">5  Urine définitive : environ 1,5 L par jour</text></svg>`};
+CAP.neph="Le sang est filtré dans le glomérule, presque tout est réabsorbé (tubule proximal), l'anse de Henlé concentre l'urine, puis le tubule distal et le collecteur ajustent l'eau et les sels. Reste environ 1,5 L d'urine par jour (5).";
+
+/* régulation de la glycémie */
+S.gly=()=>`<svg viewBox="0 0 360 200" class="sv" role="img" aria-label="Régulation de la glycémie par l'insuline et le glucagon">
+<text x="6" y="12" style="font-weight:700">Quand la glycémie monte (repas)</text>
+${BOX(6,20,96,46,"Glycémie ↑","après un repas")}${AR(102,43,132,43)}${BOX(132,20,96,46,"Cellules β","insuline")}${AR(228,43,258,43)}${BOX(258,20,96,46,"Stockage","du glucose")}
+<text x="6" y="92" style="font-weight:700">Quand la glycémie baisse (jeûne)</text>
+${BOX(6,100,96,46,"Glycémie ↓","à jeun")}${AR(102,123,132,123)}${BOX(132,100,96,46,"Cellules α","glucagon")}${AR(228,123,258,123)}${BOX(258,100,96,46,"Foie libère","du glucose","fill:var(--acc);fill-opacity:.2;stroke:var(--acc)")}
+<text x="180" y="172" text-anchor="middle" style="font-weight:600">Insuline : seule hormone hypoglycémiante</text>
+<text x="180" y="190" text-anchor="middle" class="s">Hyperglycémiants : glucagon, adrénaline, cortisol, GH</text></svg>`;
+CAP.gly="Deux hormones antagonistes du pancréas maintiennent la glycémie autour de 1 g/L : l'insuline (cellules β) la fait baisser, le glucagon (cellules α) la fait monter.";

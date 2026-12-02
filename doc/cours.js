@@ -745,6 +745,7 @@ Le **neurone** est la cellule qui transmet l'information nerveuse sous forme de 
 - les **terminaisons axonales**, qui transmettent le signal à la cellule suivante par une **synapse**.
 
 La myéline est produite par les **cellules de Schwann** dans les nerfs périphériques et par les **oligodendrocytes** dans le cerveau et la moelle.
+@neur
 ## Le potentiel de repos {ph-pr}
 Au repos, l'intérieur du neurone est **négatif** par rapport à l'extérieur : le **potentiel de repos** vaut environ **−70 mV**.
 @pa
@@ -775,6 +776,7 @@ Le **potentiel d'action (PA)** est une inversion brève (environ 1 à 2 ms) et s
 - les **canaux K⁺ voltage-dépendants** s'ouvrent, avec un léger retard : le **K⁺ sort** et le potentiel redescend.
 
 **4. Hyperpolarisation.** Les canaux K⁺ se referment lentement : le potentiel descend un peu en dessous du repos (vers −80 mV), puis revient à −70 mV.
+@pacan
 
 La **pompe Na⁺/K⁺** ne participe pas directement au PA : elle restaure les gradients sur le long terme. Un seul PA ne déplace qu'une quantité infime d'ions.
 !R Seuil −55 mV. Dépolarisation = entrée de Na⁺. Repolarisation = sortie de K⁺ (et inactivation des canaux Na⁺).
@@ -788,6 +790,7 @@ Comment le neurone code-t-il alors l'intensité d'un stimulus ? Par la **fréque
 Juste après un PA, le neurone ne peut pas en produire un autre normalement.
 - **Période réfractaire absolue** : les canaux Na⁺ sont **inactivés** et ne peuvent pas se rouvrir tout de suite. **Aucun PA** n'est possible, **quelle que soit l'intensité** de la stimulation.
 - **Période réfractaire relative** : une partie des canaux Na⁺ est récupérée, mais des canaux K⁺ sont encore ouverts (hyperpolarisation). Un PA est possible avec une stimulation **plus forte** que la normale.
+@refr
 
 Rôles : les périodes réfractaires imposent un **sens unique** de propagation (le PA ne peut pas revenir en arrière) et **limitent la fréquence** maximale des PA.
 !R Réfractaire absolue : canaux Na⁺ inactivés, aucun PA possible. Relative : PA possible avec un stimulus plus fort.
@@ -799,11 +802,13 @@ Sur une fibre **non myélinisée**, le PA est régénéré de proche en proche, 
 Sur une fibre **myélinisée**, la myéline **isole** électriquement la membrane, et les canaux Na⁺ sont **concentrés aux nœuds de Ranvier**. Le PA n'est régénéré qu'aux nœuds : il « **saute** » d'un nœud au suivant. C'est la **conduction saltatoire**. Elle est :
 - beaucoup plus **rapide** (jusqu'à 100 m/s ou plus) ;
 - plus **économe** en énergie, car moins d'ions traversent la membrane.
+@salt
 
 La vitesse augmente aussi avec le **diamètre** de l'axone. Les maladies qui détruisent la myéline (comme la sclérose en plaques) ralentissent ou bloquent la conduction.
 !R Myéline : conduction saltatoire de nœud de Ranvier en nœud de Ranvier, plus rapide et plus économe.
 ## La synapse chimique {ph-syn}
 À la synapse, l'arrivée du PA dans la terminaison ouvre des **canaux calciques** : le **Ca²⁺ entre** et déclenche l'**exocytose** des vésicules contenant le **neurotransmetteur** (acétylcholine, glutamate, GABA…). Le neurotransmetteur traverse la fente synaptique et se fixe sur des **récepteurs** de la cellule suivante, ce qui l'excite ou l'inhibe. Il est ensuite dégradé (l'acétylcholinestérase dégrade l'acétylcholine) ou recapté.
+@syn
 
 # Le cœur et la circulation {ph-coeur}
 ## Anatomie et circulations {ph-circ}
@@ -824,6 +829,7 @@ Le **débit cardiaque (DC)** est le volume de sang éjecté par chaque ventricul
 - **FC** : fréquence cardiaque (environ 70 battements/min au repos) ;
 - **VES** : volume d'éjection systolique, le volume éjecté à chaque battement (environ 70 mL). VES = volume télédiastolique − volume télésystolique.
 !E 70 battements/min × 70 mL = 4 900 mL/min, soit environ 5 L/min au repos. À l'effort, le débit peut atteindre 20 à 25 L/min.
+@dcb
 La **fraction d'éjection** est la part du volume télédiastolique éjectée à chaque battement : normalement environ 60 %.
 
 La **pression artérielle moyenne** dépend du débit et des résistances : PA = DC × RPT (résistances périphériques totales).
@@ -835,6 +841,7 @@ Le VES dépend de trois facteurs :
 - la **postcharge** : la résistance que le ventricule doit vaincre pour éjecter (pression aortique).
 
 La **loi de Frank-Starling** : plus le ventricule est **rempli**, plus ses fibres sont **étirées**, et plus elles se contractent **fort**. Une augmentation du retour veineux entraîne donc une **augmentation du VES**. Ainsi, le cœur éjecte automatiquement ce qu'il reçoit, et les deux ventricules restent équilibrés.
+@sta
 
 La **fréquence cardiaque** est réglée par le **système nerveux autonome** : le sympathique l'accélère (noradrénaline), le parasympathique la ralentit (nerf vague, acétylcholine).
 !R Starling : plus de retour veineux → fibres plus étirées → contraction plus forte → VES augmenté.
@@ -868,6 +875,7 @@ Inversement, en cas d'**acidose métabolique** (acidocétose diabétique, insuff
 |Alcalose respiratoire|haut|PaCO₂ basse|reins : HCO₃⁻ diminue|
 |Acidose métabolique|bas|HCO₃⁻ bas|poumons : hyperventilation|
 |Alcalose métabolique|haut|HCO₃⁻ haut|poumons : hypoventilation|
+@acido
 !R Hypoventilation → CO₂ augmente → acidose respiratoire. Hyperventilation → alcalose respiratoire.
 
 # Le rein {ph-rein}
@@ -877,6 +885,7 @@ Chaque rein contient environ **un million de néphrons** : le néphron est l'**u
 - le **tubule contourné proximal**, qui **réabsorbe** l'essentiel de l'eau, du Na⁺, la totalité du glucose et des acides aminés ;
 - l'**anse de Henlé**, qui permet de concentrer l'urine ;
 - le **tubule contourné distal** et le **tube collecteur**, où se fait l'ajustement fin, sous le contrôle des hormones (aldostérone pour le Na⁺ et le K⁺, ADH pour l'eau).
+@neph
 ## Les trois mécanismes {ph-filt}
 - **Filtration glomérulaire** : environ **120 mL/min**, soit **180 L de filtrat par jour**. Les cellules sanguines et les grosses protéines ne sont pas filtrées.
 - **Réabsorption** : plus de 99 % du filtrat retourne dans le sang.
@@ -903,6 +912,7 @@ Le **pancréas endocrine** contient les **îlots de Langerhans**, qui sécrèten
 **Le glucagon** (cellules **α**) est **hyperglycémiant**. Sécrété à jeun, quand la glycémie baisse, il agit surtout sur le **foie** :
 - **glycogénolyse** : dégradation du glycogène en glucose ;
 - **néoglucogenèse** : fabrication de glucose à partir d'acides aminés, de lactate ou de glycérol.
+@gly
 
 D'autres hormones sont hyperglycémiantes : adrénaline, cortisol, hormone de croissance.
 
