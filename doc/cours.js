@@ -401,6 +401,7 @@ La bicouche est **imperméable** aux **ions** (Na⁺, K⁺, Cl⁻…), aux gross
 **Diffusion facilitée** : la molécule traverse grâce à une protéine, toujours dans le sens du gradient :
 - les **canaux** forment un pore (canaux ioniques : canaux K⁺, canaux Na⁺…) ; ils peuvent être ouverts en permanence (canaux de fuite) ou s'ouvrir selon le voltage ou un ligand ;
 - les **transporteurs** fixent la molécule et changent de forme (exemple : **GLUT**, transporteurs du glucose).
+@trans
 !R Diffusion simple : seulement les petites molécules apolaires (O₂, CO₂). Ions et glucose ont besoin d'une protéine (canal ou transporteur).
 !P Le glucose est petit mais polaire : il ne traverse pas la bicouche seul.
 ## Transports actifs {ce-actif}
@@ -418,6 +419,7 @@ Rôles de la pompe : créer les gradients de Na⁺ et de K⁺ indispensables au 
 
 **Transport actif secondaire** : il utilise l'énergie du **gradient de Na⁺** créé par la pompe. Exemple : le **SGLT** (intestin, rein) fait entrer en même temps Na⁺ et glucose (symport) : le Na⁺ « descend » son gradient et entraîne le glucose contre le sien.
 
+@actif
 **Transports vésiculaires** : l'**endocytose** fait entrer de grosses particules en invaginant la membrane ; l'**exocytose** libère le contenu de vésicules à l'extérieur (sécrétion d'hormones, de neurotransmetteurs).
 !R Pompe Na⁺/K⁺ : 3 Na⁺ sortent, 2 K⁺ entrent, 1 ATP. Électrogène. Si on la bloque : Na⁺ s'accumule, la cellule gonfle et se dépolarise.
 
@@ -427,6 +429,7 @@ Le **noyau** contient l'ADN, associé à des protéines (histones) sous forme de
 
 Le **nucléole**, zone dense du noyau, fabrique les ARN ribosomiques et assemble les sous-unités des **ribosomes**.
 
+@noy
 C'est dans le noyau qu'ont lieu la **réplication** de l'ADN et la **transcription** (ADN → ARN).
 ## Réticulum endoplasmique et appareil de Golgi {ce-reg}
 Le **réticulum endoplasmique granuleux (REG)**, ou rugueux, est un réseau de sacs aplatis couvert de **ribosomes**. Ces ribosomes synthétisent :
@@ -452,6 +455,7 @@ Une protéine est envoyée au bon endroit grâce à des **signaux d'adressage**,
 - avec des segments hydrophobes transmembranaires, elle reste ancrée dans une **membrane**.
 
 Les protéines **sans peptide signal** sont synthétisées par les ribosomes libres. Elles restent dans le **cytosol**, sauf si elles possèdent un signal vers le **noyau** (séquence NLS) ou vers la **mitochondrie**.
+@sec
 !R Peptide signal seul : REG → Golgi → vésicules → sécrétion (voie par défaut).
 !P Sans peptide signal, une protéine ne peut pas être sécrétée par la voie classique, même si elle possède un signal nucléaire.
 ## Lysosomes et peroxysomes {ce-lyso}
@@ -465,8 +469,10 @@ La **mitochondrie** est la centrale énergétique de la cellule. Elle possède :
 - une **matrice**, qui contient les enzymes du **cycle de Krebs** et de la β-oxydation des acides gras ;
 - son propre **ADN** circulaire (ADN mitochondrial), transmis **par la mère**, et ses propres ribosomes. C'est un héritage d'une ancienne bactérie (théorie endosymbiotique).
 
+@mito
 Principe de la phosphorylation oxydative : les électrons apportés par NADH et FADH₂ circulent le long de la chaîne respiratoire jusqu'à l'**oxygène**, qui forme de l'eau. Cette circulation pompe des protons vers l'espace entre les deux membranes. Les protons reviennent dans la matrice à travers l'**ATP synthase**, qui fabrique de l'ATP.
 
+@phox
 Les **globules rouges** n'ont pas de mitochondries : ils ne produisent leur ATP que par la glycolyse.
 !R Membrane interne mitochondriale = chaîne respiratoire + ATP synthase = phosphorylation oxydative. Matrice = cycle de Krebs.
 
@@ -499,6 +505,7 @@ L'ADN polymérase **corrige ses erreurs** (relecture), ce qui rend la copie trè
 ## De l'ADN aux protéines {ce-expr}
 - La **transcription** (dans le noyau) copie un gène en **ARN messager**, grâce à l'ARN polymérase.
 - La **traduction** (dans le cytoplasme, par les ribosomes) lit l'ARNm par groupes de trois bases, les **codons**, et assemble la chaîne d'acides aminés correspondante. Le code génétique compte 64 codons pour 20 acides aminés, avec un codon de départ (AUG) et trois codons stop.
+@expr
 
 # Le cycle cellulaire {ce-cyc}
 ## Les phases du cycle {ce-phases}
@@ -521,6 +528,7 @@ La protéine **p53**, surnommée « **gardienne du génome** », est activée qu
 - **bloque le cycle en G1** (via la protéine p21), pour laisser le temps de **réparer** l'ADN ;
 - si les lésions sont trop graves, déclenche l'**apoptose** (mort cellulaire programmée).
 
+@p53
 Le gène de p53 est muté dans environ la moitié des cancers : les cellules continuent alors à se diviser malgré un ADN abîmé.
 !R p53 : lésion de l'ADN → arrêt en G1 pour réparer, sinon apoptose. Gène suppresseur de tumeur.
 ## La mitose {ce-mitose}
@@ -531,6 +539,7 @@ La mitose produit **deux cellules filles identiques** à la cellule mère (2n �
 - **anaphase** : les **chromatides sœurs se séparent** (les cohésines qui les reliaient sont coupées) et migrent chacune vers un pôle ;
 - **télophase** : les chromosomes se décondensent, deux noyaux se reforment ;
 - **cytodiérèse** : le cytoplasme se divise en deux.
+@mitose
 !R Métaphase : alignement. Anaphase : séparation des chromatides sœurs.
 ## La méiose {ce-meiose}
 La méiose produit les **gamètes**. À partir d'une cellule **diploïde (2n = 46)**, elle donne **quatre cellules haploïdes (n = 23)**, toutes génétiquement différentes. Elle comprend deux divisions successives, après une seule réplication.
@@ -544,6 +553,7 @@ La méiose produit les **gamètes**. À partir d'une cellule **diploïde (2n = 4
 |Après la phase S|46|2|
 |Après la méiose I|23|2|
 |Après la méiose II|23|1|
+@meiose
 !R Méiose I sépare les homologues (on passe à n = 23, chromosomes encore doubles). Méiose II sépare les chromatides.
 !P Ne pas confondre nombre de chromosomes et quantité d'ADN : après la méiose I, il y a 23 chromosomes mais encore 2 chromatides chacun.
 `;

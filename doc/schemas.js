@@ -664,3 +664,108 @@ ${c(172,70,"VP = 90")}${c(297,70,"FP = 40")}${c(172,120,"FN = 10")}${c(297,120,"
 S.t2se=()=>T2X(1);S.t2vp=()=>T2X(0);
 CAP.t2se="Sensibilité : on lit la colonne des malades. Spécificité : la colonne des non-malades.";
 CAP.t2vp="VPP : on lit la ligne « test + ». VPN : la ligne « test − ».";
+
+/* ---------- biologie cellulaire ---------- */
+S.trans=()=>`<svg viewBox="0 0 360 204" class="sv" role="img" aria-label="Transports passifs : diffusion simple, canal, transporteur">
+<text x="180" y="14" text-anchor="middle" class="s">côté très concentré</text>
+<rect x="10" y="84" width="340" height="28" rx="6" class="soft"/>
+<rect x="160" y="74" width="12" height="48" rx="4" class="soft"/><rect x="188" y="74" width="12" height="48" rx="4" class="soft"/><ellipse cx="290" cy="98" rx="24" ry="30" class="soft"/>
+${AR(70,40,70,160,"cv2")}${AR(180,40,180,160,"cv2")}${AR(290,40,290,160,"cv2")}
+<text x="70" y="32" text-anchor="middle" style="font-weight:600">O₂, CO₂</text><text x="180" y="32" text-anchor="middle" style="font-weight:600">ions</text><text x="290" y="32" text-anchor="middle" style="font-weight:600">glucose</text>
+<text x="70" y="178" text-anchor="middle">Diffusion simple</text><text x="180" y="178" text-anchor="middle">Canal</text><text x="290" y="178" text-anchor="middle">Transporteur</text>
+<text x="180" y="198" text-anchor="middle" class="s">côté peu concentré</text></svg>`;
+CAP.trans="Un transport passif suit le gradient, sans énergie. Seules les petites molécules apolaires traversent la bicouche seules.";
+
+S.actif=()=>`<svg viewBox="0 0 360 244" class="sv" role="img" aria-label="Pompe Na+/K+ et symport SGLT">
+<rect x="10" y="100" width="340" height="28" rx="6" class="soft"/><rect x="60" y="88" width="80" height="52" rx="12" class="soft"/><rect x="240" y="88" width="60" height="52" rx="12" class="soft"/>
+<text x="6" y="70" class="s">extérieur</text><text x="6" y="160" class="s">intérieur</text>
+${AR(82,160,82,54,"cv2")}${AR(118,54,118,160,"cv2")}${AR(248,54,248,160,"cv2")}${AR(292,54,292,160,"cv2")}
+<text x="118" y="44" text-anchor="middle" style="font-weight:600">2 K⁺</text><text x="246" y="44" text-anchor="middle" style="font-weight:600">Na⁺</text><text x="296" y="44" text-anchor="middle" style="font-weight:600">glucose</text>
+<text x="82" y="176" text-anchor="middle" style="font-weight:600">3 Na⁺</text><text x="100" y="196" text-anchor="middle" class="fx" style="font-weight:600">ATP → ADP + Pi</text>
+<text x="100" y="220" text-anchor="middle">Pompe Na⁺/K⁺ (primaire)</text><text x="270" y="196" text-anchor="middle">SGLT (secondaire)</text>
+<text x="270" y="220" text-anchor="middle" class="s">énergie : gradient de Na⁺</text></svg>`;
+CAP.actif="Pompe Na⁺/K⁺ : transport actif primaire (ATP). SGLT : transport actif secondaire, l'énergie vient du gradient de Na⁺.";
+
+S.noy=()=>{const pore=a=>{const r=a*Math.PI/180;return `<circle cx="${(110+75*Math.cos(r)).toFixed(1)}" cy="${(100+75*Math.sin(r)).toFixed(1)}" r="5" style="fill:var(--card);stroke:var(--acc);stroke-width:2.2"/>`};
+return `<svg viewBox="0 0 360 200" class="sv" role="img" aria-label="Le noyau : enveloppe, pores, nucléole, chromatine">
+<circle cx="110" cy="100" r="82" class="cv" style="stroke-width:2"/><circle cx="110" cy="100" r="68" class="cv" style="stroke-width:2"/>${pore(35)}${pore(140)}${pore(215)}${pore(325)}
+<circle cx="92" cy="88" r="16" class="head"/>
+<path class="ink" d="M72,126 q10,-10 20,0 t20,0 t20,0 M78,142 q10,-10 20,0 t20,0 M124,70 q8,-10 16,0 t16,0"/>
+<line class="lead" x1="180" y1="48" x2="214" y2="38"/><text x="218" y="36" style="font-weight:600">enveloppe nucléaire</text><text x="218" y="50" class="s">(double membrane)</text>
+<line class="lead" x1="108" y1="88" x2="214" y2="88"/><text x="218" y="92" style="font-weight:600">nucléole</text>
+<line class="lead" x1="132" y1="123" x2="214" y2="128"/><text x="218" y="132" style="font-weight:600">chromatine</text>
+<line class="lead" x1="171" y1="143" x2="214" y2="168"/><text x="218" y="172" style="font-weight:600">pore nucléaire</text></svg>`};
+CAP.noy="Le noyau : double membrane percée de pores, nucléole (fabrique les ribosomes) et chromatine (ADN + histones).";
+
+S.sec=()=>`<svg viewBox="0 0 360 172" class="sv" role="img" aria-label="Devenir des protéines selon leur adressage">
+${AR(108,31,130,31)}${AR(180,52,58,110)}${AR(180,52,180,110)}${AR(180,52,302,110)}
+${BOX(8,10,100,42,"REG","peptide signal")}${BOX(130,10,100,42,"Golgi","glycosylation")}${BOX(252,10,100,42,"Ribosomes","cytosol, noyau")}
+${BOX(6,112,104,42,"Sécrétion","voie par défaut")}${BOX(128,112,104,42,"Lysosome","mannose-6-P")}${BOX(250,112,104,42,"Membrane","protéine ancrée")}
+<text x="180" y="168" text-anchor="middle" class="s">sortie du Golgi : le signal porté décide</text></svg>`;
+CAP.sec="Avec un peptide signal, la protéine passe par le REG puis le Golgi ; la suite dépend des signaux portés. Sans peptide signal : ribosome libre.";
+
+S.mito=()=>`<svg viewBox="0 0 360 200" class="sv" role="img" aria-label="Structure d'une mitochondrie">
+<rect x="10" y="20" width="230" height="150" rx="70" class="soft"/>
+<rect x="26" y="36" width="198" height="118" rx="56" style="fill:var(--card);stroke:var(--pri);stroke-width:2"/>
+<path class="cv" style="stroke-linecap:round;stroke-width:2.2" d="M80,38 V86 M130,38 V86 M180,38 V86 M105,152 V104 M155,152 V104 M205,152 V104"/>
+<text x="125" y="100" text-anchor="middle" class="s">matrice</text><circle cx="52" cy="100" r="9" class="cv2" style="stroke-width:2"/>
+<line class="lead" x1="214" y1="24" x2="250" y2="38"/><text x="252" y="34" style="font-weight:600">membrane</text><text x="252" y="47" style="font-weight:600">externe</text>
+<line class="lead" x1="226" y1="90" x2="250" y2="88"/><text x="252" y="82" style="font-weight:600">membrane</text><text x="252" y="95" style="font-weight:600">interne</text>
+<line class="lead" x1="180" y1="84" x2="250" y2="124"/><text x="252" y="128" style="font-weight:600">crêtes</text>
+<line class="lead" x1="233" y1="140" x2="250" y2="152"/><text x="252" y="156" class="s">espace inter-</text><text x="252" y="170" class="s">membranaire</text>
+<line class="lead" x1="52" y1="109" x2="40" y2="181"/><text x="8" y="194" style="font-weight:600">ADN mitochondrial</text></svg>`;
+CAP.mito="Chaîne respiratoire et ATP synthase : membrane interne et crêtes. Cycle de Krebs : matrice.";
+
+S.phox=()=>`<svg viewBox="0 0 360 212" class="sv" role="img" aria-label="Phosphorylation oxydative">
+<text x="8" y="14" class="s">espace intermembranaire</text>
+<rect x="10" y="96" width="340" height="24" rx="6" class="soft"/>
+<rect x="40" y="84" width="40" height="48" rx="8" class="soft"/><rect x="90" y="84" width="40" height="48" rx="8" class="soft"/><rect x="140" y="84" width="40" height="48" rx="8" class="soft"/>
+<rect x="262" y="84" width="36" height="48" rx="8" class="soft"/><circle cx="280" cy="148" r="14" class="soft"/>
+${AR(60,84,60,48)}${AR(110,84,110,48)}${AR(160,84,160,48)}<text x="110" y="42" text-anchor="middle" style="font-weight:600">H⁺ pompés</text>
+${AR(50,150,50,134,"cv2")}<text x="50" y="164" text-anchor="middle" style="font-weight:600">NADH</text>
+<line class="cv2" x1="56" y1="108" x2="160" y2="108" style="stroke-dasharray:5 4"/><text x="85" y="76" text-anchor="middle" class="fx" style="font-weight:600">e⁻</text>
+${AR(160,134,160,152)}<text x="160" y="166" text-anchor="middle" style="font-weight:600">O₂ → H₂O</text>
+${AR(280,48,280,84)}<text x="280" y="42" text-anchor="middle" style="font-weight:600">H⁺ reviennent</text>
+<text x="280" y="184" text-anchor="middle" class="fx" style="font-weight:600">ADP + Pi → ATP</text>
+<text x="108" y="204" text-anchor="middle" class="s">chaîne respiratoire</text><text x="280" y="204" text-anchor="middle" class="s">ATP synthase</text><text x="350" y="152" text-anchor="end" class="s">matrice</text></svg>`;
+CAP.phox="Les électrons du NADH vont jusqu'à l'O₂ et l'énergie sert à pomper des H⁺. Leur retour par l'ATP synthase fabrique l'ATP.";
+
+S.expr=()=>`<svg viewBox="0 0 360 162" class="sv" role="img" aria-label="De l'ADN à la protéine">
+${AR(100,27,132,27)}${AR(226,27,258,27)}
+${BOX(8,10,92,34,"ADN","noyau")}${BOX(134,10,92,34,"ARNm","messager")}${BOX(260,10,92,34,"Protéine","ribosome")}
+<text x="117" y="62" text-anchor="middle" class="s">transcription</text><text x="243" y="62" text-anchor="middle" class="s">traduction</text>
+<text x="180" y="88" text-anchor="middle" class="s">ARNm lu par groupes de 3 bases : les codons</text>
+${BOX(50,96,60,26,"AUG")}${BOX(116,96,60,26,"GCU")}${BOX(182,96,60,26,"UUC")}${BOX(248,96,60,26,"UAA")}
+<text x="80" y="142" text-anchor="middle">Met (départ)</text><text x="146" y="142" text-anchor="middle">Ala</text><text x="212" y="142" text-anchor="middle">Phe</text><text x="278" y="142" text-anchor="middle">stop</text></svg>`;
+CAP.expr="Transcription dans le noyau, traduction par les ribosomes : un codon de 3 bases code un acide aminé.";
+
+S.mitose=()=>{const X=(x,y,s,c)=>`<path d="M${x-s},${y-s} L${x+s},${y+s} M${x+s},${y-s} L${x-s},${y+s}" class="${c||"cv2"}" style="stroke-linecap:round"/>`;
+const vt=(x,y)=>`<path class="cv2" style="stroke-linecap:round;stroke-linejoin:round" d="M${x-5},${y+6} L${x},${y-4} L${x+5},${y+6}"/>`,vb=(x,y)=>`<path class="cv2" style="stroke-linecap:round;stroke-linejoin:round" d="M${x-5},${y-6} L${x},${y+4} L${x+5},${y-6}"/>`;
+return `<svg viewBox="0 0 360 134" class="sv" role="img" aria-label="Les phases de la mitose">
+<ellipse cx="48" cy="56" rx="38" ry="34" class="soft"/><ellipse cx="136" cy="56" rx="38" ry="34" class="soft"/><ellipse cx="224" cy="56" rx="38" ry="34" class="soft"/><ellipse cx="312" cy="56" rx="40" ry="28" class="soft"/>
+<circle cx="48" cy="56" r="26" class="ax ds"/>${X(38,48,6)}${X(58,52,6)}${X(46,68,6)}
+<line class="lead" x1="136" y1="24" x2="122" y2="56"/><line class="lead" x1="136" y1="24" x2="150" y2="56"/><line class="lead" x1="136" y1="88" x2="122" y2="56"/><line class="lead" x1="136" y1="88" x2="150" y2="56"/>${X(122,56,6)}${X(136,56,6)}${X(150,56,6)}
+${vt(210,38)}${vt(224,36)}${vt(238,38)}${vb(210,76)}${vb(224,78)}${vb(238,76)}
+<line class="ink" x1="312" y1="28" x2="312" y2="38"/><line class="ink" x1="312" y1="74" x2="312" y2="84"/>
+<ellipse cx="292" cy="56" rx="12" ry="14" style="fill:var(--acc);fill-opacity:.3;stroke:var(--acc);stroke-width:1.6"/><ellipse cx="332" cy="56" rx="12" ry="14" style="fill:var(--acc);fill-opacity:.3;stroke:var(--acc);stroke-width:1.6"/>
+<text x="48" y="110" text-anchor="middle" style="font-weight:600">Prophase</text><text x="136" y="110" text-anchor="middle" style="font-weight:600">Métaphase</text><text x="224" y="110" text-anchor="middle" style="font-weight:600">Anaphase</text><text x="312" y="110" text-anchor="middle" style="font-weight:600">Télophase</text>
+<text x="48" y="126" text-anchor="middle" class="s">condensation</text><text x="136" y="126" text-anchor="middle" class="s">alignement</text><text x="224" y="126" text-anchor="middle" class="s">séparation</text><text x="312" y="126" text-anchor="middle" class="s">2 noyaux</text></svg>`};
+CAP.mitose="Mitose : 2n → 2n. Les chromosomes s'alignent en métaphase, les chromatides sœurs se séparent en anaphase.";
+
+S.meiose=()=>{const X=(x,y,s,c)=>`<path d="M${x-s},${y-s} L${x+s},${y+s} M${x+s},${y-s} L${x-s},${y+s}" class="${c}" style="stroke-linecap:round"/>`,I=(x,y,h,c)=>`<line class="${c}" x1="${x}" y1="${y-h}" x2="${x}" y2="${y+h}" style="stroke-linecap:round"/>`;
+let l3="";[45,135,225,315].forEach(x=>{l3+=`<circle cx="${x}" cy="212" r="26" class="soft"/>${I(x-7,212,10,"cv")}${I(x+7,213,6,"cv2")}`});
+return `<svg viewBox="0 0 360 254" class="sv" role="img" aria-label="Méiose : de une cellule diploïde à quatre cellules haploïdes">
+<circle cx="180" cy="38" r="32" class="soft"/>${X(166,30,10,"cv")}${X(194,30,10,"cv")}${X(168,50,6,"cv2")}${X(192,50,6,"cv2")}
+<text x="222" y="34" style="font-weight:600">2n = 4</text><text x="222" y="50" class="s">après réplication</text>
+${AR(165,68,112,102)}${AR(195,68,248,102)}<text x="180" y="92" text-anchor="middle" style="font-weight:600">Méiose I</text>
+<circle cx="90" cy="128" r="30" class="soft"/>${X(80,124,10,"cv")}${X(102,136,6,"cv2")}<circle cx="270" cy="128" r="30" class="soft"/>${X(260,124,10,"cv")}${X(282,136,6,"cv2")}
+<text x="180" y="124" text-anchor="middle" style="font-weight:600">n = 2</text><text x="180" y="138" text-anchor="middle" class="s">2 chromatides</text>
+${AR(82,159,52,185)}${AR(98,159,128,185)}${AR(262,159,232,185)}${AR(278,159,308,185)}<text x="180" y="172" text-anchor="middle" style="font-weight:600">Méiose II</text>
+${l3}<text x="180" y="248" text-anchor="middle" class="s">4 cellules haploïdes : n = 2, 1 chromatide</text></svg>`};
+CAP.meiose="Schéma avec 2n = 4 (chez l'humain 2n = 46). Méiose I : les homologues se séparent. Méiose II : les chromatides sœurs se séparent.";
+
+S.p53=()=>`<svg viewBox="0 0 360 212" class="sv" role="img" aria-label="Rôle de p53 après une lésion de l'ADN">
+${AR(180,36,180,56)}${AR(150,88,88,112)}${AR(210,88,272,112)}${AR(88,150,88,172)}
+${BOX(100,6,160,30,"Lésion de l'ADN")}${BOX(100,58,160,30,"p53 activée")}${BOX(8,114,160,36,"Arrêt en G1","via p21")}${BOX(192,114,160,36,"Apoptose","si lésions trop graves")}${BOX(8,174,160,30,"Réparation de l'ADN")}
+<text x="272" y="182" text-anchor="middle" class="s">p53 mutée : la cellule se</text><text x="272" y="196" text-anchor="middle" class="s">divise malgré l'ADN abîmé</text></svg>`;
+CAP.p53="p53, gardienne du génome : lésion de l'ADN → arrêt en G1 pour réparer, sinon apoptose.";
