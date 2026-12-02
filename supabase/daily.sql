@@ -11,7 +11,7 @@
 create table if not exists public.daily_scores (
   user_id uuid not null references auth.users(id) on delete cascade,
   day date not null,
-  correct int not null check (correct between 0 and 10),
+  correct int not null check (correct between 0 and 11),
   time_ms int not null check (time_ms between 5000 and 700000),
   pseudo text,
   created_at timestamptz not null default now(),
