@@ -2657,7 +2657,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 164";
+const APP_VERSION="03/12/2026 · 165";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2925,7 +2925,7 @@ function endStats(){
  if(G.mode==="chrono"){
   if(!G.daily){if(G.hi)S.chPtsH=Math.max(S.chPtsH||0,G.pts||0);else{S.chBest=Math.max(S.chBest||0,G.corr);S.chPts=Math.max(S.chPts||0,G.pts||0)}}
   S.rv=S.rv||{};const dn=dnum();G.slow=[];
-  (G.times||[]).forEach(x=>{if(x.ok&&x.t>.7*(G.hi?CHR_QH:CHR_Q)&&keyLv(x.key)!=null&&!S.rv[x.key]){S.rv[x.key]={k:0,due:dn+1};G.slow.push(x.key)}});
+  (G.times||[]).forEach(x=>{if(x.ok&&x.t>.7*(x.m||(G.hi?CHR_QH:CHR_Q))&&keyLv(x.key)!=null&&!S.rv[x.key]){S.rv[x.key]={k:0,due:dn+1};G.slow.push(x.key)}});
   if(G.daily){try{chdFinish()}catch(e){}}
  }
  if(G.corr/n>=.8)w.good++;
@@ -2994,6 +2994,8 @@ if(VOICES_ON&&!(window.claude&&window.claude.use)&&window.speechSynthesis&&windo
 }
 let tab="play",G=null,resetAsk=false,codeErr=false;
 const NQ=()=>(G&&G.size)||SESSION,CHR_Q=8,CHR_QH=20;
+/* Chrono : temps en plus quand il y a beaucoup à lire (question + réponses ; les réponses en images ne comptent pas). Même résultat pour tous les joueurs : dépend seulement du texte. */
+function chrReadX(q,hi){try{const im=q.opts.some(o=>o.img),tx=plainTxt(q.prompt||"")+(im?"":" "+q.opts.map(o=>plainTxt(o.t||"")).join(" "));return Math.max(0,Math.min(hi?20:12,Math.round((tx.length-(hi?160:140))/(hi?30:35))))}catch(e){return 0}}
 function startSession(mode,pool,size,daily){
  const hi=mode==="chronoh";if(hi){if(S.unlocked<5)return;mode="chrono"}
  if(mode!=="all"&&mode!=="err"&&mode!=="chrono"&&+mode>S.unlocked)return;
@@ -3017,7 +3019,7 @@ function nextQ(){
  }
  for(let k=0;k<30&&!q&&!G.preset;k++){const c=genQ(pickLevel(G.mode==="err"?1:G.mode));if(!G.used.has(c.id)||k===29)q=c}
  G.n++;G.cur=q;G.used.add(q.id);G.usedK.add(q.key);G.ans=null;G.sel=null;
- if(G.mode==="chrono"){G.bonus=G.bonusNext||0;G.bonusNext=0;G.qmax=(G.hi?CHR_QH:CHR_Q)+G.bonus;G.qt0=Date.now();G.lastMsg=""}
+ if(G.mode==="chrono"){G.bonus=G.bonusNext||0;G.bonusNext=0;G.xr=chrReadX(q,G.hi);G.qmax=(G.hi?CHR_QH:CHR_Q)+G.xr+G.bonus;G.qt0=Date.now();G.lastMsg=""}
 }
 /* XP : +10 par bonne réponse, une mauvaise réponse retire PENALTY XP ; cost = XP à gagner DANS le niveau précédent pour débloquer ce niveau (l'XP d'un niveau ne compte que pour le suivant, elle n'est pas dépensée) ; chaque niveau ne rapporte au total que lvCap(n) XP */
 const PENALTY=7,lvCap=n=>n<NLEV?LEVELS[n+1].cost:LEVELS[NLEV].cost,xpIn=n=>Math.min(lvCap(n),(S.lp&&S.lp[n])||0);
@@ -3033,8 +3035,8 @@ function answer(i){
  g.react=maReact(ok,g.streak);
  if(g.mode==="chrono"){
   const el=Math.min(g.qmax,(Date.now()-g.qt0)/1000),left=Math.max(0,g.qmax-el);
-  (g.times=g.times||[]).push({key:q.key,lv:q.lv,t:+el.toFixed(1),ok,to:i===-1});
-  if(ok){const gp=10+2*Math.min(g.streak-1,4)+Math.floor(left/(g.hi?5:2));g.pts=(g.pts||0)+gp;g.lastMsg=`+${gp} pts`+(g.streak>=2?` · 🔥 ${L("combo","combo")} ${g.streak}`:"");if(g.streak%3===0){const bn=g.hi?5:2;g.bonusNext=bn;g.lastMsg+=` · ⏱ ${L(`+${bn} s sur la prochaine`,`+${bn} s on the next one`)}`}}
+  (g.times=g.times||[]).push({key:q.key,lv:q.lv,t:+el.toFixed(1),ok,to:i===-1,m:g.qmax});
+  if(ok){const gp=10+2*Math.min(g.streak-1,4)+Math.floor(Math.max(0,left-(g.xr||0))/(g.hi?5:2));g.pts=(g.pts||0)+gp;g.lastMsg=`+${gp} pts`+(g.streak>=2?` · 🔥 ${L("combo","combo")} ${g.streak}`:"");if(g.streak%3===0){const bn=g.hi?5:2;g.bonusNext=bn;g.lastMsg+=` · ⏱ ${L(`+${bn} s sur la prochaine`,`+${bn} s on the next one`)}`}}
   else g.lastMsg=i===-1?L("⏱ Temps écoulé : la bonne réponse est en vert","⏱ Time is up: the right answer is in green"):L("Raté : la bonne réponse est en vert","Missed: the right answer is in green");
  }
  try{(g.log=g.log||[]).push({key:q.key,ok});if(rvUpdate(q.key,ok)){S.rvDone=(S.rvDone||0)+1;(g.mast=g.mast||[]).push(q.key)}g.maxS=Math.max(g.maxS||0,g.streak);const w=wkGet(),dn0=dnum();if(!w.days.includes(dn0))w.days.push(dn0);w.q++;if(ok)w.ok++;wkDoneCheck()}catch(err){}
@@ -3167,7 +3169,7 @@ function home(){
   return `<div class="lrow${n===T?" cur":""}"><button class="lmain" data-play="${n}"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</small></span><span class="ltag">${done?L("Terminé","Done"):n===T?L("En cours","Current"):`${c}/${cp} XP`}</span></button><button class="lcou" data-copen="${n}" aria-label="${L("Lire le cours du niveau","Read the course for level")} ${n}" title="${L("Cours","Course")}">${BK}</button></div>`};
  h+=`<h2 class="sub lpart">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvl2">`;
  for(let n=1;n<=NLEV;n++){
-  if(n===5)h+=`<div class="lrow"><button class="lmain" data-play="chrono" ${U<4?"disabled":""}><span class="ldot ico">${chIco("c")}</span><span class="ltx"><b>${L("Chrono bougie","Candle timer")}</b><small>${U<4?L("Disponible dès le niveau 4","Available from level 4"):L(`Bougies et figures (niveaux 1 à 4) : 10 questions, ${CHR_Q} s chacune, combo = temps bonus`,`Candles and patterns (levels 1 to 4): 10 questions, ${CHR_Q} s each, combo = bonus time`)+((S.chPts||0)?L(` · record : ${S.chPts} pts`,` · best: ${S.chPts} pts`):"")}</small></span></button></div></div><h2 class="sub lpart">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 11)","Part 2 · Markets, leverage and risk (levels 5 to 11)")}</h2><div class="lvl2">`;
+  if(n===5)h+=`<div class="lrow"><button class="lmain" data-play="chrono" ${U<4?"disabled":""}><span class="ldot ico">${chIco("c")}</span><span class="ltx"><b>${L("Chrono bougie","Candle timer")}</b><small>${U<4?L("Disponible dès le niveau 4","Available from level 4"):L(`Bougies et figures (niveaux 1 à 4) : 10 questions, ${CHR_Q} s chacune (+ si texte long), combo = temps bonus`,`Candles and patterns (levels 1 to 4): 10 questions, ${CHR_Q} s each (+ for long text), combo = bonus time`)+((S.chPts||0)?L(` · record : ${S.chPts} pts`,` · best: ${S.chPts} pts`):"")}</small></span></button></div></div><h2 class="sub lpart">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 11)","Part 2 · Markets, leverage and risk (levels 5 to 11)")}</h2><div class="lvl2">`;
   const L_=LEVELS[n];
   if(n>FREE_MAX&&!isPrem()){h+=n===FREE_MAX+1?paywallCard():`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L("Inclus dans l’achat unique.","Included in the one-time purchase.")}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;continue}
   if(n<=U)h+=rowU(n);
@@ -3176,7 +3178,7 @@ function home(){
    h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</small></span><span class="ltag lk">${L("Seuil","Threshold")} ${L_.cost} XP</span><div class="lgau">${gaugeHtml(c,L_.cost)}</div><button class="btn lunl" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div>`;
   }else h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;
  }
- h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chronoh" ${U<5?"disabled":""}><span class="ldot ico">${chIco("m")}</span><span class="ltx"><b>${L("Chrono calcul","Math timer")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Niveaux 5 à ${U} : 10 questions, ${CHR_QH} s chacune, combo = temps bonus`,`Levels 5 to ${U}: 10 questions, ${CHR_QH} s each, combo = bonus time`)+((S.chPtsH||0)?L(` · record : ${S.chPtsH} pts`,` · best: ${S.chPtsH} pts`):"")}</small></span></button></div><div class="lrow"><button class="lmain" data-tab="cases" ${U<5?"disabled":""}><span class="ldot">📖</span><span class="ltx"><b>${L("Cas d’école","Case studies")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Des situations de marché rejouées · ${Object.keys(S.cases||{}).length}/${CASES.length} résolus`,`Market situations replayed · ${Object.keys(S.cases||{}).length}/${CASES.length} solved`)}</small></span></button></div></div>`;
+ h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chronoh" ${U<5?"disabled":""}><span class="ldot ico">${chIco("m")}</span><span class="ltx"><b>${L("Chrono calcul","Math timer")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Niveaux 5 à ${U} : 10 questions, ${CHR_QH} s chacune (+ si texte long), combo = temps bonus`,`Levels 5 to ${U}: 10 questions, ${CHR_QH} s each (+ for long text), combo = bonus time`)+((S.chPtsH||0)?L(` · record : ${S.chPtsH} pts`,` · best: ${S.chPtsH} pts`):"")}</small></span></button></div><div class="lrow"><button class="lmain" data-tab="cases" ${U<5?"disabled":""}><span class="ldot">📖</span><span class="ltx"><b>${L("Cas d’école","Case studies")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Des situations de marché rejouées · ${Object.keys(S.cases||{}).length}/${CASES.length} résolus`,`Market situations replayed · ${Object.keys(S.cases||{}).length}/${CASES.length} solved`)}</small></span></button></div></div>`;
  h+=`<details class="card intro" style="margin-top:14px"><summary><b>${L("Comment ça marche","How it works")}</b></summary><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant. Une fois le seuil atteint, ton XP ne baisse plus.","Reach a level’s threshold to unlock the next one. Once reached, your XP can no longer drop.")}</p></details>${noteBox()}`;
  V.innerHTML=h;
 }
@@ -4330,7 +4332,7 @@ function chdPlay(){
  if(r&&r.st==="run")return `<section class="card"><h2>${chdName(kind)}</h2><p>${L("Tu as commencé cette partie aujourd’hui sans la terminer : il n’y a qu’une tentative par jour. Reviens demain pour une nouvelle série.","You started this run today without finishing it: there is only one attempt per day. Come back tomorrow for a new run.")}</p></section>`;
  const T=kind==="c"?CHR_Q:CHR_QH;
  return `<section class="card"><h2 class="chh">${chIco(kind,true,38)}<span>${chdName(kind)} · ${L("du jour","daily")}</span></h2><p class="small mute">${fmtDay(parisDay(),{weekday:"long",day:"numeric",month:"long"})}</p>
- <p>${L(`10 questions, les mêmes pour tous les joueurs aujourd’hui (${kind==="c"?"niveaux 1 à 4 : bougies et figures":"niveaux 5 à 8 : calcul"}). ${T} s par question, combo = temps bonus. Une seule tentative par jour.`,`10 questions, the same for every player today (${kind==="c"?"levels 1 to 4: candles and patterns":"levels 5 to 8: calculation"}). ${T} s per question, combo = bonus time. One attempt per day.`)}</p>
+ <p>${L(`10 questions, les mêmes pour tous les joueurs aujourd’hui (${kind==="c"?"niveaux 1 à 4 : bougies et figures":"niveaux 5 à 8 : calcul"}). ${T} s par question (plus de temps si le texte est long), combo = temps bonus. Une seule tentative par jour.`,`10 questions, the same for every player today (${kind==="c"?"levels 1 to 4: candles and patterns":"levels 5 to 8: calculation"}). ${T} s per question (more time when the text is long), combo = bonus time. One attempt per day.`)}</p>
  <div class="chrules"><p><b>🏆 ${L("Classement :","Ranking:")}</b> ${L("total de points d’abord, puis temps total le plus court.","total points first, then the shortest total time.")}</p><p><b>⚠ ${L("Pas de reprise.","No resume.")}</b> ${L("Si tu quittes en cours de route, la tentative du jour est perdue.","If you leave midway, today’s attempt is lost.")}</p></div>
  <div class="act"><button class="btn" data-chd="${kind}">${L("Commencer","Start")}</button></div>${P.admin?`<p class="mute small">${L("Mode Admin : essai sans enregistrement, rejouable.","Admin mode: trial without saving, replayable.")}</p>`:""}</section>`;
 }
