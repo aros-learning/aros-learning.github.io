@@ -919,7 +919,10 @@ function g5d(k,u){
  const others=[0,1,2,3,4].filter(i=>i!==u);
  return mkQ("5d",5,L(`Sur ce graphique, chaque bougie représente 1 ${U[u][0]}. Combien de temps couvre la zone colorée ?`,`On this chart, each candle represents 1 ${U[u][0]}. How much time does the colored zone cover?`),
   svgOf({cs,from:30-k,to:30},AR()),txtOpts(fmt(u),shuffle(others).slice(0,3).map(fmt)),
-  L(`La zone contient ${k} bougies de 1 ${U[u][0]} chacune : elle couvre ${k} ${un(u)}. Plus la période d’une bougie est longue, plus elle résume de transactions.`,`The zone holds ${k} candles of 1 ${U[u][0]} each: it covers ${k} ${un(u)}. The longer a candle’s period, the more trades it sums up.`));
+  L(`Une bougie dure 1 ${U[u][0]} : la zone couvre autant de ${un(u)} que de bougies. Plus la période d’une bougie est longue, plus elle résume de transactions.`,`A candle lasts 1 ${U[u][0]}: the zone covers as many ${un(u)} as it has candles. The longer a candle’s period, the more trades it sums up.`)+stBox([
+   stRow(1,L("Nombre de bougies dans la zone colorée","Number of candles in the colored zone"),`${k}`),
+   stRow(2,L("Durée d’une bougie","Duration of one candle"),`1 ${U[u][0]}`),
+   stRow(3,L("Durée couverte","Time covered"),`${k} × 1 ${U[u][0]} = <b>${fmt(u)}</b>`)]));
 }
 function g5e(kind){
  kind=kind||pick(["up","down","range"]);
@@ -976,7 +979,10 @@ function g5i(){
  return mkQ("5i",5,L(`Une moyenne mobile sur N = 4 clôtures est suivie. Les 4 dernières clôtures étaient ${v.slice(0,4).join(", ")}. Une nouvelle clôture arrive : ${v[4]}. Quelle est la nouvelle moyenne mobile ?`,`A moving average over N = 4 closes is tracked. The last 4 closes were ${v.slice(0,4).join(", ")}. A new close arrives: ${v[4]}. What is the new moving average?`),
   barsSvg(v.map((x,i)=>({v:x,label:i<4?String(i+1):L("Nouvelle","New"),top:String(x),cls:i<4?"m":(x>=v[3]?"u":"d")})),AR()),
   numOpts(m,[old,all,v[4]],x=>N1(x),1),
-  L(`La fenêtre glisse : on retire la plus ancienne clôture (${v[0]}) et on ajoute la nouvelle (${v[4]}). Nouvelle moyenne = (${w.join(" + ")}) ÷ 4 = ${N1(m)}. La moyenne reste calculée sur N = 4 clôtures seulement.`,`The window slides: the oldest close (${v[0]}) drops out and the new one (${v[4]}) comes in. New average = (${w.join(" + ")}) ÷ 4 = ${N1(m)}. The average is always over exactly N = 4 closes.`));
+  L(`La fenêtre glisse : la plus ancienne clôture (${v[0]}) sort, la nouvelle (${v[4]}) entre. La moyenne reste calculée sur N = 4 clôtures seulement.`,`The window slides: the oldest close (${v[0]}) drops out and the new one (${v[4]}) comes in. The average is always over exactly N = 4 closes.`)+stBox([
+   stRow(1,L("Les 4 clôtures de la fenêtre après glissement","The 4 closes in the window after sliding"),w.join(" ; ")),
+   stRow(2,L("Leur somme","Their sum"),`${w.join(" + ")} = ${w.reduce((a,b)=>a+b,0)}`),
+   stRow(3,L("On divise par N = 4","Divide by N = 4"),`${w.reduce((a,b)=>a+b,0)} ÷ 4 = <b>${N1(m)}</b>`)]));
 }
 
 /* ===== Niveau 6 : mesurer une variation ===== */
@@ -985,7 +991,10 @@ function g6a(P0,p){
  const P1=P0*(1+p/100),ch=polySvg({aria:AR(),series:[{cls:p>0?"u":"d",pts:[[0,P0,L("Début ","Start ")+N1(P0),"u"],[1,P1,L("Fin ","End ")+N1(P1),p>0?"u":"d"]]}],yl:L("Prix","Price")});
  return mkQ("6a",6,L(`Un cours passe de ${N1(P0)} à ${N1(P1)}. Quelle est la variation en pourcentage ?`,`A price goes from ${N1(P0)} to ${N1(P1)}. What is the percentage change?`),ch,
   numOpts(p,[-p,(P1-P0)/P1*100,P1-P0,p*2],spc,10),
-  L(`La variation se calcule par rapport au prix de départ : (${N1(P1)} − ${N1(P0)}) ÷ ${N1(P0)} = ${spc(p)}. Diviser par le prix d’arrivée est une erreur courante.`,`Change is measured against the starting price: (${N1(P1)} − ${N1(P0)}) ÷ ${N1(P0)} = ${spc(p)}. Dividing by the ending price is a common mistake.`));
+  L(`La variation se calcule par rapport au prix de départ. Diviser par le prix d’arrivée est une erreur courante.`,`Change is measured against the starting price. Dividing by the ending price is a common mistake.`)+stBox([
+   stRow(1,L("Différence de prix (arrivée − départ)","Price difference (end − start)"),`${N1(P1)} − ${N1(P0)} = <span class="${stCol(P1-P0)}">${N1(P1-P0)}</span>`),
+   stRow(2,L("Divisée par le prix de départ","Divided by the starting price"),`${N1(P1-P0)} ÷ ${N1(P0)} = ${nf((P1-P0)/P0,2)}`),
+   stRow(3,L("Multipliée par 100 pour avoir des pourcentages","Times 100 to get percentages"),`${nf((P1-P0)/P0,2)} × 100 = <span class="${stCol(p)}">${spc(p)}</span>`)]));
 }
 function g6b(P0,p){
  P0=P0||pick([40,60,80,120,150,250]);p=p||pick([5,10,15,20,25,30,-10,-20,-25,-30]);
@@ -993,7 +1002,10 @@ function g6b(P0,p){
  return mkQ("6b",6,L(`Un cours de ${N1(P0)} ${p>0?"gagne":"perd"} ${pc(Math.abs(p))}. Quel est le nouveau cours ?`,`A price of ${N1(P0)} ${p>0?"gains":"loses"} ${pc(Math.abs(p))}. What is the new price?`),
   barsSvg([{v:P0,label:L("Départ","Start"),top:N1(P0),cls:"m"},{v:P1,label:L("Après","After"),top:"?",cls:p>0?"u":"d"}],AR()),
   numOpts(P1,[P0+p,P0*(1-p/100),P0*Math.abs(p)/100,P0*(1+p/1000)],N1,P0*.1),
-  L(`Nouveau cours = ${N1(P0)} × (1 ${p>0?"+":"−"} ${pc(Math.abs(p))}) = ${N1(P1)}. Un pourcentage ne s’ajoute pas comme des points.`,`New price = ${N1(P0)} × (1 ${p>0?"+":"−"} ${pc(Math.abs(p))}) = ${N1(P1)}. A percentage is not added like points.`));
+  L(`Un pourcentage ne s’ajoute pas comme des points : on le calcule sur le prix de départ.`,`A percentage is not added like points: it is computed on the starting price.`)+stBox([
+   stRow(1,L("Le pourcentage en nombre","The percentage as a number"),`${pc(Math.abs(p))} = ${nf(Math.abs(p)/100,2)}`),
+   stRow(2,p>0?L("Le gain","The gain"):L("La perte","The loss"),`${N1(P0)} × ${nf(Math.abs(p)/100,2)} = <span class="${stCol(p)}">${N1(P0*Math.abs(p)/100)}</span>`),
+   stRow(3,L("Nouveau cours","New price"),`${N1(P0)} ${p>0?"+":"−"} ${N1(P0*Math.abs(p)/100)} = <span class="${stCol(p)}">${N1(P1)}</span>`)]));
 }
 function g6c(X){
  X=X||pick([10,20,25,30,40,50,60,75]);
@@ -1001,7 +1013,10 @@ function g6c(X){
  return mkQ("6c",6,L(`Un actif perd ${pc(X)}. Quelle hausse faut-il ensuite pour revenir exactement à son point de départ ?`,`An asset loses ${pc(X)}. What gain is then needed to get back exactly to its starting point?`),
   polySvg({aria:AR(),series:[{cls:"d",pts:[[0,100,"100","u"],[1,100-X,N1(100-X),"d"]]},{cls:"u",dash:true,pts:[[1,100-X],[2,100,"?","u"]]}],leg:[{cls:"d",t:L("La perte","The loss")},{cls:"u",dash:true,t:L("La hausse à trouver","The gain to find")}]}),
   numOpts(g,[X,100-X,X*2,X/2],pc,10),
-  L(`Après −${pc(X)}, il reste ${N1(100-X)}. Pour remonter à 100 il faut ${N1(X)} ÷ ${N1(100-X)} = ${pc(g)}. Plus la perte est grande, plus la hausse nécessaire est disproportionnée.`,`After −${pc(X)}, ${N1(100-X)} is left. Getting back to 100 takes ${N1(X)} ÷ ${N1(100-X)} = ${pc(g)}. The bigger the loss, the more disproportionate the gain needed.`));
+  L(`Plus la perte est grande, plus la hausse nécessaire est disproportionnée : la hausse se calcule sur un prix plus bas.`,`The bigger the loss, the more disproportionate the gain needed: the gain is computed on a lower price.`)+stBox([
+   stRow(1,L("Prix après la perte (départ = 100)","Price after the loss (start = 100)"),`100 − ${N1(X)} = ${N1(100-X)}`),
+   stRow(2,L("À regagner pour revenir à 100","To regain to get back to 100"),`100 − ${N1(100-X)} = ${N1(X)}`),
+   stRow(3,L("Hausse nécessaire, calculée sur le prix actuel","Gain needed, computed on the current price"),`${N1(X)} ÷ ${N1(100-X)} = <span class="g">${pc(g)}</span>`)]));
 }
 function g6d(a,b){
  const L5=[10,20,25,30,50,-10,-20,-25,-30,-50];
@@ -1010,7 +1025,10 @@ function g6d(a,b){
  return mkQ("6d",6,L(`Un actif varie de ${spc(a)} puis de ${spc(b)}. Quelle est la variation totale ?`,`An asset moves ${spc(a)} then ${spc(b)}. What is the total change?`),
   polySvg({aria:AR(),series:[{cls:"a",pts:[[0,100,"100","u"],[1,v1,N1(v1),v1>=100?"u":"d"],[2,v2,"?",v2>=v1?"u":"d"]]}],yl:L("Valeur","Value")}),
   numOpts(net,[a+b,(a+b)/2,a*b/100,a-b],spc,5),
-  L(`Les variations se composent : 100 × (1 ${a>0?"+":"−"} ${pc(Math.abs(a))}) × (1 ${b>0?"+":"−"} ${pc(Math.abs(b))}) = ${N1(v2)}, soit ${spc(net)}. On ne les additionne pas.`,`Changes compound: 100 × (1 ${a>0?"+":"−"} ${pc(Math.abs(a))}) × (1 ${b>0?"+":"−"} ${pc(Math.abs(b))}) = ${N1(v2)}, i.e. ${spc(net)}. They are not simply added.`));
+  L(`Les variations se composent : la 2e s’applique au résultat de la 1re. On ne les additionne pas.`,`Changes compound: the 2nd applies to the result of the 1st. They are not simply added.`)+stBox([
+   stRow(1,L("Après la 1re variation (départ = 100)","After the 1st change (start = 100)"),`100 × ${nf(1+a/100,2)} = ${N1(v1)}`),
+   stRow(2,L("Après la 2e variation","After the 2nd change"),`${N1(v1)} × ${nf(1+b/100,2)} = ${N1(v2)}`),
+   stRow(3,L("Variation totale","Total change"),`(${N1(v2)} − 100) ÷ 100 = <span class="${stCol(net)}">${spc(net)}</span>`)]));
 }
 
 /* ===== Niveau 7 : le levier ===== */
@@ -1020,7 +1038,11 @@ function g7a(C,x,m,side){
  return mkQ("7a",7,L(`Tu engages ${eu(C)} avec un levier ×${x}, en ${side==="long"?"achat":"vente à découvert"}. Le prix ${m>0?"monte":"baisse"} de ${pc(Math.abs(m))}. Quel est ton résultat (hors frais) ?`,`You commit ${eu(C)} with ×${x} leverage, ${side==="long"?"buying":"short selling"}. Price ${m>0?"rises":"falls"} by ${pc(Math.abs(m))}. What is your result (before fees)?`),
   barsSvg([{v:C,label:L("Capital","Capital"),top:eu(C),cls:"m"},{v:C*x,label:L("Exposition","Exposure"),top:eu(C*x),cls:"a"}],AR()),
   numOpts(pnl,[sg*C*m/100,-pnl,pnl*2,sg*C*m/100/x],seu,Math.max(Math.abs(pnl)*.3,10)),
-  L(`Exposition = ${eu(C)} × ${x} = ${eu(C*x)}. Résultat = ${eu(C*x)} × ${spc(m*sg)} = ${seu(pnl)}. ${side==="short"?"En vente à découvert, on gagne quand le prix baisse.":"En achat, on gagne quand le prix monte."}`,`Exposure = ${eu(C)} × ${x} = ${eu(C*x)}. Result = ${eu(C*x)} × ${spc(m*sg)} = ${seu(pnl)}. ${side==="short"?"When short selling, you gain when the price falls.":"When buying, you gain when the price rises."}`));
+  L(`${side==="short"?"En vente à découvert, on gagne quand le prix baisse : le signe s’inverse.":"En achat, on gagne quand le prix monte."} Le résultat se calcule sur l’exposition, pas sur le capital.`,`${side==="short"?"When short selling, you gain when the price falls: the sign flips.":"When buying, you gain when the price rises."} The result is computed on the exposure, not on the capital.`)+stBox([
+   stRow(1,L("Exposition = capital × levier","Exposure = capital × leverage"),`${eu(C)} × ${x} = ${eu(C*x)}`),
+   stRow(2,L("Variation qui compte pour toi","Move that counts for you"),`${spc(m)} → <span class="${stCol(m*sg)}">${spc(m*sg)}</span>`),
+   stRow(3,L("Résultat = exposition × variation","Result = exposure × move"),`${eu(C*x)} × ${spc(m*sg)} = <span class="${stCol(pnl)}">${seu(pnl)}</span>`),
+   stRow(4,L("Rapporté à ton capital","Relative to your capital"),`${seu(pnl)} ÷ ${eu(C)} = <span class="${stCol(pnl)}">${spc(pnl/C*100)}</span>`)]));
 }
 function g7b(inv){
  inv=inv===undefined?rnd()<.5:inv;
@@ -1038,7 +1060,10 @@ function g7c(x){
  return mkQ("7c",7,L(`Avec un levier ×${x}, de combien le prix doit-il baisser pour effacer tout le capital engagé (en achat, hors frais) ?`,`With ×${x} leverage, how far must the price fall to wipe out all the committed capital (when buying, before fees)?`),
   polySvg({aria:AR(),zero:true,series:[{cls:"a",pts:[[-mm,-x*mm],[mm,x*mm]]}],hl:[{y:-100,cls:"d",label:L("−100 % du capital","−100% of capital")}],xl:L("Variation du prix (%)","Price change (%)"),yl:L("Résultat (% du capital)","Result (% of capital)")}),
   numOpts(t,[x,100-x,100*x/(x+1)],pc,5),
-  L(`Le résultat vaut ${x} × la variation du prix. Il atteint −100 % du capital quand le prix recule de 100 ÷ ${x} = ${pc(t)}. Plus le levier est élevé, plus ce seuil est proche.`,`The result equals ${x} × the price change. It reaches −100% of capital when price falls by 100 ÷ ${x} = ${pc(t)}. The higher the leverage, the closer that threshold.`));
+  L(`Plus le levier est élevé, plus ce seuil est proche.`,`The higher the leverage, the closer that threshold.`)+stBox([
+   stRow(1,L("Le résultat vaut levier × variation du prix","The result equals leverage × price change"),`${x} × ${L("variation","change")}`),
+   stRow(2,L("On cherche la perte de tout le capital","We look for the loss of all the capital"),`${x} × ${L("variation","change")} = −100 %`),
+   stRow(3,L("Baisse du prix qui l’atteint","Price fall that reaches it"),`100 % ÷ ${x} = <span class="l">${pc(t)}</span>`)]));
 }
 function g7d(K){
  K=K||pick([3,5,10]);
@@ -1054,7 +1079,9 @@ function g7e(E,m,q){
  return mkQ("7e",7,L(`Tu vends à découvert ${q} unités à ${N1(E)} puis tu rachètes à ${N1(X)}. Quel est ton résultat (hors frais) ?`,`You short sell ${q} units at ${N1(E)} and buy them back at ${N1(X)}. What is your result (before fees)?`),
   polySvg({aria:AR(),series:[{cls:m<0?"u":"d",pts:[[0,E,L("Vente ","Sale ")+N1(E),"u"],[1,X,L("Rachat ","Buyback ")+N1(X),m<0?"d":"u"]]}],yl:L("Prix","Price")}),
   numOpts(pnl,[-pnl,q*X,pnl*2],seu,Math.max(Math.abs(pnl)*.5,10)),
-  L(`En vente à découvert, résultat = (prix de vente − prix de rachat) × quantité = (${N1(E)} − ${N1(X)}) × ${q} = ${seu(pnl)}. ${pnl>0?"On gagne si le prix baisse.":"Ici le prix a monté : c’est une perte, et elle n’est pas plafonnée."}`,`When short selling, result = (sale price − buyback price) × quantity = (${N1(E)} − ${N1(X)}) × ${q} = ${seu(pnl)}. ${pnl>0?"You gain if the price falls.":"Here price rose: it is a loss, and it is not capped."}`));
+  L(`${pnl>0?"On gagne si le prix baisse.":"Ici le prix a monté : c’est une perte, et elle n’est pas plafonnée."}`,`${pnl>0?"You gain if the price falls.":"Here price rose: it is a loss, and it is not capped."}`)+stBox([
+   stRow(1,L("Par unité = prix de vente − prix de rachat","Per unit = sale price − buyback price"),`${N1(E)} − ${N1(X)} = <span class="${stCol(E-X)}">${N1(E-X)}</span>`),
+   stRow(2,L("Multiplié par la quantité","Times the quantity"),`${N1(E-X)} × ${q} = <span class="${stCol(pnl)}">${seu(pnl)}</span>`)]));
 }
 
 /* ===== Niveaux 8 et 9 : options, futures, CFD et couverture ===== */
@@ -1119,7 +1146,17 @@ function g8d(k){
   sc:L("Le vendeur d’un call s’engage à livrer : si le prix monte sans limite, sa perte aussi. Il n’encaisse que la prime.","The call seller is committed to deliver: if price rises without limit, so does the loss. He only collects the premium."),
   sp:L("Le vendeur d’un put perd le plus quand le prix tombe à zéro : (strike − prime) × 100 par contrat.","The put seller loses the most if price falls to zero: (strike − premium) × 100 per contract.")};
  return mkQ("8d",8,L(`Quelle est la perte maximale de cette position (strike ${N1(K)}, prime ${N1(p)}, 1 contrat = 100 unités) ?`,`What is the maximum loss of this position (strike ${N1(K)}, premium ${N1(p)}, 1 contract = 100 units)?`),payChart(k,K,p),
-  txtOpts(good,[oPaid,oUnl,oStrike,oNone].filter(t=>t!==good).slice(0,3)).concat([]),ex[k]+L(`</p><p><b>Avec les chiffres :</b> strike ${N1(K)}, prime ${N1(p)}, 1 contrat = 100 unités. ${k==="lc"||k==="lp"?`L’acheteur paie ${N1(p)} × 100 = ${eu(p*100)} au départ, et c’est tout ce qu’il peut perdre.`:k==="sc"?`Le vendeur encaisse ${eu(p*100)}, mais si le prix monte à ${N1(K*2)}, il doit rendre (${N1(K*2)} − ${N1(K)}) × 100 = ${eu(K*100)} moins la prime : ${eu(K*100-p*100)} de perte, et plus encore si le prix monte davantage.`:`Le vendeur encaisse ${eu(p*100)}. Si le prix tombe à zéro, il doit payer ${N1(K)} × 100 = ${eu(K*100)} moins la prime encaissée : ${eu((K-p)*100)} de perte, au maximum.`} Les autres réponses décrivent d’autres positions : seule la position de l’énoncé a ce plafond.`,`</p><p><b>With numbers:</b> strike ${N1(K)}, premium ${N1(p)}, 1 contract = 100 units. ${k==="lc"||k==="lp"?`The buyer pays ${N1(p)} × 100 = ${eu(p*100)} upfront, and that is all they can lose.`:k==="sc"?`The seller collects ${eu(p*100)}, but if the price rises to ${N1(K*2)}, they must hand over (${N1(K*2)} − ${N1(K)}) × 100 = ${eu(K*100)} minus the premium: a loss of ${eu(K*100-p*100)}, and more if the price rises further.`:`The seller collects ${eu(p*100)}. If the price falls to zero, they must pay ${N1(K)} × 100 = ${eu(K*100)} minus the premium collected: a loss of ${eu((K-p)*100)} at most.`} The other answers describe other positions: only the position in the question has this cap.`));
+  txtOpts(good,[oPaid,oUnl,oStrike,oNone].filter(t=>t!==good).slice(0,3)).concat([]),ex[k]+L(`</p><p><b>Avec les chiffres :</b> strike ${N1(K)}, prime ${N1(p)}, 1 contrat = 100 unités. Les autres réponses décrivent d’autres positions : seule la position de l’énoncé a ce plafond.`,`</p><p><b>With numbers:</b> strike ${N1(K)}, premium ${N1(p)}, 1 contract = 100 units. The other answers describe other positions: only the position in the question has this cap.`)+stBox(k==="lc"||k==="lp"?[
+   stRow(1,L("Prime par unité","Premium per unit"),`${N1(p)}`),
+   stRow(2,L("Un contrat vaut 100 unités : c’est tout ce que l’acheteur peut perdre","One contract is 100 units: this is all the buyer can lose"),`${N1(p)} × 100 = <span class="l">${eu(p*100)}</span>`)]
+  :k==="sc"?[
+   stRow(1,L("Prime encaissée (gain maximal)","Premium collected (maximum gain)"),`${N1(p)} × 100 = <span class="g">${eu(p*100)}</span>`),
+   stRow(2,L(`Si le prix monte à ${N1(K*2)}, le vendeur rend`,`If the price rises to ${N1(K*2)}, the seller hands over`),`(${N1(K*2)} − ${N1(K)}) × 100 = ${eu(K*100)}`),
+   stRow(3,L("Moins la prime encaissée : une perte, et plus encore si le prix monte davantage","Minus the premium collected: a loss, and more if the price rises further"),`${eu(K*100)} − ${eu(p*100)} = <span class="l">${eu(K*100-p*100)}</span>`)]
+  :[
+   stRow(1,L("Prime encaissée","Premium collected"),`${N1(p)} × 100 = <span class="g">${eu(p*100)}</span>`),
+   stRow(2,L("Si le prix tombe à zéro, le vendeur paie le strike","If the price falls to zero, the seller pays the strike"),`${N1(K)} × 100 = ${eu(K*100)}`),
+   stRow(3,L("Moins la prime encaissée : perte maximale","Minus the premium collected: maximum loss"),`${eu(K*100)} − ${eu(p*100)} = <span class="l">${eu((K-p)*100)}</span>`)]));
 }
 
 function moneySvg(type,K,S){
@@ -1165,7 +1202,10 @@ function g8f(kind){
  return mkQ("8f",8,seller?L(`Tu vends un ${c?"call":"put"} de strike ${N1(K)} € et tu encaisses ${N1(p)} € de prime. À partir de quel prix de l’action commences-tu à perdre de l’argent ?`,`You sell a ${c?"call":"put"} with a strike of ${N1(K)} and collect a premium of ${N1(p)}. From what share price do you start losing money?`)
   :L(`Tu achètes un ${c?"call":"put"} de strike ${N1(K)} € pour une prime de ${N1(p)} €. À partir de quel prix à l’échéance gagnes-tu de l’argent ?`,`You buy a ${c?"call":"put"} with a strike of ${N1(K)} for a premium of ${N1(p)}. From what price at expiry do you make money?`),
   payChart(pk,K,p,[{x:be,label:N1(be),a:c?"start":"end"}]),
-  numOpts(be,[c?K-p:K+p,K,p],N1,Math.max(p,1)),ex);
+  numOpts(be,[c?K-p:K+p,K,p],N1,Math.max(p,1)),ex+stBox([
+   stRow(1,L("Prix d’exercice (strike)","Strike price"),N1(K)),
+   stRow(2,seller?L("Prime encaissée","Premium collected"):L("Prime payée","Premium paid"),N1(p)),
+   stRow(3,seller?L("Seuil où le vendeur commence à perdre","Level where the seller starts losing"):L("Seuil de rentabilité","Break-even"),`${N1(K)} ${c?"+":"−"} ${N1(p)} = <b>${N1(be)}</b>`)]));
 }
 function g8g(kind){
  kind=kind||pick(["w","u","c"]);
@@ -1174,7 +1214,10 @@ function g8g(kind){
  const chart=polySvg({aria:AR(),zero:true,series:[{cls:"l2",pts:[[60,-40],[140,40]]},{cls:"l1",pts:[[60,worst],[K,worst],[140,40-p]]}],leg:[{cls:"l2",t:L("Action seule","Share alone")},{cls:"l1",t:L("Action + put","Share + put")}],xt:[60,K,140],yt:[...new Set([-40,worst,0,40])],vl:[{x:K,label:L("Strike du put ","Put strike ")+K}],xl:L("Prix de l’action à l’échéance","Share price at expiry"),yl:L("Gain / perte","Gain / loss"),pb:2});
  if(kind==="w")return mkQ("8g",9,L(`Tu possèdes une action achetée ${P0} € et tu achètes un put de strike ${K} € pour ${p} € de prime. Quelle est ta perte maximale, par action ?`,`You own a share bought at ${P0} and you buy a put with a strike of ${K} for a premium of ${p}. What is your maximum loss per share?`),chart,
    numOpts(worst,[-p,-(P0-K),-P0,worst-p],seu,1),
-   L(`Sous le strike (${K}), chaque euro perdu par l’action est compensé par un euro gagné sur le put : la perte s’arrête. Il reste deux morceaux : la baisse de ${P0} à ${K} (${P0-K} €) avant que le put ne joue, et la prime payée (${p} €). Total : ${P0-K} + ${p} = ${eu(-worst)}. Sans le put, la perte pourrait aller jusqu’à ${P0} €.`,`Below the strike (${K}), every euro lost on the share is offset by a euro gained on the put: the loss stops. Two pieces remain: the fall from ${P0} to ${K} (${P0-K}) before the put kicks in, and the premium paid (${p}). Total: ${P0-K} + ${p} = ${eu(-worst)}. Without the put, the loss could go up to ${P0}.`));
+   L(`Sous le strike (${K}), chaque euro perdu par l’action est compensé par un euro gagné sur le put : la perte s’arrête. Sans le put, la perte pourrait aller jusqu’à ${P0} €.`,`Below the strike (${K}), every euro lost on the share is offset by a euro gained on the put: the loss stops. Without the put, the loss could go up to ${P0}.`)+stBox([
+    stRow(1,L(`Baisse de ${P0} à ${K}, avant que le put ne joue`,`Fall from ${P0} to ${K}, before the put kicks in`),`${K} − ${P0} = <span class="l">${seu(K-P0)}</span>`),
+    stRow(2,L("La prime payée est un coût","The premium paid is a cost"),`<span class="l">${seu(-p)}</span>`),
+    stRow(3,L("Perte maximale","Maximum loss"),`${seu(K-P0)} ${seu(-p)} = <span class="l">${seu(worst)}</span>`)]));
  if(kind==="u")return mkQ("8g",9,L(`Même position (action achetée ${P0} €, put de strike ${K} €, prime ${p} €). L’action tombe à ${S} €. Quel est ton résultat par action ?`,`Same position (share bought at ${P0}, put with a strike of ${K}, premium ${p}). The share falls to ${S}. What is your result per share?`),chart,
    numOpts(res,[S-P0,-p,res+p,P0-S],seu,1),
    stBox([
@@ -1194,18 +1237,26 @@ function g8h(kind){
   const side=pick(["buy","sell"]),S=K0+pick([-20,-10,10,20]),u=100,res=(side==="buy"?S-K0:K0-S)*u;
   return mkQ("8h",9,L(`Tu ${side==="buy"?"achètes":"vends"} un future à ${N1(K0)} € (1 contrat = ${u} unités). À l’échéance l’actif vaut ${N1(S)} €. Quel est ton résultat ?`,`You ${side==="buy"?"buy":"sell"} a future at ${N1(K0)} (1 contract = ${u} units). At expiry the asset is at ${N1(S)}. What is your result?`),null,
    numOpts(res,[-res,res/u,Math.abs(res),0],seu,Math.max(Math.abs(res)*.2,100)),
-   L(`Le future suit le prix dans les deux sens, sans prime. ${side==="buy"?"Acheteur : (prix final − prix fixé)":"Vendeur : (prix fixé − prix final)"} = ${side==="buy"?N1(S)+" − "+N1(K0):N1(K0)+" − "+N1(S)} = ${seu(res/u)} par unité, soit ${seu(res/u)} × ${u} = ${seu(res)} pour le contrat.`,`A future follows the price both ways, with no premium. ${side==="buy"?"Buyer: (final price − fixed price)":"Seller: (fixed price − final price)"} = ${side==="buy"?N1(S)+" − "+N1(K0):N1(K0)+" − "+N1(S)} = ${seu(res/u)} per unit, i.e. ${seu(res/u)} × ${u} = ${seu(res)} for the contract.`));
+   L(`Le future suit le prix dans les deux sens, sans prime. ${side==="buy"?"L’acheteur gagne quand le prix monte.":"Le vendeur gagne quand le prix baisse."}`,`A future follows the price both ways, with no premium. ${side==="buy"?"The buyer gains when the price rises.":"The seller gains when the price falls."}`)+stBox([
+    stRow(1,side==="buy"?L("Prix final − prix fixé, par unité","Final price − fixed price, per unit"):L("Prix fixé − prix final, par unité","Fixed price − final price, per unit"),`${side==="buy"?N1(S)+" − "+N1(K0):N1(K0)+" − "+N1(S)} = <span class="${stCol(res)}">${N1(res/u)}</span>`),
+    stRow(2,L(`Un contrat vaut ${u} unités`,`One contract is ${u} units`),`${N1(res/u)} × ${u} = <span class="${stCol(res)}">${seu(res)}</span>`)]));
  }
  if(kind==="l"){
   const mar=pick([1000,2000]),lev=pick([2,5,10]),exp=mar*lev,move=pick([-10,10]),res=exp*move/100;
   return mkQ("8h",9,L(`CFD acheté avec ${nf(mar)} € de marge et un levier ×${lev}. Le prix ${move>0?"monte":"baisse"} de ${Math.abs(move)} %. Quel est ton résultat ?`,`A CFD bought with ${nf(mar)} of margin and ×${lev} leverage. The price ${move>0?"rises":"falls"} by ${Math.abs(move)}%. What is your result?`),null,
    numOpts(res,[mar*move/100,-res,res*2,exp],seu,Math.max(Math.abs(res)*.3,50)),
-   L(`Le levier multiplie l’exposition : ${nf(mar)} × ${lev} = ${nf(exp)} €. Le résultat se calcule sur l’exposition, pas sur la marge : ${nf(exp)} × ${move} % = ${seu(res)}. Rapporté à ta marge, c’est ${nf(res/mar*100)} % : le même mouvement de ${Math.abs(move)} % te rapporte ou te coûte ${lev} fois plus.`,`Leverage multiplies the exposure: ${nf(mar)} × ${lev} = ${nf(exp)}. The result is computed on the exposure, not on the margin: ${nf(exp)} × ${move}% = ${seu(res)}. Relative to your margin, that is ${nf(res/mar*100)}%: the same ${Math.abs(move)}% move earns or costs you ${lev} times more.`));
+   L(`Le résultat se calcule sur l’exposition, pas sur la marge : le même mouvement de ${Math.abs(move)} % te rapporte ou te coûte ${lev} fois plus.`,`The result is computed on the exposure, not on the margin: the same ${Math.abs(move)}% move earns or costs you ${lev} times more.`)+stBox([
+    stRow(1,L("Exposition = marge × levier","Exposure = margin × leverage"),`${eu(mar)} × ${lev} = ${eu(exp)}`),
+    stRow(2,L("Résultat = exposition × variation","Result = exposure × move"),`${eu(exp)} × ${spc(move)} = <span class="${stCol(res)}">${seu(res)}</span>`),
+    stRow(3,L("Rapporté à ta marge","Relative to your margin"),`${seu(res)} ÷ ${eu(mar)} = <span class="${stCol(res)}">${spc(res/mar*100)}</span>`)]));
  }
  const gar=1000,u=100,K1=100,S=pick([90,95]),left=gar+(S-K1)*u;
  return mkQ("8h",9,L(`Tu achètes un future à ${K1} € (100 unités) avec 1 000 € de garantie. Le prix tombe à ${S} €. Que reste-t-il de ta garantie ?`,`You buy a future at ${K1} (100 units) with a 1,000 guarantee. The price falls to ${S}. How much of your guarantee is left?`),null,
   numOpts(left,[gar,gar+(K1-S)*u,(K1-S)*u,0],eu,100),
-  L(`Perte du jour : ${K1-S} € × ${u} unités = ${eu((K1-S)*u)}. Elle est prélevée sur la garantie : 1 000 − ${(K1-S)*u} = ${eu(left)}. Quand la garantie fond trop, la bourse demande de la reconstituer : c’est l’appel de marge. Sans paiement, la position est fermée de force.`,`Loss: ${K1-S} × ${u} units = ${eu((K1-S)*u)}. It is taken from the guarantee: 1,000 − ${(K1-S)*u} = ${eu(left)}. When the guarantee melts too much, the exchange asks you to top it up: that is the margin call. If you do not pay, the position is closed by force.`));
+  L(`Quand la garantie fond trop, la bourse demande de la reconstituer : c’est l’appel de marge. Sans paiement, la position est fermée de force.`,`When the guarantee melts too much, the exchange asks you to top it up: that is the margin call. If you do not pay, the position is closed by force.`)+stBox([
+   stRow(1,L("Baisse du prix, par unité","Price fall, per unit"),`${K1} − ${S} = <span class="l">${N1(K1-S)}</span>`),
+   stRow(2,L(`Perte sur le contrat (${u} unités)`,`Loss on the contract (${u} units)`),`${N1(K1-S)} × ${u} = <span class="l">${seu(-(K1-S)*u)}</span>`),
+   stRow(3,L("Garantie restante","Guarantee left"),`${eu(gar)} − ${eu((K1-S)*u)} = <span class="${stCol(left)}">${eu(left)}</span>`)]));
 }
 
 function g8i(kind){
@@ -1214,7 +1265,9 @@ function g8i(kind){
   const lev=pick([2,4,5,10,20]),v=100/lev,f=x=>nf(x)+" %";
   return mkQ("8i",9,L(`Tu achètes un CFD avec un levier ×${lev}. De combien le prix doit-il baisser contre toi pour que ta marge soit entièrement épuisée ?`,`You buy a CFD with ×${lev} leverage. By how much must the price fall against you for your margin to be completely used up?`),null,
    numOpts(v,[lev,100-v,v*2,100],f,1),
-   L(`Avec un levier ×${lev}, ta marge représente 1/${lev} de l’exposition, soit 100 ÷ ${lev} = ${f(v)}. Une baisse de ${f(v)} du prix efface donc toute ta marge : la position est fermée. Plus le levier est grand, plus ce seuil est proche.`,`With ×${lev} leverage, your margin is 1/${lev} of the exposure, i.e. 100 ÷ ${lev} = ${f(v)}. A ${f(v)} fall in the price therefore wipes out your whole margin: the position is closed. The higher the leverage, the closer this threshold.`));
+   L(`Plus le levier est grand, plus ce seuil est proche.`,`The higher the leverage, the closer this threshold.`)+stBox([
+    stRow(1,L("Exposition pour 100 € de marge","Exposure for 100 of margin"),`100 × ${lev} = ${nf(100*lev)} €`),
+    stRow(2,L("Baisse qui efface ces 100 € de marge","Fall that wipes out those 100 of margin"),`100 ÷ ${nf(100*lev)} = <span class="l">${f(v)}</span>`)]));
  }
  if(kind==="cost")return mkQ("8i",9,L("Quels sont les coûts les moins visibles d’un CFD ?","What are the least visible costs of a CFD?"),null,
   txtOpts(L("L’écart entre prix d’achat et prix de vente, et les frais de financement chaque nuit","The gap between buy and sell price, and financing fees each night"),[L("Une prime payée au départ, comme pour une option","A premium paid upfront, like for an option"),L("Aucun : un CFD ne coûte rien tant que le prix ne bouge pas","None: a CFD costs nothing as long as the price does not move"),L("Le prix de l’actif à l’échéance","The price of the asset at expiry")]),
@@ -1222,7 +1275,9 @@ function g8i(kind){
  const K0=pick([50,100,120]),u=100,m=pick([10,20]),gar=K0*u*m/100;
  return mkQ("8i",9,L(`Un future est coté ${N1(K0)} € (1 contrat = ${u} unités). La bourse demande une garantie de ${m} %. Quelle garantie faut-il déposer ?`,`A future trades at ${N1(K0)} (1 contract = ${u} units). The exchange asks for a ${m}% guarantee. How much must you post?`),null,
   numOpts(gar,[K0*u,K0*m,gar*10,gar/10],eu,Math.max(gar*.2,50)),
-  L(`Le contrat vaut ${N1(K0)} × ${u} = ${eu(K0*u)}. La garantie est de ${m} % de cette exposition : ${eu(K0*u)} × ${m} % = ${eu(gar)}. Tu contrôles ${eu(K0*u)} avec ${eu(gar)} : c’est un levier de ×${100/m}.`,`The contract is worth ${N1(K0)} × ${u} = ${eu(K0*u)}. The guarantee is ${m}% of that exposure: ${eu(K0*u)} × ${m}% = ${eu(gar)}. You control ${eu(K0*u)} with ${eu(gar)}: leverage of ×${100/m}.`));
+  L(`Tu contrôles ${eu(K0*u)} avec ${eu(gar)} : c’est un levier de ×${100/m}.`,`You control ${eu(K0*u)} with ${eu(gar)}: leverage of ×${100/m}.`)+stBox([
+   stRow(1,L("Valeur du contrat = prix × unités","Contract value = price × units"),`${N1(K0)} × ${u} = ${eu(K0*u)}`),
+   stRow(2,L(`Garantie = ${m} % de cette valeur`,`Guarantee = ${m}% of that value`),`${eu(K0*u)} × ${m} % = <b>${eu(gar)}</b>`)]));
 }
 
 function g8j(kind){
@@ -1244,18 +1299,28 @@ function g8j(kind){
  }
  if(kind==="tip")return mkQ("8j",9,L(`Un actif cote ${N1(K)} €. Tu compares un future acheté à ${N1(K)} € et un call de strike ${N1(K)} € payé ${N1(p)} € de prime. À quel prix à l’échéance les deux donnent-ils exactement le même résultat ?`,`An asset trades at ${N1(K)}. You compare a future bought at ${N1(K)} and a call with a strike of ${N1(K)} paid with a premium of ${N1(p)}. At what price at expiry do the two give exactly the same result?`),null,
   numOpts(K-p,[K,K+p,p,K-2*p],eu,1),
-  L(`Sous le strike, le call perd seulement sa prime : −${N1(p)}. Le future, lui, vaut prix − ${N1(K)}. Ils sont égaux quand prix − ${N1(K)} = −${N1(p)}, soit prix = ${N1(K)} − ${N1(p)} = ${eu(K-p)}. En dessous, le call fait mieux ; au-dessus, le future.`,`Below the strike, the call only loses its premium: −${N1(p)}. The future is worth price − ${N1(K)}. They are equal when price − ${N1(K)} = −${N1(p)}, i.e. price = ${N1(K)} − ${N1(p)} = ${eu(K-p)}. Below that, the call does better; above it, the future.`));
+  L(`Sous le strike, le call perd seulement sa prime. En dessous du prix trouvé, le call fait mieux ; au-dessus, le future.`,`Below the strike, the call only loses its premium. Below the price found, the call does better; above it, the future.`)+stBox([
+   stRow(1,L("Résultat du call sous le strike (la prime est perdue)","Call result below the strike (the premium is lost)"),`<span class="l">−${N1(p)}</span>`),
+   stRow(2,L("Résultat du future, par unité","Future result, per unit"),`${L("prix","price")} − ${N1(K)}`),
+   stRow(3,L("On les égalise","Set them equal"),`${L("prix","price")} − ${N1(K)} = −${N1(p)}`),
+   stRow(4,L("Prix d’égalité","Tie price"),`${N1(K)} − ${N1(p)} = <b>${eu(K-p)}</b>`)]));
  if(kind==="best"){
   const d=pick([-20,-10,0,10,20,-p]),S=K+d,f=d,c=Math.max(d,0)-p,res=f>c?"f":f<c?"c":"t";
   const T={f:L("Le future","The future"),c:L("Le call","The call"),t:L("Égalité : même résultat","A tie: same result")};
   return mkQ("8j",9,L(`Un actif cote ${N1(K)} €. Future acheté à ${N1(K)} € ou call de strike ${N1(K)} € payé ${N1(p)} € de prime : à l’échéance l’actif vaut ${N1(S)} €. Quelle position a le meilleur résultat ?`,`An asset trades at ${N1(K)}. Future bought at ${N1(K)} or call with a strike of ${N1(K)} paid with a premium of ${N1(p)}: at expiry the asset is at ${N1(S)}. Which position has the better result?`),null,
    txtOpts(T[res],["f","c","t"].filter(x=>x!==res).map(x=>T[x]).concat([L("On ne peut pas comparer : l’un est une obligation, l’autre un droit","They cannot be compared: one is an obligation, the other a right")])),
-   L(`À ${N1(S)} € : future ${seu(f)} par unité, call ${seu(c)} par unité (max(${N1(S)} − ${N1(K)} ; 0) − ${N1(p)}). Règle de la leçon : sous ${N1(K-p)} € le call fait mieux, au-dessus le future ; à ${N1(K-p)} € ils sont à égalité.`,`At ${N1(S)}: future ${seu(f)} per unit, call ${seu(c)} per unit (max(${N1(S)} − ${N1(K)} ; 0) − ${N1(p)}). Rule from the lesson: below ${N1(K-p)} the call does better, above it the future; at ${N1(K-p)} they tie.`));
+   L(`Règle de la leçon : sous ${N1(K-p)} € le call fait mieux, au-dessus le future ; à ${N1(K-p)} € ils sont à égalité.`,`Rule from the lesson: below ${N1(K-p)} the call does better, above it the future; at ${N1(K-p)} they tie.`)+stBox([
+    stRow(1,L("Future, par unité","Future, per unit"),`${N1(S)} − ${N1(K)} = <span class="${stCol(f)}">${N1(f)}</span>`),
+    stRow(2,L("Call, par unité : valeur − prime","Call, per unit: value − premium"),`max(${N1(S)} − ${N1(K)} ; 0) − ${N1(p)} = <span class="${stCol(c)}">${N1(c)}</span>`),
+    stRow(3,L("Comparaison","Comparison"),`${N1(f)} ${f>c?">":f<c?"<":"="} ${N1(c)} → ${T[res]}`)]));
  }
  const S=K+pick([20,30]);
  return mkQ("8j",9,L(`Un actif cote ${N1(K)} €. Future acheté à ${N1(K)} € ou call de strike ${N1(K)} € payé ${N1(p)} € de prime (contrat de ${u} unités). L’actif monte à ${N1(S)} €. De combien le future gagne-t-il de plus que le call, sur le contrat ?`,`An asset trades at ${N1(K)}. Future bought at ${N1(K)} or call with a strike of ${N1(K)} paid with a premium of ${N1(p)} (contract of ${u} units). The asset rises to ${N1(S)}. By how much does the future gain more than the call, on the contract?`),null,
   numOpts(p*u,[p,0,(S-K)*u,p*u*2],eu,Math.max(p*u*.5,50)),
-  L(`Future : (${N1(S)} − ${N1(K)}) × ${u} = ${seu(fut(S))}. Call : ((${N1(S)} − ${N1(K)}) − ${N1(p)}) × ${u} = ${seu(cal(S))}. L’écart est la prime payée : ${N1(p)} × ${u} = ${eu(p*u)}. Une fois la hausse lancée, il reste constant : c’est le prix de la protection.`,`Future: (${N1(S)} − ${N1(K)}) × ${u} = ${seu(fut(S))}. Call: ((${N1(S)} − ${N1(K)}) − ${N1(p)}) × ${u} = ${seu(cal(S))}. The gap is the premium paid: ${N1(p)} × ${u} = ${eu(p*u)}. Once the rise is under way it stays constant: it is the price of the protection.`));
+  L(`Une fois la hausse lancée, l’écart reste constant : c’est le prix de la protection.`,`Once the rise is under way, the gap stays constant: it is the price of the protection.`)+stBox([
+   stRow(1,L("Future, sur le contrat","Future, on the contract"),`(${N1(S)} − ${N1(K)}) × ${u} = <span class="g">${seu(fut(S))}</span>`),
+   stRow(2,L("Call, sur le contrat","Call, on the contract"),`((${N1(S)} − ${N1(K)}) − ${N1(p)}) × ${u} = <span class="g">${seu(cal(S))}</span>`),
+   stRow(3,L("Écart = la prime payée","Gap = the premium paid"),`${N1(p)} × ${u} = <b>${eu(p*u)}</b>`)]));
 }
 
 function g8k(kind){
@@ -1265,19 +1330,28 @@ function g8k(kind){
   const o=(a,f)=>L(`Action : ${eu(a)} ; future : ${eu(f)}`,`Share: ${eu(a)}; future: ${eu(f)}`);
   return mkQ("8k",9,L(`Tu veux t’exposer à ${u} unités d’un actif qui cote ${N1(P0)} €. Pour l’action, tu paies tout. Pour le future, la bourse demande une garantie de ${m} %. Combien faut-il immobiliser dans chaque cas ?`,`You want exposure to ${u} units of an asset trading at ${N1(P0)}. For the share, you pay everything. For the future, the exchange asks for a ${m}% guarantee. How much must be tied up in each case?`),null,
    txtOpts(o(val,gar),[o(gar,val),o(val,val),o(val,0)]),
-   L(`Action : ${N1(P0)} × ${u} = ${eu(val)}, payés en totalité. Future : la garantie est de ${m} % de ces ${eu(val)}, soit ${eu(gar)}. Le future ne coûte pas de prime, mais il demande une garantie : il immobilise ${100/m} fois moins d’argent que l’action, c’est le levier.`,`Share: ${N1(P0)} × ${u} = ${eu(val)}, paid in full. Future: the guarantee is ${m}% of that ${eu(val)}, i.e. ${eu(gar)}. A future costs no premium, but it needs a guarantee: it ties up ${100/m} times less money than the share, which is leverage.`));
+   L(`Le future ne coûte pas de prime, mais il demande une garantie : il immobilise ${100/m} fois moins d’argent que l’action, c’est le levier.`,`A future costs no premium, but it needs a guarantee: it ties up ${100/m} times less money than the share, which is leverage.`)+stBox([
+    stRow(1,L("Action : prix × unités, payés en totalité","Share: price × units, paid in full"),`${N1(P0)} × ${u} = ${eu(val)}`),
+    stRow(2,L(`Future : garantie de ${m} % de cette valeur`,`Future: guarantee of ${m}% of that value`),`${eu(val)} × ${m} % = <b>${eu(gar)}</b>`)]));
  }
  if(kind==="same"){
   const S=P0+pick([-20,-10,10,20]),v=(S-P0)*u;
   return mkQ("8k",9,L(`Tu achètes ${u} actions à ${N1(P0)} €. Un ami achète un future à ${N1(P0)} € (${u} unités). À l’échéance l’actif vaut ${N1(S)} €. Quelle phrase est exacte ?`,`You buy ${u} shares at ${N1(P0)}. A friend buys a future at ${N1(P0)} (${u} units). At expiry the asset is at ${N1(S)}. Which statement is correct?`),null,
    txtOpts(L(`Vous ${v>0?"gagnez":"perdez"} la même somme (${seu(v)}), lui a immobilisé moins`,`You both ${v>0?"gain":"lose"} the same amount (${seu(v)}), he tied up less`),[L("Tu t’en sors mieux, car tu es propriétaire de l’actif","You do better, because you own the asset"),L("Ton ami s’en sort mieux, car le future a un effet de levier","Your friend does better, because the future has leverage"),L("Ton ami ne risque rien : un future n’a pas de prime","Your friend risks nothing: a future has no premium")]),
-   L(`Action : (${N1(S)} − ${N1(P0)}) × ${u} = ${seu(v)}. Future : (${N1(S)} − ${N1(P0)}) × ${u} = ${seu(v)}. Les deux lignes sont identiques, comme dans le tableau de la leçon. Le levier joue sur le rendement rapporté à la mise (${eu(val)} d’un côté, ${eu(gar)} de garantie de l’autre), pas sur les euros gagnés ou perdus.`,`Share: (${N1(S)} − ${N1(P0)}) × ${u} = ${seu(v)}. Future: (${N1(S)} − ${N1(P0)}) × ${u} = ${seu(v)}. The two lines are identical, as in the lesson’s table. Leverage acts on the return relative to the stake (${eu(val)} on one side, ${eu(gar)} of guarantee on the other), not on the euros gained or lost.`));
+   L(`Les deux lignes sont identiques, comme dans le tableau de la leçon. Le levier joue sur le rendement rapporté à la mise, pas sur les euros gagnés ou perdus.`,`The two lines are identical, as in the lesson’s table. Leverage acts on the return relative to the stake, not on the euros gained or lost.`)+stBox([
+    stRow(1,L("Action, sur 100 unités","Share, on 100 units"),`(${N1(S)} − ${N1(P0)}) × ${u} = <span class="${stCol(v)}">${seu(v)}</span>`),
+    stRow(2,L("Future, sur 100 unités","Future, on 100 units"),`(${N1(S)} − ${N1(P0)}) × ${u} = <span class="${stCol(v)}">${seu(v)}</span>`),
+    stRow(3,L("Mise de départ : action contre future","Upfront stake: share versus future"),`${eu(val)} ${L("contre","versus")} ${eu(gar)}`)]));
  }
  if(kind==="pct"){
   const mv=pick([-10,10,-5,5]),S=P0*(1+mv/100),g=Math.round((S-P0)*u),r=g/gar*100;
   return mkQ("8k",9,L(`Un actif cote ${N1(P0)} €. Tu achètes un future (${u} unités) avec une garantie de ${m} %. L’actif ${mv>0?"monte":"baisse"} de ${Math.abs(mv)} %. Quel est ton rendement sur la garantie déposée ?`,`An asset trades at ${N1(P0)}. You buy a future (${u} units) with a ${m}% guarantee. The asset ${mv>0?"rises":"falls"} by ${Math.abs(mv)}%. What is your return on the guarantee posted?`),null,
    numOpts(r,[mv,-r,r*2,r/2],spc,10),
-   L(`Gain : (${N1(S)} − ${N1(P0)}) × ${u} = ${seu(g)}. Garantie : ${eu(val)} × ${m} % = ${eu(gar)}. Rendement : ${seu(g)} ÷ ${eu(gar)} = ${spc(r)}. L’action seule (${eu(val)} payés) ne fait que ${spc(mv)} : même gain en euros, mais une mise ${100/m} fois plus grande.`,`Gain: (${N1(S)} − ${N1(P0)}) × ${u} = ${seu(g)}. Guarantee: ${eu(val)} × ${m}% = ${eu(gar)}. Return: ${seu(g)} ÷ ${eu(gar)} = ${spc(r)}. The share alone (${eu(val)} paid) makes only ${spc(mv)}: same gain in euros, but a stake ${100/m} times larger.`));
+   L(`Même gain en euros que l’action seule, mais rapporté à une mise ${100/m} fois plus petite.`,`Same gain in euros as the share alone, but relative to a stake ${100/m} times smaller.`)+stBox([
+    stRow(1,L("Gain du contrat","Gain on the contract"),`(${N1(S)} − ${N1(P0)}) × ${u} = <span class="${stCol(g)}">${seu(g)}</span>`),
+    stRow(2,L(`Garantie = ${m} % de la valeur`,`Guarantee = ${m}% of the value`),`${eu(val)} × ${m} % = ${eu(gar)}`),
+    stRow(3,L("Rendement sur la garantie","Return on the guarantee"),`${seu(g)} ÷ ${eu(gar)} = <span class="${stCol(g)}">${spc(r)}</span>`),
+    stRow(4,L("Pour comparer : l’action seule","For comparison: the share alone"),`${seu(g)} ÷ ${eu(val)} = <span class="${stCol(g)}">${spc(mv)}</span>`)]));
  }
  const A=[
   {q:L("Laquelle de ces différences entre l’action et le future est exacte ?","Which of these differences between a share and a future is correct?"),
@@ -1299,11 +1373,18 @@ function g8l(kind){
   const worst=(P0-K+pp)*u;
   return mkQ("8l",9,L(`Tu achètes ${u} actions à ${P0} € et un put de strike ${K} € pour ${pp} € de prime par unité. Quelle est ta perte maximale sur l’ensemble ?`,`You buy ${u} shares at ${P0} and a put with a strike of ${K} for a premium of ${pp} per unit. What is your maximum loss overall?`),null,
    numOpts(worst,[(P0-K)*u,pp*u,P0*u,worst+pp*u],eu,100),
-   L(`Sous ${K} €, ce que l’action perd en plus est compensé par le put. Il reste la baisse de ${P0} à ${K} : ${P0-K} € par unité, plus la prime : ${pp} €. Total ${P0-K+pp} € × ${u} = ${eu(worst)}. Sans le put, la perte pourrait aller jusqu’à ${eu(P0*u)}.`,`Below ${K}, whatever the share loses beyond that is offset by the put. What remains is the fall from ${P0} to ${K}: ${P0-K} per unit, plus the premium: ${pp}. Total ${P0-K+pp} × ${u} = ${eu(worst)}. Without the put, the loss could go up to ${eu(P0*u)}.`));
+   L(`Sous ${K} €, ce que l’action perd en plus est compensé par le put : la perte s’arrête. Sans le put, elle pourrait aller jusqu’à ${eu(P0*u)}.`,`Below ${K}, whatever the share loses beyond that is offset by the put: the loss stops. Without the put, it could go up to ${eu(P0*u)}.`)+stBox([
+    stRow(1,L(`Baisse de ${P0} à ${K}, par unité`,`Fall from ${P0} to ${K}, per unit`),`${K} − ${P0} = <span class="l">${N1(K-P0)}</span>`),
+    stRow(2,L("Prime payée, par unité","Premium paid, per unit"),`<span class="l">−${pp}</span>`),
+    stRow(3,L("Perte par unité","Loss per unit"),`${N1(K-P0)} − ${pp} = <span class="l">${N1(K-P0-pp)}</span>`),
+    stRow(4,L(`Sur ${u} unités`,`On ${u} units`),`${N1(K-P0-pp)} × ${u} = <span class="l">${seu(-worst)}</span>`)]));
  }
  if(kind==="be")return mkQ("8l",9,L(`Tu achètes une action à ${P0} € et un put de strike ${K} € pour ${pp} € de prime. À partir de quel prix à l’échéance ta position est-elle gagnante ?`,`You buy a share at ${P0} and a put with a strike of ${K} for a premium of ${pp}. From what price at expiry is your position profitable?`),null,
   numOpts(P0+pp,[P0,K,P0-pp,K+pp],eu,1),
-  L(`Il faut d’abord rentrer dans ses frais : l’action doit remonter à son prix d’achat (${P0} €), plus la prime payée (${pp} €), soit ${P0} + ${pp} = ${eu(P0+pp)}. C’est le seuil de rentabilité, comme les 103 € du graphique de la leçon avec une prime de 3 €.`,`You first have to recover your costs: the share must climb back to its purchase price (${P0}), plus the premium paid (${pp}), i.e. ${P0} + ${pp} = ${eu(P0+pp)}. This is the break-even, like the 103 on the lesson’s chart with a premium of 3.`));
+  L(`Il faut d’abord rentrer dans ses frais : l’action doit remonter à son prix d’achat, plus la prime. C’est le seuil de rentabilité, comme les 103 € du graphique de la leçon avec une prime de 3 €.`,`You first have to recover your costs: the share must climb back to its purchase price, plus the premium. This is the break-even, like the 103 on the lesson’s chart with a premium of 3.`)+stBox([
+   stRow(1,L("Prix d’achat de l’action","Purchase price of the share"),`${eu(P0)}`),
+   stRow(2,L("Prime du put payée, par unité","Put premium paid, per unit"),`${eu(pp)}`),
+   stRow(3,L("Seuil de rentabilité = prix d’achat + prime","Break-even = purchase price + premium"),`${N1(P0)} + ${N1(pp)} = <b>${eu(P0+pp)}</b>`)]));
  if(kind==="par")return mkQ("8l",9,L("Posséder une action et acheter un put ressemble au profil d’une autre position. Laquelle ?","Owning a share and buying a put looks like the profile of another position. Which?"),null,
   txtOpts(L("Un call acheté : perte plafonnée, puis gain qui monte avec le prix","A bought call: capped loss, then a gain rising with the price"),[L("Un put acheté","A bought put"),L("Un future vendu","A sold future"),L("Une vente de call","A sold call")]),
   L("L’action + put a une perte plafonnée sous le strike, puis un gain qui suit la hausse : c’est la forme d’un call acheté (parité call-put). La différence est dans le montage : avec le put, tu possèdes l’action ; avec le call, tu paies seulement la prime, sans immobiliser le capital.","Share + put has a capped loss below the strike, then a gain that follows the rise: the shape of a bought call (put-call parity). The difference is in the setup: with the put, you own the share; with the call, you only pay the premium, without tying up the capital."));
@@ -1311,7 +1392,11 @@ function g8l(kind){
  const T={c:L("Le call","The call"),h:L("L’action + put","The share + put"),f:L("Le future","The future"),s:L("L’action seule","The share alone")};
  return mkQ("8l",9,L(`Actif à ${P0} €, ${u} unités. Quatre montages : un call de strike ${P0} € (prime ${cp} €), l’action + un put de strike ${K} € (prime ${pp} €), un future acheté à ${P0} €, ou l’action seule. Lequel a la perte maximale la plus faible ?`,`Asset at ${P0}, ${u} units. Four setups: a call with a strike of ${P0} (premium ${cp}), the share + a put with a strike of ${K} (premium ${pp}), a future bought at ${P0}, or the share alone. Which has the lowest maximum loss?`),null,
   txtOpts(T.c,[T.h,T.f,T.s]),
-  L(`Perte maximale si l’actif tombe à zéro : call ${cp} × ${u} = ${eu(cp*u)} (la prime) ; action + put ${eu(w)} ; future et action seule jusqu’à ${eu(P0*u)} (et le future peut même réclamer plus que la garantie). Le call a donc la plus petite perte, mais il demande une prime et ne donne pas la possession de l’actif.`,`Maximum loss if the asset falls to zero: call ${cp} × ${u} = ${eu(cp*u)} (the premium); share + put ${eu(w)}; future and share alone up to ${eu(P0*u)} (and the future can even ask for more than the guarantee). The call therefore has the smallest loss, but it needs a premium and does not give ownership of the asset.`));
+  L(`Le call a la plus petite perte, mais il demande une prime et ne donne pas la possession de l’actif.`,`The call has the smallest loss, but it needs a premium and does not give ownership of the asset.`)+stBox([
+   stRow(1,L("Call : la prime, rien de plus","Call: the premium, nothing more"),`${cp} × ${u} = <span class="l">${eu(cp*u)}</span>`),
+   stRow(2,L("Action + put : baisse jusqu’au strike + prime","Share + put: fall down to the strike + premium"),`(${P0-K} + ${pp}) × ${u} = <span class="l">${eu(w)}</span>`),
+   stRow(3,L("Future : jusqu’à zéro (et plus que la garantie)","Future: down to zero (and more than the guarantee)"),`${P0} × ${u} = <span class="l">${eu(P0*u)}</span>`),
+   stRow(4,L("Action seule : jusqu’à zéro","Share alone: down to zero"),`${P0} × ${u} = <span class="l">${eu(P0*u)}</span>`)]));
 }
 
 /* ===== Niveau 10 : gérer le risque ===== */
@@ -1325,14 +1410,20 @@ function g9a(C,r,E,d,long){
  const S=long?E-d:E+d,risk=C*r/100,size=risk/d;
  return mkQ("9a",10,L(`Capital : ${eu(C)}. Tu risques ${pc(r)} par trade. Tu ${long?"achètes":"vends à découvert"} à ${N1(E)} avec un stop à ${N1(S)}. Combien d’unités peux-tu prendre ?`,`Capital: ${eu(C)}. You risk ${pc(r)} per trade. You ${long?"buy":"short sell"} at ${N1(E)} with a stop at ${N1(S)}. How many units can you take?`),
   tradeChart(E,S,null,long),numOpts(size,[C/E,risk/E,risk,size*2],N1,Math.max(size*.4,1)),
-  L(`Risque accepté = ${eu(C)} × ${pc(r)} = ${eu(risk)}. Risque par unité = |${N1(E)} − ${N1(S)}| = ${N1(d)}. Taille = ${eu(risk)} ÷ ${N1(d)} = ${N1(size)} unités.`,`Accepted risk = ${eu(C)} × ${pc(r)} = ${eu(risk)}. Risk per unit = |${N1(E)} − ${N1(S)}| = ${N1(d)}. Size = ${eu(risk)} ÷ ${N1(d)} = ${N1(size)} units.`));
+  L(`La taille découle du stop, pas de l’envie de gagner.`,`Size follows from the stop, not from the wish to win.`)+stBox([
+   stRow(1,L("Risque accepté = capital × risque par trade","Accepted risk = capital × risk per trade"),`${eu(C)} × ${pc(r)} = ${eu(risk)}`),
+   stRow(2,L("Risque par unité = distance entrée–stop","Risk per unit = entry–stop distance"),`|${N1(E)} − ${N1(S)}| = ${N1(d)}`),
+   stRow(3,L("Taille = risque accepté ÷ risque par unité","Size = accepted risk ÷ risk per unit"),`${eu(risk)} ÷ ${N1(d)} = <b>${N1(size)} ${L("unités","units")}</b>`)]));
 }
 function g9b(E,d,k,long){
  E=E||pick([20,50,80,100,150]);d=d||pick([1,2,4,5]);k=k||pick([1,1.5,2,2.5,3]);long=long===undefined?rnd()<.5:long;
  const S=long?E-d:E+d,T=long?E+k*d:E-k*d;
  return mkQ("9b",10,L(`Entrée à ${N1(E)}, stop à ${N1(S)}, objectif à ${N1(T)}. Quel est le ratio risque/gain ?`,`Entry at ${N1(E)}, stop at ${N1(S)}, target at ${N1(T)}. What is the risk/reward ratio?`),
   tradeChart(E,S,T,long),numOpts(k,[1/k,k+1,k*2,k-.5],rr,.5),
-  L(`Risque = ${N1(d)}, gain visé = ${N1(k*d)} : le ratio est ${rr(k)} (on risque 1 pour viser ${N1(k)}).`,`Risk = ${N1(d)}, targeted gain = ${N1(k*d)}: the ratio is ${rr(k)} (you risk 1 to aim for ${N1(k)}).`));
+  L(`On risque 1 pour viser ${N1(k)}.`,`You risk 1 to aim for ${N1(k)}.`)+stBox([
+   stRow(1,L("Risque = distance entrée–stop","Risk = entry–stop distance"),`|${N1(E)} − ${N1(S)}| = ${N1(d)}`),
+   stRow(2,L("Gain visé = distance entrée–objectif","Targeted gain = entry–target distance"),`|${N1(T)} − ${N1(E)}| = ${N1(k*d)}`),
+   stRow(3,L("Ratio = gain visé ÷ risque","Ratio = targeted gain ÷ risk"),`${N1(k*d)} ÷ ${N1(d)} = ${N1(k)} → <b>${rr(k)}</b>`)]));
 }
 function g9c(w,Rw){
  w=w||pick([30,40,50,60]);Rw=Rw||pick([1,2,3]);
@@ -1340,7 +1431,10 @@ function g9c(w,Rw){
  return mkQ("9c",10,L(`Une stratégie gagne ${pc(w)} du temps, avec un gain moyen de ${N1(Rw)} R et une perte moyenne de 1 R (1 R = le risque pris). Quelle est son espérance par trade ?`,`A strategy wins ${pc(w)} of the time, with an average win of ${N1(Rw)} R and an average loss of 1 R (1 R = the risk taken). What is its expectancy per trade?`),
   barsSvg([{v:Rw,label:L("Gain moyen","Average win"),top:"+"+N1(Rw)+" R",sub:pc(w),cls:"u"},{v:1,label:L("Perte moyenne","Average loss"),top:"−1 R",sub:pc(100-w),cls:"d"}],AR()),
   numOpts(e,[w/100*Rw,Rw-1,(w/100)-(1-w/100),e+.5],x=>(x>0?"+":"")+N1(x)+" R",.2),
-  L(`Espérance = ${pc(w)} × ${N1(Rw)} R − ${pc(100-w)} × 1 R = ${(e>0?"+":"")+N1(e)} R. Un taux de réussite élevé ne suffit pas : tout dépend du rapport gain/perte.`,`Expectancy = ${pc(w)} × ${N1(Rw)} R − ${pc(100-w)} × 1 R = ${(e>0?"+":"")+N1(e)} R. A high win rate is not enough: it all depends on the win/loss ratio.`));
+  L(`Un taux de réussite élevé ne suffit pas : tout dépend du rapport gain/perte.`,`A high win rate is not enough: it all depends on the win/loss ratio.`)+stBox([
+   stRow(1,L("Gains pondérés","Weighted wins"),`${pc(w)} × ${N1(Rw)} R = +${N1(w/100*Rw)} R`),
+   stRow(2,L("Pertes pondérées","Weighted losses"),`${pc(100-w)} × 1 R = −${N1((100-w)/100)} R`),
+   stRow(3,L("Espérance = gains − pertes","Expectancy = wins − losses"),`+${N1(w/100*Rw)} − ${N1((100-w)/100)} = <span class="${stCol(e)}">${(e>0?"+":"")+N1(e)} R</span>`)]));
 }
 function g9d(r,k){
  r=r||pick([2,5,10]);k=k||pick([3,5,8,10]);
@@ -1349,7 +1443,10 @@ function g9d(r,k){
  return mkQ("9d",10,L(`Tu perds ${pc(r)} de ton capital sur chacun de ${k} trades consécutifs. Quel pourcentage du capital initial te reste-t-il ?`,`You lose ${pc(r)} of your capital on each of ${k} consecutive trades. What percentage of your initial capital is left?`),
   polySvg({aria:AR(),series:[{cls:"d",pts}],xl:L("Trades perdants","Losing trades"),yl:L("Capital (%)","Capital (%)")}),
   numOpts(v,[100-r*k,100*Math.pow(1-r/100,k-1),100-r,100*Math.pow(1-r/100,k+1)],pc,3),
-  L(`Chaque perte s’applique au capital restant : 100 × (1 − ${pc(r)})^${k} = ${pc(v)}. Soustraire ${pc(r)} à chaque fois (${pc(100-r*k)}) donne un résultat trop pessimiste ici.`,`Each loss applies to the remaining capital: 100 × (1 − ${pc(r)})^${k} = ${pc(v)}. Subtracting ${pc(r)} each time (${pc(100-r*k)}) gives a result that is too pessimistic here.`));
+  L(`Chaque perte s’applique au capital restant. Soustraire ${pc(r)} à chaque fois (${pc(100-r*k)}) donne un résultat trop pessimiste ici.`,`Each loss applies to the remaining capital. Subtracting ${pc(r)} each time (${pc(100-r*k)}) gives a result that is too pessimistic here.`)+stBox([
+   stRow(1,L("Après 1 perte","After 1 loss"),`100 × ${nf(1-r/100,2)} = ${N1(100*(1-r/100))}`),
+   stRow(2,L("Après 2 pertes","After 2 losses"),`${N1(100*(1-r/100))} × ${nf(1-r/100,2)} = ${N1(100*Math.pow(1-r/100,2))}`),
+   stRow(3,L(`Après ${k} pertes`,`After ${k} losses`),`100 × ${nf(1-r/100,2)}^${k} = <span class="l">${pc(v)}</span>`)]));
 }
 function g9e(long){
  long=long===undefined?rnd()<.5:long;
@@ -1398,7 +1495,10 @@ function g10a(){
  const kk=Math.abs(T-E)/Math.abs(E-S);
  return mkQ("10a",11,L(`« ${fn(f)} » (${SIGL(f.s).toLowerCase()}) repérée. Plan : entrée ${long?"au-dessus du plus haut":"sous le plus bas"} de la figure, stop ${long?"sous son plus bas":"au-dessus de son plus haut"}, objectif tracé. Quel est le ratio risque/gain ?`,`“${fn(f)}” (${SIGL(f.s).toLowerCase()}) spotted. Plan: entry ${long?"above the pattern’s high":"below the pattern’s low"}, stop ${long?"below its low":"above its high"}, target drawn. What is the risk/reward ratio?`),
   svgOf(b,AR()),numOpts(k,[1/k,k+1,k*2,k-.5],rr,.5),
-  L(`Risque = distance entrée–stop = ${N1(d)}. Gain visé = distance entrée–objectif ≈ ${N1(r1(Math.abs(T-E)))}. Ratio ≈ ${rr(kk)}.`,`Risk = entry–stop distance = ${N1(d)}. Targeted gain = entry–target distance ≈ ${N1(r1(Math.abs(T-E)))}. Ratio ≈ ${rr(kk)}.`));
+  L(`Le ratio compare ce qu’on vise à ce qu’on risque.`,`The ratio compares what you aim for to what you risk.`)+stBox([
+   stRow(1,L("Risque = distance entrée–stop","Risk = entry–stop distance"),`${N1(d)}`),
+   stRow(2,L("Gain visé = distance entrée–objectif","Targeted gain = entry–target distance"),`${N1(r1(Math.abs(T-E)))}`),
+   stRow(3,L("Ratio = gain visé ÷ risque","Ratio = targeted gain ÷ risk"),`${N1(r1(Math.abs(T-E)))} ÷ ${N1(d)} ≈ <b>${rr(kk)}</b>`)]));
 }
 function g10b(){
  let S3,ex;
@@ -1412,7 +1512,7 @@ function g10b(){
  return mkQ("10b",11,L("Trois stratégies, chaque perte vaut 1 R. Laquelle a la meilleure espérance par trade ?","Three strategies, each loss is 1 R. Which one has the best expectancy per trade?"),
   barsSvg(S3.map(s=>({v:s.w,label:s.n,top:pc(s.w),sub:L("gain ","win ")+N1(s.k)+" R",cls:"a"})),AR()),
   txtOpts(L("Stratégie ","Strategy ")+best.n,S3.filter(s=>s!==best).map(s=>L("Stratégie ","Strategy ")+s.n).concat([L("Impossible à dire sans connaître le capital","Impossible to say without knowing the capital")])),
-  S3.map((s,i)=>`${s.n} : ${pc(s.w)} × ${N1(s.k)} R − ${pc(100-s.w)} × 1 R = ${f(ex[i])}`).join(" · ")+L(". L’espérance combine taux de réussite et rapport gain/perte ; le capital n’intervient pas.",". Expectancy combines win rate and win/loss ratio; capital does not come into it."));
+  L("L’espérance combine taux de réussite et rapport gain/perte ; le capital n’intervient pas.","Expectancy combines win rate and win/loss ratio; capital does not come into it.")+stBox(S3.map((s,i)=>stRow(i+1,L("Stratégie ","Strategy ")+s.n,`${pc(s.w)} × ${N1(s.k)} R − ${pc(100-s.w)} × 1 R = <span class="${stCol(ex[i])}">${f(ex[i])}</span>`)).concat([stRow(4,L("La meilleure espérance","The best expectancy"),`<b>${L("Stratégie ","Strategy ")+best.n}</b> (${f(Math.max(...ex))})`)])));
 }
 function g10c(variant,r,d,x){
  variant=variant===undefined?rnd()<.5:variant;
@@ -1420,12 +1520,17 @@ function g10c(variant,r,d,x){
   r=r||pick([.5,1,2]);d=d||pick([1,2,4,5,10].filter(x=>x>=r));const size=r/d*100;
   return mkQ("10c",11,L(`Tu veux risquer au plus ${pc(r)} de ton capital sur un trade, avec un stop à ${pc(d)} de ton entrée. Quelle taille de position (en % du capital) ?`,`You want to risk at most ${pc(r)} of your capital on a trade, with a stop ${pc(d)} from your entry. What position size (as % of capital)?`),
    tradeChart(100,100-d,null,true),numOpts(size,[r,100,d/r*100,r*d],pc,10),
-   L(`Perte si le stop est touché = taille × ${pc(d)}. Pour qu’elle vaille ${pc(r)} du capital : taille = ${pc(r)} ÷ ${pc(d)} = ${pc(size)} du capital.`,`Loss if the stop is hit = size × ${pc(d)}. For it to equal ${pc(r)} of capital: size = ${pc(r)} ÷ ${pc(d)} = ${pc(size)} of capital.`));
+   L(`La taille s’en déduit : la perte au stop doit valoir exactement le risque voulu.`,`Size follows from it: the loss at the stop must equal exactly the risk you want.`)+stBox([
+    stRow(1,L("Perte si le stop est touché","Loss if the stop is hit"),`${L("taille","size")} × ${pc(d)}`),
+    stRow(2,L("On veut qu’elle vaille le risque accepté","We want it to equal the accepted risk"),`${L("taille","size")} × ${pc(d)} = ${pc(r)}`),
+    stRow(3,L("Taille en % du capital","Size as % of capital"),`${pc(r)} ÷ ${pc(d)} = <b>${pc(size)}</b>`)]));
  }
  x=x||pick([2,3,5,10]);d=d||pick([1,2,3,5]);const loss=x*d;
  return mkQ("10c",11,L(`Levier ×${x}, stop à ${pc(d)} de l’entrée. Si le stop est touché, quelle part du capital engagé perds-tu (hors frais) ?`,`×${x} leverage, stop ${pc(d)} from entry. If the stop is hit, what share of the committed capital do you lose (before fees)?`),
   tradeChart(100,100-d,null,true),numOpts(loss,[d,x,d/x,loss*2],pc,3),
-  L(`Le levier multiplie la variation : ${pc(d)} × ${x} = ${pc(loss)} du capital engagé.`,`Leverage multiplies the move: ${pc(d)} × ${x} = ${pc(loss)} of the committed capital.`));
+  L(`Le levier multiplie la variation du prix.`,`Leverage multiplies the price move.`)+stBox([
+   stRow(1,L("Baisse du prix jusqu’au stop","Price fall down to the stop"),`${pc(d)}`),
+   stRow(2,L("× levier = perte sur le capital engagé","× leverage = loss on the committed capital"),`${pc(d)} × ${x} = <span class="l">${pc(loss)}</span>`)]));
 }
 function g10d(conf){
  conf=conf===undefined?rnd()<.5:conf;
@@ -2392,7 +2497,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 128";
+const APP_VERSION="03/12/2026 · 129";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
