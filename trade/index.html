@@ -411,6 +411,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .brow.me{background:var(--accbg);outline:2px solid var(--acc)}.brow .rk{font-weight:700;text-align:center}.brow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .nm em{font-style:normal;color:var(--mute)}.brow .sc{font-weight:700;white-space:nowrap}.brow .tm{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.chstats>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.chstats b{display:block;font:700 1.15rem var(--f-head)}.chstats span{display:block;font-size:.78rem;color:var(--mute)}
 .rwc{scroll-margin-top:84px}
+.wdp{display:flex;justify-content:center;margin:4px 0 8px}.wdp svg{width:150px;height:auto}.wdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.wdt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.wdt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.wdi{font-size:1.5rem;line-height:1}.wdt small{color:var(--mute)}.wdt .btn{margin-top:6px;width:100%}.wdt .btn[disabled]{opacity:.5;cursor:not-allowed}
 .rwshop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rwshop small{display:block;color:var(--mute);margin-top:2px}.rwshop .btn{flex:none;min-width:84px}.rwshop .btn[disabled]{opacity:.5;cursor:not-allowed}
 .trt{width:100%;border-collapse:collapse;margin:6px 0}.trt th,.trt td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}.trt td:first-child{text-align:left;font-weight:600}
 .simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.simbtns .btn{padding-left:6px;padding-right:6px}
@@ -2700,7 +2701,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 180";
+const APP_VERSION="03/12/2026 · 181";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2939,7 +2940,7 @@ const rwSum=()=>{const t={g:0,s:0,b:0,t:0,p:0};RWK.forEach(k=>{const o=rwO(k);t.
 const rwCalc=rw=>RWK.reduce((a,k)=>{const o=(rw&&rw[k])||{};return a+(o.played||0)+5*(o.gold||0)+3*(o.silver||0)+2*(o.bronze||0)+2*(o.top10||0)+3*(o.perfect||0)},0);
 const stkB=()=>{const b=S.ddb||0;return (b>=7?5:0)+(b>=14?10:0)+(b>=30?20:0)};
 function cqSync(){const v=rwCalc(S.rw)+stkB(),o=S.cqE||0;if(v>o){S.cqE=v;return v-o}return 0}
-const cqBal=()=>Math.max(0,(S.cqE||0)-(S.cqS||0)),fzStock=()=>Math.max(0,(S.fzB||0)-(S.fzU||0));
+const cqBal=()=>Math.max(0,(S.cqE||0)-cqSpent()),fzStock=()=>Math.max(0,(S.fzB||0)-(S.fzU||0));
 const BADGES=()=>{
  const tq=Object.values(S.lv||{}).reduce((a,t)=>a+((t&&t.s)||0),0),mast=FIGS.filter(f=>{const x=stRate(f.id);return x.ok>=10&&x.r>=.8}).length;
  return [
@@ -3671,6 +3672,7 @@ function ar3Svg(outfit,mood,o){
   extra='<text class="qm" x="204" y="66" font-family="\'Bricolage Grotesque\',sans-serif" font-size="32" font-weight="800" fill="#FFC72C">?</text>';
  }
  var body=AR3.t[outfit].replace("@@EYES@@",eyes).replace("@@LIDS@@",lids).replace("@@MOUTH@@",mouth).replace("@@EXTRA@@",extra);
+ if(!o.nowear&&typeof arWearSvg==="function"){var wr=arWearSvg();if(wr)body=wr.b+body+wr.f}
  var vb=o.vb||(o.logo?"66 34 148 148":o.body?"50 -16 236 356":"50 -16 236 295");
  var lite=o.lite!=null?o.lite:ar3Lite(),cls="ar3 m-"+mood+(lite?" lite":"");
  var lite0=o.lite!=null?o.lite:ar3Lite();var st=o.inline?'<style>'+AR3.css+(lite0?'':AR3.flt)+(o.noanim?'':AR3.anim)+'</style>':'';
@@ -4094,10 +4096,10 @@ async function cloudPull(){
   const{data,error}=await CL.c.from("progress").select("data,prefs,cert").eq("user_id",CL.user.id).maybeSingle();
   if(error)throw error;
   if(data){
-   const rd=migrateLv(Object.assign(fresh(),data.data||{})),kp={};["cqE","cqS","fzB","fzU"].forEach(k=>{kp[k]=SB[k]||0});
+   const rd=migrateLv(Object.assign(fresh(),data.data||{})),kp={wo:Object.assign({},SB.wo||{})};["cqE","cqS","fzB","fzU"].forEach(k=>{kp[k]=SB[k]||0});
    if(rank(rd)>rank(SB)){const keepU=Math.max(SB.unlocked||1,rd.unlocked||1),keepB=Math.max(SB.best||0,rd.best||0);SB=Object.assign(fresh(),rd);SB.unlocked=keepU;SB.best=keepB}
    else{SB.unlocked=Math.max(SB.unlocked||1,rd.unlocked||1);SB.best=Math.max(SB.best||0,rd.best||0)}
-   ["cqE","cqS","fzB","fzU"].forEach(k=>{SB[k]=Math.max(kp[k],rd[k]||0)});
+   ["cqE","cqS","fzB","fzU"].forEach(k=>{SB[k]=Math.max(kp[k],rd[k]||0)});SB.wo=Object.assign({},rd.wo||{},kp.wo);
    SB.course=SB.course&&typeof SB.course==="object"?SB.course:{};SB.lp=SB.lp&&typeof SB.lp==="object"?SB.lp:{};
    if(!P.admin)S=SB;
    const p=data.prefs||{};
@@ -4510,6 +4512,56 @@ async function rwLoad(force){
  }catch(e){RWL.at=Date.now()-30000}
  RWL.busy=0;
  if(tab==="rec")recView();else if((tab==="chal"&&!CHL.det)||tab==="rank")chalRefresh();
+}
+/* ===== Garde-robe d'Aros : habits achetés avec les croquettes ===== */
+const WARD=[
+ {id:"gl",slot:"face",i:"🕶️",n:["Lunettes de trader","Trader glasses"],cost:15},
+ {id:"bw",slot:"neck",i:"🎀",n:["Nœud papillon","Bow tie"],cost:15},
+ {id:"sc",slot:"neck",i:"🧣",n:["Écharpe","Scarf"],cost:15},
+ {id:"th",slot:"head",i:"🎩",n:["Haut-de-forme","Top hat"],cost:25},
+ {id:"cp",slot:"body",i:"🦸",n:["Cape de super-héros","Superhero cape"],cost:40},
+ {id:"cr",slot:"head",i:"👑",n:["Couronne du Top 10 %","Top 10% crown"],req:()=>rwSum().t>=1,reqT:["Se gagne : finis dans le Top 10 % d’un défi du jour","Earned: finish in the top 10% of a daily challenge"]}];
+const wardOwned=it=>it.cost?!!(S.wo&&S.wo[it.id]):!!it.req();
+const cqSpent=()=>CQ_FZ*(S.fzB||0)+WARD.reduce((a,it)=>a+(it.cost&&S.wo&&S.wo[it.id]?it.cost:0),0);
+const WSVG={
+ gl:{f:'<g><circle cx="116" cy="127" r="17" fill="#9AD7FF" fill-opacity=".16" stroke="#10151F" stroke-width="3.4"/><circle cx="164" cy="127" r="17" fill="#9AD7FF" fill-opacity=".16" stroke="#10151F" stroke-width="3.4"/><path d="M133 125Q140 118 147 125" fill="none" stroke="#10151F" stroke-width="3.4" stroke-linecap="round"/><path d="M99.5 122L91 117M180.5 122L189 117" stroke="#10151F" stroke-width="3" stroke-linecap="round"/><path d="M104 118Q108 112 115 112" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/><path d="M152 118Q156 112 163 112" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/></g>'},
+ bw:{f:'<g stroke="#8E1B2D" stroke-width="1.8" stroke-linejoin="round"><path d="M140 214L113 201Q108 214 113 227Z" fill="#E5384D"/><path d="M140 214L167 201Q172 214 167 227Z" fill="#E5384D"/><rect x="133" y="206" width="14" height="16" rx="5" fill="#C42A40"/></g><path d="M118 207L132 211M162 207L148 211" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>'},
+ sc:{f:'<g stroke="#A8431D" stroke-width="1.8" stroke-linejoin="round"><path d="M158 228L178 226L184 276L160 272Z" fill="#F26B3A"/><path d="M98 203Q140 234 182 203L186 219Q140 252 94 219Z" fill="#F26B3A"/></g><path d="M159 244L181 243M160 258L183 258" stroke="#FFF3E6" stroke-width="3.4" stroke-linecap="round"/><path d="M110 216L108 228M132 226L131 238M154 226L156 238M172 218L176 230" stroke="#FFF3E6" stroke-width="3.2" stroke-linecap="round"/>'},
+ th:{f:'<g transform="translate(0 7) rotate(-7 140 70)" stroke="#05060C" stroke-width="1.6" stroke-linejoin="round"><rect x="119" y="36" width="42" height="34" rx="4" fill="#1B1B2F"/><rect x="119" y="56" width="42" height="9" fill="#E5384D"/><ellipse cx="140" cy="70" rx="34" ry="7" fill="#1B1B2F"/></g><path d="M126 42L126 54" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round" transform="translate(0 7) rotate(-7 140 70)"/>'},
+ cr:{f:'<g transform="translate(0 7)" stroke="#9A6A00" stroke-width="1.8" stroke-linejoin="round"><path d="M117 91Q140 96 163 91L169 44L153 58L140 38L127 58L111 44Z" fill="#FFC72C"/><circle cx="140" cy="80" r="4.2" fill="#E5384D"/><circle cx="124" cy="82" r="3.2" fill="#3DA5F4"/><circle cx="156" cy="82" r="3.2" fill="#2FCB9C"/></g>'},
+ cp:{b:'<path d="M97 202Q60 262 58 340L222 340Q224 262 183 202Z" fill="#D7263D" stroke="#7E1424" stroke-width="2" stroke-linejoin="round"/><path d="M100 214Q74 270 74 330" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>',f:'<g stroke="#9A6A00" stroke-width="1.6"><circle cx="103" cy="210" r="5.5" fill="#FFC72C"/><circle cx="177" cy="210" r="5.5" fill="#FFC72C"/></g>'}};
+function arWearSvg(){
+ try{
+  if(typeof S==="undefined"||!S||!S.wr)return null;
+  let b="",f="";
+  WARD.forEach(it=>{if(S.wr[it.slot]===it.id&&wardOwned(it)){const w=WSVG[it.id];if(w){b+=w.b||"";f+=w.f||""}}});
+  return(b||f)?{b,f}:null;
+ }catch(e){return null}
+}
+function wardBuy(id){
+ const it=WARD.find(x=>x.id===id);if(!it||!it.cost||P.admin||wardOwned(it)||cqBal()<it.cost)return;
+ S.wo=S.wo||{};S.wo[id]=1;S.wr=S.wr||{};S.wr[it.slot]=id;save();cqHead();
+ flash(it.i+" "+L("Acheté : Aros le porte !","Bought: Aros is wearing it!"));
+ head();if(tab==="rec")recView();else chalRefresh();
+}
+function wardWear(id){
+ const it=WARD.find(x=>x.id===id);if(!it||P.admin||!wardOwned(it))return;
+ S.wr=S.wr||{};if(S.wr[it.slot]===id)delete S.wr[it.slot];else S.wr[it.slot]=id;
+ save();head();if(tab==="rec")recView()
+}
+function wardCard(){
+ if(P.admin)return "";
+ const bal=cqBal();
+ let h=`<section class="card wdc"><h2>🧥 ${L("Garde-robe d’Aros","Aros’ wardrobe")}</h2><div class="wdp">${maSvg("hello",{body:true,noanim:true})}</div><p class="mute small">${L("Achète des habits avec tes croquettes et habille Aros. Un seul habit par emplacement (tête, cou…). Ils n’ont aucun effet sur les classements.","Buy outfits with your treats and dress Aros up. One item per slot (head, neck…). They have no effect on rankings.")}</p><div class="wdg">`;
+ WARD.forEach(it=>{
+  const own=wardOwned(it),worn=S.wr&&S.wr[it.slot]===it.id&&own,nm=L(it.n[0],it.n[1]);
+  let st,btn;
+  if(own){st=worn?L("Porté","Worn"):L("Dans ta garde-robe","In your wardrobe");btn=`<button class="btn sec" data-ww="${it.id}">${worn?L("Enlever","Take off"):L("Mettre","Wear")}</button>`}
+  else if(it.cost){st=it.cost+" "+CQI;btn=`<button class="btn" data-wb="${it.id}"${bal>=it.cost?"":" disabled"}>${L("Acheter","Buy")}</button>`}
+  else{st="🔒 "+L(it.reqT[0],it.reqT[1]);btn=""}
+  h+=`<div class="wdt${worn?" on":""}"><span class="wdi" aria-hidden="true">${it.i}</span><b>${nm}</b><small>${st}</small>${btn}</div>`;
+ });
+ return h+`</div></section>`;
 }
 function cqHead(){
  try{const b=document.getElementById("cq");if(!b)return;b.hidden=!!P.admin||!(CL.user||(S.cqE||0)>0);b.textContent=CQI+" "+cqBal();const t=L("Mes croquettes","My treats");b.title=t;b.setAttribute("aria-label",t+" : "+cqBal())}catch(e){}
@@ -4985,7 +5037,7 @@ function recView(){
  const p=CHL.prof,tr=(p&&p.trophies)||{},o=chOpen(),h=simHist(),n=h.length;
  const medals=["day","week","month"].map(k=>({day:L("Journaliers","Daily"),week:L("Hebdomadaires","Weekly"),month:L("Mensuels","Monthly")}[k]+` : 🥇 ${(tr[k]||{}).gold||0} · 🥈 ${(tr[k]||{}).silver||0} · 🥉 ${(tr[k]||{}).bronze||0}`));
  let html=`<section class="card"><div class="rechd"><div class="recav">${maSvg("joy",{logo:true})}</div><div><h2>${esc(nick)}</h2><p class="small mute">${L("Niveau","Level")} ${U}/${NLEV} · ${S.cr} XP</p></div></div></section>`;
- html+=badgesCard()+rwCard();
+ html+=badgesCard()+rwCard()+wardCard();
  html+=`<section class="card"><h2>${L("Défi du jour","Daily challenge")}</h2>`;
  if(!o)html+=`<p class="mute small">🔒 ${L("Médailles et série : disponibles au niveau 11.","Medals and streak: available at level 11.")}</p>`;
  else if(!CL.user&&!P.admin)html+=`<p class="mute small">${L("Connecte-toi pour garder tes médailles.","Sign in to keep your medals.")}</p>`;
@@ -5039,6 +5091,8 @@ document.addEventListener("click",e=>{
  else if(d.chnext!==undefined)chNext();
  else if(d.chlogin!==undefined){if(CL.c){CL.mode="in";CL.modal=true;modalRender()}}
  else if(d.buy==="fz"){cqBuy()}
+ else if(d.wb){wardBuy(d.wb)}
+ else if(d.ww){wardWear(d.ww)}
  else if(d.cqgo!==undefined){tab="rec";render(true);const go=()=>{const e=document.querySelector(".rwc");if(e)e.scrollIntoView({block:"start"})};setTimeout(go,60);setTimeout(go,600)}
  else if(d.frd){frShare(d.frd)}
  else if(d.frx!==undefined){FR=null;try{localStorage.removeItem(FRK)}catch(err){}chalRefresh()}
