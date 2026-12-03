@@ -340,7 +340,7 @@ html,body,button,label,summary,a,.opt{touch-action:manipulation}
 .dcell.goal{flex:1.3 1 160px;flex-direction:column;align-items:stretch;gap:6px;justify-content:center}.dfl{color:var(--l2);display:flex}.dcell b{display:block;font-size:1.1rem;line-height:1.1}.dcell small{color:var(--mute);font-size:.78rem}
 .dgl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute)}.dgl b{display:inline;font-size:.85rem;color:var(--ink)}.dgb{height:8px;border-radius:99px;background:var(--line)}.dgb i{display:block;height:100%;border-radius:99px;background:var(--acc)}
 .lpart{margin:14px 0 8px;font-size:.95rem;color:var(--mute)}
-.lvl2{display:grid;align-items:start;gap:8px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.lvl2{display:grid;align-items:start;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .lrow{display:flex;align-items:stretch;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:56px;overflow:hidden}.lrow.cur{border:2px solid var(--acc)}
 .lrow.lock{background:var(--bg);border-style:dashed;padding:8px 12px;align-items:center;gap:8px 12px;flex-wrap:wrap}
 .lmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 12px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.lmain:disabled{opacity:.5;cursor:default}
@@ -350,6 +350,7 @@ html,body,button,label,summary,a,.opt{touch-action:manipulation}
 .lcou{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lrow .lgau{flex:1 1 100%}.lrow .lunl{flex:1 1 100%}
 /* révision espacée */
+html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .rvc{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--l2);border-radius:14px;background:var(--card)}.rvi{font-size:1.4rem;flex:none}.rvt{flex:1;min-width:0}.rvt b{display:block;font-size:.95rem}.rvt small{display:block;color:var(--mute);line-height:1.35;margin-top:2px}.rvb{flex:none;padding:9px 14px;border-radius:12px;font-weight:700;min-height:44px}
 @media (max-width:420px){.rvc{flex-wrap:wrap}.rvb{width:100%}}
 .sumd{margin:10px 0}.schs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 8px}.sch{font-size:.82rem;font-weight:600;border-radius:99px;padding:4px 10px}.sch.ok{background:var(--ok);color:color-mix(in srgb,var(--up) 70%,var(--ink))}.sch.ko{background:var(--ko);color:color-mix(in srgb,var(--dn) 70%,var(--ink))}
@@ -2642,7 +2643,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 153";
+const APP_VERSION="03/12/2026 · 154";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2914,7 +2915,7 @@ function startSession(mode,pool,size){
  nextQ();
 }
 function nextQ(){
- if(G.n>=NQ()){G.fin=true;S.sessions++;save();return}
+ if(G.n>=NQ()){G.fin=true;S.sessions++;save();try{if(G.corr>=Math.ceil(NQ()*.9)){sfx("win");vib([30,40,30,40,90])}}catch(e){}return}
  let q=null;
  if(G.mode==="err"){const k=G.pool[G.n%G.pool.length];q=keyQ(k);if(q)q.rv=true}
  else{
@@ -2937,6 +2938,7 @@ function answer(i){
  else{g.maxed=was0>=cap0;const loss=g.maxed?0:Math.min(PENALTY,S.cr);g.delta=-loss;g.capped=false;S.cr-=loss;S.earned-=loss;g.earned-=loss;S.lp[q.lv]=Math.max(0,(S.lp[q.lv]||0)-loss);g.streak=0;(g.miss=g.miss||[]).push({lv:q.lv,key:q.key})}
  g.react=maReact(ok,g.streak);
  try{(g.log=g.log||[]).push({key:q.key,ok});rvUpdate(q.key,ok)}catch(err){}
+ try{if(ok){if(g.streak>=5&&g.streak%5===0){sfx("win");vib([25,35,25,35,70])}else{sfx("ok");vib(18)}}else{sfx("ko");vib([60,50,60])}}catch(err){}
  try{const tk=dkey(0);if(!S.dl||S.dl.d!==tk){S.dd=(S.dl&&S.dl.d===dkey(1))?(S.dd||0)+1:1;S.dl={d:tk,n:0}}S.dl.n++}catch(err){}
  save();render(false);
  try{const f=document.querySelector(".qfb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(err){}
@@ -3412,6 +3414,7 @@ function settings(){
  if(TTS)h+=`<section class="card"><h2>${L("Voix","Voice")}</h2><div class="row2">${["airy","buttery","glassy","rounded"].map((v,i)=>`<button class="chip" data-voice="${v}" aria-pressed="${P.voice===v}">${L("Voix","Voice")} ${i+1}</button>`).join("")}</div><p class="mute small">${L("Touche une voix pour l’écouter et la choisir. Elle sert à ton guide et aux cours.","Tap a voice to hear it and select it. It is used by your guide and the courses.")}</p></section>`;
  if(TTS)h+=`<section class="card"><h2>${L("Explication à voix haute","Explanation read aloud")}</h2><div class="row2"><button class="chip" data-rx="1" aria-pressed="${P.rx}">${L("Lire l’explication après une erreur","Read the explanation after a mistake")} : ${P.rx?L("activé","on"):L("désactivé","off")}</button></div><p class="mute small">${L("Après une mauvaise réponse, ton guide explique à voix haute pourquoi.","After a wrong answer, your guide explains out loud why.")}</p></section>`;
  h+=`<section class="card"><h2>${L("Apparence","Appearance")}</h2><div class="row2">${[["auto",L("Auto","Auto")],["light",L("Clair","Light")],["dark",L("Sombre","Dark")]].map(a=>`<button class="chip" data-th="${a[0]}" aria-pressed="${P.theme===a[0]}">${a[1]}</button>`).join("")}</div><p class="mute small">${L("Auto suit le réglage de ton téléphone. Choisis Clair ou Sombre pour forcer l’un des deux.","Auto follows your phone setting. Pick Light or Dark to force one.")}</p></section>`;
+ h+=`<section class="card"><h2>${L("Confort de jeu","Comfort")}</h2><div class="row2"><button class="chip" data-snd="1" aria-pressed="${UI.snd}">${L("Sons","Sounds")} : ${UI.snd?L("activés","on"):L("désactivés","off")}</button><button class="chip" data-vib="1" aria-pressed="${UI.vib}">${L("Vibrations","Vibration")} : ${UI.vib?L("activées","on"):L("désactivées","off")}</button></div><p class="small mute" style="margin:10px 0 6px">${L("Taille du texte","Text size")}</p><div class="row2">${[[0,L("Normal","Normal")],[1,L("Grand","Large")],[2,L("Très grand","Extra large")]].map(a=>`<button class="chip" data-fs="${a[0]}" aria-pressed="${UI.fs===a[0]}">${a[1]}</button>`).join("")}</div><p class="mute small">${L("Un petit son et une vibration accompagnent chaque réponse. Ces réglages sont propres à cet appareil.","A short sound and a vibration go with each answer. These settings are specific to this device.")}</p></section>`;
  h+=`<section class="card"><h2>${L("Accessibilité","Accessibility")}</h2><div class="row2"><button class="chip" data-cb="1" aria-pressed="${P.cb}">${L("Mode daltonien","Colorblind mode")} : ${P.cb?L("activé","on"):L("désactivé","off")}</button></div><p class="mute small">${L("Remplace vert/rouge par bleu/orange et affiche les bougies de hausse en creux. Les bonnes et mauvaises réponses sont aussi marquées par ✓ et ✗.","Replaces green/red with blue/orange and shows rising candles hollow. Right and wrong answers are also marked with ✓ and ✗.")}</p></section>`;
  h+=accountCard();
  h+=installCard();
@@ -3596,11 +3599,44 @@ function progMsg(s,p){
  return{mood,text};
 }
 
+/* confort de jeu (propre à l'appareil, non synchronisé) : sons, vibrations, taille du texte ; reprise d'une série interrompue */
+const UIK="bougies-v2-ui",SESK="bougies-v2-sess";
+let UI={snd:true,vib:true,fs:0};
+try{const o=JSON.parse(localStorage.getItem(UIK)||"{}");if(o.snd===false)UI.snd=false;if(o.vib===false)UI.vib=false;if([0,1,2].includes(o.fs))UI.fs=o.fs}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
+let _AC=null;
+function sfx(kind){
+ if(!UI.snd)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  _AC=_AC||new AC();if(_AC.state==="suspended")_AC.resume();
+  const t0=_AC.currentTime,seq={ok:[[660,0,.09],[880,.09,.15]],ko:[[220,0,.16],[165,.14,.24]],win:[[523,0,.1],[659,.1,.1],[784,.2,.1],[1047,.3,.28]]}[kind]||[];
+  seq.forEach(([f,d,l])=>{const o=_AC.createOscillator(),g=_AC.createGain();o.type=kind==="ko"?"triangle":"sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t0+d);g.gain.exponentialRampToValueAtTime(.16,t0+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t0+d+l);o.connect(g);g.connect(_AC.destination);o.start(t0+d);o.stop(t0+d+l+.03)});
+ }catch(e){}
+}
+function vib(p){if(!UI.vib)return;try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+function sessSave(){
+ try{
+  if(P.admin||!G||G.fin||!G.cur){localStorage.removeItem(SESK);return}
+  localStorage.setItem(SESK,JSON.stringify({t:Date.now(),lang:P.lang,g:Object.assign({},G,{used:[...G.used],usedK:[...(G.usedK||[])]})}));
+ }catch(e){}
+}
+function sessRestore(){
+ try{
+  const r=JSON.parse(localStorage.getItem(SESK)||"null");
+  if(!r||!r.g||Date.now()-r.t>12*36e5||r.lang!==P.lang)return;
+  const g=r.g;if(g.fin||!g.cur||!Array.isArray(g.cur.opts))return;
+  g.used=new Set(g.used||[]);g.usedK=new Set(g.usedK||[]);
+  if(g.mode!=="all"&&g.mode!=="err"&&+g.mode>S.unlocked)return;
+  G=g;tab="play";
+ }catch(e){}
+}
 /* ----- rendu et événements ----- */
 function applyPrefs(){
  const r=document.documentElement;
  try{if(P.cb)r.setAttribute("data-cb","1");else r.removeAttribute("data-cb")}catch(e){}
  try{r.setAttribute("lang",P.lang)}catch(e){}
+ try{if(UI.fs)r.setAttribute("data-fs",String(UI.fs));else r.removeAttribute("data-fs")}catch(e){}
 }
 const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L10 14l-5 3 1.2-5.6L1.9 7.6l5.7-.6z" fill="#F2B705" stroke="#9A6B00" stroke-width="1" stroke-linejoin="round"/></svg>';
 const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
@@ -3631,6 +3667,7 @@ function head(){
  try{document.title="Trade"}catch(e){}
 }
 function render(top){
+ sessSave();
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab])LASTT[GRP[tab]]=tab;
  applyPrefs();head();
  try{document.documentElement.classList.toggle("focus",!!(P.av&&tab==="play"&&G&&!G.fin))}catch(e){}
@@ -3691,6 +3728,9 @@ document.addEventListener("click",e=>{
  else if(d.voice){P.voice=d.voice;savePrefs();render(false);try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+MAN()+". Voici ma voix.","Hello, I’m "+MAN()+". This is my voice."),language:EN_()?"en":"fr",voice:P.voice}]).catch(()=>{})}catch(err){}}
  else if(d.th){P.theme=["light","dark"].includes(d.th)?d.th:"auto";applyTheme();savePrefs();render(false)}
  else if(d.cb){P.cb=!P.cb;savePrefs();render(false)}
+ else if(d.snd){UI.snd=!UI.snd;saveUI();if(UI.snd)sfx("ok");render(false)}
+ else if(d.vib){UI.vib=!UI.vib;saveUI();if(UI.vib)vib(30);render(false)}
+ else if(d.fs!==undefined){UI.fs=+d.fs;saveUI();render(false)}
  else if(d.simside){SIM.side=d.simside==="short"?"short":"long";$("#simbox").innerHTML=simHtml();simUpdate()}
  else if(d.adm==="enter")adminEnter();
  else if(d.adm==="exit")adminExit();
@@ -4285,6 +4325,7 @@ document.addEventListener("click",e=>{
  else if(d.simquit!==undefined){const s=CHL.sim;if(s&&s.ranked&&!s.done){simFinish();render(false)}else{CHL.sim=null;CHL.hint=false;simTab()}}
 });
 
+sessRestore();
 render(false);
 </script>
 </body></html>
