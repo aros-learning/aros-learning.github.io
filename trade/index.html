@@ -2696,7 +2696,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 178";
+const APP_VERSION="03/12/2026 · 179";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2933,6 +2933,8 @@ const CQI="🍘",CQ_FZ=10,CQ_FZMAX=2,RWK=["defi","c","m","sim"],RWL={at:0,busy:0
 const rwO=k=>(S.rw&&S.rw[k])||{};
 const rwSum=()=>{const t={g:0,s:0,b:0,t:0,p:0};RWK.forEach(k=>{const o=rwO(k);t.g+=o.gold||0;t.s+=o.silver||0;t.b+=o.bronze||0;t.t+=o.top10||0;t.p+=o.played||0});return t};
 const rwCalc=rw=>RWK.reduce((a,k)=>{const o=(rw&&rw[k])||{};return a+(o.played||0)+5*(o.gold||0)+3*(o.silver||0)+2*(o.bronze||0)+2*(o.top10||0)+3*(o.perfect||0)},0);
+const stkB=()=>{const b=S.ddb||0;return (b>=7?5:0)+(b>=14?10:0)+(b>=30?20:0)};
+function cqSync(){const v=rwCalc(S.rw)+stkB(),o=S.cqE||0;if(v>o){S.cqE=v;return v-o}return 0}
 const cqBal=()=>Math.max(0,(S.cqE||0)-(S.cqS||0)),fzStock=()=>Math.max(0,(S.fzB||0)-(S.fzU||0));
 const BADGES=()=>{
  const tq=Object.values(S.lv||{}).reduce((a,t)=>a+((t&&t.s)||0),0),mast=FIGS.filter(f=>{const x=stRate(f.id);return x.ok>=10&&x.r>=.8}).length;
@@ -2981,7 +2983,7 @@ function endStats(){
  }
  if(G.corr/n>=.8)w.good++;
  if(full&&G.corr===n){S.perf=(S.perf||0)+1;if(G.mode==="all"||+G.mode>=5)S.perfHi=(S.perfHi||0)+1}
- wkDoneCheck();G.newB=badgeCheck();
+ wkDoneCheck();G.newB=badgeCheck();try{if(!P.admin){const g=cqSync();if(g>0){save();flash("+"+g+" "+CQI+" "+L("croquettes : palier de série atteint","treats: streak milestone reached"))}}}catch(e){}
 }
 function ariaExtra(g){
  const lg=g.log||[],cnt={};lg.forEach(x=>{if(!x.ok)cnt[x.key]=(cnt[x.key]||0)+1});
@@ -4497,8 +4499,7 @@ async function rwLoad(force){
  try{
   const{data,error}=await CL.c.rpc("my_rewards");if(error)throw error;
   if(data&&typeof data==="object"){
-   const old=cqBal();S.rw=data;S.cqE=Math.max(S.cqE||0,rwCalc(data));
-   const g=cqBal()-old,nb=badgeCheck();save();
+   S.rw=data;const g=cqSync(),nb=badgeCheck();save();
    if(RWL.seen){if(g>0)flash("+"+g+" "+CQI+" "+L("croquette"+(g>1?"s":""),"treat"+(g>1?"s":"")));if(nb.length)setTimeout(()=>flash("🏅 "+L("Nouveau badge","New badge")),g>0?2300:0)}
    RWL.seen=1;RWL.at=Date.now();
   }else RWL.at=Date.now();
@@ -4517,7 +4518,7 @@ function rwCard(){
  const bal=cqBal(),st=fzStock(),can=bal>=CQ_FZ&&st<CQ_FZMAX,NM={defi:L("Défi du jour","Daily challenge"),c:L("Chrono bougie","Candle timer"),m:L("Chrono calcul","Math timer"),sim:L("Simulation","Simulation")};
  let h=`<section class="card rwc"><h2>${CQI} ${L("Croquettes","Treats")} · ${bal}</h2>`;
  if(!CL.user)return h+`<p class="mute small">${L("Connecte-toi pour gagner des croquettes avec les défis du jour.","Sign in to earn treats with the daily challenges.")}</p></section>`;
- h+=`<p class="small">${L("Chaque défi du jour joué rapporte","Each daily challenge played earns")} <b>+1</b> · 🥇 <b>+5</b> · 🥈 <b>+3</b> · 🥉 <b>+2</b> · 🌟 Top 10 % <b>+2</b> · ${L("Défi 11/11","11/11 challenge")} <b>+3</b>.</p>`;
+ h+=`<p class="small">${L("Chaque défi du jour joué rapporte","Each daily challenge played earns")} <b>+1</b> · 🥇 <b>+5</b> · 🥈 <b>+3</b> · 🥉 <b>+2</b> · 🌟 Top 10 % <b>+2</b> · ${L("Défi 11/11","11/11 challenge")} <b>+3</b>.</p><p class="small">🔥 ${L("Paliers de série (une seule fois chacun) : 7 jours","Streak milestones (once each): 7 days")} <b>+5</b> · 14 ${L("jours","days")} <b>+10</b> · 30 ${L("jours","days")} <b>+20</b>.</p>`;
  h+=`<table class="trt"><thead><tr><th></th><th>🥇</th><th>🥈</th><th>🥉</th><th>🌟</th></tr></thead><tbody>`+RWK.map(k=>{const o=rwO(k);return `<tr><td>${NM[k]}</td><td>${o.gold||0}</td><td>${o.silver||0}</td><td>${o.bronze||0}</td><td>${o.top10||0}</td></tr>`}).join("")+`</tbody></table>`;
  h+=`<p class="mute small">${L("Les médailles sont comptées le lendemain, quand le classement du jour est définitif. 🌟 = parmi les 10 % meilleurs (à partir de 10 joueurs).","Medals are counted the next day, once the ranking is final. 🌟 = in the best 10% (10 players or more).")}</p>`;
  h+=`<div class="rwshop"><div><b>🧊 ${L("Gel de série","Streak freeze")}</b><small>${L(`Sauve ta série de jours d’entraînement si tu rates un jour. En réserve : ${st}/${CQ_FZMAX}.`,`Saves your daily training streak if you miss a day. In stock: ${st}/${CQ_FZMAX}.`)}</small></div><button class="btn sec" data-buy="fz"${can?"":" disabled"}>${CQ_FZ} ${CQI}</button></div></section>`;
