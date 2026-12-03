@@ -1,5 +1,5 @@
 /* Aros Trade : copie hors ligne de l'appli (la page est toujours rechargée en priorité depuis le réseau) */
-const CACHE = "aros-trade-v161";
+const CACHE = "aros-trade-v162";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
