@@ -263,7 +263,7 @@ nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;lin
 .mny{display:grid;gap:2px;margin:6px 0;padding:8px 12px;border-radius:10px;border:1px solid;font-size:.92rem}.mny b{font-size:.98rem}.mny.in{background:var(--ok);border-color:var(--up)}.mny.in b{color:var(--up)}.mny.at{background:var(--goldbg);border-color:var(--gold)}.mny.at b{color:var(--gold)}.mny.out{background:var(--ko);border-color:var(--dn)}.mny.out b{color:var(--dn)}
 .lexc{margin-top:10px;font-size:.88rem;padding:6px 12px}
 .ordt.hl4 .ftab th:nth-child(n+4),.ordt.hl4 .ftab td:nth-child(n+4){color:var(--mute);font-weight:400}.ordt.hl4 .ftab th:nth-child(2),.ordt.hl4 .ftab th:nth-child(3){font-weight:800;box-shadow:inset 0 -3px currentColor}.ordt.hl4 .ftab th:nth-child(2){color:var(--l2)}.ordt.hl4 .ftab th:nth-child(3){color:var(--l1)}.ordt.hl4 .ftab td:nth-child(2),.ordt.hl4 .ftab td:nth-child(3){font-weight:700}.ordt.hl4 .ftab td:nth-child(2){background:color-mix(in srgb,var(--l2) 14%,transparent)}.ordt.hl4 .ftab td:nth-child(3){background:color-mix(in srgb,var(--l1) 12%,transparent)}
-.fml{margin:12px 0 16px;padding:14px 16px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:14px;background:color-mix(in srgb,var(--l1) 6%,transparent)}
+.fml{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:12px 0 16px;padding:14px 16px;border:1px solid var(--line,rgba(127,127,127,.3));border-radius:14px;background:color-mix(in srgb,var(--l1) 6%,transparent)}
 .fml .fl{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;font-size:1.1rem}
 .fml .fk{font-weight:700;color:var(--up);font-size:1.15rem}
 .fml .fe{color:var(--mute);font-weight:700}
@@ -272,7 +272,8 @@ nav button .ic{display:block;margin:0 auto 2px}nav button{white-space:normal;lin
 .fml .fd{padding:6px 8px 0}
 .fml .c1{color:var(--l1)}.fml .c2{color:var(--l2)}.fml .c3{color:var(--dn)}.fml .c4{color:var(--up)}
 .fml b{font-weight:700}
-.fml .fx{margin-top:12px;padding-top:10px;border-top:1px dashed var(--mute);font-size:.98rem;line-height:1.7}
+.fml .fx{flex:1 1 230px;align-self:center;text-align:left;margin:0;padding:16px 0 16px 22px;border-left:1px dashed var(--mute);font-size:.98rem;line-height:1.7}
+@media (max-width:640px){.fml .fx{flex-basis:100%;padding:10px 0 0;text-align:center;border-left:0;border-top:1px dashed var(--mute)}}
 .ordt{overflow-x:auto}.ordt .ftab{width:100%;font-size:.78rem}.ordt .ftab th,.ordt .ftab td{padding:5px 5px;text-align:left;vertical-align:top}.fml .lg{font-size:.82rem;color:var(--mute)}.cirows{margin-top:6px}.cirow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}.cirow b{margin-left:auto}.cisw{width:12px;height:12px;border-radius:3px;flex:none}#ci-out svg{display:block;width:100%;height:auto}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
@@ -2508,7 +2509,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 130";
+const APP_VERSION="03/12/2026 · 131";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
