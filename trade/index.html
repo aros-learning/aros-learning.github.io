@@ -2701,7 +2701,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 182";
+const APP_VERSION="03/12/2026 · 183";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4521,6 +4521,10 @@ const WARD=[
  {id:"th",slot:"head",i:"🎩",n:["Haut-de-forme","Top hat"],cost:25},
  {id:"cp",slot:"body",i:"🦸",n:["Cape de super-héros","Superhero cape"],cost:40},
  {id:"sn",slot:"costume",i:"🎅",n:["Costume de Père Noël","Santa costume"],cost:60},
+ {id:"qb",slot:"tail",i:"🎗️",n:["Ruban de queue","Tail ribbon"],cost:15},
+ {id:"qc",slot:"tail",i:"🔔",n:["Clochette dorée","Golden bell"],cost:15},
+ {id:"qs",slot:"tail",i:"🍭",n:["Manchon rayé","Striped sleeve"],cost:15},
+ {id:"qg",slot:"tail",i:"💡",n:["Guirlande lumineuse","Fairy lights"],cost:25},
  {id:"cr",slot:"head",i:"👑",n:["Couronne du Top 10 %","Top 10% crown"],req:()=>rwSum().t>=1,reqT:["Se gagne : finis dans le Top 10 % d’un défi du jour","Earned: finish in the top 10% of a daily challenge"]}];
 const wardOwned=it=>it.cost?!!(S.wo&&S.wo[it.id]):!!it.req();
 const cqSpent=()=>CQ_FZ*(S.fzB||0)+WARD.reduce((a,it)=>a+(it.cost&&S.wo&&S.wo[it.id]?it.cost:0),0);
@@ -4531,12 +4535,17 @@ const WSVG={
  th:{f:'<g transform="translate(0 7) rotate(-7 140 70)" stroke="#05060C" stroke-width="1.6" stroke-linejoin="round"><rect x="119" y="36" width="42" height="34" rx="4" fill="#1B1B2F"/><rect x="119" y="56" width="42" height="9" fill="#E5384D"/><ellipse cx="140" cy="70" rx="34" ry="7" fill="#1B1B2F"/></g><path d="M126 42L126 54" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round" transform="translate(0 7) rotate(-7 140 70)"/>'},
  cr:{f:'<g transform="translate(0 7)" stroke="#9A6A00" stroke-width="1.8" stroke-linejoin="round"><path d="M117 91Q140 96 163 91L169 44L153 58L140 38L127 58L111 44Z" fill="#FFC72C"/><circle cx="140" cy="80" r="4.2" fill="#E5384D"/><circle cx="124" cy="82" r="3.2" fill="#3DA5F4"/><circle cx="156" cy="82" r="3.2" fill="#2FCB9C"/></g>'},
  sn:{f:'<g stroke="#8E1B2D" stroke-width="1.8" stroke-linejoin="round"><path d="M94 200Q140 226 186 200L196 296Q196 316 186 318L94 318Q84 316 84 296Z" fill="#D7263D"/></g><g stroke="#C9D0DE" stroke-width="1.4" stroke-linejoin="round"><rect x="86" y="306" width="108" height="14" rx="7" fill="#fff"/><path d="M90 198Q140 232 190 198L195 222Q140 258 85 222Z" fill="#fff"/></g><rect x="84" y="274" width="112" height="13" fill="#1B1B2F"/><rect x="127" y="271" width="26" height="19" rx="3" fill="#FFC72C" stroke="#9A6A00" stroke-width="1.6"/><rect x="133" y="277" width="14" height="7" rx="1.5" fill="none" stroke="#9A6A00" stroke-width="1.4"/><path d="M99 171Q103 207 140 213Q177 207 181 171Q160 186 140 179Q120 186 99 171Z" fill="#fff" stroke="#C9D0DE" stroke-width="1.4" stroke-linejoin="round"/><g transform="translate(0 7)"><path d="M118 74Q119 38 146 30Q168 26 178 48Q166 44 162 74Z" fill="#D7263D" stroke="#8E1B2D" stroke-width="1.8" stroke-linejoin="round"/><rect x="114" y="68" width="52" height="15" rx="7.5" fill="#fff" stroke="#C9D0DE" stroke-width="1.4"/><circle cx="178" cy="48" r="8" fill="#fff" stroke="#C9D0DE" stroke-width="1.4"/></g>'},
+
+ qb:{f:'<g transform="translate(264 262) rotate(8)" stroke="#B23A63" stroke-width="1.6" stroke-linejoin="round"><path d="M0 0L-18 -10Q-22 0 -18 10Z" fill="#FF7BA3"/><path d="M0 0L18 -10Q22 0 18 10Z" fill="#FF7BA3"/><rect x="-5.5" y="-7" width="11" height="14" rx="4" fill="#E8547F"/></g>'},
+ qc:{f:'<g stroke="#9A6A00" stroke-width="1.6" stroke-linejoin="round"><path d="M221 241Q226 236 231 241" fill="none" stroke="#C42A40" stroke-width="2.4" stroke-linecap="round"/><path d="M217 258Q217 243 226 243Q235 243 235 258Z" fill="#FFC72C"/><circle cx="226" cy="260.5" r="2.8" fill="#C9970A"/><path d="M220 252L232 252" stroke="#9A6A00" stroke-width="1.2" stroke-linecap="round"/><path d="M221 247Q222 245 225 245" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/></g>'},
+ qs:{f:'<g stroke="#8E1B2D" stroke-width="1.6" stroke-linejoin="round"><rect x="253" y="255" width="24" height="16" rx="3.5" fill="#E5384D"/></g><path d="M254 260.5H276M254 265.5H276" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'},
+ qg:{f:'<path d="M205 318Q236 313 252 299Q267 283 265 262Q263 247 254 241" fill="none" stroke="#2C5E3A" stroke-width="1.4" stroke-linecap="round"/><g stroke="#10151F" stroke-width="1.1"><circle cx="216" cy="316" r="4.2" fill="#E5384D"/><circle cx="234" cy="311" r="4.2" fill="#FFD21F"/><circle cx="250" cy="300" r="4.2" fill="#3DA5F4"/><circle cx="261" cy="285" r="4.2" fill="#2FCB9C"/><circle cx="265" cy="267" r="4.2" fill="#E5384D"/><circle cx="261" cy="251" r="4.2" fill="#FFD21F"/></g><g fill="#fff" fill-opacity=".85"><circle cx="214.8" cy="314.8" r="1"/><circle cx="232.8" cy="309.8" r="1"/><circle cx="248.8" cy="298.8" r="1"/><circle cx="259.8" cy="283.8" r="1"/><circle cx="263.8" cy="265.8" r="1"/><circle cx="259.8" cy="249.8" r="1"/></g>'},
  cp:{b:'<path d="M97 202Q60 262 58 340L222 340Q224 262 183 202Z" fill="#D7263D" stroke="#7E1424" stroke-width="2" stroke-linejoin="round"/><path d="M100 214Q74 270 74 330" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>',f:'<g stroke="#9A6A00" stroke-width="1.6"><circle cx="103" cy="210" r="5.5" fill="#FFC72C"/><circle cx="177" cy="210" r="5.5" fill="#FFC72C"/></g>'}};
 function arWearSvg(){
  try{
   if(typeof S==="undefined"||!S||!S.wr)return null;
   let b="",f="";
-  ["body","costume","neck","face","head"].forEach(sl=>{const it=WARD.find(x=>x.id===S.wr[sl]);if(it&&it.slot===sl&&wardOwned(it)){const w=WSVG[it.id];if(w){b+=w.b||"";f+=w.f||""}}});
+  ["body","costume","neck","face","head","tail"].forEach(sl=>{const it=WARD.find(x=>x.id===S.wr[sl]);if(it&&it.slot===sl&&wardOwned(it)){const w=WSVG[it.id];if(w){b+=w.b||"";f+=w.f||""}}});
   return(b||f)?{b,f}:null;
  }catch(e){return null}
 }
@@ -4559,7 +4568,7 @@ function wardWear(id){
 function wardCard(){
  if(P.admin)return "";
  const bal=cqBal();
- let h=`<section class="card wdc"><h2>🧥 ${L("Garde-robe d’Aros","Aros’ wardrobe")}</h2><div class="wdp">${maSvg("hello",{body:true,noanim:true})}</div><p class="mute small">${L("Achète des habits avec tes croquettes et habille Aros. Un seul habit par emplacement (tête, cou…) ; le costume remplace le chapeau et la cape. Ils n’ont aucun effet sur les classements.","Buy outfits with your treats and dress Aros up. One item per slot (head, neck…); the costume replaces the hat and the cape. They have no effect on rankings.")}</p><div class="wdg">`;
+ let h=`<section class="card wdc"><h2>🧥 ${L("Garde-robe d’Aros","Aros’ wardrobe")}</h2><div class="wdp">${maSvg("hello",{body:true,noanim:true})}</div><p class="mute small">${L("Achète des habits avec tes croquettes et habille Aros. Un seul habit par emplacement (tête, cou, queue…) ; le costume remplace le chapeau et la cape. Ils n’ont aucun effet sur les classements.","Buy outfits with your treats and dress Aros up. One item per slot (head, neck, tail…); the costume replaces the hat and the cape. They have no effect on rankings.")}</p><div class="wdg">`;
  WARD.forEach(it=>{
   const own=wardOwned(it),worn=S.wr&&S.wr[it.slot]===it.id&&own,nm=L(it.n[0],it.n[1]);
   let st,btn;
