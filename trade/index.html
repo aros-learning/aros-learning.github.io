@@ -2638,7 +2638,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 151";
+const APP_VERSION="03/12/2026 · 152";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3395,6 +3395,7 @@ function ar3Svg(outfit,mood,o){
 }
 (function(){
  if(typeof document==="undefined")return;
+ try{if(!document.getElementById("ar3defs")){var sp=document.createElement("div");sp.id="ar3defs";sp.setAttribute("aria-hidden","true");sp.style.cssText="position:absolute;width:0;height:0;overflow:hidden";sp.innerHTML='<svg width="0" height="0" xmlns="http://www.w3.org/2000/svg"><defs>'+AR3.defs+'</defs></svg>';document.body.insertBefore(sp,document.body.firstChild)}}catch(e){}
  var s=document.createElement("style");s.id="ar3css";s.textContent=AR3.css+AR3.flt+AR3.anim;(document.head||document.documentElement).appendChild(s);
  var raf=0,mx=0,my=0;
  function look(){raf=0;var els=document.querySelectorAll(".ar3:not(.still) .pg");if(!els.length)return;
