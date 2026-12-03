@@ -2682,7 +2682,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 172";
+const APP_VERSION="03/12/2026 · 173";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4422,7 +4422,7 @@ function chAfter(){
    const r=chdGet(CHL.det);
    if(r&&r.st==="done"&&!P.admin){if(!r.sent&&!CHD.sending)chdSubmit(CHL.det);chdLoad(CHL.det,"day")}
   }
- }else if(CHL.sub==="board"){if(CHL.bk==="c"||CHL.bk==="m")chdLoad(CHL.bk,CHL.per);else if(CHL.bk==="defi")chLoad(CHL.per)}
+ }else if(CHL.sub==="board"){if(CHL.bk==="c"||CHL.bk==="m")chdLoad(CHL.bk,CHL.per);else if(CHL.bk==="defi")chLoad(CHL.per);else if(CHL.bk==="sim")simBLoad(CHL.sper)}
  else if(CHL.sub==="prof")chProfLoad();
 }
 
@@ -4552,7 +4552,7 @@ function boardHub(){
  const ks=[["defi",`<span class="hubem">🎯</span>`,L("Défi","Challenge")],["c",chIco("c",false,20),L("Chrono bougie","Candle timer")],["m",chIco("m",false,20),L("Chrono calcul","Math timer")],["sim",`<span class="hubem">📈</span>`,L("Simulation","Simulation")]];
  let h=`<div class="chseg bk" role="group" aria-label="${L("Choisir un défi","Choose a challenge")}">`+ks.map(([k,ic,t])=>`<button class="chip chk${CHL.bk===k?" on":""}" data-chbk="${k}">${ic}<span>${t}</span></button>`).join("")+`</div>`;
  if(CHL.bk==="c"||CHL.bk==="m")return h+chdBoard(CHL.bk,CHL.per);
- if(CHL.bk==="sim")return h+`<section class="card"><h2>${L("Meilleurs investisseurs","Best investors")}</h2><p class="small mute">${L("Le classement de la Simulation du jour se trouve dans l’onglet Simulateur.","The daily simulation ranking is in the Simulator tab.")}</p><div class="act"><button class="btn" data-simrank="1" ${chOpen()?"":"disabled"}>${L("Voir le classement","See the ranking")}</button></div></section>`;
+ if(CHL.bk==="sim")return h+simBoard();
  return h+chBoard();
 }
 function hubDetail(){
@@ -4724,7 +4724,7 @@ async function simBLoad(per,force){
  CHL.sl[per]=1;
  try{const{data,error}=await CL.c.rpc("sim_board",{p_period:per});if(error)throw error;CHL.sb[per]={rows:data||[],at:Date.now()}}
  catch(e){CHL.sb[per]={rows:[],at:Date.now(),err:chErr(e)}}
- CHL.sl[per]=0;if(tab==="sim")simTab();
+ CHL.sl[per]=0;if(tab==="sim")simTab();else if(tab==="chal")chalView();
 }
 function simTab(){
  if(tab==="cases"){casesView();return}
@@ -4872,7 +4872,7 @@ document.addEventListener("click",e=>{
   CHL.hint=false;tab="sim";render(false);
  }
  else if(d.sims!==undefined){CHL.ssub=d.sims;tab="sim";render(true)}
- else if(d.sper!==undefined){CHL.sper=d.sper;simTab()}
+ else if(d.sper!==undefined){CHL.sper=d.sper;if(tab==="chal")chalView();else simTab()}
  else if(d.simretry!==undefined){const r=simRunLoad();if(r&&r.done){r.sent="";CHL.sim=r;simRunSave();simSubmit(r);simTab()}}
  else if(d.simact!==undefined)simAct(d.simact);
  else if(d.simfrac!==undefined){if(CHL.sim){CHL.sim.frac=+d.simfrac;simTab()}}
