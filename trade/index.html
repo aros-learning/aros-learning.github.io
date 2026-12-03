@@ -471,6 +471,28 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .nearg .nearc{border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--card);min-width:0}
 .nearg .nearc svg{width:100%;max-width:none;height:auto;display:block;margin:0;background:var(--bg);border-radius:8px}
 .nearg .nearc b{display:block;font-size:.82rem;margin-top:4px;text-align:center}
+/* v166 : confort et ergonomie */
+@media (min-width:900px){html.focus .wrap{max-width:760px}html.focus .qval{max-width:728px}}
+nav button{position:relative}.ndot{position:absolute;top:5px;right:calc(50% - 22px);width:11px;height:11px;border-radius:50%;background:var(--dn);border:2px solid var(--card);box-sizing:content-box}
+@media (min-width:900px){html:not(.focus) .ndot{top:50%;right:14px;transform:translateY(-50%)}}
+.lrow.todo{border-color:var(--l2);margin-bottom:12px}
+@media (min-width:600px){.opts.imgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dcell.goal{flex:1.3 1 170px;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}.dcell.goal small{display:block}
+.gring{position:relative;width:46px;height:46px;flex:none}.gring svg{display:block}.gring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.9rem}.gring.full b{color:var(--up)}
+.kbh{display:none;margin:2px 0 0;text-align:center;font-size:.78rem;color:var(--mute)}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.kbh{display:block}}
+.kbh kbd{font:inherit;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 5px;background:var(--bg)}
+.explain.cl{max-height:7.4em;overflow:hidden;position:relative}.explain.cl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.2em;background:linear-gradient(transparent,var(--card));pointer-events:none}
+.xmore{display:block;margin:6px auto 0}
+.lexq{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:4px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.lexq:focus-within{border-color:var(--acc)}.lexq input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:1rem;padding:9px 0;outline:0}
+#net{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:80;background:var(--hd);color:var(--hdink);padding:6px 14px;border-radius:99px;font-size:.82rem;max-width:92vw;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tour{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(7,14,26,.62)}
+.tourc{width:100%;max-width:440px;max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tourc h2{margin:6px 0 8px;font:700 1.3rem/1.2 var(--f-head)}.tourc p{margin:6px 0;line-height:1.45}.tourc svg.tl{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;background:var(--bg);border-radius:12px}
+.tourd{display:flex;gap:6px;justify-content:center;margin:12px 0}.tourd i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tourd i.on{background:var(--acc)}
+.tourb{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px}.tourb .btn{flex:1}.tourl{border:0;background:transparent;color:var(--mute);font:inherit;cursor:pointer;padding:10px 6px}
+.tourli{list-style:none;padding:0;margin:8px 0}.tourli li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;line-height:1.4}.tourli span{font-size:1.3rem;line-height:1.2}
+
 </style>
 </head><body><svg class="gfdef" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="bt-gf" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.9864 1.5049 -0.0063 0 -2.4283  0.6772 2.6168 0.1216 0 -2.3846  0.7255 1.4917 1.2272 0 -2.4038  0 0 0 1 0"/></filter></defs></svg>
 <header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Aros Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
@@ -2657,7 +2679,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 165";
+const APP_VERSION="03/12/2026 · 166";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3162,8 +3184,8 @@ function home(){
  const FL='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C10 8 10.5 5 12 3z"/></svg>';
  const xpl=T<NLEV?(cur>=cap?L(`Tu peux débloquer le niveau ${T+1}.`,`You can unlock level ${T+1}.`):L(`${cur} / ${cap} XP pour débloquer le niveau ${T+1}.`,`${cur} / ${cap} XP to unlock level ${T+1}.`)):`${cur} / ${cap} XP`;
  let h=`<section class="hero2"><div class="h2top"><span class="h2av">${maSvg("hello",{logo:true})}</span><div class="h2t"><div class="h2k">${L("Niveau","Level")} ${T} · ${pT===null?L("à commencer","to start"):L("en cours","in progress")}</div><h2>${lt(T)}</h2></div><div class="h2ring" role="img" aria-label="${pc_} %"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pc_/100*163.36).toFixed(1)} 163.36" transform="rotate(-90 30 30)"/></svg><b>${pc_} %</b></div></div><p class="h2d">${ld(T)} ${xpl}</p><button class="btn h2go" data-play="${T}">${pT===null?L("Commencer","Start"):L("Reprendre","Resume")} · ${SESSION} ${L("questions","questions")}</button><button class="h2ln" data-copen="${T}">${L("Lire le cours du niveau","Read the course for level")} ${T}</button></section>`;
- h+=`<div class="drow"><div class="dcell"><span class="dfl">${FL}</span><div><b>${di.streak} ${L(di.streak>1?"jours":"jour",di.streak>1?"days":"day")}</b><small>${di.streak&&!di.today?L("joue aujourd’hui","play today"):L("de série","streak")}</small></div></div><div class="dcell goal"><div class="dgl"><span>${L("Objectif du jour","Today’s goal")}</span><b>${Math.min(di.n,SESSION)} / ${SESSION}</b></div><div class="dgb"><i style="width:${Math.min(100,Math.round(di.n/SESSION*100))}%"></i></div></div></div>`;
- h+=rvCard()+wkCard();
+ h+=`<div class="drow"><div class="dcell"><span class="dfl">${FL}</span><div><b>${di.streak} ${L(di.streak>1?"jours":"jour",di.streak>1?"days":"day")}</b><small>${di.streak&&!di.today?L("joue aujourd’hui","play today"):L("de série","streak")}</small></div></div>${(()=>{const n=Math.min(di.n,SESSION),f=n>=SESSION;return `<div class="dcell goal"><div class="gring${f?" full":""}" role="img" aria-label="${n} / ${SESSION}"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="23" cy="23" r="19" fill="none" stroke="${f?"var(--up)":"var(--acc)"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(n/SESSION*119.38).toFixed(1)} 119.38" transform="rotate(-90 23 23)"/></svg><b>${f?"✓":n}</b></div><div><b>${L("Objectif du jour","Today’s goal")}</b><small>${f?L("Atteint, bravo !","Reached, well done!"):L(`${n} / ${SESSION} questions`,`${n} / ${SESSION} questions`)}</small></div></div>`})()}</div>`;
+ h+=todayRow()+rvCard()+wkCard();
  h+=maBlock(hm.mood,hm.text,"")+installCard();
  const rowU=n=>{const L_=LEVELS[n],p=pct(S.lv[n]),c=xpIn(n),cp=lvCap(n),done=c>=cp;
   return `<div class="lrow${n===T?" cur":""}"><button class="lmain" data-play="${n}"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</small></span><span class="ltag">${done?L("Terminé","Done"):n===T?L("En cours","Current"):`${c}/${cp} XP`}</span></button><button class="lcou" data-copen="${n}" aria-label="${L("Lire le cours du niveau","Read the course for level")} ${n}" title="${L("Cours","Course")}">${BK}</button></div>`};
@@ -3226,7 +3248,7 @@ function question(){
    ?`<button class="${c}" ${att} aria-label="${L("Graphique","Chart")} ${letter}"><span class="letter">${letter}</span>${o.img}${done||q.kind==="ctxrep"?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
    :`<button class="${c}" ${att}><span class="ol">${letter}</span><span class="ot">${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</span></button>`;
  });
- h+="</div>";
+ h+=`</div>${g.mode==="chrono"?"":`<p class="kbh" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> ${L("pour répondre","to answer")} · <kbd>${L("Entrée","Enter")}</kbd> ${L("pour valider / continuer","to check / continue")}</p>`}`;
  if(g.mode==="chrono"&&done&&g.lastMsg)h+=`<p class="cmb ${q.opts[g.ans]&&q.opts[g.ans].ok?"ok":"ko"}">${g.lastMsg}</p>`;
  let act;
  if(g.mode==="chrono")act="";
@@ -3284,7 +3306,7 @@ const CTXLAB=()=>({up:L("Après une hausse","After a rise"),down:L("Après une b
 const esc=x=>x.replace(/[&"<>]/g,c=>({"&":"&amp;",'"':"&quot;","<":"&lt;",">":"&gt;"}[c]));
 function lexShell(){
  const gl=GLAB();
- V.innerHTML=ANAT()+`<div class="fbar">`+Object.keys(GROUPS).map(g=>`<div class="frow"><span class="lab">${gl[g]}</span><span id="f-${g}" style="display:contents"></span></div>`).join("")+`<div class="frow"><label class="lab" for="q">${L("Recherche","Search")}</label><input id="q" type="search" placeholder="${L("Figure ou notion…","Pattern or notion…")}" value="${esc(F.q)}"></div></div><p id="count"></p><div id="grid"></div><div id="empty"></div><div id="notes"></div><div id="notes2"></div><div id="forms"></div>${S.unlocked>=7?`<div id="simbox">${simHtml()}</div>`:""}<p id="lock" class="note"></p>`;
+ V.innerHTML=`<div class="lexq"><span aria-hidden="true">🔎</span><input id="q" type="search" aria-label="${L("Recherche","Search")}" placeholder="${L("Chercher une figure ou une notion…","Search a pattern or notion…")}" value="${esc(F.q)}"></div><div id="lexanat">`+ANAT()+`</div><div class="fbar">`+Object.keys(GROUPS).map(g=>`<div class="frow"><span class="lab">${gl[g]}</span><span id="f-${g}" style="display:contents"></span></div>`).join("")+`</div><p id="count"></p><div id="grid"></div><div id="empty"></div><div id="notes"></div><div id="notes2"></div><div id="forms"></div>${S.unlocked>=7?`<div id="simbox">${simHtml()}</div>`:""}<p id="lock" class="note"></p>`;
  lexUpdate();if(S.unlocked>=7)simUpdate();
 }
 function lexUpdate(){
@@ -3294,7 +3316,7 @@ function lexUpdate(){
    return `<button class="chip" data-g="${g}" data-v="${v}" aria-pressed="${F[g]===v}" ${locked?"disabled":""}>${L(fr,en)}${locked?L(" · verrouillé"," · locked"):""}</button>`;
   }).join("");
  }
- const q=F.q.trim().toLowerCase(),cl=CTXLAB();
+ const q=F.q.trim().toLowerCase(),cl=CTXLAB();try{const an=document.getElementById("lexanat");if(an)an.hidden=!!q}catch(e){}
  const ks=FIGS.filter(f=>f.lv<=S.unlocked&&(F.sig==="tous"||f.s===F.sig)&&(F.nb==="tous"||String(f.nb)===F.nb)&&(F.ctx==="tous"||f.x===F.ctx||f.x==="any")&&(F.lv==="tous"||String(f.lv)===F.lv)&&(!q||fn(f).toLowerCase().includes(q)));
  const figF=F.sig!=="tous"||F.nb!=="tous"||F.ctx!=="tous",mt=x=>!q||x.toLowerCase().includes(q),lvOk=l=>F.lv==="tous"||String(l)===F.lv;
  const n4=!figF&&S.unlocked>=4&&lvOk(4)?NOTES.map((_,i)=>Object.assign({},nt(i),{i})).filter(n=>mt(n.n+" "+n.d+" "+n.l)):[];
@@ -3557,7 +3579,7 @@ function settings(){
  if(TTS)h+=`<section class="card"><h2>${L("Voix","Voice")}</h2><div class="row2">${["airy","buttery","glassy","rounded"].map((v,i)=>`<button class="chip" data-voice="${v}" aria-pressed="${P.voice===v}">${L("Voix","Voice")} ${i+1}</button>`).join("")}</div><p class="mute small">${L("Touche une voix pour l’écouter et la choisir. Elle sert à ton guide et aux cours.","Tap a voice to hear it and select it. It is used by your guide and the courses.")}</p></section>`;
  if(TTS)h+=`<section class="card"><h2>${L("Explication à voix haute","Explanation read aloud")}</h2><div class="row2"><button class="chip" data-rx="1" aria-pressed="${P.rx}">${L("Lire l’explication après une erreur","Read the explanation after a mistake")} : ${P.rx?L("activé","on"):L("désactivé","off")}</button></div><p class="mute small">${L("Après une mauvaise réponse, ton guide explique à voix haute pourquoi.","After a wrong answer, your guide explains out loud why.")}</p></section>`;
  h+=`<section class="card"><h2>${L("Apparence","Appearance")}</h2><div class="row2">${[["auto",L("Auto","Auto")],["light",L("Clair","Light")],["dark",L("Sombre","Dark")]].map(a=>`<button class="chip" data-th="${a[0]}" aria-pressed="${P.theme===a[0]}">${a[1]}</button>`).join("")}</div><p class="mute small">${L("Auto suit le réglage de ton téléphone. Choisis Clair ou Sombre pour forcer l’un des deux.","Auto follows your phone setting. Pick Light or Dark to force one.")}</p></section>`;
- h+=`<section class="card"><h2>${L("Confort de jeu","Comfort")}</h2><div class="row2"><button class="chip" data-snd="1" aria-pressed="${UI.snd}">${L("Sons","Sounds")} : ${UI.snd?L("activés","on"):L("désactivés","off")}</button><button class="chip" data-vib="1" aria-pressed="${UI.vib}">${L("Vibrations","Vibration")} : ${UI.vib?L("activées","on"):L("désactivées","off")}</button></div><p class="small mute" style="margin:10px 0 6px">${L("Taille du texte","Text size")}</p><div class="row2">${[[0,L("Normal","Normal")],[1,L("Grand","Large")],[2,L("Très grand","Extra large")]].map(a=>`<button class="chip" data-fs="${a[0]}" aria-pressed="${UI.fs===a[0]}">${a[1]}</button>`).join("")}</div><p class="mute small">${L("Un petit son et une vibration accompagnent chaque réponse. Ces réglages sont propres à cet appareil.","A short sound and a vibration go with each answer. These settings are specific to this device.")}</p></section>`;
+ h+=`<section class="card"><h2>${L("Confort de jeu","Comfort")}</h2><div class="row2"><button class="chip" data-snd="1" aria-pressed="${UI.snd}">${L("Sons","Sounds")} : ${UI.snd?L("activés","on"):L("désactivés","off")}</button><button class="chip" data-vib="1" aria-pressed="${UI.vib}">${L("Vibrations","Vibration")} : ${UI.vib?L("activées","on"):L("désactivées","off")}</button></div><p class="small mute" style="margin:10px 0 6px">${L("Taille du texte","Text size")}</p><div class="row2">${[[0,L("Normal","Normal")],[1,L("Grand","Large")],[2,L("Très grand","Extra large")]].map(a=>`<button class="chip" data-fs="${a[0]}" aria-pressed="${UI.fs===a[0]}">${a[1]}</button>`).join("")}</div><p class="small mute" style="margin:10px 0 6px">${L("Explications et aide","Explanations and help")}</p><div class="row2"><button class="chip" data-xs="1" aria-pressed="${UI.xs}">${L("Explications courtes d’abord","Short explanations first")} : ${UI.xs?L("activé","on"):L("désactivé","off")}</button><button class="chip" data-tour="1">${L("Revoir la visite guidée","Replay the tour")}</button></div><p class="mute small">${L("Un petit son et une vibration accompagnent chaque réponse. Ces réglages sont propres à cet appareil.","A short sound and a vibration go with each answer. These settings are specific to this device.")}</p></section>`;
  h+=`<section class="card"><h2>${L("Accessibilité","Accessibility")}</h2><div class="row2"><button class="chip" data-cb="1" aria-pressed="${P.cb}">${L("Mode daltonien","Colorblind mode")} : ${P.cb?L("activé","on"):L("désactivé","off")}</button></div><p class="mute small">${L("Remplace vert/rouge par bleu/orange et affiche les bougies de hausse en creux. Les bonnes et mauvaises réponses sont aussi marquées par ✓ et ✗.","Replaces green/red with blue/orange and shows rising candles hollow. Right and wrong answers are also marked with ✓ and ✗.")}</p></section>`;
  h+=accountCard();
  h+=installCard();
@@ -3744,8 +3766,8 @@ function progMsg(s,p){
 
 /* confort de jeu (propre à l'appareil, non synchronisé) : sons, vibrations, taille du texte ; reprise d'une série interrompue */
 const UIK="bougies-v2-ui",SESK="bougies-v2-sess";
-let UI={snd:true,vib:true,fs:0};
-try{const o=JSON.parse(localStorage.getItem(UIK)||"{}");if(o.snd===false)UI.snd=false;if(o.vib===false)UI.vib=false;if([0,1,2].includes(o.fs))UI.fs=o.fs}catch(e){}
+let UI={snd:true,vib:true,fs:0,xs:true};
+try{const o=JSON.parse(localStorage.getItem(UIK)||"{}");if(o.snd===false)UI.snd=false;if(o.vib===false)UI.vib=false;if(o.xs===false)UI.xs=false;if([0,1,2].includes(o.fs))UI.fs=o.fs}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 let _AC=null;
 function sfx(kind){
@@ -3796,7 +3818,7 @@ function head(){
  $("#cr").textContent=S.cr+L(" XP"," XP");
  $("#adm").hidden=!P.admin;
  $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
- {const o=chOpen();$("#g-play").innerHTML=NAVI.play+L("Parcours","Path");$("#g-chal").innerHTML=NAVI.chal+L("Défi","Challenge");$("#g-sim").innerHTML=NAVI.sim+L("Simulateur","Simulator");$("#g-cont").innerHTML=NAVI.cont+L("Cours","Course");$("#g-prof").innerHTML=NAVI.prof+L("Profil","Profile");
+ {const o=chOpen();$("#g-play").innerHTML=NAVI.play+L("Parcours","Path");$("#g-chal").innerHTML=NAVI.chal+L("Défi","Challenge");try{const td=hubTodo();if(td>0)$("#g-chal").insertAdjacentHTML("beforeend",`<i class="ndot" role="img" aria-label="${td} ${L("défi(s) du jour à jouer","daily challenge(s) to play")}"></i>`)}catch(e){}netUpdate();$("#g-sim").innerHTML=NAVI.sim+L("Simulateur","Simulator");$("#g-cont").innerHTML=NAVI.cont+L("Cours","Course");$("#g-prof").innerHTML=NAVI.prof+L("Profil","Profile");
   [["chal",hubOpen(),L("Se débloque au niveau 4","Unlocks at level 4")],["sim",o,L("Se débloque au niveau 11","Unlocks at level 11")]].forEach(([k,ok,tt])=>{const b=$("#g-"+k);b.classList.toggle("lockd",!ok);b.title=ok?"":tt})}
  {const g=GRP[tab],sub=$("#subnav");
   if(!g||GLEAF[g].length<2)sub.hidden=true;
@@ -3809,6 +3831,75 @@ function head(){
  $("#foot").textContent=L("Application sérieuse pour s’entraîner à la bourse, dans la bonne humeur. Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.","A serious app to train for the stock market, with a smile. Educational tool, not financial advice. A single pattern has limited predictive power: context and confirmation matter just as much.");
  try{document.title="Trade"}catch(e){}
 }
+
+/* v166 : explications en deux temps, raccourcis clavier, hors-ligne, visite guidée */
+let XM=0;
+function fbFold(){
+ try{
+  const e=document.querySelector(".explain");if(!e||!UI.xs)return;
+  const len=e.innerHTML.length;if(XM&&XM===len)return;
+  XM=0;
+  if(e.scrollHeight>200&&!e.classList.contains("cl")&&!e.nextElementSibling?.matches?.("[data-xmore]")){
+   e.classList.add("cl");
+   e.insertAdjacentHTML("afterend",`<button class="chip xmore" data-xmore="1">${L("En savoir plus","Read more")}</button>`);
+  }
+ }catch(err){}
+}
+document.addEventListener("keydown",e=>{
+ try{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+  const t=e.target,tn=t&&t.tagName;
+  if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable)){if(e.key==="Escape"&&t.blur)t.blur();return}
+  if(document.getElementById("tour")){if(e.key==="Escape")tourClose();return}
+  if(e.key==="/"&&tab==="lex"){const q=document.getElementById("q");if(q){e.preventDefault();q.focus()}return}
+  const k=e.key.length===1?e.key.toLowerCase():"";
+  const i=k?("abcd".indexOf(k)>=0?"abcd".indexOf(k):"1234".indexOf(k)):-1;
+  if(i>=0){const b=document.querySelector(`.opts [data-sel="${i}"]:not([disabled]),.opts [data-chpick="${i}"]:not([disabled])`);if(b){e.preventDefault();b.click()}return}
+  if(e.key==="Enter"||e.key===" "){
+   if(tn==="BUTTON"&&!t.closest(".qcard,.qact"))return;
+   const b=document.querySelector(".qact .btn:not([disabled]),[data-chnext]:not([disabled])");if(b){e.preventDefault();b.click()}
+  }
+ }catch(err){}
+});
+function netUpdate(){
+ try{
+  let e=document.getElementById("net");const off=navigator.onLine===false;
+  if(!off){if(e)e.remove();return}
+  if(!e){e=document.createElement("div");e.id="net";e.setAttribute("role","status");document.body.appendChild(e)}
+  e.textContent=L("Hors ligne · ta progression reste sur cet appareil (classements indisponibles)","Offline · your progress stays on this device (rankings unavailable)");
+ }catch(err){}
+}
+window.addEventListener("online",netUpdate);window.addEventListener("offline",netUpdate);
+const TOURK="bougies-v2-tour";
+const tourSeen=()=>{try{return localStorage.getItem(TOURK)==="1"}catch(e){return true}};
+const tourMark=()=>{try{localStorage.setItem(TOURK,"1")}catch(e){}};
+function tourBody(n){
+ const dots=`<div class="tourd" aria-hidden="true">${[1,2,3,4].map(k=>`<i class="${k===n?"on":""}"></i>`).join("")}</div>`;
+ let h="";
+ if(n===1)h=`<svg class="tl" viewBox="0 0 300 170" role="img" aria-label="${L("Une bougie haussière avec ses quatre prix","A bullish candle with its four prices")}"><line x1="110" y1="14" x2="110" y2="156" stroke="var(--up)" stroke-width="4"/><rect x="88" y="50" width="44" height="72" rx="3" fill="var(--up)"/><g stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 3"><line x1="140" y1="14" x2="168" y2="14"/><line x1="140" y1="50" x2="168" y2="50"/><line x1="140" y1="122" x2="168" y2="122"/><line x1="140" y1="156" x2="168" y2="156"/></g><g fill="var(--ink)" font-size="13" font-family="inherit"><text x="174" y="18">${L("Plus haut","High")}</text><text x="174" y="54">${L("Clôture","Close")}</text><text x="174" y="126">${L("Ouverture","Open")}</text><text x="174" y="160">${L("Plus bas","Low")}</text></g></svg><h2>${L("Une bougie, quatre prix","One candle, four prices")}</h2><p>${L("Chaque bougie résume une période : le prix d’ouverture, de clôture, le plus haut et le plus bas. Verte, elle a monté ; rouge, elle a baissé.","Each candle sums up a period: the open, the close, the high and the low. Green means it rose; red means it fell.")}</p>`;
+ else if(n===2)h=`<h2>${L("Comment tu progresses","How you progress")}</h2><ul class="tourli"><li><span>🎓</span><div>${L("<b>11 niveaux</b> : des bougies seules jusqu’aux décisions de trading. Chaque série compte 10 questions.","<b>11 levels</b>: from single candles to trading decisions. Each run has 10 questions.")}</div></li><li><span>🔁</span><div>${L("<b>Erreurs du jour</b> : ce que tu rates revient au bon moment pour s’ancrer.","<b>Today’s mistakes</b>: what you miss comes back at the right time to stick.")}</div></li><li><span>⏱</span><div>${L("<b>Chrono et défis du jour</b> dès le niveau 4 : les mêmes questions pour tous, avec un classement.","<b>Timers and daily challenges</b> from level 4: the same questions for everyone, with a ranking.")}</div></li></ul>`;
+ else if(n===3)h=`<h2>${L("Ton confort de jeu","Your comfort")}</h2><p>${L("Tu pourras tout changer plus tard dans les Paramètres.","You can change everything later in Settings.")}</p><div class="row2" style="margin:10px 0"><button class="chip" data-tourcb="1" aria-pressed="${!!P.cb}">${L("Mode daltonien","Colorblind mode")} : ${P.cb?L("activé","on"):L("désactivé","off")}</button><button class="chip" data-toursnd="1" aria-pressed="${UI.snd}">${L("Sons","Sounds")} : ${UI.snd?L("activés","on"):L("désactivés","off")}</button></div><p class="small mute">${L("Le mode daltonien remplace vert/rouge par bleu/orange.","Colorblind mode replaces green/red with blue/orange.")}</p>`;
+ else h=`<h2>${L("Prêt ? C’est parti !","Ready? Let’s go!")}</h2><p>${L("Commence par le niveau 1 : quelques minutes suffisent. Sur ordinateur, les touches A à D répondent et Entrée valide.","Start with level 1: a few minutes are enough. On a computer, keys A to D answer and Enter confirms.")}</p>`;
+ const last=n===4;
+ return `<div class="tourc">${h}${dots}<div class="tourb">${n===1?`<button class="tourl" data-tourx="1">${L("Passer","Skip")}</button>`:`<button class="tourl" data-tourgo="${n-1}">${L("Retour","Back")}</button>`}<button class="btn" data-${last?"tourx":"tourgo"}="${last?"1":n+1}">${last?L("Commencer","Start"):L("Suivant","Next")}</button></div></div>`;
+}
+function tourStep(n){const e=document.getElementById("tour");if(!e)return;e.innerHTML=tourBody(n);try{e.querySelector(".btn").focus()}catch(err){}}
+function tourOpen(n){
+ try{
+  if(document.getElementById("tour"))return;
+  const e=document.createElement("div");e.id="tour";e.className="tour";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",L("Visite guidée","Quick tour"));
+  document.body.appendChild(e);tourStep(n||1);
+ }catch(err){}
+}
+function tourClose(){const e=document.getElementById("tour");if(e)e.remove();tourMark()}
+function tourMaybe(){
+ try{
+  if(!P.av||tab!=="play"||G||P.admin||tourSeen()||document.getElementById("tour"))return;
+  const played=Object.values(S.lv||{}).some(v=>v&&v.s>0);
+  if(played||S.cr>0){tourMark();return}
+  tourOpen(1);
+ }catch(err){}
+}
 function render(top){
  sessSave();
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab]&&tab!=="cases")LASTT[GRP[tab]]=tab;
@@ -3817,6 +3908,8 @@ function render(top){
  if(!P.av){chooser();return}
  if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="cases")casesView();else if(tab==="rec")recView();else prog();
  if(P.admin&&tab!=="set")V.innerHTML=`<div class="banner"><span>${L("Mode Admin : tout est débloqué. Ta progression de base est intacte.","Admin mode: everything is unlocked. Your base progress is intact.")}</span><button class="btn sec" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button></div>`+V.innerHTML;
+ try{fbFold()}catch(e){}
+ try{tourMaybe()}catch(e){}
  if(top){try{window.scrollTo(0,0)}catch(e){}}
 }
 async function adminEnter(){
@@ -3874,6 +3967,13 @@ document.addEventListener("click",e=>{
  else if(d.voice){P.voice=d.voice;savePrefs();render(false);try{if(TTS)TTS.speak([{text:L("Bonjour, je suis "+MAN()+". Voici ma voix.","Hello, I’m "+MAN()+". This is my voice."),language:EN_()?"en":"fr",voice:P.voice}]).catch(()=>{})}catch(err){}}
  else if(d.th){P.theme=["light","dark"].includes(d.th)?d.th:"auto";applyTheme();savePrefs();render(false)}
  else if(d.cb){P.cb=!P.cb;savePrefs();render(false)}
+ else if(d.xs){UI.xs=!UI.xs;saveUI();render(false)}
+ else if(d.tour!==undefined){tourOpen(1)}
+ else if(d.tourgo!==undefined){tourStep(+d.tourgo)}
+ else if(d.tourx!==undefined){tourClose()}
+ else if(d.tourcb!==undefined){P.cb=!P.cb;savePrefs();applyPrefs();tourStep(3)}
+ else if(d.toursnd!==undefined){UI.snd=!UI.snd;saveUI();if(UI.snd)sfx("ok");tourStep(3)}
+ else if(d.xmore!==undefined){const e_=document.querySelector(".explain");if(e_){const o_=e_.classList.contains("cl");e_.classList.toggle("cl",!o_);XM=o_?e_.innerHTML.length:0;t.textContent=o_?L("Réduire","Show less"):L("En savoir plus","Read more")}}
  else if(d.snd){UI.snd=!UI.snd;saveUI();if(UI.snd)sfx("ok");render(false)}
  else if(d.vib){UI.vib=!UI.vib;saveUI();if(UI.vib)vib(30);render(false)}
  else if(d.fs!==undefined){UI.fs=+d.fs;saveUI();render(false)}
@@ -4055,8 +4155,8 @@ window.addEventListener("appinstalled",()=>{BIP=null;if(tab==="set"||tab==="play
 function installCard(){
  if(isStandalone())return "";
  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),and=/android/i.test(navigator.userAgent);
- if(!ios&&!and)return "";
- let h=`<section class="card" id="pwa-card"><h2>${L("Installer sur mon téléphone","Install on my phone")}</h2>`;
+ if(!ios&&!and&&!BIP)return "";
+ let h=`<section class="card" id="pwa-card"><h2>${ios||and?L("Installer sur mon téléphone","Install on my phone"):L("Installer sur mon ordinateur","Install on my computer")}</h2>`;
  if(BIP)h+=`<p class="mute small">${L("Ajoute Aros Trade à ton écran d’accueil : l’appli s’ouvre en plein écran, comme une vraie appli, sans passer par un magasin.","Add Aros Trade to your home screen: it opens full screen like a real app, no app store needed.")}</p><div class="row2"><button class="btn" data-pwa="install">${L("Installer l’appli","Install the app")}</button></div>`;
  else if(ios)h+=`<p class="mute small">${L("Sur iPhone : touche le bouton Partager (le carré avec une flèche), puis « Sur l’écran d’accueil ».","On iPhone: tap the Share button (the square with an arrow), then “Add to Home Screen”.")}</p>`;
  else h+=`<p class="mute small">${L("Sur Android (Chrome) : touche les trois points en haut à droite, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».","On Android (Chrome): tap the three dots at the top right, then “Install app” or “Add to Home screen”.")}</p>`;
@@ -4072,6 +4172,8 @@ const CH_N=11,CH_CAP=60000;
 const CHL={sub:"today",det:"",bk:"defi",per:"day",board:{},prof:null,load:{},tm:0,qs:null,qk:"",adm:null,sim:null,hint:false,profErr:"",ssub:"play",sper:"day",sb:{},sl:{},sadm:null};
 function chOpen(){return !!(P.admin||S.unlocked>=NLEV)}
 function hubOpen(){return !!(P.admin||S.unlocked>=4)}
+function hubTodo(){try{if(!hubOpen())return 0;return hubItems().filter(x=>x.ok&&!x.done&&x.st!=="–").length}catch(e){return 0}}
+function todayRow(){const n=hubTodo();if(!n)return "";return `<div class="lrow todo"><button class="lmain" data-tab="chal"><span class="ldot ico">${chIco("c",true,40)}</span><span class="ltx"><b>${L("Défis du jour","Daily challenges")}</b><small>${L(n+(n>1?" défis à jouer":" défi à jouer"),n+(n>1?" challenges to play":" challenge to play"))}</small></span><span class="ltag go">${L("Jouer","Play")}</span></button></div>`}
 const parisDay=()=>{try{return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
 const secToMidnight=()=>{try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=+x.value,o),{});return 86400-(p.hour*3600+p.minute*60+p.second)}catch(e){return 0}};
 const fmtDay=(d,o)=>{try{return new Intl.DateTimeFormat(EN_()?"en-GB":"fr-FR",Object.assign({timeZone:"UTC"},o)).format(new Date(d+"T12:00:00Z"))}catch(e){return d}};
