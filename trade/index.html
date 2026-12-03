@@ -352,6 +352,7 @@ html,body,button,label,summary,a,.opt{touch-action:manipulation}
 /* révision espacée */
 html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 /* chrono et rappel */
+.casec{display:flex;align-items:center;gap:12px;justify-content:space-between}.casec.lk{opacity:.6}.casex{display:flex;flex-direction:column;gap:2px;min-width:0}.casex small{color:var(--mute)}.casec .btn{flex:none;width:auto;min-width:96px}
 .chr{font-variant-numeric:tabular-nums;color:var(--l2)}.chr.low{color:var(--dn);animation:chrp .6s ease-in-out infinite alternate}@keyframes chrp{to{opacity:.45}}@media (prefers-reduced-motion:reduce){.chr.low{animation:none}}
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.55);display:flex;align-items:flex-end;justify-content:center}.shc{background:var(--card);color:var(--ink);width:min(100%,720px);max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;position:sticky;top:-14px;background:var(--card);padding:6px 0}
 .rapf{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--bg)}.rapf summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.rapl{margin:6px 0;padding-left:20px}
@@ -2653,7 +2654,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 156";
+const APP_VERSION="03/12/2026 · 157";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2902,6 +2903,8 @@ const BADGES=()=>{
  {id:"rv1",i:"🛡️",n:L("Erreur domptée","Mistake tamed"),d:L("Sors une erreur de ta liste de révision","Clear a mistake from your review list"),t:()=>(S.rvDone||0)>=1},
  {id:"rv10",i:"⚔️",n:L("10 erreurs domptées","10 mistakes tamed"),d:L("Sors 10 erreurs de ta liste de révision","Clear 10 mistakes from your review list"),t:()=>(S.rvDone||0)>=10},
  {id:"chr8",i:"⏱️",n:L("Éclair","Lightning"),d:L("8 bonnes réponses ou plus au Chrono","8 or more correct in Timer mode"),t:()=>(S.chBest||0)>=8},
+ {id:"cas1",i:"📖",n:L("Cas résolu","Case solved"),d:L("Termine un cas d’école","Finish a case study"),t:()=>Object.keys(S.cases||{}).length>=1},
+ {id:"cas4",i:"🎓",n:L("Étudiant en marchés","Market student"),d:L("Termine 4 cas d’école","Finish 4 case studies"),t:()=>Object.keys(S.cases||{}).length>=4},
  {id:"wk",i:"📅",n:L("Semaine réussie","Great week"),d:L("Atteins les 3 objectifs d’une semaine","Reach all 3 goals in a week"),t:()=>(S.wkDone||0)>=1},
  {id:"lv4",i:"🥉",n:L("Niveau 4","Level 4"),d:L("Débloque le niveau 4","Unlock level 4"),t:()=>S.unlocked>=4},
  {id:"lv8",i:"🥈",n:L("Niveau 8","Level 8"),d:L("Débloque le niveau 8","Unlock level 8"),t:()=>S.unlocked>=8},
@@ -3154,7 +3157,7 @@ function home(){
    h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</small></span><span class="ltag lk">${L("Seuil","Threshold")} ${L_.cost} XP</span><div class="lgau">${gaugeHtml(c,L_.cost)}</div><button class="btn lunl" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div>`;
   }else h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;
  }
- h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chrono" ${U<2?"disabled":""}><span class="ldot">⏱</span><span class="ltx"><b>${L("Mode Chrono","Timer mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L(`10 questions en ${CHR_LIMIT} secondes`,`10 questions in ${CHR_LIMIT} seconds`)+((S.chBest||0)?L(` · record : ${S.chBest}/10`,` · best: ${S.chBest}/10`):"")}</small></span></button></div></div>`;
+ h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chrono" ${U<2?"disabled":""}><span class="ldot">⏱</span><span class="ltx"><b>${L("Mode Chrono","Timer mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L(`10 questions en ${CHR_LIMIT} secondes`,`10 questions in ${CHR_LIMIT} seconds`)+((S.chBest||0)?L(` · record : ${S.chBest}/10`,` · best: ${S.chBest}/10`):"")}</small></span></button></div><div class="lrow"><button class="lmain" data-tab="cases" ${U<5?"disabled":""}><span class="ldot">📖</span><span class="ltx"><b>${L("Cas d’école","Case studies")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Des situations de marché rejouées · ${Object.keys(S.cases||{}).length}/${CASES.length} résolus`,`Market situations replayed · ${Object.keys(S.cases||{}).length}/${CASES.length} solved`)}</small></span></button></div></div>`;
  h+=`<details class="card intro" style="margin-top:14px"><summary><b>${L("Comment ça marche","How it works")}</b></summary><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant. Une fois le seuil atteint, ton XP ne baisse plus.","Reach a level’s threshold to unlock the next one. Once reached, your XP can no longer drop.")}</p></details>${noteBox()}`;
  V.innerHTML=h;
 }
@@ -3750,7 +3753,7 @@ function applyPrefs(){
 }
 const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L10 14l-5 3 1.2-5.6L1.9 7.6l5.7-.6z" fill="#F2B705" stroke="#9A6B00" stroke-width="1" stroke-linejoin="round"/></svg>';
 const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
-const GRP={play:"play",chal:"chal",sim:"sim",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
+const GRP={play:"play",cases:"play",chal:"chal",sim:"sim",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
 const GLEAF={play:["play"],chal:["chal"],sim:["sim"],cont:["course","lex"],prof:["prog","rec","dash"]};
 const LASTT={};
 const NAVI=(()=>{const w=d=>`<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;return{
@@ -3778,11 +3781,11 @@ function head(){
 }
 function render(top){
  sessSave();
- document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab])LASTT[GRP[tab]]=tab;
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab]&&tab!=="cases")LASTT[GRP[tab]]=tab;
  applyPrefs();head();
  try{document.documentElement.classList.toggle("focus",!!(P.av&&tab==="play"&&G&&!G.fin))}catch(e){}
  if(!P.av){chooser();return}
- if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="rec")recView();else prog();
+ if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="cases")casesView();else if(tab==="rec")recView();else prog();
  if(P.admin&&tab!=="set")V.innerHTML=`<div class="banner"><span>${L("Mode Admin : tout est débloqué. Ta progression de base est intacte.","Admin mode: everything is unlocked. Your base progress is intact.")}</span><button class="btn sec" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button></div>`+V.innerHTML;
  if(top){try{window.scrollTo(0,0)}catch(e){}}
 }
@@ -4273,6 +4276,7 @@ function simAct(a){
  const before=px;s.i++;s.eq.push(simEq(s));
  const chg=(simPx(s)/before-1)*100;
  s.log=L(`La bougie ${chg>=0?"monte":"baisse"} de ${Math.abs(chg).toFixed(1).replace(".",",")} %.`,`The candle ${chg>=0?"rises":"falls"} ${Math.abs(chg).toFixed(1)}%.`)+(s.qty>0?" "+L(`Ta position ${chg>=0?"gagne":"perd"} ${eur(Math.abs(s.qty*(simPx(s)-before)))}.`,`Your position ${chg>=0?"gains":"loses"} ${eur(Math.abs(s.qty*(simPx(s)-before)))}.`):"");
+ if(s.case){const bt=caseBeat(s);if(bt)s.beat=bt}
  if(s.i>=s.cs.length-1)simFinish();else simRunSave();
  render(false);
 }
@@ -4284,7 +4288,8 @@ function simFinish(){
  let pk=TSIM.CASH,dd=0;s.eq.forEach(v=>{pk=Math.max(pk,v);dd=Math.max(dd,(pk-v)/pk*100)});
  const buys=s.trades.filter(t=>t.k==="b").length;
  s.res={fin,pct,bh,dd,buys,fees:s.fees};
- try{const h=JSON.parse(localStorage.getItem(TSIM.KEY)||"[]");h.push({d:parisDay(),k:s.kind,p:+pct.toFixed(2),b:+bh.toFixed(2)});localStorage.setItem(TSIM.KEY,JSON.stringify(h.slice(-30)))}catch(e){}
+ if(s.case)caseDone(s);
+ else try{const h=JSON.parse(localStorage.getItem(TSIM.KEY)||"[]");h.push({d:parisDay(),k:s.kind,p:+pct.toFixed(2),b:+bh.toFixed(2)});localStorage.setItem(TSIM.KEY,JSON.stringify(h.slice(-30)))}catch(e){}
  if(s.ranked){simRunSave();simSubmit(s)}
 }
 function simHist(){try{return JSON.parse(localStorage.getItem(TSIM.KEY)||"[]")}catch(e){return[]}}
@@ -4318,17 +4323,18 @@ function simIntro(){
 }
 function simRun(s){
  const px=simPx(s),eq=simEq(s),pl=(eq/TSIM.CASH-1)*100,step=s.i-(TSIM.HIST-1),pv=s.qty*px;
- return `<section class="card"><div class="qhead"><span>${s.ranked?L("Simulation du jour","Daily simulation"):L("Partie libre","Free game")} · ${L("Bougie","Candle")} ${step}/${TSIM.PLAY}</span><span style="color:var(${pl>=0?"--up":"--dn"})">${pctS(pl)}</span></div><div class="bar"><i style="width:${Math.round(step/TSIM.PLAY*100)}%"></i></div>
+ return `<section class="card"><div class="qhead"><span>${s.case?L(caseOf(s).t[0],caseOf(s).t[1]):s.ranked?L("Simulation du jour","Daily simulation"):L("Partie libre","Free game")} · ${L("Bougie","Candle")} ${step}/${TSIM.PLAY}</span><span style="color:var(${pl>=0?"--up":"--dn"})">${pctS(pl)}</span></div><div class="bar"><i style="width:${Math.round(step/TSIM.PLAY*100)}%"></i></div>
  ${simChart(s,false)}
  <div class="chstats sim"><div><b>${eur(eq)}</b><span>${L("capital","capital")}</span></div><div><b>${eur(s.cash)}</b><span>${L("en cash","cash")}</span></div><div><b>${eur(pv)}</b><span>${L("investi","invested")}</span></div></div>
  ${s.log?`<p class="small" style="margin:8px 0 0">${s.log}</p>`:`<p class="small mute" style="margin:8px 0 0">${L("Observe le graphique, puis décide.","Look at the chart, then decide.")}</p>`}
  <div class="chseg" style="margin:10px 0 8px"><span class="lab">${L("Part du cash investie :","Share of cash invested:")}</span>${[.25,.5,1].map(f=>`<button class="chip${s.frac===f?" on":""}" data-simfrac="${f}">${f*100} %</button>`).join("")}</div>
  <div class="simbtns"><button class="btn" data-simact="buy" ${s.cash<10?"disabled":""}>${L("Acheter","Buy")}</button><button class="btn sec" data-simact="sell" ${s.qty>0?"":"disabled"}>${L("Vendre tout","Sell all")}</button><button class="btn sec" data-simact="wait">${L("Attendre","Wait")}</button></div>
  <div class="chseg" style="margin:10px 0 0"><button class="chip${s.ma?" on":""}" data-simma="1">${L("Moyenne mobile (10)","Moving average (10)")}</button><button class="chip${CHL.hint?" on":""}" data-simhint="1">${L("Conseil d’Aros","Aros’s tip")}</button><button class="chip" data-simquit="1">${s.ranked?L("Terminer maintenant","Finish now"):L("Abandonner","Quit")}</button></div>
+ ${s.beat?maBlock("think",s.beat,"",{}):""}
  ${CHL.hint?maBlock("think",simHint(s),"",{}):""}</section>`;
 }
 function simResult(s){
- const r=s.res,K=SIMK[s.kind],name=L(K.fr,K.en);
+ const r=s.res,K=s.case?{fr:caseOf(s).t[0],en:caseOf(s).t[1],tfr:caseOf(s).lesson[0],ten:caseOf(s).lesson[1]}:SIMK[s.kind],name=L(K.fr,K.en);
  const better=r.pct>=r.bh;
  let t=better&&r.pct>0?L(`Bien joué : ${pctS(r.pct)}, mieux qu’acheter puis ne plus toucher (${pctS(r.bh)}).`,`Well played: ${pctS(r.pct)}, better than buying and never touching it (${pctS(r.bh)}).`):r.pct>0?L(`Tu gagnes ${pctS(r.pct)}, mais acheter dès le début et garder aurait donné ${pctS(r.bh)}.`,`You gain ${pctS(r.pct)}, but buying at the start and holding would have given ${pctS(r.bh)}.`):L(`Résultat ${pctS(r.pct)}, alors que ne rien faire aurait donné 0 % (et acheter-garder ${pctS(r.bh)}).`,`Result ${pctS(r.pct)}, while doing nothing would have given 0% (and buy-and-hold ${pctS(r.bh)}).`);
  if(r.buys>=8)t+=" "+L(`${r.buys} achats : les frais (${eur(r.fees)}) grignotent le résultat.`,`${r.buys} buys: fees (${eur(r.fees)}) eat into the result.`);
@@ -4340,7 +4346,8 @@ function simResult(s){
  ${maBlock(mood,t,"",{big:true})}
  <div class="explain"><p><b>${L("Le scénario était","The scenario was")} : ${name}.</b> ${L(K.tfr,K.ten)}</p><p class="small mute">▲ ${L("achat","buy")} · ▼ ${L("vente","sell")} · ${L("ligne bleue : moyenne mobile (10)","blue line: moving average (10)")}</p></div>
  ${s.ranked?(s.sent==="ok"?`<p class="small mute">✓ ${L("Résultat enregistré dans le classement.","Result saved in the ranking.")}</p>`:s.sent==="err"?`<p class="small" style="color:var(--dn)">${L("Résultat gardé sur ton appareil, mais l’envoi a échoué.","Result kept on your device, but sending failed.")} <button class="chip" data-simretry="1">${L("Réessayer","Retry")}</button></p>`:s.sent==="no"?`<p class="small mute">${L("Essai : rien n’est enregistré.","Trial: nothing is saved.")}</p>`:`<p class="small mute">${L("Envoi du résultat…","Sending result…")}</p>`):""}
- <div class="act">${s.ranked?`<button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button><button class="btn sec" data-simquit="1">${L("Partie libre","Free game")}</button>`:`<button class="btn" data-simgo="free">${L("Rejouer","Play again")}</button><button class="btn sec" data-simquit="1">${L("Retour","Back")}</button>`}</div></section>`;
+ ${s.case&&(s.newB||[]).length?`<p class="small">🏅 ${L("Nouveau badge","New badge")} : ${s.newB.map(id=>{const b=BADGES().find(x=>x.id===id);return b?b.i+" "+b.n:""}).join(", ")}</p>`:""}
+ <div class="act">${s.case?`<button class="btn" data-case="${s.case}">${L("Rejouer ce cas","Replay this case")}</button><button class="btn sec" data-simquit="1">${L("Retour aux cas","Back to cases")}</button>`:s.ranked?`<button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button><button class="btn sec" data-simquit="1">${L("Partie libre","Free game")}</button>`:`<button class="btn" data-simgo="free">${L("Rejouer","Play again")}</button><button class="btn sec" data-simquit="1">${L("Retour","Back")}</button>`}</div></section>`;
 }
 function simView(){
  let s=CHL.sim;
@@ -4369,6 +4376,7 @@ async function simBLoad(per,force){
  CHL.sl[per]=0;if(tab==="sim")simTab();
 }
 function simTab(){
+ if(tab==="cases"){casesView();return}
  chClear();
  if(!chOpen()){V.innerHTML=`<section class="card"><h2>🔒 ${L("Disponible au niveau 11","Available at level 11")}</h2><p>${L("Le simulateur (argent fictif, scénarios de marché, classement des meilleurs investisseurs) se débloque quand tu atteins le niveau 10.","The simulator (play money, market scenarios, top-investor ranking) unlocks when you reach level 10.")}</p></section>`;return}
  const subs=[["play",L("Jouer","Play")],["board",L("Classement","Ranking")]];
@@ -4376,6 +4384,78 @@ function simTab(){
  V.innerHTML=`<div class="chseg sub3" role="group" aria-label="${L("Sections du simulateur","Simulator sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.ssub===k?" on":""}" data-sims="${k}">${t}</button>`).join("")+`</div>`+(CHL.ssub==="board"?simBoard():simView());
  if(CHL.ssub==="board")simBLoad(CHL.sper);
  else{const r=simRunLoad();if(r&&r.done&&!r.sent&&!CHL.ssending&&!P.admin){CHL.sim=CHL.sim||r;simSubmit(r)}if(!CHL.sim&&CL.user)simBLoad("day")}
+}
+
+
+/* ===== Cas d'école : situations de marché recréées (données synthétiques, même scénario pour tous), rejouées bougie par bougie ===== */
+const rg=(f,e)=>(i,p)=>i<f?{d:-.08*(p-100)/100,v:.01}:e(i,p);
+const CASES=[
+ {id:"krach",lv:5,seed:1101,t:["Le krach éclair","The flash crash"],
+  ctx:["Un marché monte presque sans pause depuis des mois et tout le monde est optimiste. Tu as 10 000 € fictifs : à toi de décider.","A market has been rising almost without a pause for months and everyone is optimistic. You have €10,000 play money: your call."],
+  f:i=>i<52?{d:.003,v:.008}:i<56?{d:-.07,v:.015}:i<62?{d:.006,v:.02}:{d:.002,v:.012},
+  beats:{12:["Le prix vient de reculer de plus de 6 % en une seule bougie, du jamais vu ces derniers mois. Garder, vendre, attendre ?","The price just fell more than 6% in a single candle, unseen in months. Hold, sell, wait?"],19:["Le prix rebondit un peu. Rebond ou piège ? Décide avec ton plan, pas avec l’espoir.","The price bounces a little. Rebound or trap? Decide with your plan, not with hope."]},
+  lesson:["Dans un krach rapide, la perte arrive en quelques bougies : une limite de perte fixée à l’avance protège mieux que l’espoir. Le rebond partiel n’a pas effacé la chute.","In a fast crash the loss arrives within a few candles: a loss limit set in advance protects better than hope. The partial rebound did not erase the drop."]},
+ {id:"correc",lv:5,seed:1202,t:["Le marché haussier et ses corrections","The bull market and its pullbacks"],
+  ctx:["La tendance de fond est haussière, mais le prix recule régulièrement avant de repartir. Que faire à chaque recul ?","The underlying trend is up, but price pulls back regularly before moving on. What to do at each pullback?"],
+  f:i=>i%14<10?{d:.007,v:.008}:{d:-.011,v:.01},
+  beats:{9:["Quelques bougies rouges d’affilée : les vendeurs reprennent la main un moment.","A few red candles in a row: sellers take over for a while."],18:["Même scénario : un recul, puis la tendance reprend. Vendre à chaque recul coûte des frais.","Same story: a pullback, then the trend resumes. Selling at every pullback costs fees."]},
+  lesson:["Dans une tendance haussière, les corrections font partie du trajet. Vendre à chaque recul coûte des frais et fait rater la suite ; mieux vaut une limite de perte sous le dernier creux.","In an uptrend, pullbacks are part of the journey. Selling at every dip costs fees and misses what follows; a loss limit below the last low is better."]},
+ {id:"bulle",lv:6,seed:1303,t:["La bulle","The bubble"],
+  ctx:["Ce marché a doublé en quelques semaines. Les médias n’en parlent que pour s’extasier. Tu peux entrer, rester à l’écart ou sortir à temps.","This market has doubled in a few weeks. The media only talk about it in raptures. You can jump in, stay out, or get out in time."],
+  f:i=>i<40?{d:.002,v:.008}:i<52?{d:.014,v:.012}:i<56?{d:.025,v:.02}:i<62?{d:-.05,v:.03}:{d:-.012,v:.015},
+  beats:{13:["La hausse devient presque verticale. Plus c’est rapide, plus la chute peut l’être.","The rise is turning almost vertical. The faster it goes, the faster it can fall."],22:["Le prix s’effondre. Les derniers acheteurs sont piégés.","The price collapses. The last buyers are trapped."]},
+  lesson:["Une hausse qui s’accélère attire les derniers acheteurs, puis s’inverse brutalement. Prendre une partie des gains en route, ou sortir, aurait limité les dégâts.","An accelerating rise attracts the last buyers, then reverses sharply. Taking some profit on the way, or getting out, would have limited the damage."]},
+ {id:"range",lv:6,seed:1404,t:["Le range interminable","The endless range"],
+  ctx:["Depuis deux mois, le prix oscille entre deux niveaux sans parvenir à percer. Chaque achat et chaque vente coûtent 0,1 %.","For two months price has swung between two levels without breaking out. Each buy and sell costs 0.1%."],
+  f:rg(999,()=>({d:0,v:.01})),
+  beats:{10:["Le prix touche le bas de la zone pour la énième fois. Le bas d’un range est-il un bon endroit pour acheter ?","Price touches the bottom of the zone yet again. Is the bottom of a range a good place to buy?"]},
+  lesson:["Dans un range, les cassures avortent souvent : acheter près du bas et alléger près du haut marche, acheter au milieu beaucoup moins. Et chaque aller-retour a un coût.","In a range, breakouts often fail: buying near the low and trimming near the high works, buying in the middle much less. And each round trip has a cost."]},
+ {id:"fausse",lv:7,seed:1505,t:["La fausse cassure","The false breakout"],
+  ctx:["Le prix passe des semaines sous un plafond qu’il n’arrive pas à franchir. Un jour, il le perce. Faut-il acheter tout de suite ?","Price spends weeks below a ceiling it cannot clear. One day it pierces it. Should you buy right away?"],
+  f:rg(50,i=>i===50?{d:.045,v:.01}:i<53?{d:.002,v:.01}:{d:-.013,v:.011}),
+  beats:{11:["Le prix perce le plafond d’un coup. Acheter tout de suite, ou attendre une confirmation ?","Price pierces the ceiling in one go. Buy right away, or wait for confirmation?"],16:["Le prix repasse sous l’ancien plafond : la cassure était-elle fausse ?","Price falls back under the old ceiling: was the breakout false?"]},
+  lesson:["Une cassure n’est fiable que si le prix reste au-dessus du niveau. Une clôture sous le plafond après la cassure est un signal d’alerte : sortir vite limite la perte.","A breakout is only reliable if price stays above the level. A close back under the ceiling after the breakout is a warning: getting out fast limits the loss."]},
+ {id:"gap",lv:8,seed:1606,t:["Le gap sur annonce","The news gap"],
+  ctx:["Un marché calme, en légère hausse. Une entreprise doit publier ses résultats ce soir, après la clôture.","A calm market, drifting higher. A company is due to report earnings tonight, after the close."],
+  f:i=>i<52?{d:.002,v:.007}:i===52?{g:-.1,d:-.01,v:.012}:i<58?{d:-.005,v:.015}:{d:.004,v:.012},
+  beats:{12:["Les résultats sortent ce soir. Tu peux garder ta position, la réduire ou rester à l’écart.","Results come out tonight. You can hold your position, cut it or stay out."],13:["Le prix a ouvert environ 10 % plus bas que la veille : aucune limite de perte n’aurait pu te sortir à temps.","Price opened about 10% lower than the day before: no loss limit could have got you out in time."]},
+  lesson:["Un gap saute des niveaux de prix : une limite de perte ne protège pas d’une ouverture très en dessous. Ce qui protège, c’est la taille de la position avant l’annonce.","A gap skips price levels: a loss limit does not protect you from a much lower open. What protects you is position size before the announcement."]},
+ {id:"stop",lv:9,seed:1707,t:["La discipline du stop","Stop discipline"],
+  ctx:["Le marché montait, puis il s’essouffle. Avant d’acheter, fixe-toi une règle : à partir de quelle perte tu sors, quoi qu’il arrive.","The market was rising, then runs out of steam. Before buying, set a rule: at what loss you get out, whatever happens."],
+  f:i=>i<44?{d:.003,v:.009}:i%7===0?{d:.012,v:.01}:{d:-.0055,v:.011},
+  beats:{6:["Si tu as acheté : de combien le prix peut-il reculer avant que tu sortes ? Décide-le maintenant, pas dans la panique.","If you bought: how far can price fall before you get out? Decide now, not in a panic."],18:["Les petits rebonds donnent de l’espoir, mais la pente reste vers le bas.","Small bounces give hope, but the slope is still down."]},
+  lesson:["Couper une petite perte coûte quelques pourcents. Espérer un retour peut en coûter vingt. Une règle écrite à l’avance bat l’émotion du moment.","Cutting a small loss costs a few percent. Hoping for a comeback can cost twenty. A rule written in advance beats the emotion of the moment."]},
+ {id:"retour",lv:10,seed:1808,t:["Après la tempête","After the storm"],
+  ctx:["Le marché baisse depuis des semaines et beaucoup ont déjà vendu. Quand cela change-t-il vraiment ?","The market has fallen for weeks and many have already sold. When does it really change?"],
+  f:i=>i<48?{d:-.005,v:.009}:{d:.0075,v:.011},
+  beats:{10:["Le prix ne baisse plus et les bougies deviennent vertes. Un retournement ? Cherche une confirmation avant d’agir.","Price stops falling and candles turn green. A reversal? Look for confirmation before acting."]},
+  lesson:["Un retournement ne se devine pas au creux : la tendance change quand les creux deviennent plus hauts. Revenir après confirmation vaut mieux que s’entêter ou acheter trop tôt.","A reversal cannot be guessed at the bottom: the trend changes when the lows start to rise. Coming back after confirmation beats stubbornness or buying too early."]}
+];
+function caseCandles(c){
+ const rng=mulberry(c.seed),gs=()=>{let u=0;while(!u)u=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rng())},out=[];let p=100;
+ for(let i=0;i<TSIM.HIST+TSIM.PLAY;i++){const a=c.f(i,p),o=p*(1+(a.g||0)+gs()*a.v*.25),cl=o*(1+a.d+gs()*a.v),hi=Math.max(o,cl)*(1+Math.abs(gs())*a.v*.5),lo=Math.min(o,cl)*(1-Math.abs(gs())*a.v*.5);out.push({o:+o.toFixed(2),c:+cl.toFixed(2),h:+hi.toFixed(2),l:+lo.toFixed(2)});p=cl}
+ return out;
+}
+const caseOf=s=>CASES.find(x=>x.id===s.case);
+function caseStart(id){
+ const c=CASES.find(x=>x.id===id);if(!c||c.lv>S.unlocked)return;
+ CHL.sim={kind:"case",case:id,cs:caseCandles(c),i:TSIM.HIST-1,cash:TSIM.CASH,qty:0,fees:0,trades:[],eq:[TSIM.CASH],frac:.5,ma:false,done:false,log:"",res:null,beat:L(c.ctx[0],c.ctx[1])};
+ CHL.hint=false;tab="cases";
+}
+function caseBeat(s){const c=caseOf(s);const b=c&&c.beats[s.i-(TSIM.HIST-1)];return b?L(b[0],b[1]):null}
+function caseDone(s){
+ S.cases=S.cases||{};const d=S.cases[s.case]||{n:0,best:-1e9};d.n++;d.best=Math.max(d.best,+s.res.pct.toFixed(1));S.cases[s.case]=d;
+ try{s.newB=badgeCheck()}catch(e){}save();
+}
+function casesView(){
+ const s=CHL.sim;
+ if(s&&s.case){V.innerHTML=s.done?simResult(s):simRun(s);return}
+ let h=`<section class="card"><div class="qhead"><h2 style="margin:0">${L("Cas d’école","Case studies")}</h2><button class="chip" data-tab="play">${L("← Accueil","← Home")}</button></div><p class="small mute">${L("Des situations de marché rejouées bougie par bougie : tu décides, puis tu vois la suite et la leçon. Argent fictif et données recréées : outil pédagogique, jamais un conseil. Chaque cas se débloque avec un niveau.","Market situations replayed candle by candle: you decide, then see what follows and the lesson. Play money and recreated data: a learning tool, never advice. Each case unlocks with a level.")}</p></section>`;
+ CASES.forEach(c=>{
+  const d=(S.cases||{})[c.id],lock=c.lv>S.unlocked;
+  h+=`<section class="card casec${lock?" lk":""}"><div class="casex"><b>${d?"✓ ":lock?"🔒 ":""}${L(c.t[0],c.t[1])}</b><small>${lock?L(`Niveau ${c.lv} requis`,`Level ${c.lv} required`):d?L(`Résolu · meilleur résultat : ${pctS(d.best)}`,`Solved · best result: ${pctS(d.best)}`):L("À découvrir","To discover")}</small></div><button class="btn${d?" sec":""}" data-case="${c.id}" ${lock?"disabled":""}>${d?L("Rejouer","Replay"):L("Jouer","Play")}</button></section>`;
+ });
+ V.innerHTML=h;
 }
 
 /* ===== Profil : récapitulatif ===== */
@@ -4429,6 +4509,7 @@ document.addEventListener("click",e=>{
   CHL.board={};chalView();
   if(CL.c&&CL.user)CL.c.rpc("set_daily_pseudo",{p_pseudo:an?null:(pseudoOf(CL.user)||null)}).then(()=>{}).catch(()=>{});
  }
+ else if(d.case!==undefined){caseStart(d.case);render(true)}
  else if(d.simgo!==undefined){
   if(d.simgo==="ranked")simStartRanked();else if(d.simgo==="show"){const r=simRunLoad();if(r)CHL.sim=r}else simStart();
   CHL.hint=false;tab="sim";render(false);
