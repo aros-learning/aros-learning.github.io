@@ -410,6 +410,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
 .brow.me{background:var(--accbg);outline:2px solid var(--acc)}.brow .rk{font-weight:700;text-align:center}.brow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .nm em{font-style:normal;color:var(--mute)}.brow .sc{font-weight:700;white-space:nowrap}.brow .tm{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.chstats>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.chstats b{display:block;font:700 1.15rem var(--f-head)}.chstats span{display:block;font-size:.78rem;color:var(--mute)}
+.rwc{scroll-margin-top:84px}
 .rwshop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rwshop small{display:block;color:var(--mute);margin-top:2px}.rwshop .btn{flex:none;min-width:84px}.rwshop .btn[disabled]{opacity:.5;cursor:not-allowed}
 .trt{width:100%;border-collapse:collapse;margin:6px 0}.trt th,.trt td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}.trt td:first-child{text-align:left;font-weight:600}
 .simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.simbtns .btn{padding-left:6px;padding-right:6px}
@@ -428,6 +429,9 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .top h1{font:800 1.4rem/1.05 var(--f-head);letter-spacing:-.01em;color:var(--hdink)}
 .tagline{margin:3px 0 0;font-size:.78rem;line-height:1.2;color:rgba(244,247,251,.75)}
 .top .cr{background:var(--sun);color:#0E2342;border:0}
+.top .cq{cursor:pointer;margin-right:6px}
+@media (max-width:440px){.topin{flex-wrap:nowrap;gap:8px}.hr{flex:none;gap:5px}.top .cr{padding:4px 9px;font-size:.88rem}.top .cq{margin-right:0}.brand h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem}.top .gear{width:34px;height:34px}}
+@media (max-width:340px){.brand h1{display:none}}.top .cq:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .top .gear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
 .top .gear[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#0E2342}
 .top .adm{background:var(--dn);color:#fff}
@@ -512,7 +516,7 @@ nav button{position:relative}.ndot{position:absolute;top:5px;right:calc(50% - 22
 
 </style>
 </head><body><svg class="gfdef" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="bt-gf" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.9864 1.5049 -0.0063 0 -2.4283  0.6772 2.6168 0.1216 0 -2.3846  0.7255 1.4917 1.2272 0 -2.4038  0 0 0 1 0"/></filter></defs></svg>
-<header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Aros Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
+<header class="top"><div class="topin"><div class="brand"><span class="logo" id="logo" aria-hidden="true"></span><div><h1 id="ttl">Aros Trade</h1></div></div><div class="hr"><span class="adm" id="adm" hidden>ADMIN</span><button class="cr cq" id="cq" data-cqgo="1" hidden></button><div class="cr" id="cr" aria-live="polite"></div><button class="gear" id="gear" data-tab="set" aria-label="Paramètres" title="Paramètres">⚙</button></div></div></header>
 <div class="wrap">
 <nav role="tablist" id="nav" aria-label="Sections">
 <button role="tab" id="g-play" data-grp="play" aria-selected="true">Parcours</button>
@@ -2696,7 +2700,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 179";
+const APP_VERSION="03/12/2026 · 180";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2983,7 +2987,7 @@ function endStats(){
  }
  if(G.corr/n>=.8)w.good++;
  if(full&&G.corr===n){S.perf=(S.perf||0)+1;if(G.mode==="all"||+G.mode>=5)S.perfHi=(S.perfHi||0)+1}
- wkDoneCheck();G.newB=badgeCheck();try{if(!P.admin){const g=cqSync();if(g>0){save();flash("+"+g+" "+CQI+" "+L("croquettes : palier de série atteint","treats: streak milestone reached"))}}}catch(e){}
+ wkDoneCheck();G.newB=badgeCheck();try{if(!P.admin){const g=cqSync();cqHead();if(g>0){save();flash("+"+g+" "+CQI+" "+L("croquettes : palier de série atteint","treats: streak milestone reached"))}}}catch(e){}
 }
 function ariaExtra(g){
  const lg=g.log||[],cnt={};lg.forEach(x=>{if(!x.ok)cnt[x.key]=(cnt[x.key]||0)+1});
@@ -3854,7 +3858,7 @@ const NAVI=(()=>{const w=d=>`<svg class="ic" viewBox="0 0 24 24" width="22" heig
  cont:w('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M7 8h2M15 8h2M7 11h2M15 11h2"/>'),
  prof:w('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/>')}})();
 function head(){
- $("#cr").textContent=S.cr+L(" XP"," XP");
+ $("#cr").textContent=S.cr+L(" XP"," XP");cqHead();
  $("#adm").hidden=!P.admin;
  $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
  {const o=chOpen();$("#g-play").innerHTML=NAVI.play+L("Parcours","Path");$("#g-chal").innerHTML=NAVI.chal+L("Défis","Challenges");try{const td=hubTodo();if(td>0)$("#g-chal").insertAdjacentHTML("beforeend",`<i class="ndot" role="img" aria-label="${td} ${L("défi(s) du jour à jouer","daily challenge(s) to play")}"></i>`)}catch(e){}netUpdate();$("#g-rank").innerHTML=NAVI.rank+L("Classement","Ranking");$("#g-cont").innerHTML=NAVI.cont+L("Cours","Course");$("#g-prof").innerHTML=NAVI.prof+L("Profil","Profile");
@@ -4499,7 +4503,7 @@ async function rwLoad(force){
  try{
   const{data,error}=await CL.c.rpc("my_rewards");if(error)throw error;
   if(data&&typeof data==="object"){
-   S.rw=data;const g=cqSync(),nb=badgeCheck();save();
+   S.rw=data;const g=cqSync(),nb=badgeCheck();save();cqHead();
    if(RWL.seen){if(g>0)flash("+"+g+" "+CQI+" "+L("croquette"+(g>1?"s":""),"treat"+(g>1?"s":"")));if(nb.length)setTimeout(()=>flash("🏅 "+L("Nouveau badge","New badge")),g>0?2300:0)}
    RWL.seen=1;RWL.at=Date.now();
   }else RWL.at=Date.now();
@@ -4507,9 +4511,12 @@ async function rwLoad(force){
  RWL.busy=0;
  if(tab==="rec")recView();else if((tab==="chal"&&!CHL.det)||tab==="rank")chalRefresh();
 }
+function cqHead(){
+ try{const b=document.getElementById("cq");if(!b)return;b.hidden=!!P.admin||!(CL.user||(S.cqE||0)>0);b.textContent=CQI+" "+cqBal();const t=L("Mes croquettes","My treats");b.title=t;b.setAttribute("aria-label",t+" : "+cqBal())}catch(e){}
+}
 function cqBuy(){
  if(P.admin||cqBal()<CQ_FZ||fzStock()>=CQ_FZMAX)return;
- S.cqS=(S.cqS||0)+CQ_FZ;S.fzB=(S.fzB||0)+1;save();
+ S.cqS=(S.cqS||0)+CQ_FZ;S.fzB=(S.fzB||0)+1;save();cqHead();
  flash("🧊 "+L("Gel de série acheté.","Streak freeze bought."));
  if(tab==="rec")recView();else chalRefresh();
 }
@@ -5032,6 +5039,7 @@ document.addEventListener("click",e=>{
  else if(d.chnext!==undefined)chNext();
  else if(d.chlogin!==undefined){if(CL.c){CL.mode="in";CL.modal=true;modalRender()}}
  else if(d.buy==="fz"){cqBuy()}
+ else if(d.cqgo!==undefined){tab="rec";render(true);const go=()=>{const e=document.querySelector(".rwc");if(e)e.scrollIntoView({block:"start"})};setTimeout(go,60);setTimeout(go,600)}
  else if(d.frd){frShare(d.frd)}
  else if(d.frx!==undefined){FR=null;try{localStorage.removeItem(FRK)}catch(err){}chalRefresh()}
  else if(d.chretry!==undefined){const r=chRun();if(r&&r.done){r.sent="";chSave(r);chSubmit(r);chalRefresh()}}
