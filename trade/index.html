@@ -2682,7 +2682,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 170";
+const APP_VERSION="03/12/2026 · 171";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4047,7 +4047,7 @@ const rank=o=>((o&&o.sessions)||0)*1e6+((o&&o.earned)||0);
 function cloudPush(){
  if(!CL.c||!CL.user||P.admin||!CL.pulled)return;
  clearTimeout(CL.t);
- CL.t=setTimeout(async()=>{try{await CL.c.from("progress").upsert({user_id:CL.user.id,data:SB,prefs:{lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme},cert:CERT,updated_at:new Date().toISOString()})}catch(e){}},1500);
+ CL.t=setTimeout(async()=>{try{try{await dlyPullMerge()}catch(e){}SB.dly=dlyLocal();await CL.c.from("progress").upsert({user_id:CL.user.id,data:SB,prefs:{lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme},cert:CERT,updated_at:new Date().toISOString()})}catch(e){}},1500);
 }
 async function cloudPull(){
  if(!CL.c||!CL.user)return;
@@ -4072,12 +4072,50 @@ async function cloudPull(){
    savePrefsLocal();
   }
   try{const fx=+new URLSearchParams(location.search).get("fixlv");if(fx>=1&&fx<=NLEV){SB.unlocked=fx;if(!P.admin)S=SB;try{localStorage.setItem(KEY,JSON.stringify(SB))}catch(e){}const u=new URL(location.href);u.searchParams.delete("fixlv");history.replaceState(null,"",u.pathname+u.search+u.hash);render(false)}}catch(e){}
+  try{dlyMerge(data&&data.data&&data.data.dly)}catch(e){}
   CL.pulled=true;cloudPush();
   CL.msg=L("Progression synchronisée.","Progress synced.");CL.ok=true;
  }catch(e){CL.msg=L("Synchronisation impossible pour le moment : ta progression reste sur cet appareil.","Sync is not possible right now: your progress stays on this device.")+(e&&(e.message||e.code)?" ["+String(e.message||e.code).slice(0,120)+"]":"");CL.ok=false}
  G=null;render(false);
 }
 function savePrefsLocal(){try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}}
+/* Défis du jour : l'état « fait / en cours » suit le compte (champ dly de la progression), pour retrouver ses défis sur un autre appareil */
+const DLYK=[["defi",()=>CHK],["c",()=>CHDK+"c"],["m",()=>CHDK+"m"],["sim",()=>SRK]];
+function dlyLocal(){
+ const o={day:parisDay(),r:{}},uid=chUid();
+ for(const[k,key]of DLYK){try{const r=JSON.parse(localStorage.getItem(key())||"null");if(r&&r.day===o.day&&r.uid===uid){if(k==="sim"){const w=Object.assign({},r);delete w.cs;o.r[k]=w}else o.r[k]=r}}catch(e){}}
+ return o;
+}
+const dlyRank=(k,r)=>!r?-1:k==="defi"?(r.done?1e3:(r.res||[]).length):k==="sim"?(r.done?1e3:(r.i||0)):(r.st==="done"?2:1);
+function dlyMerge(rd){
+ let ch=false;
+ try{
+  if(!rd||rd.day!==parisDay()||!rd.r)return false;
+  const uid=chUid();
+  for(const[k,key]of DLYK){
+   const rr=rd.r[k];if(!rr||rr.uid!==uid||rr.day!==rd.day)continue;
+   let lr=null;try{lr=JSON.parse(localStorage.getItem(key())||"null")}catch(e){}
+   if(lr&&(lr.day!==rd.day||lr.uid!==uid))lr=null;
+   if(dlyRank(k,rr)>dlyRank(k,lr)){
+    const w=k==="sim"?Object.assign({},rr,{cs:simDaily(rd.day).cs}):rr;
+    localStorage.setItem(key(),JSON.stringify(w));ch=true;
+   }
+  }
+ }catch(e){}
+ return ch;
+}
+async function dlyPullMerge(){
+ if(!CL.c||!CL.user||P.admin)return false;
+ const{data,error}=await CL.c.from("progress").select("data").eq("user_id",CL.user.id).maybeSingle();
+ if(error||!data)return false;
+ return dlyMerge(data.data&&data.data.dly);
+}
+let DLYAT=0;
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState!=="visible"||!CL.user||!CL.pulled||P.admin||Date.now()-DLYAT<30000)return;
+ DLYAT=Date.now();
+ dlyPullMerge().then(ch=>{if(ch&&(!G||G.fin))render(false)}).catch(()=>{});
+});
 if(CL.c){CL.c.auth.onAuthStateChange((ev,ses)=>{
  const u=ses&&ses.user||null;
  if(u&&(!CL.user||CL.user.id!==u.id)){CL.user=u;try{CL.premium=localStorage.getItem("bt-prem")===u.id}catch(e){CL.premium=false}CL.pulled=false;CL.modal=false;modalRender();setTimeout(cloudPull,0)}
@@ -4233,7 +4271,7 @@ function chQs(day){const k=day+"|"+P.lang;if(CHL.qk!==k||!CHL.qs){CHL.qs=dailyQs
 const CHK="bt-chal-run";
 const chUid=()=>CL.user?CL.user.id:"adm";
 function chRun(){const day=parisDay();let r=null;if(P.admin)r=CHL.adm;else{try{r=JSON.parse(localStorage.getItem(CHK)||"null")}catch(e){}}return r&&r.day===day&&r.uid===chUid()?r:null}
-function chSave(r){if(P.admin){CHL.adm=r;return}try{localStorage.setItem(CHK,JSON.stringify(r))}catch(e){}}
+function chSave(r){if(P.admin){CHL.adm=r;return}try{localStorage.setItem(CHK,JSON.stringify(r))}catch(e){}try{cloudPush()}catch(e){}}
 const chAnon=()=>{try{return localStorage.getItem("bt-anon")==="1"}catch(e){return false}};
 const chNick=()=>chAnon()?null:(pseudoOf(CL.user)||null);
 const chErr=e=>/PGRST202|42883|does not exist|schema cache|404/i.test(String(e&&(e.code+" "+e.message)))?L("Le classement n’est pas encore activé sur le serveur.","The ranking is not enabled on the server yet."):L("Classement indisponible pour le moment.","Ranking unavailable right now.");
@@ -4417,7 +4455,7 @@ function chdGet(kind){
  if(P.admin)r=CHD.adm[kind];else{try{r=JSON.parse(localStorage.getItem(CHDK+kind)||"null")}catch(e){}}
  return r&&r.day===day&&r.uid===chUid()?r:null;
 }
-function chdSave(kind,r){if(P.admin){CHD.adm[kind]=r;return}try{localStorage.setItem(CHDK+kind,JSON.stringify(r))}catch(e){}}
+function chdSave(kind,r){if(P.admin){CHD.adm[kind]=r;return}try{localStorage.setItem(CHDK+kind,JSON.stringify(r))}catch(e){}try{cloudPush()}catch(e){}}
 function chdStart(kind){
  if(!chdOk(kind))return;
  if(!P.admin&&!CL.user)return;
@@ -4553,7 +4591,7 @@ function simRunLoad(){
  if(P.admin)return CHL.sadm&&CHL.sadm.day===parisDay()?CHL.sadm:null;
  try{const r=JSON.parse(localStorage.getItem(SRK)||"null");return r&&r.day===parisDay()&&r.uid===chUid()?r:null}catch(e){return null}
 }
-function simRunSave(){const s=CHL.sim;if(!s||!s.ranked)return;if(P.admin){CHL.sadm=s;return}try{localStorage.setItem(SRK,JSON.stringify(s))}catch(e){}}
+function simRunSave(){const s=CHL.sim;if(!s||!s.ranked)return;if(P.admin){CHL.sadm=s;return}try{localStorage.setItem(SRK,JSON.stringify(s))}catch(e){}try{cloudPush()}catch(e){}}
 function simStartRanked(){
  if(!P.admin&&!CL.user)return;
  if(simRunLoad())return;
