@@ -491,6 +491,7 @@ nav button{position:relative}.ndot{position:absolute;top:5px;right:calc(50% - 22
 .tourc h2{margin:6px 0 8px;font:700 1.3rem/1.2 var(--f-head)}.tourc p{margin:6px 0;line-height:1.45}.tourc svg.tl{display:block;width:100%;max-width:300px;height:auto;margin:0 auto;background:var(--bg);border-radius:12px}
 .tourd{display:flex;gap:6px;justify-content:center;margin:12px 0}.tourd i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tourd i.on{background:var(--acc)}
 .tourb{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px}.tourb .btn{flex:1}.tourl{border:0;background:transparent;color:var(--mute);font:inherit;cursor:pointer;padding:10px 6px}
+.tourq{display:flex;gap:8px;justify-content:center;margin:10px 0 0}.tourq .chip{flex:1;padding:10px 8px;font-size:.95rem}.tourq .chip.right{border-color:var(--up);box-shadow:inset 0 0 0 1px var(--up)}.tourq .chip.on{background:var(--accbg);color:var(--ink);border-color:var(--acc)}.tourq .chip:disabled{opacity:1;cursor:default}.tourc .ma{margin:0 0 8px}.tourc .ma .mav{width:64px;flex:none}.tourc .ma .bub p{margin:2px 0}.tourc .ma .vbtns{display:none}
 .tourli{list-style:none;padding:0;margin:8px 0}.tourli li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;line-height:1.4}.tourli span{font-size:1.3rem;line-height:1.2}
 
 </style>
@@ -2679,7 +2680,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 167";
+const APP_VERSION="03/12/2026 · 168";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3019,6 +3020,7 @@ const NQ=()=>(G&&G.size)||SESSION,CHR_Q=8,CHR_QH=20;
 /* Chrono : temps en plus quand il y a beaucoup à lire (question + réponses ; les réponses en images ne comptent pas). Même résultat pour tous les joueurs : dépend seulement du texte. */
 function chrReadX(q,hi){try{const im=q.opts.some(o=>o.img),tx=plainTxt(q.prompt||"")+(im?"":" "+q.opts.map(o=>plainTxt(o.t||"")).join(" "));return Math.max(0,Math.min(hi?20:12,Math.round((tx.length-(hi?160:140))/(hi?30:35))))}catch(e){return 0}}
 function startSession(mode,pool,size,daily){
+ try{if(HINTSHOWN&&!UI.hn){UI.hn=true;saveUI()}}catch(e){}
  const hi=mode==="chronoh";if(hi){if(S.unlocked<5)return;mode="chrono"}
  if(mode!=="all"&&mode!=="err"&&mode!=="chrono"&&+mode>S.unlocked)return;
  let sz=mode==="chrono"?SESSION:0;
@@ -3278,10 +3280,12 @@ function sumDetail(g){
  if(ko.length)h+=`<p class="small mute">${L("À revoir","To review")}</p><div class="schs">${ch(ko,"ko")}</div><p class="small mute">${L("Elles reviendront demain dans « Erreurs du jour », puis 3, 7 et 14 jours après si tu les réussis.","They will come back tomorrow in “Today’s mistakes”, then 3, 7 and 14 days later as you get them right.")}</p>`;
  return h+"</div>";
 }
+let HINTSHOWN=false;
+function cmfHint(g){if(UI.hn||g.daily)return "";HINTSHOWN=true;return `<p class="small mute" style="margin:10px 0">💡 ${L("Les couleurs te gênent, ou le texte est trop petit ? Le mode daltonien, la taille du texte, les sons et les vibrations se règlent dans les Paramètres.","Colors a problem, or text too small? Colorblind mode, text size, sounds and vibration are in Settings.")}</p>`}
 function summary(){
  const g=G,nxt=S.unlocked<NLEV&&(S.unlocked<FREE_MAX||isPrem())&&xpIn(S.unlocked)>=LEVELS[S.unlocked+1].cost,v=maVerdict(g);
  try{const ex=ariaExtra(g);if(ex)v.text+=" "+ex}catch(e){}
- V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div>${g.mode==="chrono"?`<p class="mute small"><b>${g.pts||0} pts</b>${g.daily?"":` · ${L("record","best")} : ${(g.hi?S.chPtsH:S.chPts)||0} pts`}</p>`:""}<p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${g.mode==="chrono"?chrBilan(g):""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}${g.daily?chdSum(g):""}<div class="row"${g.daily?` style="display:none"`:""}>${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button><button class="btn sec" data-share>${L("Partager mon résultat","Share my result")}</button></div></div>`;
+ V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div>${g.mode==="chrono"?`<p class="mute small"><b>${g.pts||0} pts</b>${g.daily?"":` · ${L("record","best")} : ${(g.hi?S.chPtsH:S.chPts)||0} pts`}</p>`:""}<p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${g.mode==="chrono"?chrBilan(g):""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}${g.daily?chdSum(g):""}${cmfHint(g)}<div class="row"${g.daily?` style="display:none"`:""}>${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button><button class="btn sec" data-share>${L("Partager mon résultat","Share my result")}</button></div></div>`;
 }
 function play(){if(!G)home();else if(G.fin)summary();else question()}
 
@@ -3766,8 +3770,8 @@ function progMsg(s,p){
 
 /* confort de jeu (propre à l'appareil, non synchronisé) : sons, vibrations, taille du texte ; reprise d'une série interrompue */
 const UIK="bougies-v2-ui",SESK="bougies-v2-sess";
-let UI={snd:true,vib:true,fs:0,xs:true};
-try{const o=JSON.parse(localStorage.getItem(UIK)||"{}");if(o.snd===false)UI.snd=false;if(o.vib===false)UI.vib=false;if(o.xs===false)UI.xs=false;if([0,1,2].includes(o.fs))UI.fs=o.fs}catch(e){}
+let UI={snd:true,vib:true,fs:0,xs:true,wn:"",hn:false};
+try{const o=JSON.parse(localStorage.getItem(UIK)||"{}");if(o.snd===false)UI.snd=false;if(o.vib===false)UI.vib=false;if(o.xs===false)UI.xs=false;if(typeof o.wn==="string")UI.wn=o.wn;if(o.hn)UI.hn=true;if([0,1,2].includes(o.fs))UI.fs=o.fs}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(UIK,JSON.stringify(UI))}catch(e){}};
 let _AC=null;
 function sfx(kind){
@@ -3873,31 +3877,61 @@ window.addEventListener("online",netUpdate);window.addEventListener("offline",ne
 const TOURK="bougies-v2-tour";
 const tourSeen=()=>{try{return localStorage.getItem(TOURK)==="1"}catch(e){return true}};
 const tourMark=()=>{try{localStorage.setItem(TOURK,"1")}catch(e){}};
-function tourBody(n){
- const dots=`<div class="tourd" aria-hidden="true">${[1,2,3,4].map(k=>`<i class="${k===n?"on":""}"></i>`).join("")}</div>`;
- let h="";
- if(n===1)h=`<svg class="tl" viewBox="0 0 300 170" role="img" aria-label="${L("Une bougie haussière avec ses quatre prix","A bullish candle with its four prices")}"><line x1="110" y1="14" x2="110" y2="156" stroke="var(--up)" stroke-width="4"/><rect x="88" y="50" width="44" height="72" rx="3" fill="var(--up)"/><g stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 3"><line x1="140" y1="14" x2="168" y2="14"/><line x1="140" y1="50" x2="168" y2="50"/><line x1="140" y1="122" x2="168" y2="122"/><line x1="140" y1="156" x2="168" y2="156"/></g><g fill="var(--ink)" font-size="13" font-family="inherit"><text x="174" y="18">${L("Plus haut","High")}</text><text x="174" y="54">${L("Clôture","Close")}</text><text x="174" y="126">${L("Ouverture","Open")}</text><text x="174" y="160">${L("Plus bas","Low")}</text></g></svg><h2>${L("Une bougie, quatre prix","One candle, four prices")}</h2><p>${L("Chaque bougie résume une période : le prix d’ouverture, de clôture, le plus haut et le plus bas. Verte, elle a monté ; rouge, elle a baissé.","Each candle sums up a period: the open, the close, the high and the low. Green means it rose; red means it fell.")}</p>`;
- else if(n===2)h=`<h2>${L("Comment tu progresses","How you progress")}</h2><ul class="tourli"><li><span>🎓</span><div>${L("<b>11 niveaux</b> : des bougies seules jusqu’aux décisions de trading. Chaque série compte 10 questions.","<b>11 levels</b>: from single candles to trading decisions. Each run has 10 questions.")}</div></li><li><span>🔁</span><div>${L("<b>Erreurs du jour</b> : ce que tu rates revient au bon moment pour s’ancrer.","<b>Today’s mistakes</b>: what you miss comes back at the right time to stick.")}</div></li><li><span>⏱</span><div>${L("<b>Chrono et défis du jour</b> dès le niveau 4 : les mêmes questions pour tous, avec un classement.","<b>Timers and daily challenges</b> from level 4: the same questions for everyone, with a ranking.")}</div></li></ul>`;
- else if(n===3)h=`<h2>${L("Ton confort de jeu","Your comfort")}</h2><p>${L("Tu pourras tout changer plus tard dans les Paramètres.","You can change everything later in Settings.")}</p><div class="row2" style="margin:10px 0"><button class="chip" data-tourcb="1" aria-pressed="${!!P.cb}">${L("Mode daltonien","Colorblind mode")} : ${P.cb?L("activé","on"):L("désactivé","off")}</button><button class="chip" data-toursnd="1" aria-pressed="${UI.snd}">${L("Sons","Sounds")} : ${UI.snd?L("activés","on"):L("désactivés","off")}</button></div><p class="small mute">${L("Le mode daltonien remplace vert/rouge par bleu/orange.","Colorblind mode replaces green/red with blue/orange.")}</p>`;
- else h=`<h2>${L("Prêt ? C’est parti !","Ready? Let’s go!")}</h2><p>${L("Commence par le niveau 1 : quelques minutes suffisent. Sur ordinateur, les touches A à D répondent et Entrée valide.","Start with level 1: a few minutes are enough. On a computer, keys A to D answer and Enter confirms.")}</p>`;
- const last=n===4;
- return `<div class="tourc">${h}${dots}<div class="tourb">${n===1?`<button class="tourl" data-tourx="1">${L("Passer","Skip")}</button>`:`<button class="tourl" data-tourgo="${n-1}">${L("Retour","Back")}</button>`}<button class="btn" data-${last?"tourx":"tourgo"}="${last?"1":n+1}">${last?L("Commencer","Start"):L("Suivant","Next")}</button></div></div>`;
+const NEWS_ID="2026-12-03";
+let TOURQ=-1,TOURN=0;
+function tourCandle(){
+ return `<svg class="tl" viewBox="0 0 300 170" role="img" aria-label="${L("Une bougie verte : ouverture 98 €, clôture 104 €, plus haut 106 €, plus bas 96 €","A green candle: open 98, close 104, high 106, low 96")}"><line x1="100" y1="14" x2="100" y2="156" stroke="var(--up)" stroke-width="4"/><rect x="78" y="40" width="44" height="82" rx="3" fill="var(--up)"/><g stroke="var(--mute)" stroke-width="1" stroke-dasharray="3 3"><line x1="130" y1="14" x2="160" y2="14"/><line x1="130" y1="40" x2="160" y2="40"/><line x1="130" y1="122" x2="160" y2="122"/><line x1="130" y1="156" x2="160" y2="156"/></g><g fill="var(--ink)" font-size="13" font-family="inherit"><text x="166" y="18">${L("Plus haut","High")} · 106 €</text><text x="166" y="44">${L("Clôture","Close")} · 104 €</text><text x="166" y="126">${L("Ouverture","Open")} · 98 €</text><text x="166" y="160">${L("Plus bas","Low")} · 96 €</text></g></svg>`;
 }
-function tourStep(n){const e=document.getElementById("tour");if(!e)return;e.innerHTML=tourBody(n);try{e.querySelector(".btn").focus()}catch(err){}}
+function tourBody(n){
+ TOURN=n;
+ const dots=`<div class="tourd" aria-hidden="true">${[1,2,3].map(k=>`<i class="${k===n?"on":""}"></i>`).join("")}</div>`;
+ let h="",nextDis=false;
+ if(n===1){
+  const a=TOURQ,mood=a<0?"hello":a===0?"joy":"oops";
+  const txt=a<0?L("Salut, je suis Aros, ton guide ! Une bougie résume une période avec quatre prix. À toi : le prix a-t-il monté ou baissé ?","Hi, I’m Aros, your guide! A candle sums up a period with four prices. Your turn: did the price rise or fall?")
+   :a===0?L("Bien vu ! La clôture (104 €) est au-dessus de l’ouverture (98 €) : le prix a monté. Bougie verte = hausse, bougie rouge = baisse.","Well spotted! The close (104) is above the open (98): the price rose. Green candle = rise, red candle = fall.")
+   :L("Pas tout à fait : la clôture (104 €) est au-dessus de l’ouverture (98 €), donc le prix a monté. Bougie verte = hausse, bougie rouge = baisse.","Not quite: the close (104) is above the open (98), so the price rose. Green candle = rise, red candle = fall.");
+  h=maBlock(mood,txt,"")+tourCandle()+`<div class="tourq" role="group" aria-label="${L("Le prix a-t-il monté ou baissé ?","Did the price rise or fall?")}">${[[0,L("📈 Il a monté","📈 It rose")],[1,L("📉 Il a baissé","📉 It fell")]].map(([k,t])=>`<button class="chip${a===k?" on":""}${a>=0&&k===0?" right":""}" data-tourq="${k}" ${a>=0?"disabled":""}>${t}</button>`).join("")}</div>`;
+  nextDis=a<0;
+ }else if(n===2){
+  h=maBlock("hello",L("Voilà comment tu progresses.","Here is how you progress."),"")+`<ul class="tourli"><li><span>🎓</span><div>${L("<b>11 niveaux</b>, des bougies seules jusqu’aux décisions de trading. Les niveaux 1 à 4 sont gratuits ; la suite se débloque ensuite.","<b>11 levels</b>, from single candles to trading decisions. Levels 1 to 4 are free; the rest unlocks afterwards.")}</div></li><li><span>🔁</span><div>${L("<b>Erreurs du jour</b> : ce que tu rates revient au bon moment pour s’ancrer.","<b>Today’s mistakes</b>: what you miss comes back at the right time to stick.")}</div></li><li><span>⏱</span><div>${L("<b>Chrono et défis du jour</b> dès le niveau 4 : les mêmes questions pour tous, avec un classement.","<b>Timers and daily challenges</b> from level 4: the same questions for everyone, with a ranking.")}</div></li></ul>`;
+ }else{
+  h=maBlock("joy",L("Prêt ? Commence par le niveau 1 : quelques minutes suffisent. Les couleurs te gênent ? Il y a un mode daltonien dans les Paramètres.","Ready? Start with level 1: a few minutes are enough. Colors a problem? There is a colorblind mode in Settings."),"")+`<p class="small mute">${L("Sur ordinateur, les touches A à D répondent et Entrée valide.","On a computer, keys A to D answer and Enter confirms.")}</p>`;
+ }
+ const last=n===3;
+ return `<div class="tourc">${h}${dots}<div class="tourb">${n===1?`<button class="tourl" data-tourx="1">${L("Passer","Skip")}</button>`:`<button class="tourl" data-tourgo="${n-1}">${L("Retour","Back")}</button>`}<button class="btn" ${nextDis?"disabled":""} data-${last?"tourplay":"tourgo"}="${last?"1":n+1}">${last?L("Commencer le niveau 1","Start level 1"):L("Suivant","Next")}</button></div></div>`;
+}
+function newsBody(){
+ const it=[["🎯",L("<b>L’onglet Défi s’ouvre dès le niveau 4</b> : Chrono bougie, Chrono calcul, Défi et Simulation du jour, avec leurs classements.","<b>The Challenge tab opens at level 4</b>: daily candle timer, math timer, challenge and simulation, with rankings.")],
+  ["⏱",L("<b>Chrono</b> : plus de temps quand le texte est long.","<b>Timers</b>: more time when the text is long.")],
+  ["⌨️",L("<b>Clavier</b> sur ordinateur : A à D pour répondre, Entrée pour continuer.","<b>Keyboard</b> on computer: A to D to answer, Enter to continue.")],
+  ["💡",L("<b>Explications courtes d’abord</b>, avec « En savoir plus » (réglable dans les Paramètres).","<b>Short explanations first</b>, with “Read more” (adjustable in Settings).")]];
+ return `<div class="tourc"><h2>${L("Quoi de neuf ?","What’s new?")}</h2><ul class="tourli">${it.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("")}</ul><div class="tourb"><button class="btn" data-tourx="1">${L("Compris","Got it")}</button></div></div>`;
+}
+function tourStep(n){const e=document.getElementById("tour");if(!e)return;e.innerHTML=tourBody(n);try{const f=e.querySelector(".tourq button:not([disabled])")||e.querySelector(".btn:not([disabled])");if(f)f.focus()}catch(err){}}
 function tourOpen(n){
  try{
   if(document.getElementById("tour"))return;
+  TOURQ=-1;
   const e=document.createElement("div");e.id="tour";e.className="tour";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",L("Visite guidée","Quick tour"));
   document.body.appendChild(e);tourStep(n||1);
  }catch(err){}
 }
-function tourClose(){const e=document.getElementById("tour");if(e)e.remove();tourMark()}
+function newsOpen(){
+ try{
+  if(document.getElementById("tour"))return;
+  const e=document.createElement("div");e.id="tour";e.className="tour";e.setAttribute("role","dialog");e.setAttribute("aria-modal","true");e.setAttribute("aria-label",L("Quoi de neuf ?","What’s new?"));
+  e.innerHTML=newsBody();document.body.appendChild(e);try{e.querySelector(".btn").focus()}catch(err){}
+ }catch(err){}
+}
+function tourClose(){const e=document.getElementById("tour");if(e)e.remove();tourMark();if(UI.wn!==NEWS_ID){UI.wn=NEWS_ID;saveUI()}}
 function tourMaybe(){
  try{
-  if(!P.av||tab!=="play"||G||P.admin||tourSeen()||document.getElementById("tour"))return;
-  const played=Object.values(S.lv||{}).some(v=>v&&v.s>0);
-  if(played||S.cr>0){tourMark();return}
-  tourOpen(1);
+  if(!P.av||tab!=="play"||G||P.admin||document.getElementById("tour"))return;
+  const isNew=!Object.values(S.lv||{}).some(v=>v&&v.s>0)&&!(S.cr>0);
+  if(isNew){if(!tourSeen())tourOpen(1);if(UI.wn!==NEWS_ID){UI.wn=NEWS_ID;saveUI()}return}
+  if(!tourSeen())tourMark();
+  if(UI.wn!==NEWS_ID)newsOpen();
  }catch(err){}
 }
 function render(top){
@@ -3970,6 +4004,8 @@ document.addEventListener("click",e=>{
  else if(d.xs){UI.xs=!UI.xs;saveUI();render(false)}
  else if(d.tour!==undefined){tourOpen(1)}
  else if(d.tourgo!==undefined){tourStep(+d.tourgo)}
+ else if(d.tourq!==undefined){if(TOURQ<0){TOURQ=+d.tourq;try{sfx(TOURQ===0?"ok":"ko");vib(TOURQ===0?30:[40,40])}catch(err){}tourStep(1)}}
+ else if(d.tourplay!==undefined){tourClose();tab="play";startSession("1");render(true)}
  else if(d.tourx!==undefined){tourClose()}
  else if(d.tourcb!==undefined){P.cb=!P.cb;savePrefs();applyPrefs();tourStep(3)}
  else if(d.toursnd!==undefined){UI.snd=!UI.snd;saveUI();if(UI.snd)sfx("ok");tourStep(3)}
