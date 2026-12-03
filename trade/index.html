@@ -1022,10 +1022,14 @@ function g5h(){
   L(`La moyenne courte réagit vite, la longue lentement. Quand la courte passe ${bull?"au-dessus":"sous"} la longue, les derniers prix ${bull?"montent":"baissent"} plus vite que les anciens. C’est un indice de changement de dynamique, jamais une garantie : le signal arrive avec du retard et peut être faux.`,`The short average reacts fast, the long one slowly. When the short one crosses ${bull?"above":"below"} the long one, recent prices are ${bull?"rising":"falling"} faster than older ones. It hints at a change of momentum, never a guarantee: the signal comes late and can be false.`));
 }
 function g5i(){
- const v=Array.from({length:5},()=>ri(94,110)),w=v.slice(1),m=w.reduce((a,b)=>a+b,0)/4,old=v.slice(0,4).reduce((a,b)=>a+b,0)/4,all=v.reduce((a,b)=>a+b,0)/5;
+ /* moyenne entière (faisable de tête) : la nouvelle moyenne est m, l'ancienne m+k, réponses espacées d'au moins 2 */
+ const k=pick([-3,-2,2,3]);let m=100,d=[3,-2,-4,3];
+ for(let t=0;t<300;t++){const mm=ri(98,106),dd=[ri(-6,6),ri(-6,6),ri(-6,6)];dd.push(-(dd[0]+dd[1]+dd[2]));
+  if(Math.abs(dd[3])>=3&&Math.abs(dd[3])<=8&&Math.abs(dd[3]-k)>=2&&Math.abs(dd[3]+k)>=2&&new Set(dd).size>=3){m=mm;d=dd;break}}
+ const w=d.map(x=>m+x),v=[w[3]+4*k].concat(w),old=m+k;
  return mkQ("5i",5,L(`Une moyenne mobile sur N = 4 clôtures est suivie. Les 4 dernières clôtures étaient ${v.slice(0,4).join(", ")}. Une nouvelle clôture arrive : ${v[4]}. Quelle est la nouvelle moyenne mobile ?`,`A moving average over N = 4 closes is tracked. The last 4 closes were ${v.slice(0,4).join(", ")}. A new close arrives: ${v[4]}. What is the new moving average?`),
   barsSvg(v.map((x,i)=>({v:x,label:i<4?String(i+1):L("Nouvelle","New"),top:String(x),cls:i<4?"m":(x>=v[3]?"u":"d")})),AR()),
-  numOpts(m,[old,all,v[4]],x=>N1(x),1),
+  numOpts(m,[old,m-k,v[4]],x=>N1(x),2),
   L(`La fenêtre glisse : la plus ancienne clôture (${v[0]}) sort, la nouvelle (${v[4]}) entre. La moyenne reste calculée sur N = 4 clôtures seulement.`,`The window slides: the oldest close (${v[0]}) drops out and the new one (${v[4]}) comes in. The average is always over exactly N = 4 closes.`)+stBox([
    stRow(1,L("Les 4 clôtures de la fenêtre après glissement","The 4 closes in the window after sliding"),w.join(" ; ")),
    stRow(2,L("Leur somme","Their sum"),`${w.join(" + ")} = ${w.reduce((a,b)=>a+b,0)}`),
@@ -1055,7 +1059,7 @@ function g6b(P0,p){
    stRow(3,L("Nouveau cours","New price"),`${N1(P0)} ${p>0?"+":"−"} ${N1(P0*Math.abs(p)/100)} = <span class="${stCol(p)}">${N1(P1)}</span>`)]));
 }
 function g6c(X){
- X=X||pick([10,20,25,30,40,50,60,75]);
+ X=X||pick([20,25,50,60,75,80]);
  const g=X/(100-X)*100;
  return mkQ("6c",6,L(`Un actif perd ${pc(X)}. Quelle hausse faut-il ensuite pour revenir exactement à son point de départ ?`,`An asset loses ${pc(X)}. What gain is then needed to get back exactly to its starting point?`),
   polySvg({aria:AR(),series:[{cls:"d",pts:[[0,100,"100","u"],[1,100-X,N1(100-X),"d"]]},{cls:"u",dash:true,pts:[[1,100-X],[2,100,"?","u"]]}],leg:[{cls:"d",t:L("La perte","The loss")},{cls:"u",dash:true,t:L("La hausse à trouver","The gain to find")}]}),
@@ -1484,7 +1488,7 @@ function g9c(w,Rw){
    stRow(3,L("Espérance = gains − pertes","Expectancy = wins − losses"),`+${N1(w/100*Rw)} − ${N1((100-w)/100)} = <span class="${stCol(e)}">${(e>0?"+":"")+N1(e)} R</span>`)]));
 }
 function g9d(r,k){
- if(!r){const c=pick([[50,2],[50,3],[50,4],[20,3],[30,2],[40,2],[25,3]]);r=c[0];k=c[1]}
+ if(!r){const c=pick([[50,2],[50,3],[50,4],[20,3],[30,2],[40,2]]);r=c[0];k=c[1]}
  const v=100*Math.pow(1-r/100,k),pts=[];
  for(let i=0;i<=k;i++)pts.push([i,100*Math.pow(1-r/100,i),i===0?"100":i===k?"?":null,"d"]);
  return mkQ("9d",10,L(`Tu perds ${pc(r)} de ton capital sur chacun de ${k} trades consécutifs. Quel pourcentage du capital initial te reste-t-il ?`,`You lose ${pc(r)} of your capital on each of ${k} consecutive trades. What percentage of your initial capital is left?`),
@@ -1866,7 +1870,7 @@ const NIMG={
  maTouch:()=>polySvg({aria:L("Le prix revient toucher la moyenne mobile puis repart","Price comes back to the moving average, then moves on"),series:[{cls:"a",pts:Array.from({length:11},(_,i)=>[i,10+i])},{cls:"m",pts:[11.5,13,13.8,13,15.5,16.8,17.2,17,19.5,20.5,21].map((v,i)=>[i,v,i===3||i===7?L("contact","touch"):null,"d"])}],yl:L("Bleu : moyenne mobile qui monte · Gris : prix","Blue: rising moving average · Grey: price"),xl:L("le prix rebondit sur la moyenne : elle sert de support","price bounces on the average: it acts as a support")}),
  maTouchDown:()=>{const d=[1.5,2,1.8,0,1.5,1.8,1.2,0,1.5,1.5,1];return polySvg({aria:L("Le prix remonte toucher la moyenne mobile puis rechute","Price rises to touch the moving average, then falls again"),series:[{cls:"a",pts:Array.from({length:11},(_,i)=>[i,20-i])},{cls:"m",pts:d.map((x,i)=>[i,20-i-x,i===3||i===7?L("contact","touch"):null])}],yl:L("Bleu : moyenne mobile qui descend · Gris : prix","Blue: falling moving average · Grey: price"),xl:L("le prix bute sur la moyenne : elle sert de résistance","price stalls at the average: it acts as a resistance")})},
  maShortLong:()=>{const v=Array.from({length:44},(_,i)=>i<30?100+.7*i+dn(i)*2.4:100+.7*29-1.3*(i-29)+dn(i)*2.4),pts=a=>a.map((y,i)=>y==null?null:[i,y]).filter(Boolean);
-  return polySvg({T:44,aria:L("Moyenne mobile courte (N = 5) et longue (N = 20)","Short (N = 5) and long (N = 20) moving average"),series:[{cls:"m",pts:pts(v)},{cls:"d",pts:pts(sma(v,5))},{cls:"a",pts:pts(sma(v,20))}],yl:L("Gris : prix · Rouge : MM courte, N = 5","Grey: price · Red: short MA, N = 5"),yl2:L("Bleu : MM longue, N = 20","Blue: long MA, N = 20"),xl:L("après le retournement, la courte réagit tôt, la longue tard","after the reversal, the short one reacts early, the long one late")})},
+  return polySvg({T:44,aria:L("Moyenne mobile courte (N = 5) et longue (N = 20)","Short (N = 5) and long (N = 20) moving average"),series:[{cls:"m",pts:pts(v)},{cls:"d",pts:pts(sma(v,5))},{cls:"a",pts:pts(sma(v,20))}],yl:L("Gris : prix · Rouge : MM courte, N = 5","Grey: price · Red: short MA, N = 5"),yl2:L("Bleu : MM longue, N = 20","Blue: long MA, N = 20"),xl:L("après le retournement, la courte réagit tôt, la longue tard","after the reversal, the short reacts early, the long late")})},
  maRange:()=>polySvg({T:44,R:244,aria:L("Un range : le prix oscille entre un bas et un haut, la moyenne est plate","A range: price swings between a low and a high, the average is flat"),zones:[{y1:97,y2:103,cls:"m"}],hl:[{y:103,cls:"m"},{y:97,cls:"m"}],series:[{cls:"o",w:3.4,pts:[[0,100],[8,100]]},{cls:"m",pts:[102,98,103,97,102,98,103,97,101].map((v,i)=>[i,v])}],tx:[{x:4,y:103,dy:-6,t:L("haut du range (résistance)","top of the range (resistance)")},{x:4,y:97,dy:15,t:L("bas du range (support)","bottom of the range (support)")},{x:8.18,y:100,dy:-2,a:"start",c:"var(--gold)",t:L("moyenne","average")},{x:8.18,y:100,dy:11,a:"start",c:"var(--gold)",t:L("plate","flat")}],yl:L("Zone grise : le range","Grey zone: the range"),yl2:L("Trait orange : la moyenne mobile (plate)","Orange line: the moving average (flat)"),xl:L("le prix la croise sans cesse : faux signaux","price crosses it all the time: false signals")}),
  volBreak:()=>{const c=[];for(let i=0;i<30;i++)c.push(Math.min(110,100+10*(1-Math.abs((i%10)/5-1))+dn(i)*.8));c.push(111.5,113,114,115);const vs=c.map((_,i)=>i===30?95:i===31?80:i>31?58:26+Math.abs(dn(i+7))*14);
   return svgOf({cs:detCandles(c),from:0,to:0,hl:[{v:110,label:L("résistance","resistance")}]},AR())+volStrip(vs,[30,31],L("Volume : fort au moment de la cassure","Volume: heavy at the breakout"))},
@@ -2570,7 +2574,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 144";
+const APP_VERSION="03/12/2026 · 145";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
