@@ -2682,7 +2682,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 171";
+const APP_VERSION="03/12/2026 · 172";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4138,6 +4138,7 @@ function accountCard(){
   h+=`<div class="acc" data-acc="1"><input name="pseudo" type="text" maxlength="20" autocomplete="nickname" placeholder="${L("Mon pseudo","My nickname")}" value="${esc(CL.pseudo!==undefined&&CL.pseudo!==""?CL.pseudo:ps)}" aria-label="${L("Mon pseudo","My nickname")}"></div><div class="row2"><button class="btn sec" data-cloud="setpseudo">${L("Enregistrer mon pseudo","Save my nickname")}</button></div>`;
   h+=`<p class="small">${CL.premium?L("✓ Accès aux niveaux 5 à 11 acquis (achat unique).","✓ Access to levels 5 to 11 owned (one-time purchase)."):L(`Niveaux 5 à 11 : achat unique de ${PRICE} dans l’onglet Jouer.`,`Levels 5 to 11: one-time purchase of ${PRICE} in the Play tab.`)}</p>`;
   if(CL.msg)h+=`<p class="small ${CL.ok?"":"mute"}" role="status">${CL.msg}</p>`;
+  h+=`<div class="row2"><button class="btn sec" data-cloud="sync">${L("Forcer la synchronisation de mes appareils","Force sync across my devices")}</button></div><p class="mute small">${L("Récupère ta progression et tes défis du jour faits sur un autre appareil, et envoie ceux de cet appareil.","Gets your progress and daily challenges done on another device, and sends this device’s.")}</p>`;
   h+=`<div class="row2"><button class="btn sec" data-cloud="out">${L("Me déconnecter","Sign out")}</button></div>`;
   h+=CL.del?`<p class="fb">${L("Supprimer définitivement ton compte et ta progression en ligne ? (La copie de cet appareil est conservée.)","Permanently delete your account and online progress? (The copy on this device is kept.)")}</p><div class="row2"><button class="btn" data-cloud="delgo">${L("Oui, supprimer mon compte","Yes, delete my account")}</button><button class="btn sec" data-cloud="delno">${L("Annuler","Cancel")}</button></div>`
    :`<div class="row2"><button class="btn sec" data-cloud="del">${L("Supprimer mon compte","Delete my account")}</button></div>`;
@@ -4196,6 +4197,7 @@ document.addEventListener("click",async e=>{
    if(!em)return say(L("Saisis d’abord ton e‑mail.","Enter your email first."));
    const{error}=await CL.c.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});
    say(error?L("Envoi impossible pour le moment.","Could not send right now."):L("Si cette adresse a un compte, un e‑mail de réinitialisation vient d’être envoyé.","If this address has an account, a reset email has just been sent."),!error);
+  }else if(a==="sync"){say(L("Synchronisation en cours…","Syncing…"),true);CL.busy=true;CL.pulled=false;await cloudPull();CL.busy=false;render(false);modalRender()
   }else if(a==="out"){await CL.c.auth.signOut();CL.user=null;CL.pulled=false;CL.premium=false;try{localStorage.removeItem("bt-prem")}catch(e){}say(L("Tu es déconnecté.","You are signed out."),true)}
   else if(a==="del"){CL.del=true;render(false)}
   else if(a==="delno"){CL.del=false;render(false)}
