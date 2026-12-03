@@ -351,6 +351,10 @@ html,body,button,label,summary,a,.opt{touch-action:manipulation}
 .lrow .lgau{flex:1 1 100%}.lrow .lunl{flex:1 1 100%}
 /* révision espacée */
 html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
+/* chrono et rappel */
+.chr{font-variant-numeric:tabular-nums;color:var(--l2)}.chr.low{color:var(--dn);animation:chrp .6s ease-in-out infinite alternate}@keyframes chrp{to{opacity:.45}}@media (prefers-reduced-motion:reduce){.chr.low{animation:none}}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.55);display:flex;align-items:flex-end;justify-content:center}.shc{background:var(--card);color:var(--ink);width:min(100%,720px);max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;position:sticky;top:-14px;background:var(--card);padding:6px 0}
+.rapf{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--bg)}.rapf summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.rapl{margin:6px 0;padding-left:20px}
 /* objectifs de la semaine, badges, message */
 .wkc{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.wkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.wkh span{font-weight:700;color:var(--mute);font-size:.85rem}
 .wkr{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;align-items:center;gap:10px;padding:5px 0;font-size:.88rem}.wkr em{font-style:normal;font-weight:700;text-align:right;color:var(--mute);font-size:.8rem}.wkb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.wkb i{display:block;height:100%;border-radius:99px;background:var(--l2)}.wkb i.d{background:var(--up)}
@@ -2649,7 +2653,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 155";
+const APP_VERSION="03/12/2026 · 156";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2816,6 +2820,7 @@ function genQ(lv){
 /* niveau d'une question : en niveau N, 10 % viennent d'un niveau inférieur ; en mode ALL, tous les niveaux débloqués */
 function pickLevel(mode){
  if(mode==="all")return 1+Math.floor(rnd()*S.unlocked);
+ if(mode==="chrono")return 1+Math.floor(rnd()*Math.min(S.unlocked,4));
  const N=+mode;
  return(N>1&&rnd()<REVIEW)?1+Math.floor(rnd()*(N-1)):N;
 }
@@ -2896,6 +2901,7 @@ const BADGES=()=>{
  {id:"fig5",i:"🏅",n:L("5 figures maîtrisées","5 patterns mastered"),d:L("Maîtrise 5 figures (10 réussites, 80 %)","Master 5 patterns (10 hits, 80%)"),t:()=>mast>=5},
  {id:"rv1",i:"🛡️",n:L("Erreur domptée","Mistake tamed"),d:L("Sors une erreur de ta liste de révision","Clear a mistake from your review list"),t:()=>(S.rvDone||0)>=1},
  {id:"rv10",i:"⚔️",n:L("10 erreurs domptées","10 mistakes tamed"),d:L("Sors 10 erreurs de ta liste de révision","Clear 10 mistakes from your review list"),t:()=>(S.rvDone||0)>=10},
+ {id:"chr8",i:"⏱️",n:L("Éclair","Lightning"),d:L("8 bonnes réponses ou plus au Chrono","8 or more correct in Timer mode"),t:()=>(S.chBest||0)>=8},
  {id:"wk",i:"📅",n:L("Semaine réussie","Great week"),d:L("Atteins les 3 objectifs d’une semaine","Reach all 3 goals in a week"),t:()=>(S.wkDone||0)>=1},
  {id:"lv4",i:"🥉",n:L("Niveau 4","Level 4"),d:L("Débloque le niveau 4","Unlock level 4"),t:()=>S.unlocked>=4},
  {id:"lv8",i:"🥈",n:L("Niveau 8","Level 8"),d:L("Débloque le niveau 8","Unlock level 8"),t:()=>S.unlocked>=8},
@@ -2908,6 +2914,7 @@ function badgeCheck(){
 }
 function endStats(){
  const w=wkGet(),n=NQ(),full=!G.size||G.size>=SESSION;
+ if(G.mode==="chrono")S.chBest=Math.max(S.chBest||0,G.corr);
  if(G.corr/n>=.8)w.good++;
  if(full&&G.corr===n){S.perf=(S.perf||0)+1;if(G.mode==="all"||+G.mode>=5)S.perfHi=(S.perfHi||0)+1}
  wkDoneCheck();G.newB=badgeCheck();
@@ -2973,16 +2980,16 @@ if(VOICES_ON&&!(window.claude&&window.claude.use)&&window.speechSynthesis&&windo
  };
 }
 let tab="play",G=null,resetAsk=false,codeErr=false;
-const NQ=()=>(G&&G.size)||SESSION;
+const NQ=()=>(G&&G.size)||SESSION,CHR_LIMIT=60;
 function startSession(mode,pool,size){
- if(mode!=="all"&&mode!=="err"&&+mode>S.unlocked)return;
- let sz=0;
+ if(mode!=="all"&&mode!=="err"&&mode!=="chrono"&&+mode>S.unlocked)return;
+ let sz=mode==="chrono"?SESSION:0;
  if(mode==="err"){
   pool=(pool||(rvPool().due.length?rvPool().due:rvPool().all)).filter(k=>keyLv(k)!=null);
   pool=shuffle([...new Set(pool)]);if(!pool.length)return;
   sz=Math.min(size||5,pool.length);
  }
- G={mode,n:0,corr:0,earned:0,streak:0,used:new Set(),usedK:new Set(),pool:mode==="err"?pool:null,size:sz,log:[],cur:null,ans:null,sel:null,hist:[],fin:false};
+ G={mode,n:0,corr:0,earned:0,streak:0,used:new Set(),usedK:new Set(),pool:mode==="err"?pool:null,size:sz,log:[],cur:null,ans:null,sel:null,hist:[],fin:false,limit:mode==="chrono"?CHR_LIMIT:0,t0:Date.now()};
  nextQ();
 }
 function nextQ(){
@@ -2990,7 +2997,7 @@ function nextQ(){
  let q=null;
  if(G.mode==="err"){const k=G.pool[G.n%G.pool.length];q=keyQ(k);if(q)q.rv=true}
  else{
-  const lim=G.mode==="all"?S.unlocked:+G.mode,rp=rvPool().due.filter(k=>keyLv(k)<=lim&&!G.usedK.has(k));
+  const lim=G.mode==="all"?S.unlocked:G.mode==="chrono"?4:+G.mode,rp=rvPool().due.filter(k=>keyLv(k)<=lim&&!G.usedK.has(k));
   if(rp.length&&rnd()<.3){const k=rp[Math.floor(rnd()*rp.length)];q=keyQ(k);if(q)q.rv=true}
  }
  for(let k=0;k<30&&!q;k++){const c=genQ(pickLevel(G.mode==="err"?1:G.mode));if(!G.used.has(c.id)||k===29)q=c}
@@ -3147,16 +3154,44 @@ function home(){
    h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</small></span><span class="ltag lk">${L("Seuil","Threshold")} ${L_.cost} XP</span><div class="lgau">${gaugeHtml(c,L_.cost)}</div><button class="btn lunl" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div>`;
   }else h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;
  }
- h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div></div>`;
+ h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chrono" ${U<2?"disabled":""}><span class="ldot">⏱</span><span class="ltx"><b>${L("Mode Chrono","Timer mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L(`10 questions en ${CHR_LIMIT} secondes`,`10 questions in ${CHR_LIMIT} seconds`)+((S.chBest||0)?L(` · record : ${S.chBest}/10`,` · best: ${S.chBest}/10`):"")}</small></span></button></div></div>`;
  h+=`<details class="card intro" style="margin-top:14px"><summary><b>${L("Comment ça marche","How it works")}</b></summary><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant. Une fois le seuil atteint, ton XP ne baisse plus.","Reach a level’s threshold to unlock the next one. Once reached, your XP can no longer drop.")}</p></details>${noteBox()}`;
  V.innerHTML=h;
 }
+function chrLeft(g){return Math.max(0,Math.ceil(g.limit-(Date.now()-g.t0)/1000))}
+function chrTick(){
+ try{
+  const g=G;if(!g||g.mode!=="chrono"||g.fin)return;
+  const e=document.getElementById("chr"),l=chrLeft(g);
+  if(e){e.textContent="⏱ "+l;e.classList.toggle("low",l<=10)}
+  if(l<=0){chrEnd()}
+ }catch(e){}
+}
+function chrEnd(){
+ if(!G||G.mode!=="chrono"||G.fin)return;
+ G.fin=true;G.timeUp=true;S.sessions++;
+ try{S.chBest=Math.max(S.chBest||0,G.corr);const w=wkGet();if(G.corr>=8)w.good++;wkDoneCheck();G.newB=badgeCheck()}catch(e){}
+ save();render(true);
+}
+setInterval(chrTick,250);
+document.addEventListener("click",e=>{try{if(e.target&&e.target.classList&&e.target.classList.contains("sheet")&&G){G.rap=false;render(false)}}catch(x){}});
+function rappelHtml(q){
+ if(q.key&&q.key.startsWith("anat:"))return ANAT();
+ const lv=q.lv;
+ if(lv<=4){const figs=lv===4?FIGS.filter(f=>f.lv<=3):FIGS.filter(f=>f.lv===lv);return `<p class="small mute">${L("Compare les figures de ce niveau. Aucune pénalité.","Compare this level’s patterns. No penalty.")}</p>`+figs.map(f=>`<details class="rapf"><summary>${fn(f)}</summary>${figExplain(f)}</details>`).join("")}
+ const c=COURS[lv];
+ return `<p>${c&&c.intro?L(c.intro[0],c.intro[1]):""}</p>`+(c&&c.lessons?`<ul class="rapl">${c.lessons.map(l=>`<li>${L(l.t[0],l.t[1])}</li>`).join("")}</ul>`:"")+`<p class="small mute">${L("Le détail est dans l’onglet Cours ; ta série est gardée.","Details are in the Course tab; your session is kept.")}</p>`;
+}
+function rappelSheet(q){
+ return `<div class="sheet"><div class="shc" role="dialog" aria-modal="true" aria-label="${L("Rappel","Reminder")}"><div class="shh"><b>📖 ${L("Rappel","Reminder")} · ${L("Niveau","Level")} ${q.lv}</b><button class="chip" data-rapx="1">${L("Fermer","Close")}</button></div>${rappelHtml(q)}</div></div>`;
+}
 function question(){
- const g=G,q=g.cur,done=g.ans!==null,label=g.mode==="all"?L("Mode ALL","ALL mode"):g.mode==="err"?L("Erreurs du jour","Today’s mistakes"):`${L("Niveau","Level")} ${g.mode}`,sel=g.sel==null?null:g.sel,hist=g.hist||[];
+ const g=G,q=g.cur,done=g.ans!==null,label=g.mode==="all"?L("Mode ALL","ALL mode"):g.mode==="chrono"?L("Chrono","Timer"):g.mode==="err"?L("Erreurs du jour","Today’s mistakes"):`${L("Niveau","Level")} ${g.mode}`,sel=g.sel==null?null:g.sel,hist=g.hist||[];
  const seg=Array.from({length:NQ()},(_,k)=>`<i class="${k<hist.length?(hist[k]?"ok":"ko"):k===g.n-1?"cur":""}"></i>`).join("");
  const FL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C10 8 10.5 5 12 3z"/></svg>';
- let h=`<div class="card qcard"><div class="qtop"><button class="qx" data-back aria-label="${L("Quitter la série","Leave the session")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qseg" role="img" aria-label="${L("Question","Question")} ${g.n} ${L("sur","of")} ${NQ()}">${seg}</div><div class="qst" aria-label="${L("Série","Streak")} : ${g.streak}">${FL}${g.streak}</div></div>${TTS?`<div style="text-align:right;margin-bottom:6px"><button class="chip" data-rx="1" role="checkbox" aria-checked="${!P.rx}">${P.rx?"☐":"☑"} ${L("Désactiver les explications vocales","Turn off spoken explanations")}</button></div>`:""}<div class="qhead"><span>${label} · Question ${g.n}/${NQ()}</span><span>${g.earned<0?"−":"+"}${Math.abs(g.earned)} ${L("XP","XP")}</span></div>`;
- if(g.mode==="all"||g.mode==="err"||q.lv<+g.mode||q.rv)h+=`<p style="margin:8px 0 0"><span class="tag">${L("Niveau","Level")} ${q.lv}${q.lv<+g.mode?L(" · rappel"," · review"):""}${q.rv&&g.mode!=="err"?L(" · 🔁 révision"," · 🔁 review"):""}</span></p>`;
+ let h=`<div class="card qcard"><div class="qtop"><button class="qx" data-back aria-label="${L("Quitter la série","Leave the session")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qseg" role="img" aria-label="${L("Question","Question")} ${g.n} ${L("sur","of")} ${NQ()}">${seg}</div><div class="qst" aria-label="${L("Série","Streak")} : ${g.streak}">${FL}${g.streak}</div></div>${TTS?`<div style="text-align:right;margin-bottom:6px"><button class="chip" data-rx="1" role="checkbox" aria-checked="${!P.rx}">${P.rx?"☐":"☑"} ${L("Désactiver les explications vocales","Turn off spoken explanations")}</button></div>`:""}<div class="qhead"><span>${label} · Question ${g.n}/${NQ()}</span><span>${g.mode==="chrono"?`<b class="chr" id="chr">⏱ ${chrLeft(g)}</b> · `:""}${g.earned<0?"−":"+"}${Math.abs(g.earned)} ${L("XP","XP")}</span></div>`;
+ if(g.mode==="all"||g.mode==="err"||g.mode==="chrono"||q.lv<+g.mode||q.rv)h+=`<p style="margin:8px 0 0"><span class="tag">${L("Niveau","Level")} ${q.lv}${q.lv<+g.mode?L(" · rappel"," · review"):""}${q.rv&&g.mode!=="err"?L(" · 🔁 révision"," · 🔁 review"):""}</span></p>`;
+ if(g.ans===null&&g.mode!=="chrono")h+=`<p style="margin:8px 0 0"><button class="chip" data-rap="1">📖 ${L("Rappel","Reminder")}</button></p>`;
  if(q.chart)h+=q.chart;
  const imgs=q.opts.some(o=>o.img);
  h+=`<p class="qp">${q.prompt}</p><div class="opts${imgs?" imgs":""}">`;
@@ -3170,13 +3205,15 @@ function question(){
  });
  h+="</div>";
  let act;
- if(done){
+ if(g.mode==="chrono")act="";
+ else if(done){
   const ok=q.opts[g.ans].ok,rc=g.react||maReact(ok,g.streak),dl=g.delta||0;
   const note=ok?(g.reached?L(`🌟 Bravo ! Seuil atteint : +${g.delta} XP. Ton XP de ce niveau est acquise, elle ne baissera plus.`,`🌟 Well done! Threshold reached: +${g.delta} XP. Your XP for this level is locked in and will no longer drop.`):g.capped&&!(g.delta>0)?L("Plafond d’XP atteint pour ce niveau : pas d’XP en plus. Passe au niveau suivant.","XP cap reached for this level: no extra XP. Move on to the next level."):g.capped?L("Plafond du niveau atteint.","Level cap reached."):""):L(`La bonne réponse est marquée ✓ et surlignée.${g.maxed?" Ton XP de ce niveau est acquise : elle ne baisse plus.":""}`,`The right answer is marked ✓ and highlighted.${g.maxed?" Your XP for this level is locked in: it no longer drops.":""}`);
   h+=`<div class="qfb ${ok?"ok":"ko"}"><div class="qfh"><span class="qfi" aria-hidden="true">${ok?"✓":"✗"}</span><span class="qft">${ok?L("Bonne réponse","Correct"):L("Raté","Missed")}</span><span class="qfx">${dl>0?"+":dl<0?"−":""}${Math.abs(dl)} XP</span></div>${note?`<p class="fb${ok&&g.reached?" star":""}">${note}</p>`:""}<div class="explain">${q.expl}</div>${TTS?`<div class="vbtns" style="margin-top:8px"><button class="chip" data-xsay="1">${L("🔊 Écouter l’explication","🔊 Listen to the explanation")}</button><button class="chip" data-vpause ${TTSS==="idle"?"hidden":""}>${TTSS==="paused"?L("▶ Reprendre","▶ Resume"):L("⏸ Pause","⏸ Pause")}</button><button class="chip" data-vstop ${TTSS==="idle"?"hidden":""}>${L("⏹ Couper le son","⏹ Stop")}</button></div>`:""}${maBlock(rc.mood,rc.text,"")}</div>`;
   act=`<button class="btn qval" data-next>${g.n>=NQ()?L("Voir le résultat","See the result"):L("Question suivante","Next question")}</button>`;
  }else act=`<button class="btn qval" data-val ${sel===null?"disabled":""}>${L("Valider","Check")}</button>`;
- V.innerHTML=h+`</div><div class="qact">${act}</div>`;
+ V.innerHTML=h+`</div>${act?`<div class="qact">${act}</div>`:""}${g.rap&&g.ans===null?rappelSheet(q):""}`;
+ if(g.mode==="chrono")chrTick();
 }
 function sumDetail(g){
  const lg=g.log||[],ko=[...new Set(lg.filter(x=>!x.ok).map(x=>x.key))],ok=[...new Set(lg.filter(x=>x.ok).map(x=>x.key))].filter(k=>!ko.includes(k));
@@ -3189,7 +3226,7 @@ function sumDetail(g){
 function summary(){
  const g=G,nxt=S.unlocked<NLEV&&(S.unlocked<FREE_MAX||isPrem())&&xpIn(S.unlocked)>=LEVELS[S.unlocked+1].cost,v=maVerdict(g);
  try{const ex=ariaExtra(g);if(ex)v.text+=" "+ex}catch(e){}
- V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div><p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}<div class="row">${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button><button class="btn sec" data-share>${L("Partager mon résultat","Share my result")}</button></div></div>`;
+ V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div>${g.mode==="chrono"?`<p class="mute small">${g.timeUp?L("Temps écoulé","Time is up"):L("Terminé en ","Finished in ")+Math.round((Date.now()-g.t0)/1000)+" s"} · ${L("record","best")} : ${S.chBest||0}</p>`:""}<p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}<div class="row">${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button><button class="btn sec" data-share>${L("Partager mon résultat","Share my result")}</button></div></div>`;
 }
 function play(){if(!G)home();else if(G.fin)summary();else question()}
 
@@ -3699,8 +3736,8 @@ function sessRestore(){
   const r=JSON.parse(localStorage.getItem(SESK)||"null");
   if(!r||!r.g||Date.now()-r.t>12*36e5||r.lang!==P.lang)return;
   const g=r.g;if(g.fin||!g.cur||!Array.isArray(g.cur.opts))return;
-  g.used=new Set(g.used||[]);g.usedK=new Set(g.usedK||[]);
-  if(g.mode!=="all"&&g.mode!=="err"&&+g.mode>S.unlocked)return;
+  g.used=new Set(g.used||[]);g.usedK=new Set(g.usedK||[]);g.rap=false;
+  if(g.mode==="chrono"||(g.mode!=="all"&&g.mode!=="err"&&+g.mode>S.unlocked))return;
   G=g;tab="play";
  }catch(e){}
 }
@@ -3783,7 +3820,9 @@ document.addEventListener("click",e=>{
  else if(d.play==="miss"){const ks=[...new Set(((G&&G.miss)||[]).map(m=>m.key))];tab="play";startSession("err",ks,Math.min(10,ks.length));render(true)}
  else if(d.play){tab="play";startSession(d.play);render(true)}
  else if(d.unlock){unlock(+d.unlock)}
- else if(d.sel!==undefined){const i=+d.sel;if(G&&G.ans===null){if(G.sel===i)answer(i);else{G.sel=i;render(false)}}}
+ else if(d.rap!==undefined){if(G){G.rap=true;render(false)}}
+ else if(d.rapx!==undefined){if(G){G.rap=false;render(false)}}
+ else if(d.sel!==undefined){const i=+d.sel;if(G&&G.ans===null){if(G.mode==="chrono"){answer(i);setTimeout(()=>{if(G&&G.mode==="chrono"&&!G.fin&&G.ans!==null){nextQ();render(false);chrTick()}},650)}else if(G.sel===i)answer(i);else{G.sel=i;render(false)}}}
  else if(d.val!==undefined){if(G&&G.ans===null&&G.sel!==null&&G.sel!==undefined)answer(G.sel)}
  else if(d.a!==undefined){answer(+d.a)}
  else if(d.next!==undefined){nextQ();render(true)}
