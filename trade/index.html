@@ -349,6 +349,10 @@ html,body,button,label,summary,a,.opt{touch-action:manipulation}
 .ltag{flex:none;font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ok);color:var(--up)}.lrow.cur .ltag{background:var(--acc);color:var(--onacc)}.ltag.lk{background:transparent;color:var(--mute)}
 .lcou{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lrow .lgau{flex:1 1 100%}.lrow .lunl{flex:1 1 100%}
+/* révision espacée */
+.rvc{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-left:5px solid var(--l2);border-radius:14px;background:var(--card)}.rvi{font-size:1.4rem;flex:none}.rvt{flex:1;min-width:0}.rvt b{display:block;font-size:.95rem}.rvt small{display:block;color:var(--mute);line-height:1.35;margin-top:2px}.rvb{flex:none;padding:9px 14px;border-radius:12px;font-weight:700;min-height:44px}
+@media (max-width:420px){.rvc{flex-wrap:wrap}.rvb{width:100%}}
+.sumd{margin:10px 0}.schs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 8px}.sch{font-size:.82rem;font-weight:600;border-radius:99px;padding:4px 10px}.sch.ok{background:var(--ok);color:color-mix(in srgb,var(--up) 70%,var(--ink))}.sch.ko{background:var(--ko);color:color-mix(in srgb,var(--dn) 70%,var(--ink))}
 /* profil : anneau de niveau, chiffres clés, maîtrise par figure */
 .pring{display:flex;align-items:center;gap:16px;margin-bottom:12px}.prg{position:relative;width:88px;height:88px;flex:none}.prg>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.prg b{font:700 1.7rem/1 var(--f-head)}.prg small{font-size:.7rem;color:var(--mute)}
 .ptx{flex:1;min-width:0}.ptx h2{margin:0 0 4px;font:700 1.25rem/1.2 var(--f-head)}.ptx p{margin:0}
@@ -2610,7 +2614,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r
 const ADMIN_HASH="2a216c7017f0c2f1fa76dad590ad3a163415715eb4edb9ed04a9cf0995fe3efa";
 /* état sauvegardé dans le navigateur (cr = solde de XP, unlocked = plus haut niveau débloqué) */
 const KEY="bougies-v2",PKEY="bougies-v2-prefs";
-const fresh=u=>({cr:0,earned:0,unlocked:u||1,st:{},lv:{},best:0,sessions:0,course:{},lp:{}});
+const fresh=u=>({cr:0,earned:0,unlocked:u||1,st:{},lv:{},best:0,sessions:0,course:{},lp:{},rv:{}});
 const SCHEMA=2;                      /* 2 : niveau 8 coupé en 8 (options) et 9 (futures, CFD, couverture) ; anciens 9 et 10 deviennent 10 et 11 */
 function migrateLv(o){
  if(!o||typeof o!=="object"||(o.v||1)>=SCHEMA)return o;
@@ -2638,7 +2642,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 152";
+const APP_VERSION="03/12/2026 · 153";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2809,6 +2813,54 @@ function pickLevel(mode){
  return(N>1&&rnd()<REVIEW)?1+Math.floor(rnd()*(N-1)):N;
 }
 
+
+/* ----- révision espacée : une erreur revient le lendemain, puis 3, 7 et 14 jours après chaque bonne réponse ----- */
+const dnum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5);
+const RVSTEP=[3,7,14];
+let _TLV=null;
+function keyLv(k){
+ if(!k)return null;
+ if(FB[k])return FB[k].lv;
+ if(k.startsWith("sc:ctx:"))return FB[k.slice(7)]?4:null;
+ if(k.startsWith("sc:"))return SCEN.some(x=>"sc:"+x.id===k)?4:null;
+ if(k==="anat:pt"||k==="anat:col")return 1;
+ if(k.startsWith("t:")){if(!_TLV){_TLV={};for(const n in TOPICS)TOPICS[n].forEach(x=>{_TLV["t:"+x.id]=+n})}return _TLV[k]||null}
+ return null;
+}
+function keyName(k){
+ if(FB[k])return fn(FB[k]);
+ if(k.startsWith("sc:ctx:")&&FB[k.slice(7)])return fn(FB[k.slice(7)])+" ("+L("contexte","context")+")";
+ if(k.startsWith("sc:")){const x=SCEN.find(y=>"sc:"+y.id===k);return L("Scénario ","Scenario ")+(x?x.id.replace(/\D/g,""):"")}
+ if(k==="anat:pt"||k==="anat:col")return L("Lire une bougie","Reading a candle");
+ if(k.startsWith("t:")){const id=k.slice(2);for(const n in TOPICS){const t=TOPICS[n].find(x=>x.id===id);if(t)return L(t.n[0],t.n[1])}}
+ return k;
+}
+function keyQ(k){
+ try{
+  if(FB[k]){const f=FB[k],ty=f.x==="any"?["id","id","rep","sig","psy","lim"]:["id","id","rep","sig","psy","lim","ctx"];return qFig(f,ty[Math.floor(rnd()*ty.length)])}
+  if(k.startsWith("sc:ctx:")){const f=FB[k.slice(7)];return f?qCtxRep(f):null}
+  if(k.startsWith("sc:")){const x=SCEN.find(y=>"sc:"+y.id===k);return x?qScen(x):null}
+  if(k==="anat:pt"||k==="anat:col")return qAnat(k.slice(5));
+  if(k.startsWith("t:")){const id=k.slice(2);for(const n in TOPICS){const t=TOPICS[n].find(x=>x.id===id);if(t)return t.g()}}
+ }catch(e){}
+ return null;
+}
+function rvPool(){
+ const dn=dnum(),a=Object.entries(S.rv||{}).filter(([k])=>{const l=keyLv(k);return l!=null&&l<=S.unlocked});
+ return{due:a.filter(([k,r])=>r.due<=dn).map(x=>x[0]),all:a.sort((x,y)=>x[1].due-y[1].due).map(x=>x[0])};
+}
+function rvUpdate(key,ok){
+ S.rv=S.rv||{};const dn=dnum(),r=S.rv[key];
+ if(!ok){if(keyLv(key)!=null)S.rv[key]={k:0,due:dn+1}}
+ else if(r&&r.due<=dn){if(r.k>=RVSTEP.length)delete S.rv[key];else S.rv[key]={k:r.k+1,due:dn+RVSTEP[r.k]}}
+}
+function rvCard(){
+ const pl=rvPool(),nd=pl.due.length,na=pl.all.length;
+ if(!na)return"";
+ const t=nd?L(`${nd} point${nd>1?"s":""} à revoir aujourd’hui`,`${nd} point${nd>1?"s":""} to review today`):L("Rien d’urgent aujourd’hui","Nothing urgent today"),
+  sm=nd?L("Tes erreurs reviennent au bon moment : le lendemain, puis 3, 7 et 14 jours après.","Your mistakes come back at the right time: the next day, then 3, 7 and 14 days later."):L(`${na} erreur${na>1?"s":""} récente${na>1?"s":""} reviendr${na>1?"ont":"a"} bientôt. Tu peux les réviser dès maintenant.`,`${na} recent mistake${na>1?"s":""} will come back soon. You can review ${na>1?"them":"it"} now.`);
+ return `<section class="rvc"><span class="rvi" aria-hidden="true">🔁</span><div class="rvt"><b>${L("Erreurs du jour","Today’s mistakes")} · ${t}</b><small>${sm}</small></div><button class="btn rvb" data-play="err">${nd?L("Réviser","Review"):L("Réviser quand même","Review anyway")}</button></section>`;
+}
 /* ----- session ----- */
 let CRS={lv:null,i:0};
 /* VOIX : interrupteur général. false = aucune voix ni bouton vocal dans l'application ; les réglages (voix, guide, explication à voix haute) et tout le code restent en place. Pour réactiver : mettre true. */
@@ -2849,16 +2901,28 @@ if(VOICES_ON&&!(window.claude&&window.claude.use)&&window.speechSynthesis&&windo
  };
 }
 let tab="play",G=null,resetAsk=false,codeErr=false;
-function startSession(mode){
- if(mode!=="all"&&+mode>S.unlocked)return;
- G={mode,n:0,corr:0,earned:0,streak:0,used:new Set(),cur:null,ans:null,sel:null,hist:[],fin:false};
+const NQ=()=>(G&&G.size)||SESSION;
+function startSession(mode,pool,size){
+ if(mode!=="all"&&mode!=="err"&&+mode>S.unlocked)return;
+ let sz=0;
+ if(mode==="err"){
+  pool=(pool||(rvPool().due.length?rvPool().due:rvPool().all)).filter(k=>keyLv(k)!=null);
+  pool=shuffle([...new Set(pool)]);if(!pool.length)return;
+  sz=Math.min(size||5,pool.length);
+ }
+ G={mode,n:0,corr:0,earned:0,streak:0,used:new Set(),usedK:new Set(),pool:mode==="err"?pool:null,size:sz,log:[],cur:null,ans:null,sel:null,hist:[],fin:false};
  nextQ();
 }
 function nextQ(){
- if(G.n>=SESSION){G.fin=true;S.sessions++;save();return}
+ if(G.n>=NQ()){G.fin=true;S.sessions++;save();return}
  let q=null;
- for(let k=0;k<30&&!q;k++){const c=genQ(pickLevel(G.mode));if(!G.used.has(c.id)||k===29)q=c}
- G.n++;G.cur=q;G.used.add(q.id);G.ans=null;G.sel=null;
+ if(G.mode==="err"){const k=G.pool[G.n%G.pool.length];q=keyQ(k);if(q)q.rv=true}
+ else{
+  const lim=G.mode==="all"?S.unlocked:+G.mode,rp=rvPool().due.filter(k=>keyLv(k)<=lim&&!G.usedK.has(k));
+  if(rp.length&&rnd()<.3){const k=rp[Math.floor(rnd()*rp.length)];q=keyQ(k);if(q)q.rv=true}
+ }
+ for(let k=0;k<30&&!q;k++){const c=genQ(pickLevel(G.mode==="err"?1:G.mode));if(!G.used.has(c.id)||k===29)q=c}
+ G.n++;G.cur=q;G.used.add(q.id);G.usedK.add(q.key);G.ans=null;G.sel=null;
 }
 /* XP : +10 par bonne réponse, une mauvaise réponse retire PENALTY XP ; cost = XP à gagner DANS le niveau précédent pour débloquer ce niveau (l'XP d'un niveau ne compte que pour le suivant, elle n'est pas dépensée) ; chaque niveau ne rapporte au total que lvCap(n) XP */
 const PENALTY=7,lvCap=n=>n<NLEV?LEVELS[n+1].cost:LEVELS[NLEV].cost,xpIn=n=>Math.min(lvCap(n),(S.lp&&S.lp[n])||0);
@@ -2872,6 +2936,7 @@ function answer(i){
  if(ok){st.ok++;lv.ok++;const gain=Math.max(0,Math.min(q.pts,lvCap(q.lv)-(S.lp[q.lv]||0)));g.delta=gain;g.capped=gain<q.pts;S.cr+=gain;S.earned+=gain;g.earned+=gain;S.lp[q.lv]=(S.lp[q.lv]||0)+gain;g.reached=was0<cap0&&S.lp[q.lv]>=cap0;g.corr++;g.streak++;S.best=Math.max(S.best,g.streak)}
  else{g.maxed=was0>=cap0;const loss=g.maxed?0:Math.min(PENALTY,S.cr);g.delta=-loss;g.capped=false;S.cr-=loss;S.earned-=loss;g.earned-=loss;S.lp[q.lv]=Math.max(0,(S.lp[q.lv]||0)-loss);g.streak=0;(g.miss=g.miss||[]).push({lv:q.lv,key:q.key})}
  g.react=maReact(ok,g.streak);
+ try{(g.log=g.log||[]).push({key:q.key,ok});rvUpdate(q.key,ok)}catch(err){}
  try{const tk=dkey(0);if(!S.dl||S.dl.d!==tk){S.dd=(S.dl&&S.dl.d===dkey(1))?(S.dd||0)+1:1;S.dl={d:tk,n:0}}S.dl.n++}catch(err){}
  save();render(false);
  try{const f=document.querySelector(".qfb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(err){}
@@ -2994,6 +3059,7 @@ function home(){
  const xpl=T<NLEV?(cur>=cap?L(`Tu peux débloquer le niveau ${T+1}.`,`You can unlock level ${T+1}.`):L(`${cur} / ${cap} XP pour débloquer le niveau ${T+1}.`,`${cur} / ${cap} XP to unlock level ${T+1}.`)):`${cur} / ${cap} XP`;
  let h=`<section class="hero2"><div class="h2top"><span class="h2av">${maSvg("hello",{logo:true})}</span><div class="h2t"><div class="h2k">${L("Niveau","Level")} ${T} · ${pT===null?L("à commencer","to start"):L("en cours","in progress")}</div><h2>${lt(T)}</h2></div><div class="h2ring" role="img" aria-label="${pc_} %"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pc_/100*163.36).toFixed(1)} 163.36" transform="rotate(-90 30 30)"/></svg><b>${pc_} %</b></div></div><p class="h2d">${ld(T)} ${xpl}</p><button class="btn h2go" data-play="${T}">${pT===null?L("Commencer","Start"):L("Reprendre","Resume")} · ${SESSION} ${L("questions","questions")}</button><button class="h2ln" data-copen="${T}">${L("Lire le cours du niveau","Read the course for level")} ${T}</button></section>`;
  h+=`<div class="drow"><div class="dcell"><span class="dfl">${FL}</span><div><b>${di.streak} ${L(di.streak>1?"jours":"jour",di.streak>1?"days":"day")}</b><small>${di.streak&&!di.today?L("joue aujourd’hui","play today"):L("de série","streak")}</small></div></div><div class="dcell goal"><div class="dgl"><span>${L("Objectif du jour","Today’s goal")}</span><b>${Math.min(di.n,SESSION)} / ${SESSION}</b></div><div class="dgb"><i style="width:${Math.min(100,Math.round(di.n/SESSION*100))}%"></i></div></div></div>`;
+ h+=rvCard();
  h+=maBlock(hm.mood,hm.text,"")+installCard();
  const rowU=n=>{const L_=LEVELS[n],p=pct(S.lv[n]),c=xpIn(n),cp=lvCap(n),done=c>=cp;
   return `<div class="lrow${n===T?" cur":""}"><button class="lmain" data-play="${n}"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</small></span><span class="ltag">${done?L("Terminé","Done"):n===T?L("En cours","Current"):`${c}/${cp} XP`}</span></button><button class="lcou" data-copen="${n}" aria-label="${L("Lire le cours du niveau","Read the course for level")} ${n}" title="${L("Cours","Course")}">${BK}</button></div>`};
@@ -3013,11 +3079,11 @@ function home(){
  V.innerHTML=h;
 }
 function question(){
- const g=G,q=g.cur,done=g.ans!==null,label=g.mode==="all"?L("Mode ALL","ALL mode"):`${L("Niveau","Level")} ${g.mode}`,sel=g.sel==null?null:g.sel,hist=g.hist||[];
- const seg=Array.from({length:SESSION},(_,k)=>`<i class="${k<hist.length?(hist[k]?"ok":"ko"):k===g.n-1?"cur":""}"></i>`).join("");
+ const g=G,q=g.cur,done=g.ans!==null,label=g.mode==="all"?L("Mode ALL","ALL mode"):g.mode==="err"?L("Erreurs du jour","Today’s mistakes"):`${L("Niveau","Level")} ${g.mode}`,sel=g.sel==null?null:g.sel,hist=g.hist||[];
+ const seg=Array.from({length:NQ()},(_,k)=>`<i class="${k<hist.length?(hist[k]?"ok":"ko"):k===g.n-1?"cur":""}"></i>`).join("");
  const FL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C10 8 10.5 5 12 3z"/></svg>';
- let h=`<div class="card qcard"><div class="qtop"><button class="qx" data-back aria-label="${L("Quitter la série","Leave the session")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qseg" role="img" aria-label="${L("Question","Question")} ${g.n} ${L("sur","of")} ${SESSION}">${seg}</div><div class="qst" aria-label="${L("Série","Streak")} : ${g.streak}">${FL}${g.streak}</div></div>${TTS?`<div style="text-align:right;margin-bottom:6px"><button class="chip" data-rx="1" role="checkbox" aria-checked="${!P.rx}">${P.rx?"☐":"☑"} ${L("Désactiver les explications vocales","Turn off spoken explanations")}</button></div>`:""}<div class="qhead"><span>${label} · Question ${g.n}/${SESSION}</span><span>${g.earned<0?"−":"+"}${Math.abs(g.earned)} ${L("XP","XP")}</span></div>`;
- if(g.mode==="all"||q.lv<+g.mode)h+=`<p style="margin:8px 0 0"><span class="tag">${L("Niveau","Level")} ${q.lv}${q.lv<+g.mode?L(" · rappel"," · review"):""}</span></p>`;
+ let h=`<div class="card qcard"><div class="qtop"><button class="qx" data-back aria-label="${L("Quitter la série","Leave the session")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qseg" role="img" aria-label="${L("Question","Question")} ${g.n} ${L("sur","of")} ${NQ()}">${seg}</div><div class="qst" aria-label="${L("Série","Streak")} : ${g.streak}">${FL}${g.streak}</div></div>${TTS?`<div style="text-align:right;margin-bottom:6px"><button class="chip" data-rx="1" role="checkbox" aria-checked="${!P.rx}">${P.rx?"☐":"☑"} ${L("Désactiver les explications vocales","Turn off spoken explanations")}</button></div>`:""}<div class="qhead"><span>${label} · Question ${g.n}/${NQ()}</span><span>${g.earned<0?"−":"+"}${Math.abs(g.earned)} ${L("XP","XP")}</span></div>`;
+ if(g.mode==="all"||g.mode==="err"||q.lv<+g.mode||q.rv)h+=`<p style="margin:8px 0 0"><span class="tag">${L("Niveau","Level")} ${q.lv}${q.lv<+g.mode?L(" · rappel"," · review"):""}${q.rv&&g.mode!=="err"?L(" · 🔁 révision"," · 🔁 review"):""}</span></p>`;
  if(q.chart)h+=q.chart;
  const imgs=q.opts.some(o=>o.img);
  h+=`<p class="qp">${q.prompt}</p><div class="opts${imgs?" imgs":""}">`;
@@ -3035,13 +3101,21 @@ function question(){
   const ok=q.opts[g.ans].ok,rc=g.react||maReact(ok,g.streak),dl=g.delta||0;
   const note=ok?(g.reached?L(`🌟 Bravo ! Seuil atteint : +${g.delta} XP. Ton XP de ce niveau est acquise, elle ne baissera plus.`,`🌟 Well done! Threshold reached: +${g.delta} XP. Your XP for this level is locked in and will no longer drop.`):g.capped&&!(g.delta>0)?L("Plafond d’XP atteint pour ce niveau : pas d’XP en plus. Passe au niveau suivant.","XP cap reached for this level: no extra XP. Move on to the next level."):g.capped?L("Plafond du niveau atteint.","Level cap reached."):""):L(`La bonne réponse est marquée ✓ et surlignée.${g.maxed?" Ton XP de ce niveau est acquise : elle ne baisse plus.":""}`,`The right answer is marked ✓ and highlighted.${g.maxed?" Your XP for this level is locked in: it no longer drops.":""}`);
   h+=`<div class="qfb ${ok?"ok":"ko"}"><div class="qfh"><span class="qfi" aria-hidden="true">${ok?"✓":"✗"}</span><span class="qft">${ok?L("Bonne réponse","Correct"):L("Raté","Missed")}</span><span class="qfx">${dl>0?"+":dl<0?"−":""}${Math.abs(dl)} XP</span></div>${note?`<p class="fb${ok&&g.reached?" star":""}">${note}</p>`:""}<div class="explain">${q.expl}</div>${TTS?`<div class="vbtns" style="margin-top:8px"><button class="chip" data-xsay="1">${L("🔊 Écouter l’explication","🔊 Listen to the explanation")}</button><button class="chip" data-vpause ${TTSS==="idle"?"hidden":""}>${TTSS==="paused"?L("▶ Reprendre","▶ Resume"):L("⏸ Pause","⏸ Pause")}</button><button class="chip" data-vstop ${TTSS==="idle"?"hidden":""}>${L("⏹ Couper le son","⏹ Stop")}</button></div>`:""}${maBlock(rc.mood,rc.text,"")}</div>`;
-  act=`<button class="btn qval" data-next>${g.n>=SESSION?L("Voir le résultat","See the result"):L("Question suivante","Next question")}</button>`;
+  act=`<button class="btn qval" data-next>${g.n>=NQ()?L("Voir le résultat","See the result"):L("Question suivante","Next question")}</button>`;
  }else act=`<button class="btn qval" data-val ${sel===null?"disabled":""}>${L("Valider","Check")}</button>`;
  V.innerHTML=h+`</div><div class="qact">${act}</div>`;
 }
+function sumDetail(g){
+ const lg=g.log||[],ko=[...new Set(lg.filter(x=>!x.ok).map(x=>x.key))],ok=[...new Set(lg.filter(x=>x.ok).map(x=>x.key))].filter(k=>!ko.includes(k));
+ const ch=(a,c)=>a.map(k=>`<span class="sch ${c}">${c==="ok"?"✓":"✗"} ${keyName(k)}</span>`).join("");
+ let h=`<div class="sumd">`;
+ if(ok.length)h+=`<p class="small mute">${L("Réussies","Got right")}</p><div class="schs">${ch(ok,"ok")}</div>`;
+ if(ko.length)h+=`<p class="small mute">${L("À revoir","To review")}</p><div class="schs">${ch(ko,"ko")}</div><p class="small mute">${L("Elles reviendront demain dans « Erreurs du jour », puis 3, 7 et 14 jours après si tu les réussis.","They will come back tomorrow in “Today’s mistakes”, then 3, 7 and 14 days later as you get them right.")}</p>`;
+ return h+"</div>";
+}
 function summary(){
  const g=G,nxt=S.unlocked<NLEV&&(S.unlocked<FREE_MAX||isPrem())&&xpIn(S.unlocked)>=LEVELS[S.unlocked+1].cost,v=maVerdict(g);
- V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${SESSION}</div><p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}<div class="row"><button class="btn" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button></div></div>`;
+ V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div><p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}<div class="row">${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button></div></div>`;
 }
 function play(){if(!G)home();else if(G.fin)summary();else question()}
 
@@ -3491,7 +3565,7 @@ function maReact(ok,streak){
 
 /* évaluation de fin de session : mention, commentaire, figures à revoir, cours conseillé */
 function maVerdict(g){
- const c=g.corr,miss=g.miss||[];
+ const c=g.size?Math.round(g.corr*SESSION/g.size):g.corr,miss=g.miss||[];
  let title,mood,text;
  if(c>=9){title=L("Excellent","Excellent");mood="joy";text=L("Très bien ! Le compte est bon : tu lis les bougies avec aisance.","Very good! Spot on: you read candles with ease.")}
  else if(c>=7){title=L("Bien","Good");mood="joy";text=L("Solide. Quelques détails à polir, mais tu avances bien.","Solid. A few details to polish, but you are making progress.")}
@@ -3595,6 +3669,7 @@ document.addEventListener("click",e=>{
  else if(d.copen){const n=+d.copen;if(n>=1&&n<=S.unlocked&&COURS[n]){tab="course";CRS.lv=n;CRS.i=0;render(true)}}
  else if(d.cn){if(d.cn==="list")CRS.lv=null;else if(d.cn==="next")CRS.i++;else if(d.cn==="prev")CRS.i--;render(true)}
  else if(d.cgo){const n=+d.cgo;tab="play";CRS.lv=null;if(n<=S.unlocked){startSession(String(n))}render(true)}
+ else if(d.play==="miss"){const ks=[...new Set(((G&&G.miss)||[]).map(m=>m.key))];tab="play";startSession("err",ks,Math.min(10,ks.length));render(true)}
  else if(d.play){tab="play";startSession(d.play);render(true)}
  else if(d.unlock){unlock(+d.unlock)}
  else if(d.sel!==undefined){const i=+d.sel;if(G&&G.ans===null){if(G.sel===i)answer(i);else{G.sel=i;render(false)}}}
