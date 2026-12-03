@@ -354,6 +354,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 /* chrono et rappel */
 .casec{display:flex;align-items:center;gap:12px;justify-content:space-between}.casec.lk{opacity:.6}.casex{display:flex;flex-direction:column;gap:2px;min-width:0}.casex small{color:var(--mute)}.casec .btn{flex:none;width:auto;min-width:96px}
 .chb{height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin:2px 0 10px}.chb i{display:block;height:100%;background:var(--l2);transition:width .2s linear}.chb.low i{background:var(--dn)}.cmb{margin:10px 0 0;text-align:center;font-weight:700}.cmb.ok{color:var(--up)}.cmb.ko{color:var(--dn)}
+.hubh{padding:12px 14px}.hubt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}.hubn{font-weight:700;color:var(--l1);white-space:nowrap}.hubl{display:flex;flex-direction:column;gap:8px;margin-top:10px}.hubl .lmain{align-items:center}.hubem{font-size:1.5rem;line-height:1}.hubb{margin:0 0 10px}.chseg.bk{flex-wrap:wrap}.lrow.done{border-color:var(--up)}.ltag.go{background:var(--l2);color:#fff}
 .ldot.ico{background:none;width:40px;height:40px;color:var(--l1)}.chico{display:block;flex:none}.chip.chk{display:inline-flex;align-items:center;gap:6px;color:var(--l1)}.chip.chk.on{color:inherit}.chh{display:flex;align-items:center;gap:10px;color:var(--l1)}.chh span{color:var(--ink)}
 .chr{font-variant-numeric:tabular-nums;color:var(--l2)}.chr.low{color:var(--dn);animation:chrp .6s ease-in-out infinite alternate}@keyframes chrp{to{opacity:.45}}@media (prefers-reduced-motion:reduce){.chr.low{animation:none}}
 .sheet{position:fixed;inset:0;z-index:60;background:rgba(10,20,40,.55);display:flex;align-items:flex-end;justify-content:center}.shc{background:var(--card);color:var(--ink);width:min(100%,720px);max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom,0px))}.shh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;position:sticky;top:-14px;background:var(--card);padding:6px 0}
@@ -2656,7 +2657,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 162";
+const APP_VERSION="03/12/2026 · 163";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3175,7 +3176,7 @@ function home(){
    h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</small></span><span class="ltag lk">${L("Seuil","Threshold")} ${L_.cost} XP</span><div class="lgau">${gaugeHtml(c,L_.cost)}</div><button class="btn lunl" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div>`;
   }else h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;
  }
- h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chronoh" ${U<5?"disabled":""}><span class="ldot ico">${chIco("m")}</span><span class="ltx"><b>${L("Chrono calcul","Math timer")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Niveaux 5 à ${U} : 10 questions, ${CHR_QH} s chacune, combo = temps bonus`,`Levels 5 to ${U}: 10 questions, ${CHR_QH} s each, combo = bonus time`)+((S.chPtsH||0)?L(` · record : ${S.chPtsH} pts`,` · best: ${S.chPtsH} pts`):"")}</small></span></button></div>${["c","m"].map(k=>{const r=chdGet(k),ok=P.admin||U>=CHDMIN[k],done=r&&r.st==="done";return `<div class="lrow"><button class="lmain" data-chdk="${k}" data-chdsub="play" ${ok?"":"disabled"}><span class="ldot ico">${chIco(k,true)}</span><span class="ltx"><b>${k==="c"?L("Chrono bougie du jour","Daily candle timer"):L("Chrono calcul du jour","Daily math timer")}</b><small>${ok?(done?L(`✓ Joué aujourd’hui : ${r.pts} pts · classement`,`✓ Played today: ${r.pts} pts · ranking`):L("10 questions identiques pour tous · classement","10 identical questions for everyone · ranking")):L(`Disponible dès le niveau ${CHDMIN[k]}`,`Available from level ${CHDMIN[k]}`)}</small></span></button></div>`}).join("")}<div class="lrow"><button class="lmain" data-tab="cases" ${U<5?"disabled":""}><span class="ldot">📖</span><span class="ltx"><b>${L("Cas d’école","Case studies")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Des situations de marché rejouées · ${Object.keys(S.cases||{}).length}/${CASES.length} résolus`,`Market situations replayed · ${Object.keys(S.cases||{}).length}/${CASES.length} solved`)}</small></span></button></div></div>`;
+ h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div><div class="lrow"><button class="lmain" data-play="chronoh" ${U<5?"disabled":""}><span class="ldot ico">${chIco("m")}</span><span class="ltx"><b>${L("Chrono calcul","Math timer")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Niveaux 5 à ${U} : 10 questions, ${CHR_QH} s chacune, combo = temps bonus`,`Levels 5 to ${U}: 10 questions, ${CHR_QH} s each, combo = bonus time`)+((S.chPtsH||0)?L(` · record : ${S.chPtsH} pts`,` · best: ${S.chPtsH} pts`):"")}</small></span></button></div><div class="lrow"><button class="lmain" data-tab="cases" ${U<5?"disabled":""}><span class="ldot">📖</span><span class="ltx"><b>${L("Cas d’école","Case studies")}</b><small>${U<5?L("Disponible dès le niveau 5","Available from level 5"):L(`Des situations de marché rejouées · ${Object.keys(S.cases||{}).length}/${CASES.length} résolus`,`Market situations replayed · ${Object.keys(S.cases||{}).length}/${CASES.length} solved`)}</small></span></button></div></div>`;
  h+=`<details class="card intro" style="margin-top:14px"><summary><b>${L("Comment ça marche","How it works")}</b></summary><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant. Une fois le seuil atteint, ton XP ne baisse plus.","Reach a level’s threshold to unlock the next one. Once reached, your XP can no longer drop.")}</p></details>${noteBox()}`;
  V.innerHTML=h;
 }
@@ -3780,7 +3781,7 @@ function applyPrefs(){
 }
 const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L10 14l-5 3 1.2-5.6L1.9 7.6l5.7-.6z" fill="#F2B705" stroke="#9A6B00" stroke-width="1" stroke-linejoin="round"/></svg>';
 const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
-const GRP={play:"play",cases:"play",chd:"play",chal:"chal",sim:"sim",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
+const GRP={play:"play",cases:"play",chal:"chal",sim:"sim",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
 const GLEAF={play:["play"],chal:["chal"],sim:["sim"],cont:["course","lex"],prof:["prog","rec","dash"]};
 const LASTT={};
 const NAVI=(()=>{const w=d=>`<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;return{
@@ -3794,13 +3795,13 @@ function head(){
  $("#adm").hidden=!P.admin;
  $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
  {const o=chOpen();$("#g-play").innerHTML=NAVI.play+L("Parcours","Path");$("#g-chal").innerHTML=NAVI.chal+L("Défi","Challenge");$("#g-sim").innerHTML=NAVI.sim+L("Simulateur","Simulator");$("#g-cont").innerHTML=NAVI.cont+L("Cours","Course");$("#g-prof").innerHTML=NAVI.prof+L("Profil","Profile");
-  ["chal","sim"].forEach(k=>{const b=$("#g-"+k);b.classList.toggle("lockd",!o);b.title=o?"":L("Se débloque au niveau 11","Unlocks at level 11")})}
+  [["chal",hubOpen(),L("Se débloque au niveau 4","Unlocks at level 4")],["sim",o,L("Se débloque au niveau 11","Unlocks at level 11")]].forEach(([k,ok,tt])=>{const b=$("#g-"+k);b.classList.toggle("lockd",!ok);b.title=ok?"":tt})}
  {const g=GRP[tab],sub=$("#subnav");
   if(!g||GLEAF[g].length<2)sub.hidden=true;
   else{
    sub.hidden=false;
    const o=chOpen(),lab={play:L("Par niveau","By level"),chal:L("Défi","Challenge"),sim:L("Simulateur","Simulator"),course:L("Cours","Course"),lex:L("Lexique","Lexicon"),rec:L("Mon profil","My profile"),prog:L("Progression","Progress"),dash:L("Tableau de bord","Dashboard")};
-   sub.innerHTML=GLEAF[g].map(k=>{const lk=(k==="chal"||k==="sim")&&!o;return `<button role="tab" class="chip${tab===k?" on":""}${lk?" lockd":""}" data-tab="${k}" aria-selected="${tab===k}"${lk?` aria-disabled="true"`:""}>${lab[k]}${lk?`<small>${L("(niveau 11)","(level 11)")}</small>`:""}</button>`}).join("");
+   sub.innerHTML=GLEAF[g].map(k=>{const lk=(k==="chal"&&!hubOpen())||(k==="sim"&&!o);return `<button role="tab" class="chip${tab===k?" on":""}${lk?" lockd":""}" data-tab="${k}" aria-selected="${tab===k}"${lk?` aria-disabled="true"`:""}>${lab[k]}${lk?`<small>${k==="chal"?L("(niveau 4)","(level 4)"):L("(niveau 11)","(level 11)")}</small>`:""}</button>`}).join("");
   }}
  $("#gear").setAttribute("aria-label",L("Paramètres","Settings"));$("#gear").setAttribute("title",L("Paramètres","Settings"));$("#gear").setAttribute("aria-pressed",String(tab==="set"));
  $("#foot").textContent=L("Application sérieuse pour s’entraîner à la bourse, dans la bonne humeur. Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.","A serious app to train for the stock market, with a smile. Educational tool, not financial advice. A single pattern has limited predictive power: context and confirmation matter just as much.");
@@ -3808,11 +3809,11 @@ function head(){
 }
 function render(top){
  sessSave();
- document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab]&&tab!=="cases"&&tab!=="chd")LASTT[GRP[tab]]=tab;
+ document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab]&&tab!=="cases")LASTT[GRP[tab]]=tab;
  applyPrefs();head();
  try{document.documentElement.classList.toggle("focus",!!(P.av&&tab==="play"&&G&&!G.fin))}catch(e){}
  if(!P.av){chooser();return}
- if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="cases")casesView();else if(tab==="chd")chdView();else if(tab==="rec")recView();else prog();
+ if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="cases")casesView();else if(tab==="rec")recView();else prog();
  if(P.admin&&tab!=="set")V.innerHTML=`<div class="banner"><span>${L("Mode Admin : tout est débloqué. Ta progression de base est intacte.","Admin mode: everything is unlocked. Your base progress is intact.")}</span><button class="btn sec" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button></div>`+V.innerHTML;
  if(top){try{window.scrollTo(0,0)}catch(e){}}
 }
@@ -4066,8 +4067,9 @@ document.addEventListener("click",async e=>{
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 /* ===== Défi du jour, classements, profil et simulateur (après le niveau 11) ===== */
 const CH_N=11,CH_CAP=60000;
-const CHL={sub:"today",per:"day",board:{},prof:null,load:{},tm:0,qs:null,qk:"",adm:null,sim:null,hint:false,profErr:"",ssub:"play",sper:"day",sb:{},sl:{},sadm:null};
+const CHL={sub:"today",det:"",bk:"defi",per:"day",board:{},prof:null,load:{},tm:0,qs:null,qk:"",adm:null,sim:null,hint:false,profErr:"",ssub:"play",sper:"day",sb:{},sl:{},sadm:null};
 function chOpen(){return !!(P.admin||S.unlocked>=NLEV)}
+function hubOpen(){return !!(P.admin||S.unlocked>=4)}
 const parisDay=()=>{try{return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Paris"}).format(new Date())}catch(e){return new Date().toISOString().slice(0,10)}};
 const secToMidnight=()=>{try{const p=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).reduce((o,x)=>(o[x.type]=+x.value,o),{});return 86400-(p.hour*3600+p.minute*60+p.second)}catch(e){return 0}};
 const fmtDay=(d,o)=>{try{return new Intl.DateTimeFormat(EN_()?"en-GB":"fr-FR",Object.assign({timeZone:"UTC"},o)).format(new Date(d+"T12:00:00Z"))}catch(e){return d}};
@@ -4184,7 +4186,8 @@ async function chLoad(per,force){
 }
 async function chProfLoad(force){
  if((CHL.prof&&!force)||CHL.load.prof||!CL.c||!CL.user)return;
- CHL.load.prof=1;
+ if(!force&&CHL.profTry&&Date.now()-CHL.profTry<30000)return;
+ CHL.profTry=Date.now();CHL.load.prof=1;
  try{const{data,error}=await CL.c.rpc("my_daily_profile");if(error)throw error;CHL.prof=data;CHL.profErr=""}
  catch(e){CHL.prof=null;CHL.profErr=chErr(e)}
  CHL.load.prof=0;if(tab==="chal")chalView();else if(tab==="rec")recView();
@@ -4228,11 +4231,16 @@ function chStart(){
 }
 function chAfter(){
  if(CHL.sub==="today"){
-  const r=chRun();
-  if(r&&!r.done&&r.pick==null){chClear();CHL.tm=setInterval(chTick,100);chTick()}
-  if(r&&r.done&&!P.admin){if(!r.sent&&!CHL.sending)chSubmit(r);chLoad("day");chProfLoad()}
-  if(!r&&!P.admin)chProfLoad();
- }else if(CHL.sub==="board")chLoad(CHL.per);
+  if(CHL.det==="defi"){
+   const r=chRun();
+   if(r&&!r.done&&r.pick==null){chClear();CHL.tm=setInterval(chTick,100);chTick()}
+   if(r&&r.done&&!P.admin){if(!r.sent&&!CHL.sending)chSubmit(r);chLoad("day");chProfLoad()}
+   if(!r&&!P.admin)chProfLoad();
+  }else if(CHL.det==="c"||CHL.det==="m"){
+   const r=chdGet(CHL.det);
+   if(r&&r.st==="done"&&!P.admin){if(!r.sent&&!CHD.sending)chdSubmit(CHL.det);chdLoad(CHL.det,"day")}
+  }
+ }else if(CHL.sub==="board"){if(CHL.bk==="c"||CHL.bk==="m")chdLoad(CHL.bk,CHL.per);else if(CHL.bk==="defi")chLoad(CHL.per)}
  else if(CHL.sub==="prof")chProfLoad();
 }
 
@@ -4293,7 +4301,7 @@ async function chdSubmit(kind){
  }catch(e){r.sent="err";r.err=chErr(e)}
  CHD.sending=false;chdSave(kind,r);
  if(r.sent==="ok")chdLoad(kind,"day",true);
- if(tab==="chd")chdView();else if(tab==="play"&&G&&G.fin&&G.daily)render(false);
+ if(tab==="chal")chalView();else if(tab==="play"&&G&&G.fin&&G.daily)render(false);
 }
 async function chdLoad(kind,per,force){
  const k=kind+per,c=CHD.board[k];if(!force&&c&&Date.now()-c.at<30000)return;
@@ -4301,7 +4309,7 @@ async function chdLoad(kind,per,force){
  CHD.load[k]=1;
  try{const{data,error}=await CL.c.rpc("chrono_board",{p_kind:kind,p_period:per});if(error)throw error;CHD.board[k]={rows:data||[],at:Date.now()}}
  catch(e){CHD.board[k]={rows:[],at:Date.now(),err:chErr(e)}}
- CHD.load[k]=0;if(tab==="chd")chdView();else if(tab==="play"&&G&&G.fin&&G.daily)render(false);
+ CHD.load[k]=0;if(tab==="chal")chalView();else if(tab==="play"&&G&&G.fin&&G.daily)render(false);
 }
 const chdLogin=()=>`<section class="card"><h2>${L("Connecte-toi pour jouer","Sign in to play")}</h2><p class="mute small">${L("Le Chrono du jour et son classement ont besoin d’un compte : ton score est enregistré avec ton pseudo.","The daily timer and its ranking need an account: your score is saved with your nickname.")}</p><div class="act"><button class="btn" data-chlogin="1">${L("Me connecter / créer un compte","Sign in / create an account")}</button></div></section>`;
 function chdDoneHtml(r,full){
@@ -4326,10 +4334,10 @@ function chdPlay(){
  <div class="chrules"><p><b>🏆 ${L("Classement :","Ranking:")}</b> ${L("total de points d’abord, puis temps total le plus court.","total points first, then the shortest total time.")}</p><p><b>⚠ ${L("Pas de reprise.","No resume.")}</b> ${L("Si tu quittes en cours de route, la tentative du jour est perdue.","If you leave midway, today’s attempt is lost.")}</p></div>
  <div class="act"><button class="btn" data-chd="${kind}">${L("Commencer","Start")}</button></div>${P.admin?`<p class="mute small">${L("Mode Admin : essai sans enregistrement, rejouable.","Admin mode: trial without saving, replayable.")}</p>`:""}</section>`;
 }
-function chdBoard(){
+function chdBoard(kind,per){
  if(!CL.user)return chdLogin();
- const kind=CHD.kind,per=CHD.per,b=CHD.board[kind+per],today=parisDay();
- let h=`<div class="chseg">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-chdper="${k}">${t}</button>`).join("")+`</div>`;
+ const b=CHD.board[kind+per],today=parisDay();
+ let h=`<div class="chseg">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-chper="${k}">${t}</button>`).join("")+`</div>`;
  const title=per==="day"?L("Aujourd’hui","Today")+" · "+fmtDay(today,{day:"numeric",month:"long"}):per==="week"?L("Cette semaine","This week")+" · "+L("du ","from ")+fmtDay(mondayOf(today),{day:"numeric",month:"short"}):fmtDay(today,{month:"long",year:"numeric"});
  h+=`<section class="card"><h2>${chdName(kind)} · ${title}</h2>`;
  if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
@@ -4338,16 +4346,38 @@ function chdBoard(){
  else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk;return `<div class="brow${x.is_me?" me":""}"><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc">${x.pts} pts${per==="day"?"":` · ${x.nb_days} ${L("j","d")}`}</span><span class="tm">${per==="day"?x.correct+"/"+SESSION+" · ":""}${fmtTot(x.total_ms)}</span></div>`}).join("")+`</div>`;
  return h+`<p class="mute small" style="margin-top:10px">${L("Total de points d’abord ; à égalité, le temps total le plus court passe devant.","Total points first; on a tie, the shortest total time ranks higher.")}</p></section>`;
 }
-function chdView(){
- chClear();
- const sub=(k,t)=>`<button class="chip${CHD.sub===k?" on":""}" data-chds="${k}">${t}</button>`,kd=(k,t)=>`<button class="chip chk${CHD.kind===k?" on":""}" data-chdk="${k}">${chIco(k,false,20)}<span>${t}${chdOk(k)?"":" 🔒"}</span></button>`;
- let h=`<section class="card"><div class="qhead"><h2 style="margin:0">${L("Chrono du jour","Daily timer")}</h2><button class="chip" data-tab="play">${L("← Accueil","← Home")}</button></div><div class="chseg" style="margin-top:10px">${kd("c",L("Bougie","Candle"))}${kd("m",L("Calcul","Math"))}</div><div class="chseg" style="margin-top:6px">${sub("play",L("Jouer","Play"))}${sub("board",L("Classement","Ranking"))}</div></section>`;
- h+=CHD.sub==="board"?chdBoard():chdPlay();
- V.innerHTML=h;
- if(CHD.sub==="board")chdLoad(CHD.kind,CHD.per);
- else{const r=chdGet(CHD.kind);if(r&&r.st==="done"&&!P.admin){if(!r.sent&&!CHD.sending)chdSubmit(CHD.kind);chdLoad(CHD.kind,"day")}}
+/* ===== Onglet Défi = « ce que je fais aujourd'hui » : liste des 4 défis du jour, classements communs, profil ===== */
+function hubItems(){
+ const U=S.unlocked,adm=!!P.admin,items=[];
+ ["c","m"].forEach(k=>{
+  const r=chdGet(k),ok=adm||U>=CHDMIN[k],done=r&&r.st==="done";
+  items.push({id:k,ico:chIco(k,true),name:k==="c"?L("Chrono bougie du jour","Daily candle timer"):L("Chrono calcul du jour","Daily math timer"),ok,done:!!done,lk:CHDMIN[k],
+   sub:done?`${r.corr}/${SESSION} · ⏱ ${fmtTot(r.ms)}`:r&&r.st==="run"?L("Commencé, non terminé","Started, not finished"):L("10 questions · classement","10 questions · ranking"),st:done?`✓ ${r.pts} pts`:r&&r.st==="run"?"–":L("À jouer","To play")});
+ });
+ const dr=chRun(),dd=dr&&dr.done,dok=adm||U>=NLEV;
+ items.push({id:"defi",ico:`<span class="hubem">🎯</span>`,name:L("Défi du jour","Daily challenge"),ok:dok,done:!!dd,lk:11,
+  sub:dd?`${dr.res.filter(x=>x.ok).length}/${CH_N} · ⏱ ${fmtTot(dr.res.reduce((a,x)=>a+x.ms,0))}`:L("11 questions, une par niveau","11 questions, one per level"),st:dd?`✓ ${dr.res.filter(x=>x.ok).length}/${CH_N}`:L("À jouer","To play")});
+ const sr=simRunLoad(),sd=sr&&sr.ranked&&sr.done&&sr.res;
+ items.push({id:"sim",ico:`<span class="hubem">📈</span>`,name:L("Simulation du jour","Daily simulation"),ok:dok,done:!!sd,lk:11,
+  sub:sd?pctS(sr.res.pct):L("Un scénario, une partie classée","One scenario, one ranked game"),st:sd?`✓ ${pctS(sr.res.pct)}`:L("À jouer","To play")});
+ return items;
 }
-
+function hubHtml(){
+ const it=hubItems(),n=it.filter(x=>x.done).length;
+ return `<section class="card hubh"><div class="hubt"><b>${L("Aujourd’hui","Today")} · ${fmtDay(parisDay(),{weekday:"long",day:"numeric",month:"long"})}</b><span class="hubn">${n}/${it.length} ${L("faits","done")}</span></div><div class="bar" role="img" aria-label="${L("Défis du jour terminés","Daily challenges done")}"><i style="width:${Math.round(n/it.length*100)}%"></i></div></section><div class="hubl">`+it.map(x=>`<div class="lrow${x.done?" done":""}"><button class="lmain" data-chdet="${x.id}" ${x.ok?"":"disabled"}><span class="ldot ico">${x.ico}</span><span class="ltx"><b>${x.name}</b><small>${x.ok?x.sub:L(`Disponible dès le niveau ${x.lk}`,`Available from level ${x.lk}`)}</small></span><span class="ltag${x.ok?(x.done?"":" go"):" lk"}">${x.ok?x.st:"🔒 "+L(`Niveau ${x.lk}`,`Level ${x.lk}`)}</span></button></div>`).join("")+`</div>`;
+}
+function boardHub(){
+ const ks=[["defi",`<span class="hubem">🎯</span>`,L("Défi","Challenge")],["c",chIco("c",false,20),L("Chrono bougie","Candle timer")],["m",chIco("m",false,20),L("Chrono calcul","Math timer")],["sim",`<span class="hubem">📈</span>`,L("Simulation","Simulation")]];
+ let h=`<div class="chseg bk" role="group" aria-label="${L("Choisir un défi","Choose a challenge")}">`+ks.map(([k,ic,t])=>`<button class="chip chk${CHL.bk===k?" on":""}" data-chbk="${k}">${ic}<span>${t}</span></button>`).join("")+`</div>`;
+ if(CHL.bk==="c"||CHL.bk==="m")return h+chdBoard(CHL.bk,CHL.per);
+ if(CHL.bk==="sim")return h+`<section class="card"><h2>${L("Meilleurs investisseurs","Best investors")}</h2><p class="small mute">${L("Le classement de la Simulation du jour se trouve dans l’onglet Simulateur.","The daily simulation ranking is in the Simulator tab.")}</p><div class="act"><button class="btn" data-simrank="1" ${chOpen()?"":"disabled"}>${L("Voir le classement","See the ranking")}</button></div></section>`;
+ return h+chBoard();
+}
+function hubDetail(){
+ const back=`<div class="hubb"><button class="chip" data-chdet="">${L("← Défis du jour","← Daily challenges")}</button></div>`;
+ if(CHL.det==="c"||CHL.det==="m"){CHD.kind=CHL.det;CHD.sub="play";return back+chdPlay()}
+ return back+chToday();
+}
 /* ===== Simulateur : argent fictif, données synthétiques, une bougie à la fois ===== */
 const TSIM={HIST:40,PLAY:30,CASH:10000,FEE:.001,KEY:"bt-sim"};
 const SIMK={
@@ -4626,24 +4656,24 @@ function recView(){
 /* ===== vue de l'onglet Défi ===== */
 function chalView(){
  chClear();
- const subs=[["today",L("Défi du jour","Daily")],["board",L("Classement","Ranking")],["prof",L("Profil","Profile")]]; 
- let h=!chOpen()?"":`<div class="chseg sub3" role="group" aria-label="${L("Sections du défi","Challenge sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.sub===k?" on":""}" data-chs="${k}">${t}</button>`).join("")+`</div>`;
- if(!chOpen())h+=`<section class="card"><h2>🔒 ${L("Disponible au niveau 11","Available at level 11")}</h2><p>${L("Le défi du jour, les classements, ton profil de trophées et l’onglet Simulateur se débloquent quand tu atteins le niveau 10.","The daily challenge, rankings, trophy profile and the Simulator tab unlock when you reach level 10.")}</p></section>`;
- else h+=CHL.sub==="today"?chToday():CHL.sub==="board"?chBoard():CHL.sub==="prof"?chProf():chToday();
+ if(!hubOpen()){V.innerHTML=`<section class="card"><h2>🔒 ${L("Disponible au niveau 4","Available at level 4")}</h2><p>${L("Les défis du jour (Chrono bougie, Chrono calcul, Défi du jour, Simulation du jour), leurs classements et ton profil de trophées se débloquent à partir du niveau 4.","The daily challenges (candle timer, math timer, daily challenge, daily simulation), their rankings and your trophy profile unlock from level 4.")}</p></section>`;return}
+ const subs=[["today",L("Aujourd’hui","Today")],["board",L("Classements","Rankings")],["prof",L("Profil","Profile")]];
+ let h=`<div class="chseg sub3" role="group" aria-label="${L("Sections des défis","Challenge sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.sub===k?" on":""}" data-chs="${k}">${t}</button>`).join("")+`</div>`;
+ h+=CHL.sub==="board"?boardHub():CHL.sub==="prof"?chProf():(CHL.det?hubDetail():hubHtml());
  V.innerHTML=h;
- if(chOpen())chAfter();
+ chAfter();
 }
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||t.disabled)return;
  const d=t.dataset;
- if(d.chs!==undefined){CHL.sub=d.chs;tab="chal";render(true)}
+ if(d.chs!==undefined){CHL.sub=d.chs;if(d.chs==="today")CHL.det="";tab="chal";render(true)}
+ else if(d.chdet!==undefined){if(d.chdet==="sim"){tab="sim";CHL.ssub="play";render(true)}else{CHL.sub="today";CHL.det=d.chdet;tab="chal";render(true)}}
+ else if(d.chbk!==undefined){CHL.bk=d.chbk;chalView()}
+ else if(d.simrank!==undefined){tab="sim";CHL.ssub="board";render(true)}
  else if(d.chper!==undefined){CHL.per=d.chper;chalView()}
  else if(d.chd!==undefined)chdStart(d.chd);
- else if(d.chdk!==undefined){CHD.kind=d.chdk;if(d.chdsub)CHD.sub=d.chdsub;tab="chd";render(true)}
- else if(d.chds!==undefined){CHD.sub=d.chds;tab="chd";render(true)}
- else if(d.chdper!==undefined){CHD.per=d.chdper;chdView()}
- else if(d.chdgo!==undefined){const k=G&&G.daily?G.daily.kind:CHD.kind;G=null;CHD.kind=k;CHD.sub="board";CHD.per="day";tab="chd";render(true)}
- else if(d.chdretry!==undefined){const r=chdGet(d.chdretry);if(r){r.sent="";chdSave(d.chdretry,r);chdSubmit(d.chdretry);chdView()}}
+ else if(d.chdgo!==undefined){const k=G&&G.daily?G.daily.kind:CHD.kind;G=null;CHL.bk=k;CHL.sub="board";CHL.per="day";tab="chal";render(true)}
+ else if(d.chdretry!==undefined){const r=chdGet(d.chdretry);if(r){r.sent="";chdSave(d.chdretry,r);chdSubmit(d.chdretry);chalView()}}
  else if(d.chgo!==undefined)chStart();
  else if(d.chpick!==undefined)chPick(+d.chpick);
  else if(d.chnext!==undefined)chNext();
