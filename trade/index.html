@@ -1462,13 +1462,13 @@ function g9c(w,Rw){
    stRow(3,L("Espérance = gains − pertes","Expectancy = wins − losses"),`+${N1(w/100*Rw)} − ${N1((100-w)/100)} = <span class="${stCol(e)}">${(e>0?"+":"")+N1(e)} R</span>`)]));
 }
 function g9d(r,k){
- r=r||pick([2,5,10]);k=k||pick([3,5,8,10]);
+ if(!r){const c=pick([[50,2],[50,3],[50,4],[20,3],[30,2],[40,2],[25,3]]);r=c[0];k=c[1]}
  const v=100*Math.pow(1-r/100,k),pts=[];
  for(let i=0;i<=k;i++)pts.push([i,100*Math.pow(1-r/100,i),i===0?"100":i===k?"?":null,"d"]);
  return mkQ("9d",10,L(`Tu perds ${pc(r)} de ton capital sur chacun de ${k} trades consécutifs. Quel pourcentage du capital initial te reste-t-il ?`,`You lose ${pc(r)} of your capital on each of ${k} consecutive trades. What percentage of your initial capital is left?`),
   polySvg({aria:AR(),series:[{cls:"d",pts}],xl:L("Trades perdants","Losing trades"),yl:L("Capital (%)","Capital (%)")}),
-  numOpts(v,[100-r*k,100*Math.pow(1-r/100,k-1),100-r,100*Math.pow(1-r/100,k+1)],pc,3),
-  L(`Chaque perte s’applique au capital restant. Soustraire ${pc(r)} à chaque fois (${pc(100-r*k)}) donne un résultat trop pessimiste ici.`,`Each loss applies to the remaining capital. Subtracting ${pc(r)} each time (${pc(100-r*k)}) gives a result that is too pessimistic here.`)+stBox([
+  numOpts(v,[Math.max(0,100-r*k),100-r,100*Math.pow(1-r/100,k-1),100*Math.pow(1-r/100,k+1)],pc,3),
+  L(`Chaque perte s’applique au capital restant. Soustraire ${pc(r)} à chaque fois (${pc(Math.max(0,100-r*k))}) donne un résultat trop pessimiste ici.`,`Each loss applies to the remaining capital. Subtracting ${pc(r)} each time (${pc(Math.max(0,100-r*k))}) gives a result that is too pessimistic here.`)+stBox([
    stRow(1,L("Après 1 perte","After 1 loss"),`100 × ${nf(1-r/100,2)} = ${N1(100*(1-r/100))}`),
    stRow(2,L("Après 2 pertes","After 2 losses"),`${N1(100*(1-r/100))} × ${nf(1-r/100,2)} = ${N1(100*Math.pow(1-r/100,2))}`),
    stRow(3,L(`Après ${k} pertes`,`After ${k} losses`),`100 × ${nf(1-r/100,2)}^${k} = <span class="l">${pc(v)}</span>`)]));
@@ -2543,7 +2543,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 138";
+const APP_VERSION="03/12/2026 · 139";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
