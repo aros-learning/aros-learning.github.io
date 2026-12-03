@@ -333,6 +333,7 @@ html.focus .wrap{padding-top:12px;padding-bottom:104px}
 .h2t{flex:1;min-width:0}.h2k{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}.h2t h2{margin:2px 0 0;font:700 1.35rem/1.15 var(--f-head)}
 .h2ring{position:relative;width:60px;height:60px;flex:none}.h2ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.85rem}
 .h2d{margin:0;font-size:.92rem;line-height:1.45;opacity:.9}
+html,body,button,label,summary,a,.opt{touch-action:manipulation}
 .h2go{min-height:52px;height:auto;padding:10px 16px;line-height:1.25;border:0;border-radius:14px;background:var(--sun);color:#0E2342;font-size:1rem;font-weight:700}.h2go:hover{background:var(--sun)}
 .h2ln{min-height:44px;border:0;background:transparent;color:var(--hdink);font:inherit;font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .drow{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}.dcell{flex:1 1 140px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -2637,7 +2638,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 150";
+const APP_VERSION="03/12/2026 · 151";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
