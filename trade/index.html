@@ -307,6 +307,9 @@ b.c1,b.c2,b.c3,b.c4,b.c5{font-weight:700}
 .psc .pr{margin-top:9px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--up) 13%,transparent);font-size:.88rem;line-height:1.4}
 #subnav,.chseg.sub3{margin:0 0 14px;padding:6px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 nav button.lockd:not([aria-selected="true"]){opacity:.6}
+.rkl{display:block;margin-top:2px;font-weight:700;color:var(--l1)}
+.frb{border-color:var(--acc)}
+.frb p b{font-weight:700}
 .chseg.per{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:3px;margin:2px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .chseg.per .chip{border:0;border-radius:7px;background:transparent;box-shadow:none;padding:6px 16px;font-size:.86rem;font-weight:600;color:var(--mute)}
 .chseg.per .chip.on{background:var(--acc);color:var(--onacc)}
@@ -2692,7 +2695,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 176";
+const APP_VERSION="03/12/2026 · 177";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4255,6 +4258,72 @@ document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-pwa]");if(!b||!BIP)return;
  try{BIP.prompt();await BIP.userChoice}catch(err){}BIP=null;render(false);
 });
+/* v177 : « Ma place du jour » (rang + Top %) et défis entre amis */
+const MYP={rows:null,at:0,load:0};
+function mypTxt(k){
+ const x=MYP.rows&&MYP.rows[k];if(!x||!x.total)return "";
+ const top=Math.max(1,Math.ceil(x.rk*100/x.total)),rk=EN_()?"#"+x.rk:(x.rk===1?"1er":x.rk+"ᵉ");
+ return `🏅 ${rk} ${L("sur","of")} ${x.total}`+(x.total>=10&&top<=50?` · Top ${top} %`:"");
+}
+async function mypLoad(force){
+ if(P.admin||!CL.c||!CL.user)return;
+ if(!force&&MYP.rows&&Date.now()-MYP.at<60000)return;
+ if(MYP.load)return;MYP.load=1;
+ try{const{data,error}=await CL.c.rpc("my_today");if(error)throw error;const o={};(data||[]).forEach(x=>{o[x.kind]={rk:+x.rk,total:+x.total}});MYP.rows=o}
+ catch(e){MYP.rows=MYP.rows||{}}
+ MYP.at=Date.now();MYP.load=0;
+ if(tab==="chal"&&!CHL.det)chalRefresh();
+}
+const FRK="bt-fr";let FR=null;
+const FRN=k=>k==="c"?L("Chrono bougie du jour","Daily candle timer"):k==="m"?L("Chrono calcul du jour","Daily math timer"):k==="defi"?L("Défi du jour","Daily challenge"):L("Simulation du jour","Daily simulation");
+function frMine(k){
+ if(k==="c"||k==="m"){const r=chdGet(k);return r&&r.st==="done"?{sc:r.pts,day:r.day,txt:r.pts+" pts"}:null}
+ if(k==="defi"){const r=chRun();if(!(r&&r.done))return null;const c=r.res.filter(x=>x.ok).length;return{sc:c,day:r.day,txt:c+"/"+CH_N}}
+ if(k==="sim"){const r=simRunLoad();return r&&r.ranked&&r.done&&r.res?{sc:r.res.pct,day:r.day,txt:pctS(r.res.pct)}:null}
+ return null;
+}
+function frShare(k){
+ const m=frMine(k);if(!m)return;
+ const nm=chAnon()?"":(pseudoOf(CL.user)||"");
+ const u=new URL("https://aros-learning.github.io/trade/");
+ u.searchParams.set("ch",k);u.searchParams.set("day",m.day);u.searchParams.set("sc",String(+(+m.sc).toFixed(2)));if(nm)u.searchParams.set("nm",nm);
+ const url=u.toString(),t=L(`🤝 Aros Trade · ${FRN(k)} : ${m.txt}. Tu peux me battre ?`,`🤝 Aros Trade · ${FRN(k)}: ${m.txt}. Can you beat me?`);
+ try{if(navigator.share){navigator.share({text:t,url}).catch(()=>{});return}}catch(e){}
+ try{navigator.clipboard.writeText(t+" "+url).then(()=>flash(L("Lien copié : envoie-le à ton ami.","Link copied: send it to your friend.")),()=>flash(url))}catch(e){flash(url)}
+}
+const frBtn=k=>frMine(k)?`<button class="chip" data-frd="${k}">🤝 ${L("Défier un ami","Challenge a friend")}</button>`:"";
+function frInit(){
+ try{
+  const q=new URLSearchParams(location.search),k=q.get("ch");
+  if(k&&["c","m","defi","sim"].includes(k)){
+   const day=q.get("day")||"",sc=parseFloat(q.get("sc"));
+   if(/^\d{4}-\d{2}-\d{2}$/.test(day)&&isFinite(sc)){
+    let nm=(q.get("nm")||"").slice(0,20);if(!pseudoOk(nm))nm="";
+    FR={k,day,sc,nm};try{localStorage.setItem(FRK,JSON.stringify(FR))}catch(e){}
+    const u=new URL(location.href);["ch","day","sc","nm"].forEach(x=>u.searchParams.delete(x));history.replaceState(null,"",u.pathname+u.search+u.hash);
+    if(hubOpen()){tab="chal";CHL.det=""}
+   }
+  }
+  if(!FR){const o=JSON.parse(localStorage.getItem(FRK)||"null");if(o&&o.k&&/^\d{4}-\d{2}-\d{2}$/.test(o.day||"")&&isFinite(o.sc))FR={k:o.k,day:o.day,sc:+o.sc,nm:pseudoOk(o.nm||"")?o.nm:""}}
+  if(FR&&(Date.parse(parisDay())-Date.parse(FR.day))/864e5>3){FR=null;localStorage.removeItem(FRK)}
+ }catch(e){}
+}
+function frBanner(){
+ if(!FR)return "";
+ const k=FR.k,name=FRN(k),who=esc(FR.nm||L("Un ami","A friend")),val=k==="sim"?pctS(FR.sc):k==="defi"?FR.sc+"/"+CH_N:Math.round(FR.sc)+" pts";
+ const same=FR.day===parisDay(),mine=same?frMine(k):null;
+ const ok=P.admin||(k==="c"||k==="m"?S.unlocked>=CHDMIN[k]:S.unlocked>=NLEV);
+ let body,act="";
+ if(!same)body=L(`<b>${who}</b> : ${val} · ${name} du ${fmtDay(FR.day,{day:"numeric",month:"long"})}. Ce défi est passé : joue celui d’aujourd’hui !`,`<b>${who}</b>: ${val} · ${name} of ${fmtDay(FR.day,{day:"numeric",month:"long"})}. That challenge is over: play today’s!`);
+ else if(mine){
+  const d=+(mine.sc-FR.sc).toFixed(2);
+  body=d>0?L(`Bravo, tu as battu <b>${who}</b> (${val}) avec ${mine.txt} ! 🎉`,`Well done, you beat <b>${who}</b> (${val}) with ${mine.txt}! 🎉`):d<0?L(`<b>${who}</b> reste devant (${val}) : tu as fait ${mine.txt}. Revanche demain !`,`<b>${who}</b> stays ahead (${val}): you scored ${mine.txt}. Rematch tomorrow!`):L(`Égalité avec <b>${who}</b> (${val}) !`,`Tie with <b>${who}</b> (${val})!`);
+ }else{
+  body=L(`<b>${who}</b> a fait ${val} au ${name}. Tu peux faire mieux ?`,`<b>${who}</b> scored ${val} in the ${name}. Can you do better?`);
+  act=ok?`<button class="btn" data-chdet="${k}">${L("Relever le défi","Take the challenge")}</button>`:`<span class="small mute">${L("Ce défi se débloque avec la progression (niveau "+(k==="m"?8:k==="c"?4:11)+").","This challenge unlocks as you progress (level "+(k==="m"?8:k==="c"?4:11)+").")}</span>`;
+ }
+ return `<section class="card frb"><div class="hubt"><b>🤝 ${L("Défi d’un ami","A friend’s challenge")}</b><button class="chip" data-frx="1" aria-label="${L("Fermer","Close")}">✕</button></div><p style="margin:6px 0">${body}</p>${act?`<div class="act">${act}</div>`:""}</section>`;
+}
 /* v175 : mise à jour sans bouton « Actualiser » (appli installée sur ordinateur) : bandeau discret seulement quand une nouvelle version existe */
 let UPDAT=0,UPDV="";
 async function updCheck(manual){
@@ -4358,7 +4427,7 @@ function chResult(r){
  return `<section class="card end"><p class="mute small">${L("Défi du jour terminé","Daily challenge complete")}</p><div class="big">${c}/${CH_N}</div><p class="vt">⏱ ${fmtTot(ms)}${me?` · ${L("Tu es","You are")} ${me.rk}${EN_()?"":"ᵉ"} ${L("du jour","today")}`:""}</p>${maBlock(mood,txt,"",{big:true})}${st}
  ${pf&&pf.streak?`<p>🔥 ${L(`Série : ${pf.streak} jour${pf.streak>1?"s":""} d’affilée`,`Streak: ${pf.streak} day${pf.streak>1?"s":""} in a row`)}</p>`:""}
  <p class="mute small">${L(`Prochain défi dans ${hh} h ${String(mm).padStart(2,"0")} min.`,`Next challenge in ${hh} h ${String(mm).padStart(2,"0")} min.`)}</p>
- <div class="act"><button class="btn" data-chs="board">${L("Voir le classement","See the ranking")}</button><button class="btn sec" data-chs="prof">${L("Mon profil","My profile")}</button></div></section>`;
+ <div class="act"><button class="btn" data-chs="board">${L("Voir le classement","See the ranking")}</button>${frBtn("defi").replace("class=\"chip\"","class=\"btn sec\"")}<button class="btn sec" data-chs="prof">${L("Mes trophées","My trophies")}</button></div></section>`;
 }
 function chToday(){
  if(!P.admin){if(!CL.c)return `<section class="card"><p>${L("Défi indisponible ici.","Challenge unavailable here.")}</p></section>`;if(!CL.user)return chLoginCard()}
@@ -4416,7 +4485,7 @@ async function chSubmit(r){
  try{
   const{error}=await CL.c.from("daily_scores").insert({correct:c,time_ms:ms,pseudo:chNick()});
   if(error&&error.code!=="23505")throw error;
-  r.sent="ok";CHL.board={};CHL.prof=null;CHL.profErr="";
+  r.sent="ok";MYP.at=0;CHL.board={};CHL.prof=null;CHL.profErr="";
  }catch(e){r.sent="err"}
  CHL.sending=false;chSave(r);if(tab==="chal"||tab==="rank")chalRefresh();
 }
@@ -4514,7 +4583,7 @@ async function chdSubmit(kind){
  try{
   const{error}=await CL.c.from("chrono_scores").insert({kind,pts:Math.max(0,Math.min(400,r.pts)),correct:r.corr,time_ms:Math.max(3000,Math.min(400000,r.ms)),pseudo:chNick()});
   if(error&&error.code!=="23505")throw error;
-  r.sent="ok";CHD.board={};
+  r.sent="ok";CHD.board={};MYP.at=0;
  }catch(e){r.sent="err";r.err=chErr(e)}
  CHD.sending=false;chdSave(kind,r);
  if(r.sent==="ok")chdLoad(kind,"day",true);
@@ -4532,7 +4601,7 @@ const chdLogin=()=>`<section class="card"><h2>${L("Connecte-toi pour jouer","Sig
 function chdDoneHtml(r,full){
  const b=CHD.board[r.kind+"day"],me=b&&b.rows&&b.rows.find(x=>x.is_me),sec=secToMidnight(),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60);
  const st=r.sent==="ok"?`<p class="small mute">✓ ${L("Score enregistré dans le classement.","Score saved in the ranking.")}</p>`:r.sent==="err"?`<p class="small" style="color:var(--dn)">${r.err||L("L’envoi a échoué.","Sending failed.")} <button class="chip" data-chdretry="${r.kind}">${L("Réessayer","Retry")}</button></p>`:r.sent==="no"?`<p class="small mute">${P.admin?L("Mode Admin : rien n’est enregistré.","Admin mode: nothing is saved."):L("Score gardé sur ton appareil.","Score kept on your device.")}</p>`:`<p class="small mute">${L("Envoi du score…","Sending your score…")}</p>`;
- return `${full?`<div class="big">${r.pts} pts</div>`:""}<p class="vt">${r.corr}/${SESSION} · ⏱ ${fmtTot(r.ms)}${me?` · ${L("Tu es","You are")} ${me.rk}${EN_()?"":"ᵉ"} ${L("du jour","today")}`:""}</p>${st}<p class="mute small">${L(`Prochain Chrono du jour dans ${hh} h ${String(mm).padStart(2,"0")} min.`,`Next daily timer in ${hh} h ${String(mm).padStart(2,"0")} min.`)}</p>`;
+ return `${full?`<div class="big">${r.pts} pts</div>`:""}<p class="vt">${r.corr}/${SESSION} · ⏱ ${fmtTot(r.ms)}${me?` · ${L("Tu es","You are")} ${me.rk}${EN_()?"":"ᵉ"} ${L("du jour","today")}`:""}</p>${st}<div class="row">${frBtn(r.kind)}</div><p class="mute small">${L(`Prochain Chrono du jour dans ${hh} h ${String(mm).padStart(2,"0")} min.`,`Next daily timer in ${hh} h ${String(mm).padStart(2,"0")} min.`)}</p>`;
 }
 function chdSum(g){
  const kind=g.daily.kind,r=chdGet(kind);
@@ -4569,14 +4638,14 @@ function hubItems(){
  ["c","m"].forEach(k=>{
   const r=chdGet(k),ok=adm||U>=CHDMIN[k],done=r&&r.st==="done";
   items.push({id:k,ico:chIco(k,true),name:k==="c"?L("Chrono bougie du jour","Daily candle timer"):L("Chrono calcul du jour","Daily math timer"),ok,done:!!done,lk:CHDMIN[k],
-   sub:done?`${r.corr}/${SESSION} · ⏱ ${fmtTot(r.ms)}`:r&&r.st==="run"?L("Commencé, non terminé","Started, not finished"):L("10 questions · classement","10 questions · ranking"),st:done?`✓ ${r.pts} pts`:r&&r.st==="run"?"–":L("À jouer","To play")});
+   sub:done?`${r.corr}/${SESSION} · ⏱ ${fmtTot(r.ms)}${mypTxt(k)?`<span class="rkl">${mypTxt(k)}</span>`:""}`:r&&r.st==="run"?L("Commencé, non terminé","Started, not finished"):L("10 questions · classement","10 questions · ranking"),st:done?`✓ ${r.pts} pts`:r&&r.st==="run"?"–":L("À jouer","To play")});
  });
  const dr=chRun(),dd=dr&&dr.done,dok=adm||U>=NLEV;
  items.push({id:"defi",ico:`<span class="hubem">🎯</span>`,name:L("Défi du jour","Daily challenge"),ok:dok,done:!!dd,lk:11,
-  sub:dd?`${dr.res.filter(x=>x.ok).length}/${CH_N} · ⏱ ${fmtTot(dr.res.reduce((a,x)=>a+x.ms,0))}`:L("11 questions, une par niveau","11 questions, one per level"),st:dd?`✓ ${dr.res.filter(x=>x.ok).length}/${CH_N}`:L("À jouer","To play")});
+  sub:dd?`${dr.res.filter(x=>x.ok).length}/${CH_N} · ⏱ ${fmtTot(dr.res.reduce((a,x)=>a+x.ms,0))}${mypTxt("defi")?`<span class="rkl">${mypTxt("defi")}</span>`:""}`:L("11 questions, une par niveau","11 questions, one per level"),st:dd?`✓ ${dr.res.filter(x=>x.ok).length}/${CH_N}`:L("À jouer","To play")});
  const sr=simRunLoad(),sd=sr&&sr.ranked&&sr.done&&sr.res;
  items.push({id:"sim",ico:`<span class="hubem">📈</span>`,name:L("Simulation du jour","Daily simulation"),ok:dok,done:!!sd,lk:11,
-  sub:sd?pctS(sr.res.pct):L("Un scénario, une partie classée","One scenario, one ranked game"),st:sd?`✓ ${pctS(sr.res.pct)}`:L("À jouer","To play")});
+  sub:sd?pctS(sr.res.pct)+(mypTxt("sim")?`<span class="rkl">${mypTxt("sim")}</span>`:""):L("Un scénario, une partie classée","One scenario, one ranked game"),st:sd?`✓ ${pctS(sr.res.pct)}`:L("À jouer","To play")});
  return items;
 }
 function hubHtml(){
@@ -4592,8 +4661,9 @@ function boardHub(){
 }
 function hubDetail(){
  const back=`<div class="hubb"><button class="chip" data-chdet="">${L("← Défis du jour","← Daily challenges")}</button></div>`;
- if(CHL.det==="c"||CHL.det==="m"){CHD.kind=CHL.det;CHD.sub="play";return back+chdPlay()}
- return back+chToday();
+ const fb=FR&&FR.k===CHL.det?frBanner():"";
+ if(CHL.det==="c"||CHL.det==="m"){CHD.kind=CHL.det;CHD.sub="play";return back+fb+chdPlay()}
+ return back+fb+chToday();
 }
 /* ===== Simulateur : argent fictif, données synthétiques, une bougie à la fois ===== */
 const TSIM={HIST:40,PLAY:30,CASH:10000,FEE:.001,KEY:"bt-sim"};
@@ -4643,7 +4713,7 @@ async function simSubmit(s){
   const pct=Math.max(-100,Math.min(300,+s.res.pct.toFixed(2)));
   const{error}=await CL.c.from("sim_scores").insert({pct,pseudo:chNick()});
   if(error&&error.code!=="23505")throw error;
-  s.sent="ok";CHL.sb={};
+  s.sent="ok";MYP.at=0;CHL.sb={};
  }catch(e){s.sent="err"}
  CHL.ssending=false;simRunSave();if(tab==="sim")simTab();
 }
@@ -4733,7 +4803,7 @@ function simResult(s){
  <div class="explain"><p><b>${L("Le scénario était","The scenario was")} : ${name}.</b> ${L(K.tfr,K.ten)}</p><p class="small mute">▲ ${L("achat","buy")} · ▼ ${L("vente","sell")} · ${L("ligne bleue : moyenne mobile (10)","blue line: moving average (10)")}</p></div>
  ${s.ranked?(s.sent==="ok"?`<p class="small mute">✓ ${L("Résultat enregistré dans le classement.","Result saved in the ranking.")}</p>`:s.sent==="err"?`<p class="small" style="color:var(--dn)">${L("Résultat gardé sur ton appareil, mais l’envoi a échoué.","Result kept on your device, but sending failed.")} <button class="chip" data-simretry="1">${L("Réessayer","Retry")}</button></p>`:s.sent==="no"?`<p class="small mute">${L("Essai : rien n’est enregistré.","Trial: nothing is saved.")}</p>`:`<p class="small mute">${L("Envoi du résultat…","Sending result…")}</p>`):""}
  ${s.case&&(s.newB||[]).length?`<p class="small">🏅 ${L("Nouveau badge","New badge")} : ${s.newB.map(id=>{const b=BADGES().find(x=>x.id===id);return b?b.i+" "+b.n:""}).join(", ")}</p>`:""}
- <div class="act">${s.case?`<button class="btn" data-case="${s.case}">${L("Rejouer ce cas","Replay this case")}</button><button class="btn sec" data-simquit="1">${L("Retour aux cas","Back to cases")}</button>`:s.ranked?`<button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button><button class="btn sec" data-simquit="1">${L("Partie libre","Free game")}</button>`:`<button class="btn" data-simgo="free">${L("Rejouer","Play again")}</button><button class="btn sec" data-simquit="1">${L("Retour","Back")}</button>`}</div></section>`;
+ <div class="act">${s.case?`<button class="btn" data-case="${s.case}">${L("Rejouer ce cas","Replay this case")}</button><button class="btn sec" data-simquit="1">${L("Retour aux cas","Back to cases")}</button>`:s.ranked?`<button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button>${frBtn("sim").replace("class=\"chip\"","class=\"btn sec\"")}<button class="btn sec" data-simquit="1">${L("Partie libre","Free game")}</button>`:`<button class="btn" data-simgo="free">${L("Rejouer","Play again")}</button><button class="btn sec" data-simquit="1">${L("Retour","Back")}</button>`}</div></section>`;
 }
 function simView(){
  let s=CHL.sim;
@@ -4877,8 +4947,9 @@ function chalView(){
  chClear();
  if(!hubOpen()){V.innerHTML=hubLock();return}
  CHL.sub="today";
- V.innerHTML=CHL.det?hubDetail():hubHtml();
+ V.innerHTML=CHL.det?hubDetail():frBanner()+hubHtml();
  chAfter();
+ if(!CHL.det)mypLoad();
 }
 function rankView(){
  chClear();
@@ -4905,6 +4976,8 @@ document.addEventListener("click",e=>{
  else if(d.chpick!==undefined)chPick(+d.chpick);
  else if(d.chnext!==undefined)chNext();
  else if(d.chlogin!==undefined){if(CL.c){CL.mode="in";CL.modal=true;modalRender()}}
+ else if(d.frd){frShare(d.frd)}
+ else if(d.frx!==undefined){FR=null;try{localStorage.removeItem(FRK)}catch(err){}chalRefresh()}
  else if(d.chretry!==undefined){const r=chRun();if(r&&r.done){r.sent="";chSave(r);chSubmit(r);chalRefresh()}}
  else if(d.chanon!==undefined){
   const an=!chAnon();try{localStorage.setItem("bt-anon",an?"1":"0")}catch(err){}
@@ -4926,6 +4999,7 @@ document.addEventListener("click",e=>{
  else if(d.simquit!==undefined){const s=CHL.sim;if(s&&s.ranked&&!s.done){simFinish();render(false)}else{CHL.sim=null;CHL.hint=false;simTab()}}
 });
 
+frInit();
 sessRestore();
 render(false);
 </script>
