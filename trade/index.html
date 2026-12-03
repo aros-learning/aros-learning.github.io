@@ -126,7 +126,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .opts.imgs{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .opt.img{padding:8px;display:flex;flex-direction:column;gap:6px}
 .opt svg{width:100%;max-width:none;margin:0;height:auto;display:block;background:var(--bg);border-radius:8px}
-.opt .letter{align-self:flex-start;font:700 .8rem var(--f-head);color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 7px}
+.opt .letter{align-self:flex-start;font:700 .85rem var(--f-head);color:var(--ink);background:var(--accbg);border:1px solid var(--acc);border-radius:6px;padding:0 8px}
 .opt .cap{font-weight:600;font-size:.88rem}
 .fb{font-weight:700;margin:6px 0}
 .explain{border-top:1px solid var(--line);margin-top:10px;padding-top:6px;font-size:.93rem}
@@ -492,6 +492,8 @@ nav button{position:relative}.ndot{position:absolute;top:5px;right:calc(50% - 22
 .tourd{display:flex;gap:6px;justify-content:center;margin:12px 0}.tourd i{width:8px;height:8px;border-radius:50%;background:var(--line)}.tourd i.on{background:var(--acc)}
 .tourb{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px}.tourb .btn{flex:1}.tourl{border:0;background:transparent;color:var(--mute);font:inherit;cursor:pointer;padding:10px 6px}
 .tourq{display:flex;gap:8px;justify-content:center;margin:10px 0 0}.tourq .chip{flex:1;padding:10px 8px;font-size:.95rem}.tourq .chip.right{border-color:var(--up);box-shadow:inset 0 0 0 1px var(--up)}.tourq .chip.on{background:var(--accbg);color:var(--ink);border-color:var(--acc)}.tourq .chip:disabled{opacity:1;cursor:default}.tourc .ma{margin:0 0 8px}.tourc .ma .mav{width:64px;flex:none}.tourc .ma .bub p{margin:2px 0}.tourc .ma .vbtns{display:none}
+.opt .ol{background:var(--accbg);border:1px solid var(--acc);color:var(--ink)}
+.opt.sel .ol,.opt.ok .ol,.opt.ko .ol{border-color:transparent}
 .tourli{list-style:none;padding:0;margin:8px 0}.tourli li{display:flex;gap:10px;align-items:flex-start;margin:8px 0;line-height:1.4}.tourli span{font-size:1.3rem;line-height:1.2}
 
 </style>
@@ -2680,7 +2682,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 169";
+const APP_VERSION="03/12/2026 · 170";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3245,12 +3247,12 @@ function question(){
  q.opts.forEach((o,i)=>{
   let c="opt"+(imgs?" img":" txt"),mk="",hd="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===g.ans){c+=" hit";hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`;hd=`<span class="ahead sad" aria-hidden="true">${ar3Svg("trade","cry",{logo:true,label:""})}</span>`}}
   else if(sel===i)c+=" sel";
-  const letter="ABCD"[i],att=done?"disabled":`data-sel="${i}" aria-pressed="${sel===i}"`;
+  const letter=String(i+1),att=done?"disabled":`data-sel="${i}" aria-pressed="${sel===i}"`;
   h+=imgs
    ?`<button class="${c}" ${att} aria-label="${L("Graphique","Chart")} ${letter}"><span class="letter">${letter}</span>${o.img}${done||q.kind==="ctxrep"?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
    :`<button class="${c}" ${att}><span class="ol">${letter}</span><span class="ot">${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</span></button>`;
  });
- h+=`</div>${g.mode==="chrono"?"":`<p class="kbh" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> ${L("pour répondre (ou A–D)","to answer (or A–D)")} · <kbd>${L("Entrée","Enter")}</kbd> ${L("pour valider / continuer","to check / continue")}</p>`}`;
+ h+=`</div>${g.mode==="chrono"?"":`<p class="kbh" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> ${L("pour répondre","to answer")} · <kbd>${L("Entrée","Enter")}</kbd> ${L("pour valider / continuer","to check / continue")}</p>`}`;
  if(g.mode==="chrono"&&done&&g.lastMsg)h+=`<p class="cmb ${q.opts[g.ans]&&q.opts[g.ans].ok?"ok":"ko"}">${g.lastMsg}</p>`;
  let act;
  if(g.mode==="chrono")act="";
@@ -3856,8 +3858,8 @@ document.addEventListener("keydown",e=>{
   if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable)){if(e.key==="Escape"&&t.blur)t.blur();return}
   if(document.getElementById("tour")){if(e.key==="Escape")tourClose();return}
   if(e.key==="/"&&tab==="lex"){const q=document.getElementById("q");if(q){e.preventDefault();q.focus()}return}
-  const k=e.key.length===1?e.key.toLowerCase():"",dg=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||"");
-  const i=dg?+dg[1]-1:(k?"abcd".indexOf(k):-1);
+  const dg=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||"");
+  const i=dg?+dg[1]-1:-1;
   if(i>=0){const b=document.querySelector(`.opts [data-sel="${i}"]:not([disabled]),.opts [data-chpick="${i}"]:not([disabled])`);if(b){e.preventDefault();b.click()}return}
   if(e.key==="Enter"||e.key===" "){
    if(tn==="BUTTON"&&!t.closest(".qcard,.qact"))return;
@@ -4243,12 +4245,12 @@ function chOpts(q,pick){
  const done=pick!=null,imgs=q.opts.some(o=>o.img);
  let h=`<p class="qp">${q.prompt}</p><div class="opts${imgs?" imgs":""}">`;
  q.opts.forEach((o,i)=>{
-  let c="opt"+(imgs?" img":""),mk="",hd="";
+  let c="opt"+(imgs?" img":" txt"),mk="",hd="";
   if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===pick)hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}else if(i===pick){c+=" ko";mk=`<span class="mk">✗</span>`;hd=`<span class="ahead sad" aria-hidden="true">${ar3Svg("trade","cry",{logo:true,label:""})}</span>`}}
-  const letter="ABCD"[i];
+  const letter=String(i+1);
   h+=imgs
    ?`<button class="${c}" data-chpick="${i}" aria-label="${L("Graphique","Chart")} ${letter}" ${done?"disabled":""}><span class="letter">${letter}</span>${o.img}${done||q.kind==="ctxrep"?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
-   :`<button class="${c}" data-chpick="${i}" ${done?"disabled":""}>${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</button>`;
+   :`<button class="${c}" data-chpick="${i}" ${done?"disabled":""}><span class="ol">${letter}</span><span class="ot">${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</span></button>`;
  });
  return h+"</div>";
 }
