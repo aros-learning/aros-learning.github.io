@@ -307,6 +307,11 @@ b.c1,b.c2,b.c3,b.c4,b.c5{font-weight:700}
 .psc .pr{margin-top:9px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--up) 13%,transparent);font-size:.88rem;line-height:1.4}
 #subnav,.chseg.sub3{margin:0 0 14px;padding:6px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 nav button.lockd:not([aria-selected="true"]){opacity:.6}
+#upd{width:max-content;position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 10px 8px 14px;background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.9rem}
+#upd .btn{padding:6px 12px;min-height:0}
+#upd .chip{padding:4px 9px;min-height:0}
+@media (min-width:900px){html:not(.focus) #upd{bottom:20px}}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}
 @media (max-width:400px){nav button{font-size:.76rem;letter-spacing:-.01em}}
 @media (max-width:340px){nav button{font-size:.68rem}}
 /* mode focus : pendant une série, seules la question et le bouton restent */
@@ -2684,7 +2689,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 174";
+const APP_VERSION="03/12/2026 · 175";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3597,7 +3602,7 @@ function settings(){
  h+=`</section><section class="card"><h2>${L("Mode Admin","Admin mode")}</h2>`;
  if(P.admin)h+=`<p>${L("Mode Admin actif : tous les niveaux sont débloqués. Ta progression de base est conservée.","Admin mode is on: every level is unlocked. Your base progress is kept.")}</p><button class="btn" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button>`;
  else h+=`<p class="mute small">${L("Saisis le code pour tout débloquer sans toucher à ta progression.","Enter the code to unlock everything without touching your progress.")}</p><div class="row2"><input id="code" type="password" autocomplete="off" aria-label="${L("Code admin","Admin code")}" placeholder="${L("Code","Code")}"><button class="btn" data-adm="enter">${L("Valider","Confirm")}</button></div>${codeErr?`<p class="fb">✗ ${L("Code incorrect.","Wrong code.")}</p>`:""}`;
- V.innerHTML=h+`</section><p class="mute small" style="text-align:center;margin-top:12px">Trade · version ${APP_VERSION}<br><a href="../legal/mentions-legales.html" target="_blank" rel="noopener">${L("Mentions légales","Legal notice")}</a> · <a href="../legal/cgv.html" target="_blank" rel="noopener">${L("Conditions de vente","Terms of sale")}</a> · <a href="../legal/confidentialite.html" target="_blank" rel="noopener">${L("Confidentialité","Privacy")}</a></p></div>`;
+ V.innerHTML=h+`</section><p class="mute small" style="text-align:center;margin-top:12px">Trade · version ${APP_VERSION} · <button class="lnk" data-upd="1">${L("Rechercher une mise à jour","Check for updates")}</button><span id="updmsg" role="status"></span><br><a href="../legal/mentions-legales.html" target="_blank" rel="noopener">${L("Mentions légales","Legal notice")}</a> · <a href="../legal/cgv.html" target="_blank" rel="noopener">${L("Conditions de vente","Terms of sale")}</a> · <a href="../legal/confidentialite.html" target="_blank" rel="noopener">${L("Confidentialité","Privacy")}</a></p></div>`;
 }
 
 /* ===== Aros : guide, réactions et évaluation ===== */
@@ -4247,6 +4252,30 @@ document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-pwa]");if(!b||!BIP)return;
  try{BIP.prompt();await BIP.userChoice}catch(err){}BIP=null;render(false);
 });
+/* v175 : mise à jour sans bouton « Actualiser » (appli installée sur ordinateur) : bandeau discret seulement quand une nouvelle version existe */
+let UPDAT=0,UPDV="";
+async function updCheck(manual){
+ try{
+  UPDAT=Date.now();
+  const r=await fetch("index.html?_="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;
+  const m=/const APP_VERSION="([^"]+)"/.exec(await r.text());if(!m)throw 0;
+  if(m[1]!==APP_VERSION){UPDV=m[1];const x=document.getElementById("updmsg");if(x)x.textContent="";updShow();return true}
+  if(manual){const e=document.getElementById("updmsg");if(e)e.textContent=" · "+L("Tu as la dernière version.","You have the latest version.")}
+ }catch(e){if(manual){const x=document.getElementById("updmsg");if(x)x.textContent=" · "+L("Vérification impossible pour le moment.","Could not check right now.")}}
+ return false;
+}
+function updShow(){
+ if(document.getElementById("upd"))return;
+ const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");
+ d.innerHTML=`<span>${L("Nouvelle version disponible","A new version is available")}</span><button class="btn" data-updgo="1">${L("Actualiser","Refresh")}</button><button class="chip" data-updx="1" aria-label="${L("Plus tard","Later")}">✕</button>`;
+ document.body.appendChild(d);
+}
+function updGo(){try{navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})}catch(e){}setTimeout(()=>location.reload(),150)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-upd],[data-updgo],[data-updx]");if(!b)return;
+ if(b.dataset.updgo){updGo()}else if(b.dataset.updx){const u=document.getElementById("upd");if(u)u.remove();UPDAT=Date.now()}else{const x=document.getElementById("updmsg");if(x)x.textContent=" · "+L("Vérification…","Checking…");updCheck(true)}});
+document.addEventListener("keydown",e=>{if(e.key==="F5"||((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==="r")){e.preventDefault();updGo()}});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-UPDAT>10*60*1000)updCheck(false)});
+setTimeout(()=>updCheck(false),4000);setInterval(()=>{if(Date.now()-UPDAT>30*60*1000)updCheck(false)},5*60*1000);
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 /* ===== Défi du jour, classements, profil et simulateur (après le niveau 11) ===== */
 const CH_N=11,CH_CAP=60000;
