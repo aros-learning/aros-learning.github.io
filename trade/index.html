@@ -307,6 +307,26 @@ b.c1,b.c2,b.c3,b.c4,b.c5{font-weight:700}
 .psc .pr{margin-top:9px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--up) 13%,transparent);font-size:.88rem;line-height:1.4}
 #subnav,.chseg.sub3{margin:0 0 14px;padding:6px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 nav button.lockd:not([aria-selected="true"]){opacity:.6}
+/* mode focus : pendant une série, seules la question et le bouton restent */
+html.focus header.top,html.focus nav,html.focus #subnav,html.focus .foot,html.focus .banner{display:none}
+html.focus .wrap{padding-top:12px;padding-bottom:104px}
+.qtop{display:flex;align-items:center;gap:8px;margin:-4px 0 6px -8px}
+.qx{width:44px;height:44px;flex:none;border:0;background:transparent;color:var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.qseg{flex:1;display:flex;gap:4px}.qseg i{flex:1;height:8px;border-radius:99px;background:var(--line)}.qseg i.ok{background:var(--up)}.qseg i.ko{background:var(--dn)}.qseg i.cur{background:var(--acc)}
+.qst{display:flex;align-items:center;gap:3px;font-weight:700;color:var(--l2);padding-right:4px}
+.opt.txt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px}
+.opt .ol{flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.opt .ot{flex:1;min-width:0}
+.opt.sel{border:2px solid var(--acc);background:var(--accbg)}.opt.sel .ol{background:var(--acc);color:var(--onacc)}
+.opt.ok .ol{background:var(--up);color:#fff}.opt.ko .ol{background:var(--dn);color:#fff}
+.qfb{margin-top:12px;border:1px solid var(--line);border-top:4px solid var(--up);border-radius:16px;background:var(--card);padding:12px 14px}.qfb.ko{border-top-color:var(--dn)}
+.qfh{display:flex;align-items:center;gap:10px}
+.qfi{width:32px;height:32px;border-radius:50%;background:var(--up);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}.qfb.ko .qfi{background:var(--dn)}
+.qft{flex:1;font:700 1.2rem var(--f-head);color:var(--up)}.qfb.ko .qft{color:var(--dn)}
+.qfx{font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ok);color:var(--up)}.qfb.ko .qfx{background:var(--ko);color:var(--dn)}
+.qfb .fb{margin:8px 0 0}
+.qact{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--card);border-top:1px solid var(--line)}
+.qval{width:100%;max-width:968px;height:56px;border-radius:16px;font-size:1.05rem}.qval:disabled{opacity:.45;cursor:default}
 .ordt{overflow-x:auto}.ordt .ftab{width:100%;font-size:.78rem}.ordt .ftab th,.ordt .ftab td{padding:5px 5px;text-align:left;vertical-align:top}.fml .lg{font-size:.82rem;color:var(--mute)}.cirows{margin-top:6px}.cirow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}.cirow b{margin-left:auto}.cisw{width:12px;height:12px;border-radius:3px;flex:none}#ci-out svg{display:block;width:100%;height:auto}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
@@ -2573,7 +2593,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 146";
+const APP_VERSION="03/12/2026 · 147";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2786,20 +2806,20 @@ if(VOICES_ON&&!(window.claude&&window.claude.use)&&window.speechSynthesis&&windo
 let tab="play",G=null,resetAsk=false,codeErr=false;
 function startSession(mode){
  if(mode!=="all"&&+mode>S.unlocked)return;
- G={mode,n:0,corr:0,earned:0,streak:0,used:new Set(),cur:null,ans:null,fin:false};
+ G={mode,n:0,corr:0,earned:0,streak:0,used:new Set(),cur:null,ans:null,sel:null,hist:[],fin:false};
  nextQ();
 }
 function nextQ(){
  if(G.n>=SESSION){G.fin=true;S.sessions++;save();return}
  let q=null;
  for(let k=0;k<30&&!q;k++){const c=genQ(pickLevel(G.mode));if(!G.used.has(c.id)||k===29)q=c}
- G.n++;G.cur=q;G.used.add(q.id);G.ans=null;
+ G.n++;G.cur=q;G.used.add(q.id);G.ans=null;G.sel=null;
 }
 /* XP : +10 par bonne réponse, une mauvaise réponse retire PENALTY XP ; cost = XP à gagner DANS le niveau précédent pour débloquer ce niveau (l'XP d'un niveau ne compte que pour le suivant, elle n'est pas dépensée) ; chaque niveau ne rapporte au total que lvCap(n) XP */
 const PENALTY=7,lvCap=n=>n<NLEV?LEVELS[n+1].cost:LEVELS[NLEV].cost,xpIn=n=>Math.min(lvCap(n),(S.lp&&S.lp[n])||0);
 function answer(i){
  const g=G;if(!g||g.ans!==null||!g.cur.opts[i])return;
- const q=g.cur,ok=q.opts[i].ok;g.ans=i;
+ const q=g.cur,ok=q.opts[i].ok;g.ans=i;(g.hist=g.hist||[]).push(ok);
  const st=S.st[q.key]||(S.st[q.key]={s:0,ok:0}),lv=S.lv[q.lv]||(S.lv[q.lv]={s:0,ok:0});
  st.s++;lv.s++;
  S.lp=S.lp||{};
@@ -2808,6 +2828,7 @@ function answer(i){
  else{g.maxed=was0>=cap0;const loss=g.maxed?0:Math.min(PENALTY,S.cr);g.delta=-loss;g.capped=false;S.cr-=loss;S.earned-=loss;g.earned-=loss;S.lp[q.lv]=Math.max(0,(S.lp[q.lv]||0)-loss);g.streak=0;(g.miss=g.miss||[]).push({lv:q.lv,key:q.key})}
  g.react=maReact(ok,g.streak);
  save();render(false);
+ try{const f=document.querySelector(".qfb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(err){}
  if(g.reached){try{const e=document.getElementById("cr");if(e){e.classList.remove("burst");void e.offsetWidth;e.classList.add("burst")}}catch(err){}}
  if(!ok&&TTS&&P.rx)sayExpl(q,true);
 }
@@ -2937,25 +2958,31 @@ function home(){
  V.innerHTML=h;
 }
 function question(){
- const g=G,q=g.cur,done=g.ans!==null,label=g.mode==="all"?L("Mode ALL","ALL mode"):`${L("Niveau","Level")} ${g.mode}`;
- let h=`<div class="card qcard">${TTS?`<div style="text-align:right;margin-bottom:6px"><button class="chip" data-rx="1" role="checkbox" aria-checked="${!P.rx}">${P.rx?"☐":"☑"} ${L("Désactiver les explications vocales","Turn off spoken explanations")}</button></div>`:""}<div class="qhead"><span>${label} · Question ${g.n}/${SESSION}</span><span>${L("Série","Streak")} : ${g.streak} · ${g.earned<0?"−":"+"}${Math.abs(g.earned)} ${L("XP","XP")}</span></div><div class="bar" role="img" aria-label="${L("Progression de la session","Session progress")}"><i style="width:${Math.round((g.n-(done?0:1))/SESSION*100)}%"></i></div>`;
+ const g=G,q=g.cur,done=g.ans!==null,label=g.mode==="all"?L("Mode ALL","ALL mode"):`${L("Niveau","Level")} ${g.mode}`,sel=g.sel==null?null:g.sel,hist=g.hist||[];
+ const seg=Array.from({length:SESSION},(_,k)=>`<i class="${k<hist.length?(hist[k]?"ok":"ko"):k===g.n-1?"cur":""}"></i>`).join("");
+ const FL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C10 8 10.5 5 12 3z"/></svg>';
+ let h=`<div class="card qcard"><div class="qtop"><button class="qx" data-back aria-label="${L("Quitter la série","Leave the session")}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="qseg" role="img" aria-label="${L("Question","Question")} ${g.n} ${L("sur","of")} ${SESSION}">${seg}</div><div class="qst" aria-label="${L("Série","Streak")} : ${g.streak}">${FL}${g.streak}</div></div>${TTS?`<div style="text-align:right;margin-bottom:6px"><button class="chip" data-rx="1" role="checkbox" aria-checked="${!P.rx}">${P.rx?"☐":"☑"} ${L("Désactiver les explications vocales","Turn off spoken explanations")}</button></div>`:""}<div class="qhead"><span>${label} · Question ${g.n}/${SESSION}</span><span>${g.earned<0?"−":"+"}${Math.abs(g.earned)} ${L("XP","XP")}</span></div>`;
  if(g.mode==="all"||q.lv<+g.mode)h+=`<p style="margin:8px 0 0"><span class="tag">${L("Niveau","Level")} ${q.lv}${q.lv<+g.mode?L(" · rappel"," · review"):""}</span></p>`;
  if(q.chart)h+=q.chart;
  const imgs=q.opts.some(o=>o.img);
  h+=`<p class="qp">${q.prompt}</p><div class="opts${imgs?" imgs":""}">`;
  q.opts.forEach((o,i)=>{
-  let c="opt"+(imgs?" img":""),mk="",hd="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===g.ans){c+=" hit";hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`;hd=`<span class="ahead sad" aria-hidden="true">${ar3Svg("trade","cry",{logo:true,label:""})}</span>`}}
-  const letter="ABCD"[i];
+  let c="opt"+(imgs?" img":" txt"),mk="",hd="";if(done){if(o.ok){c+=" ok";mk=`<span class="mk">✓</span>`;if(i===g.ans){c+=" hit";hd=`<span class="ahead" aria-hidden="true">${ar3Svg("trade","joy",{logo:true,label:""})}</span>`}}else if(i===g.ans){c+=" ko";mk=`<span class="mk">✗</span>`;hd=`<span class="ahead sad" aria-hidden="true">${ar3Svg("trade","cry",{logo:true,label:""})}</span>`}}
+  else if(sel===i)c+=" sel";
+  const letter="ABCD"[i],att=done?"disabled":`data-sel="${i}" aria-pressed="${sel===i}"`;
   h+=imgs
-   ?`<button class="${c}" data-a="${i}" aria-label="${L("Graphique","Chart")} ${letter}" ${done?"disabled":""}><span class="letter">${letter}</span>${o.img}${done||q.kind==="ctxrep"?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
-   :`<button class="${c}" data-a="${i}" ${done?"disabled":""}>${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</button>`;
+   ?`<button class="${c}" ${att} aria-label="${L("Graphique","Chart")} ${letter}"><span class="letter">${letter}</span>${o.img}${done||q.kind==="ctxrep"?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
+   :`<button class="${c}" ${att}><span class="ol">${letter}</span><span class="ot">${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</span></button>`;
  });
  h+="</div>";
+ let act;
  if(done){
-  const ok=q.opts[g.ans].ok,rc=g.react||maReact(ok,g.streak);
-  h+=maBlock(rc.mood,rc.text,`<p class="fb${g.reached?" star":""}">${ok?(g.reached?L(`🌟 Bravo ! Seuil atteint : +${g.delta} XP. Ton XP de ce niveau est acquise, elle ne baissera plus.`,`🌟 Well done! Threshold reached: +${g.delta} XP. Your XP for this level is locked in and will no longer drop.`):g.capped?(g.delta>0?L(`✓ Bonne réponse ! +${g.delta} XP (plafond du niveau atteint)`,`✓ Correct! +${g.delta} XP (level cap reached)`):L("✓ Bonne réponse ! Plafond d’XP atteint pour ce niveau : pas d’XP en plus. Passe au niveau suivant.","✓ Correct! XP cap reached for this level: no extra XP. Move on to the next level.")):L(`✓ Bonne réponse ! +${q.pts} XP`,`✓ Correct! +${q.pts} XP`)):L(`✗ Raté${g.delta?` : ${g.delta} XP`:g.maxed?" : 0 XP, ton XP de ce niveau est acquise":""}. La bonne réponse est marquée ✓ et surlignée.`,`✗ Missed${g.delta?`: ${g.delta} XP`:g.maxed?": 0 XP, your XP for this level is locked in":""}. The right answer is marked ✓ and highlighted.`)}</p>`)+`<div class="explain">${q.expl}</div>${TTS?`<div class="vbtns" style="margin-top:8px"><button class="chip" data-xsay="1">${L("🔊 Écouter l’explication","🔊 Listen to the explanation")}</button><button class="chip" data-vpause ${TTSS==="idle"?"hidden":""}>${TTSS==="paused"?L("▶ Reprendre","▶ Resume"):L("⏸ Pause","⏸ Pause")}</button><button class="chip" data-vstop ${TTSS==="idle"?"hidden":""}>${L("⏹ Couper le son","⏹ Stop")}</button></div>`:""}<button class="btn nextb" data-next>${g.n>=SESSION?L("Voir le résultat","See the result"):L("Question suivante","Next question")}</button>`;
- }
- V.innerHTML=h+"</div>";
+  const ok=q.opts[g.ans].ok,rc=g.react||maReact(ok,g.streak),dl=g.delta||0;
+  const note=ok?(g.reached?L(`🌟 Bravo ! Seuil atteint : +${g.delta} XP. Ton XP de ce niveau est acquise, elle ne baissera plus.`,`🌟 Well done! Threshold reached: +${g.delta} XP. Your XP for this level is locked in and will no longer drop.`):g.capped&&!(g.delta>0)?L("Plafond d’XP atteint pour ce niveau : pas d’XP en plus. Passe au niveau suivant.","XP cap reached for this level: no extra XP. Move on to the next level."):g.capped?L("Plafond du niveau atteint.","Level cap reached."):""):L(`La bonne réponse est marquée ✓ et surlignée.${g.maxed?" Ton XP de ce niveau est acquise : elle ne baisse plus.":""}`,`The right answer is marked ✓ and highlighted.${g.maxed?" Your XP for this level is locked in: it no longer drops.":""}`);
+  h+=`<div class="qfb ${ok?"ok":"ko"}"><div class="qfh"><span class="qfi" aria-hidden="true">${ok?"✓":"✗"}</span><span class="qft">${ok?L("Bonne réponse","Correct"):L("Raté","Missed")}</span><span class="qfx">${dl>0?"+":dl<0?"−":""}${Math.abs(dl)} XP</span></div>${note?`<p class="fb${ok&&g.reached?" star":""}">${note}</p>`:""}<div class="explain">${q.expl}</div>${TTS?`<div class="vbtns" style="margin-top:8px"><button class="chip" data-xsay="1">${L("🔊 Écouter l’explication","🔊 Listen to the explanation")}</button><button class="chip" data-vpause ${TTSS==="idle"?"hidden":""}>${TTSS==="paused"?L("▶ Reprendre","▶ Resume"):L("⏸ Pause","⏸ Pause")}</button><button class="chip" data-vstop ${TTSS==="idle"?"hidden":""}>${L("⏹ Couper le son","⏹ Stop")}</button></div>`:""}${maBlock(rc.mood,rc.text,"")}</div>`;
+  act=`<button class="btn qval" data-next>${g.n>=SESSION?L("Voir le résultat","See the result"):L("Question suivante","Next question")}</button>`;
+ }else act=`<button class="btn qval" data-val ${sel===null?"disabled":""}>${L("Valider","Check")}</button>`;
+ V.innerHTML=h+`</div><div class="qact">${act}</div>`;
 }
 function summary(){
  const g=G,nxt=S.unlocked<NLEV&&(S.unlocked<FREE_MAX||isPrem())&&xpIn(S.unlocked)>=LEVELS[S.unlocked+1].cost,v=maVerdict(g);
@@ -3464,6 +3491,7 @@ function head(){
 function render(top){
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab])LASTT[GRP[tab]]=tab;
  applyPrefs();head();
+ try{document.documentElement.classList.toggle("focus",!!(P.av&&tab==="play"&&G&&!G.fin))}catch(e){}
  if(!P.av){chooser();return}
  if(tab==="play")play();else if(tab==="course")courseView();else if(tab==="lex")lexShell();else if(tab==="set")settings();else if(tab==="dash")dash();else if(tab==="chal")chalView();else if(tab==="sim")simTab();else if(tab==="rec")recView();else prog();
  if(P.admin&&tab!=="set")V.innerHTML=`<div class="banner"><span>${L("Mode Admin : tout est débloqué. Ta progression de base est intacte.","Admin mode: everything is unlocked. Your base progress is intact.")}</span><button class="btn sec" data-adm="exit">${L("Revenir à ma progression","Back to my progress")}</button></div>`+V.innerHTML;
@@ -3501,6 +3529,8 @@ document.addEventListener("click",e=>{
  else if(d.cgo){const n=+d.cgo;tab="play";CRS.lv=null;if(n<=S.unlocked){startSession(String(n))}render(true)}
  else if(d.play){tab="play";startSession(d.play);render(true)}
  else if(d.unlock){unlock(+d.unlock)}
+ else if(d.sel!==undefined){const i=+d.sel;if(G&&G.ans===null){if(G.sel===i)answer(i);else{G.sel=i;render(false)}}}
+ else if(d.val!==undefined){if(G&&G.ans===null&&G.sel!==null&&G.sel!==undefined)answer(G.sel)}
  else if(d.a!==undefined){answer(+d.a)}
  else if(d.next!==undefined){nextQ();render(true)}
  else if(d.back!==undefined){G=null;render(true)}
