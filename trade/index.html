@@ -2680,7 +2680,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 168";
+const APP_VERSION="03/12/2026 · 169";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3250,7 +3250,7 @@ function question(){
    ?`<button class="${c}" ${att} aria-label="${L("Graphique","Chart")} ${letter}"><span class="letter">${letter}</span>${o.img}${done||q.kind==="ctxrep"?`<span class="cap">${mk}${o.cap}${hd}</span>`:""}</button>`
    :`<button class="${c}" ${att}><span class="ol">${letter}</span><span class="ot">${hd?`<span class="ohit"><span>${mk}${o.t}</span>${hd}</span>`:`${mk}${o.t}`}</span></button>`;
  });
- h+=`</div>${g.mode==="chrono"?"":`<p class="kbh" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> ${L("pour répondre","to answer")} · <kbd>${L("Entrée","Enter")}</kbd> ${L("pour valider / continuer","to check / continue")}</p>`}`;
+ h+=`</div>${g.mode==="chrono"?"":`<p class="kbh" aria-hidden="true"><kbd>1</kbd>–<kbd>4</kbd> ${L("pour répondre (ou A–D)","to answer (or A–D)")} · <kbd>${L("Entrée","Enter")}</kbd> ${L("pour valider / continuer","to check / continue")}</p>`}`;
  if(g.mode==="chrono"&&done&&g.lastMsg)h+=`<p class="cmb ${q.opts[g.ans]&&q.opts[g.ans].ok?"ok":"ko"}">${g.lastMsg}</p>`;
  let act;
  if(g.mode==="chrono")act="";
@@ -3856,8 +3856,8 @@ document.addEventListener("keydown",e=>{
   if(tn==="INPUT"||tn==="TEXTAREA"||tn==="SELECT"||(t&&t.isContentEditable)){if(e.key==="Escape"&&t.blur)t.blur();return}
   if(document.getElementById("tour")){if(e.key==="Escape")tourClose();return}
   if(e.key==="/"&&tab==="lex"){const q=document.getElementById("q");if(q){e.preventDefault();q.focus()}return}
-  const k=e.key.length===1?e.key.toLowerCase():"";
-  const i=k?("abcd".indexOf(k)>=0?"abcd".indexOf(k):"1234".indexOf(k)):-1;
+  const k=e.key.length===1?e.key.toLowerCase():"",dg=/^(?:Digit|Numpad)([1-4])$/.exec(e.code||"");
+  const i=dg?+dg[1]-1:(k?"abcd".indexOf(k):-1);
   if(i>=0){const b=document.querySelector(`.opts [data-sel="${i}"]:not([disabled]),.opts [data-chpick="${i}"]:not([disabled])`);if(b){e.preventDefault();b.click()}return}
   if(e.key==="Enter"||e.key===" "){
    if(tn==="BUTTON"&&!t.closest(".qcard,.qact"))return;
@@ -3896,7 +3896,7 @@ function tourBody(n){
  }else if(n===2){
   h=maBlock("hello",L("Voilà comment tu progresses.","Here is how you progress."),"")+`<ul class="tourli"><li><span>🎓</span><div>${L("<b>11 niveaux</b>, des bougies seules jusqu’aux décisions de trading. Les niveaux 1 à 4 sont gratuits ; la suite se débloque ensuite.","<b>11 levels</b>, from single candles to trading decisions. Levels 1 to 4 are free; the rest unlocks afterwards.")}</div></li><li><span>🔁</span><div>${L("<b>Erreurs du jour</b> : ce que tu rates revient au bon moment pour s’ancrer.","<b>Today’s mistakes</b>: what you miss comes back at the right time to stick.")}</div></li><li><span>⏱</span><div>${L("<b>Chrono et défis du jour</b> dès le niveau 4 : les mêmes questions pour tous, avec un classement.","<b>Timers and daily challenges</b> from level 4: the same questions for everyone, with a ranking.")}</div></li></ul>`;
  }else{
-  h=maBlock("joy",L("Prêt ? Commence par le niveau 1 : quelques minutes suffisent. Les couleurs te gênent ? Il y a un mode daltonien dans les Paramètres.","Ready? Start with level 1: a few minutes are enough. Colors a problem? There is a colorblind mode in Settings."),"")+`<p class="small mute">${L("Sur ordinateur, les touches A à D répondent et Entrée valide.","On a computer, keys A to D answer and Enter confirms.")}</p>`;
+  h=maBlock("joy",L("Prêt ? Commence par le niveau 1 : quelques minutes suffisent. Les couleurs te gênent ? Il y a un mode daltonien dans les Paramètres.","Ready? Start with level 1: a few minutes are enough. Colors a problem? There is a colorblind mode in Settings."),"")+`<p class="small mute">${L("Sur ordinateur, les touches 1 à 4 répondent et Entrée valide.","On a computer, keys 1 to 4 answer and Enter confirms.")}</p>`;
  }
  const last=n===3;
  return `<div class="tourc">${h}${dots}<div class="tourb">${n===1?`<button class="tourl" data-tourx="1">${L("Passer","Skip")}</button>`:`<button class="tourl" data-tourgo="${n-1}">${L("Retour","Back")}</button>`}<button class="btn" ${nextDis?"disabled":""} data-${last?"tourplay":"tourgo"}="${last?"1":n+1}">${last?L("Commencer le niveau 1","Start level 1"):L("Suivant","Next")}</button></div></div>`;
@@ -3904,7 +3904,7 @@ function tourBody(n){
 function newsBody(){
  const it=[["🎯",L("<b>L’onglet Défi s’ouvre dès le niveau 4</b> : Chrono bougie, Chrono calcul, Défi et Simulation du jour, avec leurs classements.","<b>The Challenge tab opens at level 4</b>: daily candle timer, math timer, challenge and simulation, with rankings.")],
   ["⏱",L("<b>Chrono</b> : plus de temps quand le texte est long.","<b>Timers</b>: more time when the text is long.")],
-  ["⌨️",L("<b>Clavier</b> sur ordinateur : A à D pour répondre, Entrée pour continuer.","<b>Keyboard</b> on computer: A to D to answer, Enter to continue.")],
+  ["⌨️",L("<b>Clavier</b> sur ordinateur : 1 à 4 pour répondre, Entrée pour continuer.","<b>Keyboard</b> on computer: 1 to 4 to answer, Enter to continue.")],
   ["💡",L("<b>Explications courtes d’abord</b>, avec « En savoir plus » (réglable dans les Paramètres).","<b>Short explanations first</b>, with “Read more” (adjustable in Settings).")]];
  return `<div class="tourc"><h2>${L("Quoi de neuf ?","What’s new?")}</h2><ul class="tourli">${it.map(([e,t])=>`<li><span>${e}</span><div>${t}</div></li>`).join("")}</ul><div class="tourb"><button class="btn" data-tourx="1">${L("Compris","Got it")}</button></div></div>`;
 }
