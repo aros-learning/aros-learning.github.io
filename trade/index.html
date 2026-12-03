@@ -307,6 +307,9 @@ b.c1,b.c2,b.c3,b.c4,b.c5{font-weight:700}
 .psc .pr{margin-top:9px;padding:8px 10px;border-radius:8px;background:color-mix(in srgb,var(--up) 13%,transparent);font-size:.88rem;line-height:1.4}
 #subnav,.chseg.sub3{margin:0 0 14px;padding:6px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 nav button.lockd:not([aria-selected="true"]){opacity:.6}
+.chseg.per{display:inline-flex;flex-wrap:nowrap;gap:2px;padding:3px;margin:2px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.chseg.per .chip{border:0;border-radius:7px;background:transparent;box-shadow:none;padding:6px 16px;font-size:.86rem;font-weight:600;color:var(--mute)}
+.chseg.per .chip.on{background:var(--acc);color:var(--onacc)}
 #upd{width:max-content;position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 10px 8px 14px;background:var(--card);color:var(--ink);border:1px solid var(--acc);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:.9rem}
 #upd .btn{padding:6px 12px;min-height:0}
 #upd .chip{padding:4px 9px;min-height:0}
@@ -2689,7 +2692,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 175";
+const APP_VERSION="03/12/2026 · 176";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4367,7 +4370,7 @@ function chToday(){
 function chBoard(){
  if(!CL.user)return chLoginCard();
  const per=CHL.per,b=CHL.board[per],today=parisDay();
- let h=`<div class="chseg">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-chper="${k}">${t}</button>`).join("")+`</div>`;
+ let h=`<div class="chseg per" role="group" aria-label="${L("Période","Period")}">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-chper="${k}">${t}</button>`).join("")+`</div>`;
  const title=per==="day"?L("Aujourd’hui","Today")+" · "+fmtDay(today,{day:"numeric",month:"long"}):per==="week"?L("Cette semaine","This week")+" · "+L("du ","from ")+fmtDay(mondayOf(today),{day:"numeric",month:"short"}):fmtDay(today,{month:"long",year:"numeric"});
  h+=`<section class="card"><h2>${title}</h2>`;
  if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
@@ -4551,7 +4554,7 @@ function chdPlay(){
 function chdBoard(kind,per){
  if(!CL.user)return chdLogin();
  const b=CHD.board[kind+per],today=parisDay();
- let h=`<div class="chseg">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-chper="${k}">${t}</button>`).join("")+`</div>`;
+ let h=`<div class="chseg per" role="group" aria-label="${L("Période","Period")}">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-chper="${k}">${t}</button>`).join("")+`</div>`;
  const title=per==="day"?L("Aujourd’hui","Today")+" · "+fmtDay(today,{day:"numeric",month:"long"}):per==="week"?L("Cette semaine","This week")+" · "+L("du ","from ")+fmtDay(mondayOf(today),{day:"numeric",month:"short"}):fmtDay(today,{month:"long",year:"numeric"});
  h+=`<section class="card"><h2>${chdName(kind)} · ${title}</h2>`;
  if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
@@ -4740,7 +4743,7 @@ function simView(){
 function simBoard(){
  if(!CL.user)return simLoginCard();
  const per=CHL.sper,b=CHL.sb[per],today=parisDay();
- let h=`<div class="chseg">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-sper="${k}">${t}</button>`).join("")+`</div>`;
+ let h=`<div class="chseg per" role="group" aria-label="${L("Période","Period")}">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-sper="${k}">${t}</button>`).join("")+`</div>`;
  const title=per==="day"?L("Aujourd’hui","Today")+" · "+fmtDay(today,{day:"numeric",month:"long"}):per==="week"?L("Cette semaine","This week")+" · "+L("du ","from ")+fmtDay(mondayOf(today),{day:"numeric",month:"short"}):fmtDay(today,{month:"long",year:"numeric"});
  h+=`<section class="card"><h2>${L("Meilleurs investisseurs","Top investors")}</h2><p class="small mute">${title}</p>`;
  if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
