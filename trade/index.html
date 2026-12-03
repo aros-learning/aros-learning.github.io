@@ -308,6 +308,8 @@ b.c1,b.c2,b.c3,b.c4,b.c5{font-weight:700}
 #subnav{position:relative;margin:12px 0 16px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,var(--bg))}
 #subnav::before{content:"";position:absolute;top:-8px;left:var(--ptr,40px);width:14px;height:14px;transform:translateX(-50%) rotate(45deg);background:color-mix(in srgb,var(--acc) 9%,var(--bg));border-left:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-top:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:3px 0 0 0}
 @media (max-width:640px){#subnav::before{display:none}}
+.chseg.sub3{position:relative;margin:-2px 0 16px 14px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--acc) 28%,transparent);border-left:4px solid var(--acc);border-radius:4px 12px 12px 4px;background:color-mix(in srgb,var(--acc) 4%,var(--bg))}
+.chseg.sub3::before{content:"";position:absolute;top:-7px;left:var(--ptr,40px);width:12px;height:12px;transform:translateX(-50%) rotate(45deg);background:color-mix(in srgb,var(--acc) 4%,var(--bg));border-left:1px solid color-mix(in srgb,var(--acc) 28%,transparent);border-top:1px solid color-mix(in srgb,var(--acc) 28%,transparent);border-radius:3px 0 0 0}
 .ordt{overflow-x:auto}.ordt .ftab{width:100%;font-size:.78rem}.ordt .ftab th,.ordt .ftab td{padding:5px 5px;text-align:left;vertical-align:top}.fml .lg{font-size:.82rem;color:var(--mute)}.cirows{margin-top:6px}.cirow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}.cirow b{margin-left:auto}.cisw{width:12px;height:12px;border-radius:3px;flex:none}#ci-out svg{display:block;width:100%;height:auto}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
@@ -2568,7 +2570,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 143";
+const APP_VERSION="03/12/2026 · 144";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3449,12 +3451,14 @@ function head(){
    const o=chOpen(),lab={play:L("Par niveau","By level"),chal:L("Défi","Challenge"),sim:L("Simulateur","Simulator"),course:L("Cours","Course"),lex:L("Lexique","Lexicon"),rec:L("Mon profil","My profile"),prog:L("Progression","Progress"),dash:L("Tableau de bord","Dashboard")};
    sub.innerHTML=GLEAF[g].map(k=>{const lk=(k==="chal"||k==="sim")&&!o;return `<button role="tab" class="chip${tab===k?" on":""}${lk?" lockd":""}" data-tab="${k}" aria-selected="${tab===k}"${lk?` aria-disabled="true"`:""}>${lab[k]}${lk?`<small>${L("(niveau 11)","(level 11)")}</small>`:""}</button>`}).join("")+(g==="game"?`<button class="chip" data-play="all" ${S.unlocked<2?"disabled":""}>${L("Tous niveaux (ALL)","All levels (ALL)")}</button>`:"");
   }}
- requestAnimationFrame(subPtr);
+ requestAnimationFrame(subPtr);requestAnimationFrame(subPtr3);
  $("#gear").setAttribute("aria-label",L("Paramètres","Settings"));$("#gear").setAttribute("title",L("Paramètres","Settings"));$("#gear").setAttribute("aria-pressed",String(tab==="set"));
  $("#foot").textContent=L("Application sérieuse pour s’entraîner à la bourse, dans la bonne humeur. Outil pédagogique, pas un conseil financier. Une figure seule a un pouvoir prédictif limité : le contexte et la confirmation comptent autant.","A serious app to train for the stock market, with a smile. Educational tool, not financial advice. A single pattern has limited predictive power: context and confirmation matter just as much.");
  try{document.title="Trade"}catch(e){}
 }
 function subPtr(){const sb=document.getElementById("subnav"),b=document.querySelector('nav button[aria-selected="true"]');if(!sb||sb.hidden||!b)return;const r=b.getBoundingClientRect(),q=sb.getBoundingClientRect();sb.style.setProperty("--ptr",(r.left+r.width/2-q.left)+"px")}
+function subPtr3(){const c=document.querySelector("#subnav .chip.on"),e=document.querySelector(".chseg.sub3");if(!c||!e)return;const r=c.getBoundingClientRect(),q=e.getBoundingClientRect();e.style.setProperty("--ptr",(r.left+r.width/2-q.left)+"px")}
+window.addEventListener("resize",subPtr3);try{new MutationObserver(()=>requestAnimationFrame(subPtr3)).observe(document.getElementById("view"),{childList:true})}catch(e){}
 window.addEventListener("resize",subPtr);
 function render(top){
  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.grp===GRP[tab])));if(GRP[tab])LASTT[GRP[tab]]=tab;
@@ -4042,7 +4046,7 @@ function simTab(){
  if(!chOpen()){V.innerHTML=`<section class="card"><h2>🔒 ${L("Disponible au niveau 11","Available at level 11")}</h2><p>${L("Le simulateur (argent fictif, scénarios de marché, classement des meilleurs investisseurs) se débloque quand tu atteins le niveau 10.","The simulator (play money, market scenarios, top-investor ranking) unlocks when you reach level 10.")}</p></section>`;return}
  const subs=[["play",L("Jouer","Play")],["board",L("Classement","Ranking")]];
  const live=CHL.sim&&!CHL.sim.done&&simRunLoad();
- V.innerHTML=`<div class="chseg" role="group" aria-label="${L("Sections du simulateur","Simulator sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.ssub===k?" on":""}" data-sims="${k}">${t}</button>`).join("")+`</div>`+(CHL.ssub==="board"?simBoard():simView());
+ V.innerHTML=`<div class="chseg sub3" role="group" aria-label="${L("Sections du simulateur","Simulator sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.ssub===k?" on":""}" data-sims="${k}">${t}</button>`).join("")+`</div>`+(CHL.ssub==="board"?simBoard():simView());
  if(CHL.ssub==="board")simBLoad(CHL.sper);
  else{const r=simRunLoad();if(r&&r.done&&!r.sent&&!CHL.ssending&&!P.admin){CHL.sim=CHL.sim||r;simSubmit(r)}if(!CHL.sim&&CL.user)simBLoad("day")}
 }
@@ -4072,7 +4076,7 @@ function recView(){
 function chalView(){
  chClear();
  const subs=[["today",L("Défi du jour","Daily")],["board",L("Classement","Ranking")],["prof",L("Profil","Profile")]]; 
- let h=!chOpen()?"":`<div class="chseg" role="group" aria-label="${L("Sections du défi","Challenge sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.sub===k?" on":""}" data-chs="${k}">${t}</button>`).join("")+`</div>`;
+ let h=!chOpen()?"":`<div class="chseg sub3" role="group" aria-label="${L("Sections du défi","Challenge sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.sub===k?" on":""}" data-chs="${k}">${t}</button>`).join("")+`</div>`;
  if(!chOpen())h+=`<section class="card"><h2>🔒 ${L("Disponible au niveau 11","Available at level 11")}</h2><p>${L("Le défi du jour, les classements, ton profil de trophées et l’onglet Simulateur se débloquent quand tu atteins le niveau 10.","The daily challenge, rankings, trophy profile and the Simulator tab unlock when you reach level 10.")}</p></section>`;
  else h+=CHL.sub==="today"?chToday():CHL.sub==="board"?chBoard():CHL.sub==="prof"?chProf():chToday();
  V.innerHTML=h;
