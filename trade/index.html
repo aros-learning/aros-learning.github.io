@@ -410,6 +410,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
 .brow.me{background:var(--accbg);outline:2px solid var(--acc)}.brow .rk{font-weight:700;text-align:center}.brow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .nm em{font-style:normal;color:var(--mute)}.brow .sc{font-weight:700;white-space:nowrap}.brow .tm{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.chstats>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.chstats b{display:block;font:700 1.15rem var(--f-head)}.chstats span{display:block;font-size:.78rem;color:var(--mute)}
+.rwshop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rwshop small{display:block;color:var(--mute);margin-top:2px}.rwshop .btn{flex:none;min-width:84px}.rwshop .btn[disabled]{opacity:.5;cursor:not-allowed}
 .trt{width:100%;border-collapse:collapse;margin:6px 0}.trt th,.trt td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}.trt td:first-child{text-align:left;font-weight:600}
 .simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.simbtns .btn{padding-left:6px;padding-right:6px}
 .take.q{display:flex;gap:14px;align-items:center}.take.q>div{min-width:0}.take .tq{flex:0 0 88px;width:88px;height:80px;border-radius:14px;overflow:hidden;display:block}.take .tq svg{display:block;width:100%;height:100%}
@@ -2695,7 +2696,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 177";
+const APP_VERSION="03/12/2026 · 178";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2927,6 +2928,12 @@ function wkCard(){
  return `<section class="wkc"><div class="wkh"><b>${L("Objectifs de la semaine","This week’s goals")}</b><span>${nd>=3?L("Réussis 🎉","Done 🎉"):nd+"/3"}</span></div>${G_.map(g=>{const v=Math.min(g.n,g.v(w));return `<div class="wkr"><span class="wkt">${g.t}</span><span class="wkb" role="img" aria-label="${v}/${g.n}"><i class="${v>=g.n?"d":""}" style="width:${Math.round(v/g.n*100)}%"></i></span><em>${v}/${g.n}</em></div>`}).join("")}</section>`;
 }
 const stRate=k=>{const t=S.st[k];return t&&t.s?{ok:t.ok,r:t.ok/t.s}:{ok:0,r:0}};
+/* ===== Croquettes 🍘 : monnaie gagnée avec les défis du jour (le bilan est calculé par le serveur) ===== */
+const CQI="🍘",CQ_FZ=10,CQ_FZMAX=2,RWK=["defi","c","m","sim"],RWL={at:0,busy:0,seen:0};
+const rwO=k=>(S.rw&&S.rw[k])||{};
+const rwSum=()=>{const t={g:0,s:0,b:0,t:0,p:0};RWK.forEach(k=>{const o=rwO(k);t.g+=o.gold||0;t.s+=o.silver||0;t.b+=o.bronze||0;t.t+=o.top10||0;t.p+=o.played||0});return t};
+const rwCalc=rw=>RWK.reduce((a,k)=>{const o=(rw&&rw[k])||{};return a+(o.played||0)+5*(o.gold||0)+3*(o.silver||0)+2*(o.bronze||0)+2*(o.top10||0)+3*(o.perfect||0)},0);
+const cqBal=()=>Math.max(0,(S.cqE||0)-(S.cqS||0)),fzStock=()=>Math.max(0,(S.fzB||0)-(S.fzU||0));
 const BADGES=()=>{
  const tq=Object.values(S.lv||{}).reduce((a,t)=>a+((t&&t.s)||0),0),mast=FIGS.filter(f=>{const x=stRate(f.id);return x.ok>=10&&x.r>=.8}).length;
  return [
@@ -2951,7 +2958,13 @@ const BADGES=()=>{
  {id:"wk",i:"📅",n:L("Semaine réussie","Great week"),d:L("Atteins les 3 objectifs d’une semaine","Reach all 3 goals in a week"),t:()=>(S.wkDone||0)>=1},
  {id:"lv4",i:"🥉",n:L("Niveau 4","Level 4"),d:L("Débloque le niveau 4","Unlock level 4"),t:()=>S.unlocked>=4},
  {id:"lv8",i:"🥈",n:L("Niveau 8","Level 8"),d:L("Débloque le niveau 8","Unlock level 8"),t:()=>S.unlocked>=8},
- {id:"lv11",i:"🏆",n:L("Niveau 11","Level 11"),d:L("Débloque le niveau 11","Unlock level 11"),t:()=>S.unlocked>=11}];
+ {id:"lv11",i:"🏆",n:L("Niveau 11","Level 11"),d:L("Débloque le niveau 11","Unlock level 11"),t:()=>S.unlocked>=11},
+ {id:"med1",i:"🎖️",n:L("Première médaille","First medal"),d:L("Termine sur le podium d’un défi du jour","Finish on the podium of a daily challenge"),t:()=>{const t=rwSum();return t.g+t.s+t.b>=1}},
+ {id:"gld1",i:"🥇",n:L("Champion du jour","Champion of the day"),d:L("Termine premier d’un défi du jour","Finish first in a daily challenge"),t:()=>rwSum().g>=1},
+ {id:"top10",i:"🌟",n:L("Top 10 %","Top 10%"),d:L("Termine parmi les 10 % meilleurs d’un défi du jour (10 joueurs ou plus)","Finish in the best 10% of a daily challenge (10 players or more)"),t:()=>rwSum().t>=1},
+ {id:"top10x5",i:"🌠",n:L("Habitué du Top 10 %","Top 10% regular"),d:L("5 fois parmi les 10 % meilleurs","5 times in the best 10%"),t:()=>rwSum().t>=5},
+ {id:"med10",i:"🏵️",n:L("10 médailles","10 medals"),d:L("Cumule 10 médailles","Collect 10 medals"),t:()=>{const t=rwSum();return t.g+t.s+t.b>=10}},
+ {id:"cq100",i:"🍘",n:L("Gourmand","Foodie"),d:L("Gagne 100 croquettes","Earn 100 treats"),t:()=>(S.cqE||0)>=100}];
 };
 function badgeCheck(){
  S.bd=S.bd||{};const nw=[];
@@ -3080,7 +3093,7 @@ function answer(i){
  }
  try{(g.log=g.log||[]).push({key:q.key,ok});if(rvUpdate(q.key,ok)){S.rvDone=(S.rvDone||0)+1;(g.mast=g.mast||[]).push(q.key)}g.maxS=Math.max(g.maxS||0,g.streak);const w=wkGet(),dn0=dnum();if(!w.days.includes(dn0))w.days.push(dn0);w.q++;if(ok)w.ok++;wkDoneCheck()}catch(err){}
  try{if(ok){if(g.streak>=5&&g.streak%5===0){sfx("win");vib([25,35,25,35,70])}else{sfx("ok");vib(18)}}else{sfx("ko");vib([60,50,60])}}catch(err){}
- try{const tk=dkey(0);if(!S.dl||S.dl.d!==tk){S.dd=(S.dl&&S.dl.d===dkey(1))?(S.dd||0)+1:1;S.dl={d:tk,n:0}}S.dl.n++;S.ddb=Math.max(S.ddb||0,S.dd||0)}catch(err){}
+ try{const tk=dkey(0);if(!S.dl||S.dl.d!==tk){let ok1=!!(S.dl&&S.dl.d===dkey(1));if(!ok1&&S.dl&&S.dl.d===dkey(2)&&(S.dd||0)>0&&fzStock()>0){S.fzU=(S.fzU||0)+1;ok1=true;try{flash("🧊 "+L("Gel de série utilisé : ta série est sauvée.","Streak freeze used: your streak is safe."))}catch(e){}}S.dd=ok1?(S.dd||0)+1:1;S.dl={d:tk,n:0}}S.dl.n++;S.ddb=Math.max(S.ddb||0,S.dd||0)}catch(err){}
  save();render(false);
  try{const f=document.querySelector(".qfb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(err){}
  if(g.reached){try{const e=document.getElementById("cr");if(e){e.classList.remove("burst");void e.offsetWidth;e.classList.add("burst")}}catch(err){}}
@@ -3192,7 +3205,7 @@ document.addEventListener("click",async e=>{
  }catch(err){PAY.busy=false;PAY.msg=L("Paiement indisponible pour le moment. Réessaie dans un instant.","Payment unavailable right now. Try again in a moment.");PAY.ok=false;render(false)}
 });
 const dkey=o=>{const d=new Date(Date.now()-(o||0)*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-function dayInfo(){const dl=S.dl||{},today=dl.d===dkey(0),alive=today||dl.d===dkey(1);return{streak:alive?(S.dd||0):0,n:today?(dl.n||0):0,today}}
+function dayInfo(){const dl=S.dl||{},today=dl.d===dkey(0),alive=today||dl.d===dkey(1)||(dl.d===dkey(2)&&(S.dd||0)>0&&fzStock()>0);return{streak:alive?(S.dd||0):0,n:today?(dl.n||0):0,today}}
 function home(){
  gate();
  const U=S.unlocked,hm=homeMsg(),di=dayInfo();
@@ -3297,10 +3310,14 @@ function sumDetail(g){
 }
 let HINTSHOWN=false;
 function cmfHint(g){if(UI.hn||g.daily)return "";HINTSHOWN=true;return `<p class="small mute" style="margin:10px 0">💡 ${L("Les couleurs te gênent, ou le texte est trop petit ? Le mode daltonien, la taille du texte, les sons et les vibrations se règlent dans les Paramètres.","Colors a problem, or text too small? Colorblind mode, text size, sounds and vibration are in Settings.")}</p>`}
+function strkLine(){
+ try{const di=dayInfo();if(!di.streak)return "";const z=fzStock();
+  return `<p class="fb">🔥 ${L(`${di.streak} jour${di.streak>1?"s":""} de suite. Reviens demain pour garder ta série.`,`${di.streak} day${di.streak>1?"s":""} in a row. Come back tomorrow to keep your streak.`)}${z?` 🧊 ${L(`(${z} gel${z>1?"s":""} en réserve)`,`(${z} freeze${z>1?"s":""} in stock)`)}`:""}</p>`}catch(e){return ""}
+}
 function summary(){
  const g=G,nxt=S.unlocked<NLEV&&(S.unlocked<FREE_MAX||isPrem())&&xpIn(S.unlocked)>=LEVELS[S.unlocked+1].cost,v=maVerdict(g);
  try{const ex=ariaExtra(g);if(ex)v.text+=" "+ex}catch(e){}
- V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div>${g.mode==="chrono"?`<p class="mute small"><b>${g.pts||0} pts</b>${g.daily?"":` · ${L("record","best")} : ${(g.hi?S.chPtsH:S.chPts)||0} pts`}</p>`:""}<p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${g.mode==="chrono"?chrBilan(g):""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}${g.daily?chdSum(g):""}${cmfHint(g)}<div class="row"${g.daily?` style="display:none"`:""}>${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button><button class="btn sec" data-share>${L("Partager mon résultat","Share my result")}</button></div></div>`;
+ V.innerHTML=`<div class="card end"><p class="mute small">${L("Session terminée","Session complete")}</p><div class="big">${g.corr}/${NQ()}</div>${g.mode==="chrono"?`<p class="mute small"><b>${g.pts||0} pts</b>${g.daily?"":` · ${L("record","best")} : ${(g.hi?S.chPtsH:S.chPts)||0} pts`}</p>`:""}<p class="vt">${v.title}</p>${maBlock(v.mood,v.text,"",{big:true})}<p>${L(`${g.earned<0?"−"+Math.abs(g.earned)+" XP perdue":"+"+g.earned+" XP gagnée"} · solde : ${S.cr}`,`${g.earned<0?"−"+Math.abs(g.earned)+" XP lost":"+"+g.earned+" XP earned"} · balance: ${S.cr}`)}</p>${nxt?`<p class="fb">${L(`Tu peux débloquer le niveau ${S.unlocked+1}.`,`You can unlock level ${S.unlocked+1}.`)}</p>`:""}${strkLine()}${g.mode==="chrono"?chrBilan(g):""}${sumDetail(g)}${v.figs.length?`<div class="fiches"><p class="small mute">${L("Revoir les fiches des points à revoir :","Review the sheets for these points:")}</p><div class="row">${v.figs.map(k=>`<button class="btn sec" data-fiche="${k}">📖 ${fn(FB[k])}</button>`).join("")}</div></div>`:""}${g.daily?chdSum(g):""}${cmfHint(g)}<div class="row"${g.daily?` style="display:none"`:""}>${(g.miss||[]).some(m=>keyLv(m.key)!=null)?`<button class="btn" data-play="miss">${L("Rejouer mes erreurs","Replay my mistakes")}</button>`:""}<button class="btn${(g.miss||[]).some(m=>keyLv(m.key)!=null)?" sec":""}" data-play="${g.mode}">${L("Rejouer","Play again")}</button>${v.lvN?`<button class="btn sec" data-copen="${v.lvN}">${L(`Relire le cours du niveau ${v.lvN}`,`Reread the level ${v.lvN} course`)}</button>`:""}<button class="btn sec" data-back>${L("Retour aux niveaux","Back to levels")}</button><button class="btn sec" data-share>${L("Partager mon résultat","Share my result")}</button></div></div>`;
 }
 function play(){if(!G)home();else if(G.fin)summary();else question()}
 
@@ -4071,9 +4088,10 @@ async function cloudPull(){
   const{data,error}=await CL.c.from("progress").select("data,prefs,cert").eq("user_id",CL.user.id).maybeSingle();
   if(error)throw error;
   if(data){
-   const rd=migrateLv(Object.assign(fresh(),data.data||{}));
+   const rd=migrateLv(Object.assign(fresh(),data.data||{})),kp={};["cqE","cqS","fzB","fzU"].forEach(k=>{kp[k]=SB[k]||0});
    if(rank(rd)>rank(SB)){const keepU=Math.max(SB.unlocked||1,rd.unlocked||1),keepB=Math.max(SB.best||0,rd.best||0);SB=Object.assign(fresh(),rd);SB.unlocked=keepU;SB.best=keepB}
    else{SB.unlocked=Math.max(SB.unlocked||1,rd.unlocked||1);SB.best=Math.max(SB.best||0,rd.best||0)}
+   ["cqE","cqS","fzB","fzU"].forEach(k=>{SB[k]=Math.max(kp[k],rd[k]||0)});
    SB.course=SB.course&&typeof SB.course==="object"?SB.course:{};SB.lp=SB.lp&&typeof SB.lp==="object"?SB.lp:{};
    if(!P.admin)S=SB;
    const p=data.prefs||{};
@@ -4087,7 +4105,7 @@ async function cloudPull(){
   }
   try{const fx=+new URLSearchParams(location.search).get("fixlv");if(fx>=1&&fx<=NLEV){SB.unlocked=fx;if(!P.admin)S=SB;try{localStorage.setItem(KEY,JSON.stringify(SB))}catch(e){}const u=new URL(location.href);u.searchParams.delete("fixlv");history.replaceState(null,"",u.pathname+u.search+u.hash);render(false)}}catch(e){}
   try{dlyMerge(data&&data.data&&data.data.dly)}catch(e){}
-  CL.pulled=true;cloudPush();
+  CL.pulled=true;cloudPush();RWL.at=0;try{rwLoad()}catch(e){}
   CL.msg=L("Progression synchronisée.","Progress synced.");CL.ok=true;
  }catch(e){CL.msg=L("Synchronisation impossible pour le moment : ta progression reste sur cet appareil.","Sync is not possible right now: your progress stays on this device.")+(e&&(e.message||e.code)?" ["+String(e.message||e.code).slice(0,120)+"]":"");CL.ok=false}
  G=null;render(false);
@@ -4267,6 +4285,7 @@ function mypTxt(k){
 }
 async function mypLoad(force){
  if(P.admin||!CL.c||!CL.user)return;
+ rwLoad(force);
  if(!force&&MYP.rows&&Date.now()-MYP.at<60000)return;
  if(MYP.load)return;MYP.load=1;
  try{const{data,error}=await CL.c.rpc("my_today");if(error)throw error;const o={};(data||[]).forEach(x=>{o[x.kind]={rk:+x.rk,total:+x.total}});MYP.rows=o}
@@ -4459,7 +4478,8 @@ function chProf(){
  h+=`</section><section class="card"><h2>${L("Mes trophées","My trophies")}</h2>`;
  if(!p)h+=`<p class="mute small">${CHL.profErr||L("Chargement…","Loading…")}</p>`;
  else h+=`<table class="trt"><thead><tr><th></th><th>🥇</th><th>🥈</th><th>🥉</th></tr></thead><tbody>`+[["day",L("Journaliers","Daily")],["week",L("Hebdomadaires","Weekly")],["month",L("Mensuels","Monthly")]].map(([k,t])=>{const o=tr[k]||{};return `<tr><td>${t}</td><td>${o.gold||0}</td><td>${o.silver||0}</td><td>${o.bronze||0}</td></tr>`}).join("")+`</tbody></table><p class="mute small">${L("Un trophée récompense une place de 1er, 2ᵉ ou 3ᵉ sur une période terminée, avec au moins 2 joueurs.","A trophy rewards a 1st, 2nd or 3rd place over a finished period with at least 2 players.")}</p>`;
- return h+`</section>`;
+ rwLoad();
+ return h+`</section>`+rwCard();
 }
 
 async function chLoad(per,force){
@@ -4469,6 +4489,39 @@ async function chLoad(per,force){
  try{const{data,error}=await CL.c.rpc("daily_board",{p_period:per});if(error)throw error;CHL.board[per]={rows:data||[],at:Date.now()}}
  catch(e){CHL.board[per]={rows:[],at:Date.now(),err:chErr(e)}}
  CHL.load[per]=0;if(tab==="chal"||tab==="rank")chalRefresh();
+}
+async function rwLoad(force){
+ if(P.admin||!CL.c||!CL.user||!CL.pulled||RWL.busy)return;
+ if(!force&&Date.now()-RWL.at<60000)return;
+ RWL.busy=1;
+ try{
+  const{data,error}=await CL.c.rpc("my_rewards");if(error)throw error;
+  if(data&&typeof data==="object"){
+   const old=cqBal();S.rw=data;S.cqE=Math.max(S.cqE||0,rwCalc(data));
+   const g=cqBal()-old,nb=badgeCheck();save();
+   if(RWL.seen){if(g>0)flash("+"+g+" "+CQI+" "+L("croquette"+(g>1?"s":""),"treat"+(g>1?"s":"")));if(nb.length)setTimeout(()=>flash("🏅 "+L("Nouveau badge","New badge")),g>0?2300:0)}
+   RWL.seen=1;RWL.at=Date.now();
+  }else RWL.at=Date.now();
+ }catch(e){RWL.at=Date.now()-30000}
+ RWL.busy=0;
+ if(tab==="rec")recView();else if((tab==="chal"&&!CHL.det)||tab==="rank")chalRefresh();
+}
+function cqBuy(){
+ if(P.admin||cqBal()<CQ_FZ||fzStock()>=CQ_FZMAX)return;
+ S.cqS=(S.cqS||0)+CQ_FZ;S.fzB=(S.fzB||0)+1;save();
+ flash("🧊 "+L("Gel de série acheté.","Streak freeze bought."));
+ if(tab==="rec")recView();else chalRefresh();
+}
+function rwCard(){
+ if(P.admin)return "";
+ const bal=cqBal(),st=fzStock(),can=bal>=CQ_FZ&&st<CQ_FZMAX,NM={defi:L("Défi du jour","Daily challenge"),c:L("Chrono bougie","Candle timer"),m:L("Chrono calcul","Math timer"),sim:L("Simulation","Simulation")};
+ let h=`<section class="card rwc"><h2>${CQI} ${L("Croquettes","Treats")} · ${bal}</h2>`;
+ if(!CL.user)return h+`<p class="mute small">${L("Connecte-toi pour gagner des croquettes avec les défis du jour.","Sign in to earn treats with the daily challenges.")}</p></section>`;
+ h+=`<p class="small">${L("Chaque défi du jour joué rapporte","Each daily challenge played earns")} <b>+1</b> · 🥇 <b>+5</b> · 🥈 <b>+3</b> · 🥉 <b>+2</b> · 🌟 Top 10 % <b>+2</b> · ${L("Défi 11/11","11/11 challenge")} <b>+3</b>.</p>`;
+ h+=`<table class="trt"><thead><tr><th></th><th>🥇</th><th>🥈</th><th>🥉</th><th>🌟</th></tr></thead><tbody>`+RWK.map(k=>{const o=rwO(k);return `<tr><td>${NM[k]}</td><td>${o.gold||0}</td><td>${o.silver||0}</td><td>${o.bronze||0}</td><td>${o.top10||0}</td></tr>`}).join("")+`</tbody></table>`;
+ h+=`<p class="mute small">${L("Les médailles sont comptées le lendemain, quand le classement du jour est définitif. 🌟 = parmi les 10 % meilleurs (à partir de 10 joueurs).","Medals are counted the next day, once the ranking is final. 🌟 = in the best 10% (10 players or more).")}</p>`;
+ h+=`<div class="rwshop"><div><b>🧊 ${L("Gel de série","Streak freeze")}</b><small>${L(`Sauve ta série de jours d’entraînement si tu rates un jour. En réserve : ${st}/${CQ_FZMAX}.`,`Saves your daily training streak if you miss a day. In stock: ${st}/${CQ_FZMAX}.`)}</small></div><button class="btn sec" data-buy="fz"${can?"":" disabled"}>${CQ_FZ} ${CQI}</button></div></section>`;
+ return h;
 }
 async function chProfLoad(force){
  if((CHL.prof&&!force)||CHL.load.prof||!CL.c||!CL.user)return;
@@ -4485,7 +4538,7 @@ async function chSubmit(r){
  try{
   const{error}=await CL.c.from("daily_scores").insert({correct:c,time_ms:ms,pseudo:chNick()});
   if(error&&error.code!=="23505")throw error;
-  r.sent="ok";MYP.at=0;CHL.board={};CHL.prof=null;CHL.profErr="";
+  r.sent="ok";MYP.at=0;RWL.at=0;CHL.board={};CHL.prof=null;CHL.profErr="";
  }catch(e){r.sent="err"}
  CHL.sending=false;chSave(r);if(tab==="chal"||tab==="rank")chalRefresh();
 }
@@ -4583,7 +4636,7 @@ async function chdSubmit(kind){
  try{
   const{error}=await CL.c.from("chrono_scores").insert({kind,pts:Math.max(0,Math.min(400,r.pts)),correct:r.corr,time_ms:Math.max(3000,Math.min(400000,r.ms)),pseudo:chNick()});
   if(error&&error.code!=="23505")throw error;
-  r.sent="ok";CHD.board={};MYP.at=0;
+  r.sent="ok";CHD.board={};MYP.at=0;RWL.at=0;
  }catch(e){r.sent="err";r.err=chErr(e)}
  CHD.sending=false;chdSave(kind,r);
  if(r.sent==="ok")chdLoad(kind,"day",true);
@@ -4713,7 +4766,7 @@ async function simSubmit(s){
   const pct=Math.max(-100,Math.min(300,+s.res.pct.toFixed(2)));
   const{error}=await CL.c.from("sim_scores").insert({pct,pseudo:chNick()});
   if(error&&error.code!=="23505")throw error;
-  s.sent="ok";MYP.at=0;CHL.sb={};
+  s.sent="ok";MYP.at=0;RWL.at=0;CHL.sb={};
  }catch(e){s.sent="err"}
  CHL.ssending=false;simRunSave();if(tab==="sim")simTab();
 }
@@ -4924,7 +4977,7 @@ function recView(){
  const p=CHL.prof,tr=(p&&p.trophies)||{},o=chOpen(),h=simHist(),n=h.length;
  const medals=["day","week","month"].map(k=>({day:L("Journaliers","Daily"),week:L("Hebdomadaires","Weekly"),month:L("Mensuels","Monthly")}[k]+` : 🥇 ${(tr[k]||{}).gold||0} · 🥈 ${(tr[k]||{}).silver||0} · 🥉 ${(tr[k]||{}).bronze||0}`));
  let html=`<section class="card"><div class="rechd"><div class="recav">${maSvg("joy",{logo:true})}</div><div><h2>${esc(nick)}</h2><p class="small mute">${L("Niveau","Level")} ${U}/${NLEV} · ${S.cr} XP</p></div></div></section>`;
- html+=badgesCard();
+ html+=badgesCard()+rwCard();
  html+=`<section class="card"><h2>${L("Défi du jour","Daily challenge")}</h2>`;
  if(!o)html+=`<p class="mute small">🔒 ${L("Médailles et série : disponibles au niveau 11.","Medals and streak: available at level 11.")}</p>`;
  else if(!CL.user&&!P.admin)html+=`<p class="mute small">${L("Connecte-toi pour garder tes médailles.","Sign in to keep your medals.")}</p>`;
@@ -4938,6 +4991,7 @@ function recView(){
  html+=`</section>`;
  V.innerHTML=html;
  if(o&&CL.user&&!p&&!P.admin)chProfLoad();
+ rwLoad();
 }
 
 /* ===== vue de l'onglet Défi ===== */
@@ -4976,6 +5030,7 @@ document.addEventListener("click",e=>{
  else if(d.chpick!==undefined)chPick(+d.chpick);
  else if(d.chnext!==undefined)chNext();
  else if(d.chlogin!==undefined){if(CL.c){CL.mode="in";CL.modal=true;modalRender()}}
+ else if(d.buy==="fz"){cqBuy()}
  else if(d.frd){frShare(d.frd)}
  else if(d.frx!==undefined){FR=null;try{localStorage.removeItem(FRK)}catch(err){}chalRefresh()}
  else if(d.chretry!==undefined){const r=chRun();if(r&&r.done){r.sent="";chSave(r);chSubmit(r);chalRefresh()}}
