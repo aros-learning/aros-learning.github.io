@@ -242,7 +242,7 @@ summary{cursor:pointer;color:var(--acc);font-weight:600}
 .chead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .chead .btn{padding:6px 12px}
 .cles h2{font:700 1.2rem/1.25 var(--f-head);margin:4px 0 8px;text-wrap:balance}
-.cles p{margin:8px 0;max-width:65ch}
+.cles p{margin:8px 0}
 .cdots{display:flex;gap:6px;margin:8px 0}
 .cdots i{flex:1;height:6px;border-radius:99px;background:var(--line)}
 .cdots i.on{background:var(--acc)}
@@ -2679,7 +2679,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 166";
+const APP_VERSION="03/12/2026 · 167";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
