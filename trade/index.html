@@ -348,6 +348,29 @@ html.focus .wrap{padding-top:12px;padding-bottom:104px}
 .ltag{flex:none;font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ok);color:var(--up)}.lrow.cur .ltag{background:var(--acc);color:var(--onacc)}.ltag.lk{background:transparent;color:var(--mute)}
 .lcou{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lrow .lgau{flex:1 1 100%}.lrow .lunl{flex:1 1 100%}
+/* profil : anneau de niveau, chiffres clés, maîtrise par figure */
+.pring{display:flex;align-items:center;gap:16px;margin-bottom:12px}.prg{position:relative;width:88px;height:88px;flex:none}.prg>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.prg b{font:700 1.7rem/1 var(--f-head)}.prg small{font-size:.7rem;color:var(--mute)}
+.ptx{flex:1;min-width:0}.ptx h2{margin:0 0 4px;font:700 1.25rem/1.2 var(--f-head)}.ptx p{margin:0}
+.ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.ptiles>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.ptiles b{display:block;font-size:1.25rem}.ptiles span{font-size:.72rem;color:var(--mute)}
+.pwk{width:100%;margin-bottom:12px}
+.plv{padding:0;margin-top:8px;overflow:hidden}.plvs{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;list-style:none;min-height:56px}.plvs::-webkit-details-marker{display:none}.plv[open] .plvs{border-bottom:1px solid var(--line)}
+.plv .prow2{margin:0 12px}.plv .prow2:last-child{margin-bottom:6px}
+.prow2{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.prow2:last-child{border-bottom:0}
+.pn{flex:1;min-width:0;font-size:.92rem;font-weight:600}.pn small{font-weight:400}
+.pbar{width:80px;height:8px;border-radius:99px;background:var(--line);flex:none;overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px;background:var(--line)}.pbar i.g{background:var(--up)}.pbar i.o{background:var(--l2)}.pbar i.r{background:var(--dn)}
+.ptag{flex:none;min-width:70px;text-align:center;font-size:.72rem;font-weight:700;border-radius:99px;padding:3px 8px;box-sizing:border-box;background:var(--line);color:var(--mute)}
+.ptag.g{background:var(--ok);color:color-mix(in srgb,var(--up) 70%,var(--ink))}.ptag.o{background:color-mix(in srgb,var(--l2) 18%,var(--card));color:color-mix(in srgb,var(--l2) 55%,var(--ink))}.ptag.r{background:var(--ko);color:color-mix(in srgb,var(--dn) 70%,var(--ink))}
+.plvs,.plvs b{color:var(--ink)}.plk{margin-top:8px}.plk .ltx small{white-space:normal}
+@media (max-width:420px){.pbar{width:56px}.ptag{min-width:62px}}
+/* ordinateur : menu vertical à gauche */
+@media (min-width:900px){
+ html:not(.focus) .topin{max-width:1180px}
+ html:not(.focus) .wrap{display:grid;grid-template-columns:210px minmax(0,1fr);column-gap:28px;max-width:1180px;align-content:start}
+ html:not(.focus) nav{grid-column:1;grid-row:1/span 4;position:sticky;top:16px;align-self:start;flex-direction:column;gap:6px;margin:0}
+ html:not(.focus) nav button{display:flex;flex-direction:row;align-items:center;gap:12px;text-align:left;padding:13px 16px;font-size:1rem;border-radius:12px}
+ html:not(.focus) nav button .ic{margin:0}
+ html:not(.focus) #subnav,html:not(.focus) main,html:not(.focus) .foot{grid-column:2}
+}
 .ordt{overflow-x:auto}.ordt .ftab{width:100%;font-size:.78rem}.ordt .ftab th,.ordt .ftab td{padding:5px 5px;text-align:left;vertical-align:top}.fml .lg{font-size:.82rem;color:var(--mute)}.cirows{margin-top:6px}.cirow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}.cirow b{margin-left:auto}.cisw{width:12px;height:12px;border-radius:3px;flex:none}#ci-out svg{display:block;width:100%;height:auto}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
@@ -2614,7 +2637,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 148";
+const APP_VERSION="03/12/2026 · 149";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3072,20 +3095,32 @@ function lexUpdate(){
 }
 
 /* ----- onglet Progression ----- */
+function weakInfo(){
+ const lvOf={};FIGS.forEach(f=>{lvOf[f.id]=f.lv});for(const n in TOPICS)TOPICS[n].forEach(x=>{lvOf["t:"+x.id]=+n});SCEN.forEach(x=>{lvOf["sc:"+x.id]=4});lvOf["anat:pt"]=lvOf["anat:col"]=1;
+ const by={};let tot=0;for(const k in S.st){const t=S.st[k];if(!t||!t.s||!(k in lvOf))continue;if(t.ok/t.s<.5&&lvOf[k]<=S.unlocked){tot++;by[lvOf[k]]=(by[lvOf[k]]||0)+1}}
+ let best=0,bn=0;for(const n in by)if(by[n]>bn){bn=by[n];best=+n}
+ return{tot,lv:best};
+}
 function prog(){
  let s=0,ok=0;for(const n in S.lv){s+=S.lv[n].s;ok+=S.lv[n].ok}
- const p=s?Math.round(ok/s*100):0;
- const pm=progMsg(s,p);let h=maBlock(pm.mood,pm.text)+`<div class="card" style="margin-top:12px"><div class="stats"><div><b>${S.cr}</b><span class="mute small">${L("XP","XP")}</span></div><div><b>${s}</b><span class="mute small">questions</span></div><div><b>${p} %</b><span class="mute small">${L("réussite","success")}</span></div><div><b>${S.best}</b><span class="mute small">${L("meilleure série","best streak")}</span></div><div><b>${S.sessions}</b><span class="mute small">sessions</span></div></div></div>`;
+ const p=s?Math.round(ok/s*100):0,U=Math.min(S.unlocked,NLEV),cap=lvCap(U),cur=xpIn(U),pc_=Math.min(100,Math.round(cur/cap*100)),wk=weakInfo();
+ const pm=progMsg(s,p);
+ let h=`<section class="card pring"><div class="prg" role="img" aria-label="${L("Niveau","Level")} ${U}, ${pc_} %"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="44" cy="44" r="38" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pc_/100*238.76).toFixed(1)} 238.76" transform="rotate(-90 44 44)"/></svg><div><b>${U}</b><small>${L("niveau","level")}</small></div></div><div class="ptx"><h2>${lt(U)}</h2><p class="small mute">${U<NLEV?(cur>=cap?L(`Seuil atteint : tu peux débloquer le niveau ${U+1}.`,`Threshold reached: you can unlock level ${U+1}.`):L(`${cur} / ${cap} XP avant le niveau ${U+1}.`,`${cur} / ${cap} XP before level ${U+1}.`)):`${cur} / ${cap} XP`} ${L(`${S.cr} XP au total.`,`${S.cr} XP in total.`)}</p></div></section>`;
+ h+=`<div class="ptiles"><div><b>${s}</b><span>questions</span></div><div><b>${p} %</b><span>${L("réussite","success")}</span></div><div><b>${S.best}</b><span>${L("meilleure série","best streak")}</span></div><div><b>${S.sessions}</b><span>sessions</span></div></div>`;
+ if(wk.tot)h+=`<button class="btn h2go pwk" data-play="${wk.lv}">${L(`Réviser mes ${wk.tot} point${wk.tot>1?"s":""} faible${wk.tot>1?"s":""} (niveau ${wk.lv})`,`Review my ${wk.tot} weak spot${wk.tot>1?"s":""} (level ${wk.lv})`)}</button>`;
+ h+=maBlock(pm.mood,pm.text);
+ h+=`<h2 class="sub lpart">${L("Maîtrise par niveau","Mastery by level")}</h2>`;
  for(let n=1;n<=NLEV;n++){
   const lp=pct(S.lv[n]);
-  h+=`<div class="card" style="margin-top:12px"><p class="sub">${L("Niveau","Level")} ${n} · ${lt(n)}</p>`;
-  if(n>S.unlocked){h+=`<p class="mute small">${L("Verrouillé","Locked")}${n>FREE_MAX&&!isPrem()?L(` : achat unique de ${PRICE} (onglet Jouer)`,`: one-time purchase of ${PRICE} (Play tab)`):n===S.unlocked+1?L(` : atteins ${LEVELS[n].cost} XP au niveau ${n-1} pour le débloquer`,`: reach ${LEVELS[n].cost} XP at level ${n-1} to unlock`):""}.</p></div>`;continue}
-  h+=`<p class="mute small">${L("XP gagnée dans ce niveau","XP earned in this level")} : ${Math.min(lvCap(n),(S.lp&&S.lp[n])||0)}/${lvCap(n)}</p><p class="mute small">${L("Cours","Course")} : ${readCount(n)}/${COURS[n].lessons.length} ${L("lues","read")}</p><p class="mute small">${lp===null?L("Pas encore joué","Not played yet"):L(`${lp} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${lp}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p>`;
+  if(n>S.unlocked){h+=`<div class="lrow lock plk"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L("Verrouillé","Locked")}${n>FREE_MAX&&!isPrem()?L(` : achat unique de ${PRICE} (onglet Parcours)`,`: one-time purchase of ${PRICE} (Path tab)`):n===S.unlocked+1?L(` : atteins ${LEVELS[n].cost} XP au niveau ${n-1} pour le débloquer`,`: reach ${LEVELS[n].cost} XP at level ${n-1} to unlock`):""}.</small></span></div>`;continue}
+  const c=Math.min(lvCap(n),(S.lp&&S.lp[n])||0),done=c>=lvCap(n);
+  h+=`<details class="card plv"${n===U?" open":""}><summary class="plvs"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${lp===null?L("Pas encore joué","Not played yet"):L(`${lp} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${lp}% correct (${S.lv[n].ok}/${S.lv[n].s})`)} · ${L("cours","course")} ${readCount(n)}/${COURS[n].lessons.length}</small></span><span class="ltag${done?"":" lk"}">${c}/${lvCap(n)} XP</span></summary>`;
   const items=n>=5?TOPICS[n].map(x=>({name:L(x.n[0],x.n[1]),k:"t:"+x.id})):n===4?SCEN.map(x=>({name:L("Scénario ","Scenario ")+x.id.slice(1),k:"sc:"+x.id})):FIGS.filter(f=>f.lv===n).map(f=>({name:fn(f),k:f.id})).concat(n===1?ANATIT():[]);
   h+=items.map(it=>{
    const t=S.st[it.k]||{s:0,ok:0},r=t.s?Math.round(t.ok/t.s*100):0;
-   return `<div class="prow"><div class="line"><span>${it.name}</span><span class="mute small">${t.s?`${r} % (${t.ok}/${t.s})`:L("pas encore vue","not seen yet")}</span></div><div class="bar"><i style="width:${r}%"></i></div></div>`;
-  }).join("")+"</div>";
+   const k=!t.s?"n":(r>=80&&t.s>=3)?"g":r<50?"r":"o",tg={n:L("Pas vu","Not seen"),g:L("Maîtrisé","Mastered"),r:L("À revoir","Review"),o:L("En cours","In progress")}[k];
+   return `<div class="prow2"><span class="pn">${it.name}${t.s?` <small class="mute">(${t.ok}/${t.s})</small>`:""}</span><span class="pbar"><i class="${k}" style="width:${r}%"></i></span><span class="ptag ${k}">${tg}</span></div>`;
+  }).join("")+"</details>";
  }
  h+=`<div class="card" style="margin-top:12px"><p class="mute small">${L("Les figures les moins bien réussies reviennent plus souvent dans les questions.","The patterns you get wrong most often come back more frequently in the questions.")}</p></div>`;
  V.innerHTML=h;
@@ -3494,7 +3529,7 @@ function applyPrefs(){
 const KIB='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.8l2.4 5.2 5.7.6-4.3 3.8 1.2 5.6L10 14l-5 3 1.2-5.6L1.9 7.6l5.7-.6z" fill="#F2B705" stroke="#9A6B00" stroke-width="1" stroke-linejoin="round"/></svg>';
 const gaugeHtml=(cur,cost)=>{const w=Math.min(100,Math.round(cur/cost*100));return `<div class="gauge${cur>=cost?" full":""}" role="img" aria-label="${w} %"><div class="gl"><span>${KIB}${Math.min(cur,cost)} / ${cost}</span><span>${w} %</span></div><div class="gb"><i style="width:${w}%"></i></div></div>`};
 const GRP={play:"play",chal:"chal",sim:"sim",course:"cont",lex:"cont",rec:"prof",prog:"prof",dash:"prof"};
-const GLEAF={play:["play"],chal:["chal"],sim:["sim"],cont:["course","lex"],prof:["rec","prog","dash"]};
+const GLEAF={play:["play"],chal:["chal"],sim:["sim"],cont:["course","lex"],prof:["prog","rec","dash"]};
 const LASTT={};
 const NAVI=(()=>{const w=d=>`<svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;return{
  play:w('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
