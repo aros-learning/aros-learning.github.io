@@ -327,6 +327,27 @@ html.focus .wrap{padding-top:12px;padding-bottom:104px}
 .qfb .fb{margin:8px 0 0}
 .qact{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--card);border-top:1px solid var(--line)}
 .qval{width:100%;max-width:968px;height:56px;border-radius:16px;font-size:1.05rem}.qval:disabled{opacity:.45;cursor:default}
+/* accueil : carte « Reprendre », série du jour, niveaux en lignes compactes */
+.hero2{background:var(--hd);color:var(--hdink);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;margin-bottom:12px;border:1px solid var(--line)}
+.h2top{display:flex;align-items:center;gap:12px}.h2av{flex:none;width:48px;height:48px;border-radius:50%;background:var(--sun);overflow:hidden}.h2av svg{display:block;width:100%;height:100%}
+.h2t{flex:1;min-width:0}.h2k{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}.h2t h2{margin:2px 0 0;font:700 1.35rem/1.15 var(--f-head)}
+.h2ring{position:relative;width:60px;height:60px;flex:none}.h2ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.h2d{margin:0;font-size:.92rem;line-height:1.45;opacity:.9}
+.h2go{height:52px;border:0;border-radius:14px;background:var(--sun);color:#0E2342;font-size:1rem;font-weight:700}.h2go:hover{background:var(--sun)}
+.h2ln{min-height:44px;border:0;background:transparent;color:var(--hdink);font:inherit;font-weight:600;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.drow{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}.dcell{flex:1 1 140px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.dcell.goal{flex:1.3 1 160px;flex-direction:column;align-items:stretch;gap:6px;justify-content:center}.dfl{color:var(--l2);display:flex}.dcell b{display:block;font-size:1.1rem;line-height:1.1}.dcell small{color:var(--mute);font-size:.78rem}
+.dgl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute)}.dgl b{display:inline;font-size:.85rem;color:var(--ink)}.dgb{height:8px;border-radius:99px;background:var(--line)}.dgb i{display:block;height:100%;border-radius:99px;background:var(--acc)}
+.lpart{margin:14px 0 8px;font-size:.95rem;color:var(--mute)}
+.lvl2{display:grid;align-items:start;gap:8px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.lrow{display:flex;align-items:stretch;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:56px;overflow:hidden}.lrow.cur{border:2px solid var(--acc)}
+.lrow.lock{background:var(--bg);border-style:dashed;padding:8px 12px;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.lmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 12px;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.lmain:disabled{opacity:.5;cursor:default}
+.ldot{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;background:var(--line);color:var(--mute)}.ldot.done{background:var(--up);color:#fff}.lrow.cur .ldot{background:var(--sun);color:#0E2342}
+.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx b{font-size:.95rem;line-height:1.25}.ltx small{color:var(--mute);font-size:.8rem;line-height:1.3}
+.ltag{flex:none;font-size:.75rem;font-weight:700;border-radius:99px;padding:3px 10px;background:var(--ok);color:var(--up)}.lrow.cur .ltag{background:var(--acc);color:var(--onacc)}.ltag.lk{background:transparent;color:var(--mute)}
+.lcou{flex:none;width:52px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lrow .lgau{flex:1 1 100%}.lrow .lunl{flex:1 1 100%}
 .ordt{overflow-x:auto}.ordt .ftab{width:100%;font-size:.78rem}.ordt .ftab th,.ordt .ftab td{padding:5px 5px;text-align:left;vertical-align:top}.fml .lg{font-size:.82rem;color:var(--mute)}.cirows{margin-top:6px}.cirow{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:.92rem}.cirow b{margin-left:auto}.cisw{width:12px;height:12px;border-radius:3px;flex:none}#ci-out svg{display:block;width:100%;height:auto}.recav{width:76px;height:76px;flex:none}.rechd{display:flex;gap:14px;align-items:center}.rechd h2{margin:0 0 2px}.chseg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.chseg .chip{padding:5px 10px;font-size:.84rem}.chseg .lab{font-size:.84rem;color:var(--mute);align-self:center;margin-right:2px}.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
@@ -2593,7 +2614,7 @@ const save=()=>{if(P.admin)return;try{localStorage.setItem(KEY,JSON.stringify(SB
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="03/12/2026 · 147";
+const APP_VERSION="03/12/2026 · 148";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2827,6 +2848,7 @@ function answer(i){
  if(ok){st.ok++;lv.ok++;const gain=Math.max(0,Math.min(q.pts,lvCap(q.lv)-(S.lp[q.lv]||0)));g.delta=gain;g.capped=gain<q.pts;S.cr+=gain;S.earned+=gain;g.earned+=gain;S.lp[q.lv]=(S.lp[q.lv]||0)+gain;g.reached=was0<cap0&&S.lp[q.lv]>=cap0;g.corr++;g.streak++;S.best=Math.max(S.best,g.streak)}
  else{g.maxed=was0>=cap0;const loss=g.maxed?0:Math.min(PENALTY,S.cr);g.delta=-loss;g.capped=false;S.cr-=loss;S.earned-=loss;g.earned-=loss;S.lp[q.lv]=Math.max(0,(S.lp[q.lv]||0)-loss);g.streak=0;(g.miss=g.miss||[]).push({lv:q.lv,key:q.key})}
  g.react=maReact(ok,g.streak);
+ try{const tk=dkey(0);if(!S.dl||S.dl.d!==tk){S.dd=(S.dl&&S.dl.d===dkey(1))?(S.dd||0)+1:1;S.dl={d:tk,n:0}}S.dl.n++}catch(err){}
  save();render(false);
  try{const f=document.querySelector(".qfb");if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(err){}
  if(g.reached){try{const e=document.getElementById("cr");if(e){e.classList.remove("burst");void e.offsetWidth;e.classList.add("burst")}}catch(err){}}
@@ -2937,24 +2959,33 @@ document.addEventListener("click",async e=>{
   throw new Error("no url");
  }catch(err){PAY.busy=false;PAY.msg=L("Paiement indisponible pour le moment. Réessaie dans un instant.","Payment unavailable right now. Try again in a moment.");PAY.ok=false;render(false)}
 });
+const dkey=o=>{const d=new Date(Date.now()-(o||0)*864e5);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function dayInfo(){const dl=S.dl||{},today=dl.d===dkey(0),alive=today||dl.d===dkey(1);return{streak:alive?(S.dd||0):0,n:today?(dl.n||0):0,today}}
 function home(){
  gate();
- const U=S.unlocked;
- const hm=homeMsg();let h=maBlock(hm.mood,hm.text,"",{big:true})+`${noteBox()}${installCard()}<div class="card intro"><p><b>${L("Comment ça marche","How it works")}</b></p><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant. Une fois le seuil atteint, ton XP ne baisse plus.","Reach a level’s threshold to unlock the next one. Once reached, your XP can no longer drop.")}</p></div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvs">`;
+ const U=S.unlocked,hm=homeMsg(),di=dayInfo();
+ const T=(U>FREE_MAX&&!isPrem())?FREE_MAX:Math.min(U,NLEV),cap=lvCap(T),cur=xpIn(T),pc_=Math.min(100,Math.round(cur/cap*100)),pT=pct(S.lv[T]);
+ const BK='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3"/></svg>';
+ const FL='<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .2 1.5 1 2 1.5 2C10 8 10.5 5 12 3z"/></svg>';
+ const xpl=T<NLEV?(cur>=cap?L(`Tu peux débloquer le niveau ${T+1}.`,`You can unlock level ${T+1}.`):L(`${cur} / ${cap} XP pour débloquer le niveau ${T+1}.`,`${cur} / ${cap} XP to unlock level ${T+1}.`)):`${cur} / ${cap} XP`;
+ let h=`<section class="hero2"><div class="h2top"><span class="h2av">${maSvg("hello",{logo:true})}</span><div class="h2t"><div class="h2k">${L("Niveau","Level")} ${T} · ${pT===null?L("à commencer","to start"):L("en cours","in progress")}</div><h2>${lt(T)}</h2></div><div class="h2ring" role="img" aria-label="${pc_} %"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pc_/100*163.36).toFixed(1)} 163.36" transform="rotate(-90 30 30)"/></svg><b>${pc_} %</b></div></div><p class="h2d">${ld(T)} ${xpl}</p><button class="btn h2go" data-play="${T}">${pT===null?L("Commencer","Start"):L("Reprendre","Resume")} · ${SESSION} ${L("questions","questions")}</button><button class="h2ln" data-copen="${T}">${L("Lire le cours du niveau","Read the course for level")} ${T}</button></section>`;
+ h+=`<div class="drow"><div class="dcell"><span class="dfl">${FL}</span><div><b>${di.streak} ${L(di.streak>1?"jours":"jour",di.streak>1?"days":"day")}</b><small>${di.streak&&!di.today?L("joue aujourd’hui","play today"):L("de série","streak")}</small></div></div><div class="dcell goal"><div class="dgl"><span>${L("Objectif du jour","Today’s goal")}</span><b>${Math.min(di.n,SESSION)} / ${SESSION}</b></div><div class="dgb"><i style="width:${Math.min(100,Math.round(di.n/SESSION*100))}%"></i></div></div></div>`;
+ h+=maBlock(hm.mood,hm.text,"")+installCard();
+ const rowU=n=>{const L_=LEVELS[n],p=pct(S.lv[n]),c=xpIn(n),cp=lvCap(n),done=c>=cp;
+  return `<div class="lrow${n===T?" cur":""}"><button class="lmain" data-play="${n}"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</small></span><span class="ltag">${done?L("Terminé","Done"):n===T?L("En cours","Current"):`${c}/${cp} XP`}</span></button><button class="lcou" data-copen="${n}" aria-label="${L("Lire le cours du niveau","Read the course for level")} ${n}" title="${L("Cours","Course")}">${BK}</button></div>`};
+ h+=`<h2 class="sub lpart">${L("Partie 1 · Figures de chandeliers (niveaux 1 à 4)","Part 1 · Candlestick patterns (levels 1 to 4)")}</h2><div class="lvl2">`;
  for(let n=1;n<=NLEV;n++){
-  if(n===5)h+=`</div><h2 class="sub" style="margin:14px 0 8px">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 11)","Part 2 · Markets, leverage and risk (levels 5 to 11)")}</h2><div class="lvs">`;
-  const L_=LEVELS[n],p=pct(S.lv[n]);
-  if(n>FREE_MAX&&!isPrem()){h+=n===FREE_MAX+1?paywallCard():`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L("Inclus dans l’achat unique.","Included in the one-time purchase.")}</p></section>`;continue}
-  if(n<=U){
-   h+=`<section class="card lv"><div><span class="tag haussier">${L("Débloqué","Unlocked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p><p class="small">${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</p><div class="act"><button class="btn" data-play="${n}">${L("Jouer le niveau","Play level")} ${n}</button><button class="btn sec" data-copen="${n}">${L("Lire le cours","Read the course")}</button></div></section>`;
-  }else if(n===U+1){
-   const cur=xpIn(n-1),miss=Math.max(0,L_.cost-cur),w=Math.min(100,Math.round(cur/L_.cost*100));
-   h+=`<section class="card lv locked"><div><span class="tag gold">${L("Seuil","Threshold")} : ${L_.cost} XP ${L("au niveau","at level")} ${n-1}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${ld(n)}</p>${gaugeHtml(cur,L_.cost)}<p class="small">${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</p><div class="act"><button class="btn" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div></section>`;
-  }else{
-   h+=`<section class="card lv locked"><div><span class="tag">${L("Verrouillé","Locked")}</span></div><h2>${L("Niveau","Level")} ${n} · ${lt(n)}</h2><p class="small mute">${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</p></section>`;
-  }
+  if(n===5)h+=`</div><h2 class="sub lpart">${L("Partie 2 · Marchés, levier et risque (niveaux 5 à 11)","Part 2 · Markets, leverage and risk (levels 5 to 11)")}</h2><div class="lvl2">`;
+  const L_=LEVELS[n];
+  if(n>FREE_MAX&&!isPrem()){h+=n===FREE_MAX+1?paywallCard():`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L("Inclus dans l’achat unique.","Included in the one-time purchase.")}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;continue}
+  if(n<=U)h+=rowU(n);
+  else if(n===U+1){
+   const c=xpIn(n-1),miss=Math.max(0,L_.cost-c);
+   h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${miss?L(`Il manque ${miss} XP au niveau ${n-1}`,`${miss} XP missing at level ${n-1}`):L("Tu as assez d’XP","You have enough XP")}</small></span><span class="ltag lk">${L("Seuil","Threshold")} ${L_.cost} XP</span><div class="lgau">${gaugeHtml(c,L_.cost)}</div><button class="btn lunl" data-unlock="${n}" ${miss?"disabled":""}>${L("Débloquer le niveau","Unlock level")} ${n}</button></div>`;
+  }else h+=`<div class="lrow lock"><span class="ldot">${n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${L(`Débloque d’abord le niveau ${n-1}.`,`Unlock level ${n-1} first.`)}</small></span><span class="ltag lk">${L("Verrouillé","Locked")}</span></div>`;
  }
- h+=`</div><section class="card lv" style="margin-top:12px"><h2>${L("Mode ALL","ALL mode")}</h2><p class="small mute">${L("Se tester sur tous les niveaux débloqués","Test yourself on every unlocked level")}${U>1?L(` (1 à ${U})`,` (1 to ${U})`):""}${L(", mélangés.",", mixed.")}</p><div class="act"><button class="btn sec" data-play="all" ${U<2?"disabled":""}>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Jouer en mode ALL","Play ALL mode")}</button></div></section>`;
+ h+=`</div><div class="lvl2" style="margin-top:12px"><div class="lrow"><button class="lmain" data-play="all" ${U<2?"disabled":""}><span class="ldot">∞</span><span class="ltx"><b>${L("Mode ALL","ALL mode")}</b><small>${U<2?L("Disponible dès le niveau 2","Available from level 2"):L("Tous les niveaux débloqués, mélangés","Every unlocked level, mixed")+L(` (1 à ${U})`,` (1 to ${U})`)}</small></span></button></div></div>`;
+ h+=`<details class="card intro" style="margin-top:14px"><summary><b>${L("Comment ça marche","How it works")}</b></summary><p class="small">${SESSION} ${L("questions par session","questions per session")}</p><div class="xpr"><div class="xp up"><b>+${LEVELS[1].pts} XP</b><span>${L("Bonne réponse","Right answer")}</span></div><div class="xp dn"><b>−${PENALTY} XP</b><span>${L("Erreur","Mistake")}</span></div></div><p class="small">${L("Atteins le seuil d’un niveau pour débloquer le suivant. Une fois le seuil atteint, ton XP ne baisse plus.","Reach a level’s threshold to unlock the next one. Once reached, your XP can no longer drop.")}</p></details>${noteBox()}`;
  V.innerHTML=h;
 }
 function question(){
