@@ -434,7 +434,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .top .cr{background:var(--sun);color:#0E2342;border:0}
 .top .cq{cursor:pointer;margin-right:6px}
 @media (max-width:440px){.topin{flex-wrap:nowrap;gap:8px}.hr{flex:none;gap:5px}.top .cr{padding:4px 9px;font-size:.88rem}.top .cq{margin-right:0}.brand h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.05rem}.top .gear{width:34px;height:34px}}
-@media (max-width:340px){.brand h1{display:none}}.top .cq:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:340px){.brand h1{display:none}}.topin.hw{flex-wrap:wrap}.topin.hw .brand h1{display:block;overflow:visible;white-space:normal}.topin.hw .hr{margin-left:auto}.top .cq:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .top .gear{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);color:#fff}
 .top .gear[aria-pressed="true"]{background:var(--sun);border-color:var(--sun);color:#0E2342}
 .top .adm{background:var(--dn);color:#fff}
@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 210";
+const APP_VERSION="05/12/2026 · 211";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3865,8 +3865,10 @@ const NAVI=(()=>{const w=d=>`<svg class="ic" viewBox="0 0 24 24" width="22" heig
  rank:w('<path d="M8 21V12H4v9M14 21V4h-4v17M20 21v-6h-4v6M3 21h18"/>'),
  cont:w('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5c.8 0 1.5-.7 1.5-1.5z"/><path d="M7 8h2M15 8h2M7 11h2M15 11h2"/>'),
  prof:w('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6"/>')}})();
+function hdFit(){try{const t=document.querySelector(".topin"),h=document.getElementById("ttl");if(!t||!h)return;t.classList.remove("hw");const br=t.querySelector(".brand"),hr=t.querySelector(".hr"),bt=br.getBoundingClientRect(),ht=hr.getBoundingClientRect();if(t.scrollWidth>t.clientWidth+1||h.scrollWidth>h.clientWidth+1||(bt.right>ht.left+1&&bt.top<ht.bottom&&ht.top<bt.bottom)||br.scrollWidth>br.clientWidth+1)t.classList.add("hw")}catch(e){}}
+window.addEventListener("resize",hdFit);try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hdFit)}catch(e){}
 function head(){
- $("#cr").textContent=S.cr+L(" XP"," XP");cqHead();
+ $("#cr").textContent=S.cr+L(" XP"," XP");cqHead();setTimeout(hdFit,0);
  $("#adm").hidden=!P.admin;
  $("#ttl").textContent="Aros Trade";$("#logo").innerHTML=maSvg("hello",{logo:true});
  {const o=chOpen();$("#g-play").innerHTML=NAVI.play+L("Parcours","Path");$("#g-chal").innerHTML=NAVI.chal+L("Défis","Challenges");try{const td=hubTodo();if(td>0)$("#g-chal").insertAdjacentHTML("beforeend",`<i class="ndot" role="img" aria-label="${td} ${L("défi(s) du jour à jouer","daily challenge(s) to play")}"></i>`)}catch(e){}netUpdate();$("#g-rank").innerHTML=NAVI.rank+L("Classement","Ranking");$("#g-cont").innerHTML=NAVI.cont+L("Cours","Course");$("#g-prof").innerHTML=NAVI.prof+L("Profil","Profile");
