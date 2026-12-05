@@ -2701,7 +2701,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 199";
+const APP_VERSION="05/12/2026 · 200";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4124,17 +4124,25 @@ function savePrefsLocal(){try{localStorage.setItem(PKEY,JSON.stringify({lang:P.l
 const DLYK=[["defi",()=>CHK],["c",()=>CHDK+"c"],["m",()=>CHDK+"m"],["sim",()=>SRK]];
 function dlyLocal(){
  const o={day:parisDay(),r:{}},uid=chUid();
- for(const[k,key]of DLYK){try{const r=JSON.parse(localStorage.getItem(key())||"null");if(r&&r.day===o.day&&r.uid===uid){if(k==="sim"){const w=Object.assign({},r);delete w.cs;o.r[k]=w}else o.r[k]=r}}catch(e){}}
+ for(const[k,key]of DLYK){try{const r=JSON.parse(localStorage.getItem(key())||"null");if(r&&r.day===o.day&&r.uid===uid&&!dlyOld(k,r)){if(k==="sim"){const w=Object.assign({},r);delete w.cs;o.r[k]=w}else o.r[k]=r}}catch(e){}}
+ if(CL.dlyRs&&CL.dlyRs.day===o.day)o.rs=CL.dlyRs;
  return o;
 }
 const dlyRank=(k,r)=>!r?-1:k==="defi"?(r.done?1e3:(r.res||[]).length):k==="sim"?(r.done?1e3:(r.i||0)):(r.st==="done"?2:1);
+/* remise à zéro d'un défi du jour décidée sur le serveur (dly.rs = {day, k:{sim:horodatage}}) : les parties commencées avant sont oubliées */
+function dlyOld(k,r){const rs=CL.dlyRs;return!!(rs&&rs.day===parisDay()&&rs.k&&rs.k[k]&&r&&(r.t0||0)<rs.k[k])}
 function dlyMerge(rd){
  let ch=false;
  try{
-  if(!rd||rd.day!==parisDay()||!rd.r)return false;
+  if(rd&&rd.rs&&rd.rs.day===parisDay()&&rd.rs.k){
+   CL.dlyRs=rd.rs;
+   for(const[k,key]of DLYK){let lr=null;try{lr=JSON.parse(localStorage.getItem(key())||"null")}catch(e){}if(lr&&dlyOld(k,lr)){localStorage.removeItem(key());ch=true}}
+   if(CHL.sim&&CHL.sim.ranked&&dlyOld("sim",CHL.sim)){CHL.sim=null;ch=true}
+  }
+  if(!rd||rd.day!==parisDay()||!rd.r)return ch;
   const uid=chUid();
   for(const[k,key]of DLYK){
-   const rr=rd.r[k];if(!rr||rr.uid!==uid||rr.day!==rd.day)continue;
+   const rr=rd.r[k];if(!rr||rr.uid!==uid||rr.day!==rd.day||dlyOld(k,rr))continue;
    let lr=null;try{lr=JSON.parse(localStorage.getItem(key())||"null")}catch(e){}
    if(lr&&(lr.day!==rd.day||lr.uid!==uid))lr=null;
    if(dlyRank(k,rr)>dlyRank(k,lr)){
@@ -4926,14 +4934,14 @@ function simDaily(day){const ks=Object.keys(SIMK),k=ks[hashSeed("aros-sim-"+day)
 const SRK="bt-sim-run";
 function simRunLoad(){
  if(P.admin)return CHL.sadm&&CHL.sadm.day===parisDay()?CHL.sadm:null;
- try{const r=JSON.parse(localStorage.getItem(SRK)||"null");return r&&r.day===parisDay()&&r.uid===chUid()?r:null}catch(e){return null}
+ try{const r=JSON.parse(localStorage.getItem(SRK)||"null");return r&&r.day===parisDay()&&r.uid===chUid()&&!dlyOld("sim",r)?r:null}catch(e){return null}
 }
 function simRunSave(){const s=CHL.sim;if(!s||!s.ranked)return;if(P.admin){CHL.sadm=s;return}try{localStorage.setItem(SRK,JSON.stringify(s))}catch(e){}try{cloudPush()}catch(e){}}
 function simStartRanked(){
  if(!P.admin&&!CL.user)return;
  if(simRunLoad())return;
  const d=simDaily(parisDay());simStart(d.kind,d.cs);
- Object.assign(CHL.sim,{ranked:true,day:parisDay(),uid:chUid(),sent:""});simRunSave();
+ Object.assign(CHL.sim,{ranked:true,day:parisDay(),uid:chUid(),sent:"",t0:Date.now()});simRunSave();
 }
 async function simSubmit(s){
  if(CHL.ssending)return;
