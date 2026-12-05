@@ -408,6 +408,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .chrules{background:var(--accbg);border-radius:10px;padding:8px 12px;margin:10px 0}.chrules p{margin:6px 0;font-size:.93rem}
 .chtm{font-variant-numeric:tabular-nums}.chtm b{display:inline-block;min-width:3.4em;text-align:right}
 .brows{display:flex;flex-direction:column;gap:4px}.brow{display:grid;grid-template-columns:2.4em 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:var(--bg);font-size:.93rem}
+.plsr{display:flex;gap:8px;align-items:center;margin:8px 0}.plsr input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}.plrow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.plrow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.brow[data-plnick]{cursor:pointer}.brow[data-plnick] .nm{text-decoration:underline dotted;text-underline-offset:3px}
 .brow.me{background:var(--accbg);outline:2px solid var(--acc)}.brow .rk{font-weight:700;text-align:center}.brow .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .nm em{font-style:normal;color:var(--mute)}.brow .sc{font-weight:700;white-space:nowrap}.brow .tm{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .chstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.chstats>div{background:var(--bg);border-radius:12px;padding:10px 6px;text-align:center}.chstats b{display:block;font:700 1.15rem var(--f-head)}.chstats span{display:block;font-size:.78rem;color:var(--mute)}
 .rwc{scroll-margin-top:84px}
@@ -2701,7 +2702,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 201";
+const APP_VERSION="05/12/2026 · 202";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -4089,7 +4090,7 @@ const rank=o=>((o&&o.sessions)||0)*1e6+((o&&o.earned)||0);
 function cloudPush(){
  if(!CL.c||!CL.user||P.admin||!CL.pulled)return;
  clearTimeout(CL.t);
- CL.t=setTimeout(async()=>{try{try{await dlyPullMerge()}catch(e){}SB.dly=dlyLocal();await CL.c.from("progress").upsert({user_id:CL.user.id,data:SB,prefs:{lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme},cert:CERT,updated_at:new Date().toISOString()})}catch(e){}},1500);
+ CL.t=setTimeout(async()=>{try{try{await dlyPullMerge()}catch(e){}SB.dly=dlyLocal();await CL.c.from("progress").upsert({user_id:CL.user.id,data:SB,prefs:{lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme,an:chAnon()?1:0},cert:CERT,updated_at:new Date().toISOString()})}catch(e){}},1500);
 }
 async function cloudPull(){
  if(!CL.c||!CL.user)return;
@@ -4483,7 +4484,7 @@ function chBoard(){
  if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
  else if(b.err)h+=`<p class="mute small">${b.err}</p>`;
  else if(!b.rows.length)h+=`<p>${per==="day"?L("Personne n’a encore joué aujourd’hui. Sois le premier !","Nobody has played today yet. Be the first!"):L("Pas encore de score sur cette période.","No score yet for this period.")}</p>`;
- else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk;return `<div class="brow${x.is_me?" me":""}"><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc">${per==="day"?`${x.score}/${CH_N}`:`${x.score} ${L("bonnes","right")} · ${x.nb_days} ${L("j","d")}`}</span><span class="tm">${fmtTot(x.total_ms)}</span></div>`}).join("")+`</div>`;
+ else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk;return `<div class="brow${x.is_me?" me":""}"${plAttr(x)}><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc">${per==="day"?`${x.score}/${CH_N}`:`${x.score} ${L("bonnes","right")} · ${x.nb_days} ${L("j","d")}`}</span><span class="tm">${fmtTot(x.total_ms)}</span></div>`}).join("")+`</div>`;
  h+=`<p class="mute small" style="margin-top:10px">${per==="day"?L("Bonnes réponses d’abord ; à égalité, le temps total le plus court passe devant.","Right answers first; on a tie, the shortest total time ranks higher."):L("Total des bonnes réponses sur la période ; à égalité, le temps total le plus court.","Total right answers over the period; on a tie, the shortest total time.")}</p></section>`;
  return h;
 }
@@ -4853,7 +4854,7 @@ function chdBoard(kind,per){
  if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
  else if(b.err)h+=`<p class="mute small">${b.err}</p>`;
  else if(!b.rows.length)h+=`<p>${per==="day"?L("Personne n’a encore joué aujourd’hui. Sois le premier !","Nobody has played today yet. Be the first!"):L("Pas encore de score sur cette période.","No score yet for this period.")}</p>`;
- else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk;return `<div class="brow${x.is_me?" me":""}"><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc">${x.pts} pts${per==="day"?"":` · ${x.nb_days} ${L("j","d")}`}</span><span class="tm">${per==="day"?x.correct+"/"+SESSION+" · ":""}${fmtTot(x.total_ms)}</span></div>`}).join("")+`</div>`;
+ else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk;return `<div class="brow${x.is_me?" me":""}"${plAttr(x)}><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc">${x.pts} pts${per==="day"?"":` · ${x.nb_days} ${L("j","d")}`}</span><span class="tm">${per==="day"?x.correct+"/"+SESSION+" · ":""}${fmtTot(x.total_ms)}</span></div>`}).join("")+`</div>`;
  return h+`<p class="mute small" style="margin-top:10px">${L("Total de points d’abord ; à égalité, le temps total le plus court passe devant.","Total points first; on a tie, the shortest total time ranks higher.")}</p></section>`;
 }
 /* ===== Onglet Défi = « ce que je fais aujourd'hui » : liste des 4 défis du jour, classements communs, profil ===== */
@@ -5202,7 +5203,7 @@ function simBoard(){
  else if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
  else if(b.err)h+=`<p class="mute small">${b.err}</p>`;
  else if(!b.rows.length)h+=`<p>${per==="day"?L("Personne n’a encore joué aujourd’hui. Sois le premier !","Nobody has played today yet. Be the first!"):L("Pas encore de score sur cette période.","No score yet for this period.")}</p>`;
- else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk,v=+x.score;return `<div class="brow${x.is_me?" me":""}"><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc" style="color:var(${pts?"--ink":v>=0?"--up":"--dn"})">${pts?ptsS(v):pctS(v)}</span><span class="tm">${per==="day"?"":x.nb_days+" "+L("j","d")}</span></div>`}).join("")+`</div>`;
+ else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk,v=+x.score;return `<div class="brow${x.is_me?" me":""}"${plAttr(x)}><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc" style="color:var(${pts?"--ink":v>=0?"--up":"--dn"})">${pts?ptsS(v):pctS(v)}</span><span class="tm">${per==="day"?"":x.nb_days+" "+L("j","d")}</span></div>`}).join("")+`</div>`;
  h+=`<p class="mute small" style="margin-top:10px">${per==="day"?L("Score de la simulation du jour (rendement corrigé du risque) : même scénario pour tous.","Daily simulation score (risk-adjusted return): same scenario for everyone."):L("Points de place gagnés chaque jour : 1er = 10 pts, 2ᵉ = 9 pts … 10ᵉ = 1 pt. Ainsi, un seul gros coup de chance ne suffit pas : la régularité paie. Les 3 premiers d’une semaine ou d’un mois terminé gagnent une médaille et des croquettes.","Place points earned each day: 1st = 10 pts, 2nd = 9 pts … 10th = 1 pt. One lucky day is not enough: consistency pays. The top 3 of a finished week or month win a medal and treats.")}</p></section>`;
  return h;
 }
@@ -5337,13 +5338,80 @@ function chalView(){
 function rankView(){
  chClear();
  if(!hubOpen()){V.innerHTML=hubLock();return}
- if(CHL.sub!=="prof")CHL.sub="board";
- const subs=[["board",L("Classements","Rankings")],["prof",L("Mes trophées","My trophies")]];
+ if(CHL.sub!=="prof"&&CHL.sub!=="pl")CHL.sub="board";
+ const subs=[["board",L("Classements","Rankings")],["pl",L("Joueurs","Players")],["prof",L("Mes trophées","My trophies")]];
  let h=`<div class="chseg sub3" role="group" aria-label="${L("Sections des classements","Ranking sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.sub===k?" on":""}" data-chs="${k}">${t}</button>`).join("")+`</div>`;
- h+=CHL.sub==="prof"?chProf():boardHub();
+ h+=CHL.sub==="prof"?chProf():CHL.sub==="pl"?plHtml():boardHub();
  V.innerHTML=h;
  chAfter();
 }
+
+/* ===== Joueurs : recherche par pseudo et profil public (supabase/profils.sql) ===== */
+const plSt={q:"",res:null,busy:0,err:"",pv:null,pvErr:"",pvBusy:0};
+const plAttr=x=>{const n=x&&String(x.nick||"");return n&&!x.is_me&&n!=="Anonyme"&&CL.user?` data-plnick="${esc(n)}" role="button" tabindex="0"`:""};
+const plErr=e=>/PGRST202|42883|does not exist|schema cache|404/i.test(String(e&&(e.code+" "+e.message)))?L("La recherche de joueurs n’est pas encore activée sur le serveur.","Player search is not enabled on the server yet."):L("Recherche indisponible pour le moment.","Search unavailable right now.");
+const plRefresh=()=>{if(tab==="rank"&&CHL.sub==="pl")rankView()};
+async function plSearch(q,auto){
+ q=String(q||"").trim().slice(0,20);plSt.q=q;plSt.err="";plSt.pv=null;plSt.pvErr="";
+ if(q.length<2){plSt.res=null;plSt.err=L("Tape au moins 2 lettres.","Type at least 2 letters.");plRefresh();return}
+ if(!CL.c||!CL.user)return;
+ plSt.busy=1;plRefresh();
+ try{const{data,error}=await CL.c.rpc("player_search",{p_q:q});if(error)throw error;plSt.res=Array.isArray(data)?data:[]}
+ catch(e){plSt.res=null;plSt.err=plErr(e)}
+ plSt.busy=0;
+ if(auto&&plSt.res&&plSt.res.length){const ex=plSt.res.filter(r=>String(r.nick).toLowerCase()===q.toLowerCase());if(ex.length===1){plOpen(ex[0].uid);return}}
+ plRefresh();
+}
+async function plOpen(uid){
+ if(!CL.c||!CL.user)return;
+ plSt.pvBusy=1;plSt.pvErr="";plSt.pv=null;plRefresh();
+ try{const{data,error}=await CL.c.rpc("player_profile",{p_uid:uid});if(error)throw error;
+  if(data&&typeof data==="object")plSt.pv=data;else plSt.pvErr=L("Profil introuvable ou masqué.","Profile not found or hidden.")}
+ catch(e){plSt.pvErr=plErr(e)}
+ plSt.pvBusy=0;plRefresh();
+}
+function plFromNick(n){tab="rank";CHL.sub="pl";plSt.q=n;plSt.res=null;plSt.pv=null;plSt.pvErr="";plSt.err="";render(true);plSearch(n,true)}
+function plProfile(d){
+ const wr=d.wr&&typeof d.wr==="object"?d.wr:{},wo=d.wo&&typeof d.wo==="object"?d.wo:{},bd=d.bd&&typeof d.bd==="object"?d.bd:{},rw=d.rw&&typeof d.rw==="object"?d.rw:{};
+ let av="";const keep=S;
+ try{S=Object.assign(fresh(1),{wr:Object.assign({},wr),wo:Object.assign({},wo)});av=maSvg("joy",{logo:true})}catch(e){av=""}finally{S=keep}
+ const B=BADGES(),got=B.filter(b=>bd[b.id]).length;
+ const NM={defi:L("Défi du jour","Daily challenge"),c:L("Chrono bougie","Candle timer"),m:L("Chrono calcul","Math timer"),sim:L("Simulation","Simulation"),simw:L("Simulation · semaine","Simulation · week"),simm:L("Simulation · mois","Simulation · month")};
+ const paid=WARD.filter(x=>x.cost),own=paid.filter(x=>wo[x.id]||(x.grp==="noel"&&wo.sn)).length;
+ const worn=["head","face","beard","neck","body","belt","tail"].map(sl=>WARD.find(x=>x.id===wr[sl]&&x.slot===sl)).filter(Boolean);
+ let h=`<div class="hubb"><button class="chip" data-plback="1">${L("← Joueurs","← Players")}</button></div>`;
+ h+=`<section class="card"><div class="rechd"><div class="recav">${av}</div><div><h2>${esc(String(d.nick||""))}</h2><p class="small mute">${L("Niveau","Level")} ${Math.max(1,+d.unlocked||1)}/${NLEV} · ${Math.max(0,+d.cr||0)} XP</p><p class="small mute">${L("Meilleure série","Best streak")} : ${Math.max(0,+d.best||0)} · ${Math.max(0,+d.sessions||0)} ${L("séries jouées","sessions played")}</p></div></div></section>`;
+ h+=`<section class="card"><h2>🏅 ${L("Médailles","Medals")}</h2><table class="trt"><thead><tr><th></th><th>🥇</th><th>🥈</th><th>🥉</th><th>🌟</th></tr></thead><tbody>`+RWK.map(k=>{const o=rw[k]||{};return `<tr><td>${NM[k]}</td><td>${+o.gold||0}</td><td>${+o.silver||0}</td><td>${+o.bronze||0}</td><td>${+o.top10||0}</td></tr>`}).join("")+`</tbody></table></section>`;
+ h+=`<section class="card"><h2>👕 ${L("Garde-robe","Wardrobe")} · ${own}/${paid.length}</h2>`+(worn.length?`<p class="small">${L("Porte","Wearing")} : ${worn.map(x=>x.i+" "+L(x.n[0],x.n[1])).join(" · ")}</p>`:`<p class="mute small">${L("Aucun habit porté pour l’instant.","No outfit worn yet.")}</p>`)+`</section>`;
+ h+=`<details class="card bgc dd" data-dk="plbg" open><summary class="dds"><h2>🏅 ${L("Badges","Badges")} · ${got}/${B.length}</h2></summary><div class="bgs">${B.map(b=>{const on=bd[b.id];return `<div class="bg${on?" on":""}"><span class="bgi" aria-hidden="true">${on?b.i:"🔒"}</span><b>${b.n}</b><small>${b.d}</small></div>`}).join("")}</div></details>`;
+ return h;
+}
+function plHtml(){
+ if(!CL.user)return chLoginCard();
+ if(plSt.pv)return plProfile(plSt.pv);
+ let h=`<div class="hubb" style="${plSt.pvErr?"":"display:none"}"><button class="chip" data-plback="1">${L("← Joueurs","← Players")}</button></div>`;
+ h+=`<section class="card"><h2>🔎 ${L("Chercher un joueur","Find a player")}</h2><div class="plsr"><input id="plq" type="search" maxlength="20" enterkeyhint="search" autocomplete="off" autocapitalize="off" placeholder="${L("Pseudo…","Nickname…")}" value="${esc(plSt.q)}"><button class="btn" data-plgo="1">${L("Chercher","Search")}</button></div>`;
+ if(plSt.pvBusy)h+=`<p class="mute small">${L("Chargement du profil…","Loading profile…")}</p>`;
+ else if(plSt.pvErr)h+=`<p class="small">${plSt.pvErr}</p>`;
+ else if(plSt.busy)h+=`<p class="mute small">${L("Recherche…","Searching…")}</p>`;
+ else if(plSt.err)h+=`<p class="small">${plSt.err}</p>`;
+ else if(plSt.res&&!plSt.res.length)h+=`<p class="small">${L("Aucun joueur trouvé. Les joueurs en mode anonyme n’apparaissent pas ici.","No player found. Players in anonymous mode are not listed here.")}</p>`;
+ else if(plSt.res)h+=`<div class="brows">`+plSt.res.map(r=>`<button class="plrow" data-plopen="${esc(String(r.uid))}"><span class="nm">${esc(String(r.nick))}</span><span class="mute small">${L("Niveau","Level")} ${r.lv||1}</span></button>`).join("")+`</div>`;
+ else h+=`<p class="mute small">${L("Tape un pseudo (2 lettres minimum) pour voir les médailles, badges et habits d’un joueur, même s’il n’est pas classé. Tu peux aussi toucher un nom dans un classement.","Type a nickname (2 letters minimum) to see a player’s medals, badges and outfits, even if they are not ranked. You can also tap a name in a ranking.")}</p>`;
+ return h+`</section>`;
+}
+document.addEventListener("click",e=>{
+ const r=e.target.closest&&e.target.closest("[data-plnick]");
+ if(r&&!e.target.closest("button")){plFromNick(r.getAttribute("data-plnick"));return}
+ const b=e.target.closest&&e.target.closest("button");if(!b)return;
+ if(b.dataset.plgo!==undefined){const i=document.getElementById("plq");plSearch(i?i.value:plSt.q)}
+ else if(b.dataset.plopen!==undefined)plOpen(b.dataset.plopen);
+ else if(b.dataset.plback!==undefined){plSt.pv=null;plSt.pvErr="";if(plSt.res===null&&plSt.q.length>=2&&!plSt.err)plSearch(plSt.q);else plRefresh()}
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target&&e.target.id==="plq"){plSearch(e.target.value);return}
+ if((e.key==="Enter"||e.key===" ")&&e.target&&e.target.getAttribute&&e.target.getAttribute("data-plnick")){e.preventDefault();plFromNick(e.target.getAttribute("data-plnick"))}
+});
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t||t.disabled)return;
  const d=t.dataset;
@@ -5369,7 +5437,7 @@ document.addEventListener("click",e=>{
  else if(d.chretry!==undefined){const r=chRun();if(r&&r.done){r.sent="";chSave(r);chSubmit(r);chalRefresh()}}
  else if(d.chanon!==undefined){
   const an=!chAnon();try{localStorage.setItem("bt-anon",an?"1":"0")}catch(err){}
-  CHL.board={};chalRefresh();
+  CHL.board={};chalRefresh();try{cloudPush()}catch(err){}
   if(CL.c&&CL.user)CL.c.rpc("set_daily_pseudo",{p_pseudo:an?null:(pseudoOf(CL.user)||null)}).then(()=>{}).catch(()=>{});
  }
  else if(d.case!==undefined){caseStart(d.case);render(true)}
