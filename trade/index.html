@@ -414,7 +414,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .wdp{display:flex;justify-content:center;margin:4px 0 8px}.wdp svg{width:150px;height:auto}.wdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}@media (min-width:560px){.wdg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}}.wdt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px;min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.wdt.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.wdr{display:flex;align-items:center;gap:6px;width:100%}.wdi{font-size:1.25rem;line-height:1}.wdt b{font-size:.9rem;line-height:1.2;overflow-wrap:anywhere}.wdt small{font-size:.75rem;line-height:1.25}.wds{font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.wdh{margin:16px 0 4px;font:700 1.05rem var(--f-head)}.wdn{font-size:.85rem;font-weight:600;color:var(--mute);margin-left:6px}.wdt small{color:var(--mute)}.wdt .btn{margin-top:4px;width:100%;min-height:36px;padding:6px 8px;font-size:.85rem}.wdt .btn[disabled]{opacity:.5;cursor:not-allowed}.dds{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:44px}.dds::-webkit-details-marker{display:none}.dds h2{margin:0}.dds::after{content:"▾";font-size:1.3rem;color:var(--mute);transition:transform .2s}details[open]>.dds::after{transform:rotate(180deg)}details.dd[open]>.dds{margin-bottom:8px}details.dd{margin-bottom:12px}.wdback{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 168px);z-index:60;padding:10px 18px;border-radius:99px;border:0;background:var(--acc);color:var(--onacc);font:inherit;font-weight:700;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap}
 .rwshop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rwshop small{display:block;color:var(--mute);margin-top:2px}.rwshop .btn{flex:none;min-width:84px}.rwshop .btn[disabled]{opacity:.5;cursor:not-allowed}
 .trt{width:100%;border-collapse:collapse;margin:6px 0}.trt th,.trt td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--line)}.trt td:first-child{text-align:left;font-weight:600}
-.simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.simbtns .btn{padding-left:6px;padding-right:6px}
+.simbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.simnw{margin:8px 0;padding:8px 10px;border-radius:10px;font-size:.9rem;border:1px solid var(--line)}.simnw.u{background:color-mix(in srgb,var(--up) 12%,var(--card))}.simnw.d{background:color-mix(in srgb,var(--dn) 12%,var(--card))}.simpos{margin:8px 0 0;font-size:.9rem}.simeq svg{width:100%;height:auto;display:block}.simeq p{margin:2px 0 6px}.chseg.simo{margin:4px 0}.chseg.simo .chip{padding:6px 10px}.simdec{text-align:left}.simrev{margin:4px 0 8px;padding-left:18px}.simrev li{margin:4px 0;font-size:.9rem}.simrev small{color:var(--mute)}.simbtns .btn{padding-left:6px;padding-right:6px;font-size:.9rem;line-height:1.2}
 .take.q{display:flex;gap:14px;align-items:center}.take.q>div{min-width:0}.take .tq{flex:0 0 88px;width:88px;height:80px;border-radius:14px;overflow:hidden;display:block}.take .tq svg{display:block;width:100%;height:100%}
 .cnav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
 .cnav.cnt{margin:0 0 12px}
@@ -2701,7 +2701,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 198";
+const APP_VERSION="05/12/2026 · 199";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2934,10 +2934,10 @@ function wkCard(){
 }
 const stRate=k=>{const t=S.st[k];return t&&t.s?{ok:t.ok,r:t.ok/t.s}:{ok:0,r:0}};
 /* ===== Croquettes 🍘 : monnaie gagnée avec les défis du jour (le bilan est calculé par le serveur) ===== */
-const CQI="🍘",CQ_FZ=10,CQ_FZMAX=2,RWK=["defi","c","m","sim"],RWL={at:0,busy:0,seen:0};
+const CQI="🍘",CQ_FZ=10,CQ_FZMAX=2,RWK=["defi","c","m","sim","simw","simm"],RWL={at:0,busy:0,seen:0};
 const rwO=k=>(S.rw&&S.rw[k])||{};
 const rwSum=()=>{const t={g:0,s:0,b:0,t:0,p:0};RWK.forEach(k=>{const o=rwO(k);t.g+=o.gold||0;t.s+=o.silver||0;t.b+=o.bronze||0;t.t+=o.top10||0;t.p+=o.played||0});return t};
-const rwCalc=rw=>RWK.reduce((a,k)=>{const o=(rw&&rw[k])||{};return a+(o.played||0)+5*(o.gold||0)+3*(o.silver||0)+2*(o.bronze||0)+2*(o.top10||0)+3*(o.perfect||0)},0);
+const rwCalc=rw=>RWK.reduce((a,k)=>{const o=(rw&&rw[k])||{};return a+(o.played||0)+5*(o.gold||0)+3*(o.silver||0)+2*(o.bronze||0)+2*(o.top10||0)+3*(o.perfect||0)+(o.good||0)},0);
 const stkB=()=>{const b=S.ddb||0;return (b>=7?5:0)+(b>=14?10:0)+(b>=30?20:0)};
 function cqSync(){const v=rwCalc(S.rw)+stkB(),o=S.cqE||0;if(v>o){S.cqE=v;return v-o}return 0}
 const cqBal=()=>P.admin?1e9:Math.max(0,(S.cqE||0)-cqSpent()),cqTxt=()=>P.admin?"∞":cqBal(),fzStock=()=>Math.max(0,(S.fzB||0)-(S.fzU||0));
@@ -4674,11 +4674,11 @@ function cqBuy(){
  if(tab==="rec")recView();else chalRefresh();
 }
 function rwCard(){
- const bal=cqBal(),st=fzStock(),can=bal>=CQ_FZ&&st<CQ_FZMAX,NM={defi:L("Défi du jour","Daily challenge"),c:L("Chrono bougie","Candle timer"),m:L("Chrono calcul","Math timer"),sim:L("Simulation","Simulation")};
+ const bal=cqBal(),st=fzStock(),can=bal>=CQ_FZ&&st<CQ_FZMAX,NM={defi:L("Défi du jour","Daily challenge"),c:L("Chrono bougie","Candle timer"),m:L("Chrono calcul","Math timer"),sim:L("Simulation","Simulation"),simw:L("Simulation · semaine","Simulation · week"),simm:L("Simulation · mois","Simulation · month")};
  let h=`<section class="card rwc"><h2>${CQI} ${L("Croquettes","Treats")} · ${cqTxt()}</h2>`;
  if(P.admin)h+=`<p class="small"><b>${L("Mode admin","Admin mode")}</b> : ${L("croquettes et habits illimités pour tester (rien n’est enregistré).","unlimited treats and outfits for testing (nothing is saved).")}</p>`;
  if(!CL.user&&!P.admin)return h+`<p class="mute small">${L("Connecte-toi pour gagner des croquettes avec les défis du jour.","Sign in to earn treats with the daily challenges.")}</p></section>`;
- h+=`<p class="small">${L("Chaque défi du jour joué rapporte","Each daily challenge played earns")} <b>+1</b> · 🥇 <b>+5</b> · 🥈 <b>+3</b> · 🥉 <b>+2</b> · 🌟 Top 10 % <b>+2</b> · ${L("Défi 11/11","11/11 challenge")} <b>+3</b>.</p><p class="small">🔥 ${L("Paliers de série (une seule fois chacun) : 7 jours","Streak milestones (once each): 7 days")} <b>+5</b> · 14 ${L("jours","days")} <b>+10</b> · 30 ${L("jours","days")} <b>+20</b>.</p>`;
+ h+=`<p class="small">${L("Chaque défi du jour joué rapporte","Each daily challenge played earns")} <b>+1</b> · 🥇 <b>+5</b> · 🥈 <b>+3</b> · 🥉 <b>+2</b> · 🌟 Top 10 % <b>+2</b> · ${L("Défi 11/11","11/11 challenge")} <b>+3</b>. ${L("Simulation du jour avec un score positif","Daily simulation with a positive score")} <b>+1</b> · ${L("podium de la semaine ou du mois (simulation)","podium of the week or month (simulation)")} 🥇 <b>+5</b> 🥈 <b>+3</b> 🥉 <b>+2</b>.</p><p class="small">🔥 ${L("Paliers de série (une seule fois chacun) : 7 jours","Streak milestones (once each): 7 days")} <b>+5</b> · 14 ${L("jours","days")} <b>+10</b> · 30 ${L("jours","days")} <b>+20</b>.</p>`;
  h+=`<table class="trt"><thead><tr><th></th><th>🥇</th><th>🥈</th><th>🥉</th><th>🌟</th></tr></thead><tbody>`+RWK.map(k=>{const o=rwO(k);return `<tr><td>${NM[k]}</td><td>${o.gold||0}</td><td>${o.silver||0}</td><td>${o.bronze||0}</td><td>${o.top10||0}</td></tr>`}).join("")+`</tbody></table>`;
  h+=`<p class="mute small">${L("Les médailles sont comptées le lendemain, quand le classement du jour est définitif. 🌟 = parmi les 10 % meilleurs (à partir de 10 joueurs).","Medals are counted the next day, once the ranking is final. 🌟 = in the best 10% (10 players or more).")}</p>`;
  h+=`<div class="rwshop"><div><b>🧊 ${L("Gel de série","Streak freeze")}</b><small>${L(`Sauve ta série de jours d’entraînement si tu rates un jour. En réserve : ${st}/${CQ_FZMAX}.`,`Saves your daily training streak if you miss a day. In stock: ${st}/${CQ_FZMAX}.`)}</small></div><button class="btn sec" data-buy="fz"${can?"":" disabled"}>${CQ_FZ} ${CQI}</button></div></section>`;
@@ -4880,7 +4880,9 @@ function hubDetail(){
  return back+fb+chToday();
 }
 /* ===== Simulateur : argent fictif, données synthétiques, une bougie à la fois ===== */
-const TSIM={HIST:40,PLAY:30,CASH:10000,FEE:.001,KEY:"bt-sim"};
+/* v199 : stop et objectif, vente 50 %, vente à découvert, annonces, frais variables, 60 bougies le week-end,
+   score avec risque, bilan des décisions, courbe du capital, partie guidée */
+const TSIM={HIST:40,PLAY:30,PLAYW:60,CASH:10000,FEE:.001,KEY:"bt-sim",GUIDE:"bt-sim-guide"};
 const SIMK={
  up:{fr:"Tendance haussière",en:"Uptrend",f:()=>({d:.0035,v:.009}),
   tfr:"Une tendance haussière régulière : acheter tôt et patienter fonctionnait ; multiplier les allers-retours coûtait des frais.",ten:"A steady uptrend: buying early and being patient worked; many round trips cost fees."},
@@ -4888,25 +4890,39 @@ const SIMK={
   tfr:"Une tendance baissière : ne rien acheter, ou sortir vite, protégeait ton capital.",ten:"A downtrend: buying nothing, or getting out fast, protected your capital."},
  range:{fr:"Range",en:"Range",f:(i,p)=>({d:-.08*(p-100)/100,v:.011}),
   tfr:"Un range : le prix oscille sans direction. Acheter près du bas et vendre près du haut marchait, acheter au milieu beaucoup moins.",ten:"A range: price swings with no direction. Buying near the low and selling near the high worked; buying in the middle much less."},
- crash:{fr:"Hausse puis chute",en:"Rise then drop",f:i=>i<48?{d:.003,v:.009}:i<51?{d:-.06,v:.012}:{d:.004,v:.013},
+ crash:{fr:"Hausse puis chute",en:"Rise then drop",f:(i,p,b)=>i<b?{d:.003,v:.009}:i<b+3?{d:-.06,v:.012}:{d:.004,v:.013},
   tfr:"Une hausse brutalement interrompue par une chute : sans limite de perte, une position gardée peut effacer des semaines de gains.",ten:"A rise abruptly cut short by a drop: without a loss limit, a position held can wipe out weeks of gains."},
- breakout:{fr:"Range puis cassure",en:"Range then breakout",f:(i,p)=>i<48?{d:-.08*(p-100)/100,v:.008}:i===48?{d:.045,v:.01}:{d:.004,v:.009},
+ breakout:{fr:"Range puis cassure",en:"Range then breakout",f:(i,p,b)=>i<b?{d:-.08*(p-100)/100,v:.008}:i===b?{d:.045,v:.01}:{d:.004,v:.009},
   tfr:"Un range puis une cassure haussière : attendre la cassure plutôt que deviner à l’avance limitait les mauvaises surprises.",ten:"A range then an upside breakout: waiting for the breakout instead of guessing ahead limited bad surprises."},
- vshape:{fr:"Baisse puis retournement",en:"Decline then reversal",f:i=>i<48?{d:-.004,v:.009}:{d:.007,v:.011},
+ vshape:{fr:"Baisse puis retournement",en:"Decline then reversal",f:(i,p,b)=>i<b?{d:-.004,v:.009}:{d:.007,v:.011},
   tfr:"Une baisse suivie d’un retournement : couper ses pertes puis revenir quand la tendance change valait mieux que s’entêter.",ten:"A decline followed by a reversal: cutting losses then coming back when the trend turns beat stubbornness."}
 };
-function simCandles(k,rng){
+const SNEWS={u:[["Résultats meilleurs que prévu","Results beat expectations"],["Gros contrat signé","Major contract signed"],["Rachat d’actions annoncé","Share buyback announced"],["Rumeur de rachat de l’entreprise","Takeover rumour"]],
+ d:[["Avertissement sur les bénéfices","Profit warning"],["Enquête des autorités","Regulators open an investigation"],["Le patron démissionne par surprise","CEO resigns unexpectedly"],["Rappel de produits défectueux","Faulty product recall"]]};
+const simN=s=>s.cs.length-TSIM.HIST;
+const simWkd=d=>{try{const g=new Date((d||parisDay())+"T12:00:00").getDay();return g===0||g===6}catch(e){return false}};
+function simCandles(k,rng,n){
+ n=n||TSIM.PLAY;
  const gs=()=>{let u=0;while(!u)u=rng();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*rng())};
- const f=SIMK[k].f,out=[];let p=100;
- for(let i=0;i<TSIM.HIST+TSIM.PLAY;i++){
-  const a=f(i,p),o=p*(1+gs()*a.v*.25),c=o*(1+a.d+gs()*a.v),hi=Math.max(o,c)*(1+Math.abs(gs())*a.v*.5),lo=Math.min(o,c)*(1-Math.abs(gs())*a.v*.5);
-  out.push({o:+o.toFixed(2),c:+c.toFixed(2),h:+hi.toFixed(2),l:+lo.toFixed(2)});p=c;
+ const f=SIMK[k].f,out=[],b=TSIM.HIST+Math.round(n*.27),nn=n>=60?2:1,news={};
+ for(let j=0;j<nn;j++){let ix=0,t=0;do{ix=TSIM.HIST+3+Math.floor(rng()*(n-6));t++}while(t<20&&(Math.abs(ix-b)<4||news[ix]||news[ix-1]||news[ix+1]));news[ix]=rng()<.5?"u":"d"}
+ let p=100;
+ for(let i=0;i<TSIM.HIST+n;i++){
+  const a=f(i,p,b),nw=news[i];let g=0;
+  if(nw)g=(nw==="u"?1:-1)*(.04+rng()*.03);
+  const o=p*(1+g+gs()*a.v*.25),c=o*(1+a.d+gs()*a.v),hi=Math.max(o,c)*(1+Math.abs(gs())*a.v*.5),lo=Math.min(o,c)*(1-Math.abs(gs())*a.v*.5);
+  const x={o:+o.toFixed(2),c:+c.toFixed(2),h:+hi.toFixed(2),l:+lo.toFixed(2)};
+  if(nw)x.nw=nw+Math.floor(rng()*SNEWS[nw].length);
+  out.push(x);p=c;
  }
  return out;
 }
+const simNews=c=>{if(!c||!c.nw)return null;const t=SNEWS[c.nw[0]][+c.nw.slice(1)]||SNEWS[c.nw[0]][0];return{up:c.nw[0]==="u",t:L(t[0],t[1])}};
 const eur=v=>new Intl.NumberFormat(EN_()?"en-GB":"fr-FR",{maximumFractionDigits:0}).format(Math.round(v))+" €";
+const eur2=v=>new Intl.NumberFormat(EN_()?"en-GB":"fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}).format(v)+" €";
 const pctS=v=>(v>=0?"+":"")+v.toFixed(1).replace(".",L(",","."))+" %";
-function simDaily(day){const ks=Object.keys(SIMK);return{kind:ks[hashSeed("aros-sim-"+day)%ks.length],cs:simCandles(ks[hashSeed("aros-sim-"+day)%ks.length],mulberry(hashSeed("aros-simc-"+day)))}}
+const ptsS=v=>Math.round(v)+" pts";
+function simDaily(day){const ks=Object.keys(SIMK),k=ks[hashSeed("aros-sim-"+day)%ks.length];return{kind:k,cs:simCandles(k,mulberry(hashSeed("aros-simc-"+day)),simWkd(day)?TSIM.PLAYW:TSIM.PLAY)}}
 const SRK="bt-sim-run";
 function simRunLoad(){
  if(P.admin)return CHL.sadm&&CHL.sadm.day===parisDay()?CHL.sadm:null;
@@ -4924,40 +4940,107 @@ async function simSubmit(s){
  if(P.admin||!CL.c||!CL.user){s.sent="no";simRunSave();return}
  CHL.ssending=true;
  try{
-  const pct=Math.max(-100,Math.min(300,+s.res.pct.toFixed(2)));
-  const{error}=await CL.c.from("sim_scores").insert({pct,pseudo:chNick()});
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,+(+v).toFixed(2)));
+  const pct=cl(s.res.score!=null?s.res.score:s.res.pct,-100,300);
+  let{error}=await CL.c.from("sim_scores").insert({pct,pseudo:chNick(),ret:cl(s.res.pct,-100,300),dd:cl(s.res.dd,0,100)});
+  /* serveur pas encore passé à sim2.sql : colonnes ret/dd absentes, on renvoie le score seul */
+  if(error&&error.code!=="23505"&&/ret|dd|column|PGRST204|42703/i.test((error.code||"")+" "+(error.message||"")))({error}=await CL.c.from("sim_scores").insert({pct,pseudo:chNick()}));
   if(error&&error.code!=="23505")throw error;
   s.sent="ok";MYP.at=0;RWL.at=0;CHL.sb={};
  }catch(e){s.sent="err"}
  CHL.ssending=false;simRunSave();if(tab==="sim")simTab();
 }
-function simStart(kind,cs){
+function simStart(kind,cs,n,guide){
  const keys=Object.keys(SIMK);kind=kind||keys[Math.floor(Math.random()*keys.length)];
- cs=cs||simCandles(kind,mulberry(Math.floor(Math.random()*4294967296)));
- CHL.sim={kind,cs,i:TSIM.HIST-1,cash:TSIM.CASH,qty:0,fees:0,trades:[],eq:[TSIM.CASH],frac:.5,ma:false,done:false,log:"",res:null};CHL.hint=false;
+ cs=cs||simCandles(kind,mulberry(Math.floor(Math.random()*4294967296)),n||TSIM.PLAY);
+ CHL.sim={kind,cs,i:TSIM.HIST-1,cash:TSIM.CASH,qty:0,avg:0,fees:0,trades:[],exits:[],eq:[TSIM.CASH],frac:.5,stop:0,tp:0,op:null,nPos:0,nStop:0,ma:false,done:false,log:"",res:null,guide:!!guide};CHL.hint=false;
 }
 const simPx=s=>s.cs[s.i].c;
 const simEq=s=>s.cash+s.qty*simPx(s);
-function simAct(a){
- const s=CHL.sim;if(!s||s.done)return;
- const px=simPx(s);
- if(a==="buy"){const amt=s.cash*s.frac;if(amt>=10){const fee=amt*TSIM.FEE;s.qty+=(amt-fee)/px;s.cash-=amt;s.fees+=fee;s.trades.push({i:s.i,k:"b"})}}
- else if(a==="sell"){if(s.qty>0){const pr=s.qty*px,fee=pr*TSIM.FEE;s.cash+=pr-fee;s.fees+=fee;s.qty=0;s.trades.push({i:s.i,k:"s"})}}
- const before=px;s.i++;s.eq.push(simEq(s));
- const chg=(simPx(s)/before-1)*100;
- s.log=L(`La bougie ${chg>=0?"monte":"baisse"} de ${Math.abs(chg).toFixed(1).replace(".",",")} %.`,`The candle ${chg>=0?"rises":"falls"} ${Math.abs(chg).toFixed(1)}%.`)+(s.qty>0?" "+L(`Ta position ${chg>=0?"gagne":"perd"} ${eur(Math.abs(s.qty*(simPx(s)-before)))}.`,`Your position ${chg>=0?"gains":"loses"} ${eur(Math.abs(s.qty*(simPx(s)-before)))}.`):"");
+/* frais : 0,08 % à 0,20 % selon l'agitation de la bougie (écart achat/vente plus large quand ça bouge) */
+const simFee=(s,i)=>{const c=s.cs[i==null?s.i:i];return .0008+Math.min(.0012,(c.h-c.l)/c.c*.06)};
+const fmtPc=v=>(v*100).toFixed(2).replace(".",L(",","."))+" %";
+/* ouvre ou agrandit une position : side = 1 (achat) ou -1 (vente à découvert) */
+function simOpen(s,side,amt,px){
+ const fee=amt*simFee(s),q=(side>0?(amt-fee)/px:amt/px)*side,old=Math.abs(s.qty),nq=old+Math.abs(q);
+ s.avg=nq?(s.avg*old+px*Math.abs(q))/nq:px;
+ if(side>0)s.cash-=amt;else s.cash+=amt-fee;
+ s.qty+=q;s.fees+=fee;
+ if(!s.op){s.op={i0:s.i,side,stop:s.stop>0};s.nPos++}
+ if(s.stop>0)s.op.stop=true;
+ s.trades.push({i:s.i,k:side>0?"b":"x",p:px});
+}
+/* ferme une partie (part = 0..1) de la position au prix px ; how = "main", "half", "stop", "tp", "fin" */
+function simClose(s,part,px,how){
+ if(!s.qty)return;
+ const side=s.qty>0?1:-1,q=Math.abs(s.qty)*part,val=q*px,fee=val*simFee(s);
+ if(side>0)s.cash+=val-fee;else s.cash-=val+fee;
+ s.qty-=q*side;if(Math.abs(s.qty)<1e-9)s.qty=0;s.fees+=fee;
+ const pct=side>0?(px/s.avg-1)*100:(s.avg/px-1)*100;
+ s.exits.push({i0:s.op?s.op.i0:s.i,i:s.i,side,ent:+s.avg.toFixed(2),ex:+px.toFixed(2),pct:+pct.toFixed(2),how,stop:!!(s.op&&s.op.stop),part});
+ s.trades.push({i:s.i,k:side>0?"s":"c",p:px,how});
+ if(!s.qty){if(s.op&&s.op.stop)s.nStop++;s.op=null;s.avg=0}
+}
+const simStopPx=s=>!s.qty||!s.stop?null:s.qty>0?s.avg*(1-s.stop):s.avg*(1+s.stop);
+const simTpPx=s=>!s.qty||!s.tp?null:s.qty>0?s.avg*(1+s.tp):s.avg*(1-s.tp);
+/* une bougie passe : annonce, puis stop et objectif testés sur la nouvelle bougie (avec saut d'ouverture) */
+function simStep(s){
+ const before=simPx(s),q0=s.qty;s.i++;
+ const c=s.cs[s.i],nw=simNews(c);let msg="";
+ if(nw)msg+="📰 "+nw.t+". ";
+ const sp=simStopPx(s),tp=simTpPx(s);
+ if(s.qty&&(sp||tp)){
+  const lg=s.qty>0;let hit=null,px=0;
+  if(sp&&(lg?c.o<=sp:c.o>=sp)){hit="stop";px=c.o}
+  else if(tp&&(lg?c.o>=tp:c.o<=tp)){hit="tp";px=c.o}
+  else if(sp&&(lg?c.l<=sp:c.h>=sp)){hit="stop";px=sp}
+  else if(tp&&(lg?c.h>=tp:c.l<=tp)){hit="tp";px=tp}
+  if(hit){
+   const gap=px===c.o;simClose(s,1,px,hit);
+   msg+=hit==="stop"?L(`Ton stop s’est déclenché à ${eur2(px)}${gap?" (le prix a sauté au-delà : exécuté plus loin que prévu)":""}.`,`Your stop triggered at ${eur2(px)}${gap?" (price gapped past it: filled further than planned)":""}.`):L(`Objectif atteint : position fermée à ${eur2(px)}.`,`Target reached: position closed at ${eur2(px)}.`);
+   msg+=" ";
+  }
+ }
+ const chg=(c.c/before-1)*100;
+ msg+=L(`La bougie ${chg>=0?"monte":"baisse"} de ${Math.abs(chg).toFixed(1).replace(".",",")} %.`,`The candle ${chg>=0?"rises":"falls"} ${Math.abs(chg).toFixed(1)}%.`);
+ if(q0&&s.qty){const d=s.qty*(c.c-before);msg+=" "+L(`Ta position ${d>=0?"gagne":"perd"} ${eur(Math.abs(d))}.`,`Your position ${d>=0?"gains":"loses"} ${eur(Math.abs(d))}.`)}
+ s.log=msg;s.eq.push(simEq(s));
+ if(s.op&&s.stop>0)s.op.stop=true;
  if(s.case){const bt=caseBeat(s);if(bt)s.beat=bt}
+ return !!nw;
+}
+function simFix(s){if(!s)return s;s.exits=s.exits||[];s.trades=s.trades||[];s.stop=s.stop||0;s.tp=s.tp||0;s.nPos=s.nPos||0;s.nStop=s.nStop||0;if(s.op===undefined)s.op=null;if(s.qty&&!s.avg){const b=s.trades.filter(t=>t.k==="b").pop();s.avg=b?(b.p||s.cs[b.i].c):s.cs[s.i].c;if(!s.op)s.op={i0:b?b.i:s.i,side:1,stop:false}}s.avg=s.avg||0;return s}
+function simAct(a){
+ const s=simFix(CHL.sim);if(!s||s.done)return;
+ const px=simPx(s),eq=simEq(s);
+ if(a==="buy"){
+  if(s.qty<0)simClose(s,1,px,"main");
+  else{const amt=s.cash*s.frac;if(amt>=10)simOpen(s,1,amt,px)}
+ }
+ else if(a==="sell"){if(s.qty>0)simClose(s,1,px,"main")}
+ else if(a==="half"){if(s.qty)simClose(s,.5,px,"half")}
+ else if(a==="short"){
+  if(s.qty<=0){const room=eq-Math.abs(s.qty)*px,amt=Math.min(eq*s.frac,room);if(amt>=10)simOpen(s,-1,amt,px)}
+ }
+ const steps=a==="wait5"?5:1;
+ for(let k=0;k<steps;k++){
+  const hadPos=!!s.qty,news=simStep(s);
+  if(s.i>=s.cs.length-1)break;
+  if(k<steps-1&&(news||(hadPos&&!s.qty)))break;
+ }
  if(s.i>=s.cs.length-1)simFinish();else simRunSave();
  render(false);
 }
 function simFinish(){
  const s=CHL.sim,px=simPx(s);
- if(s.qty>0){const pr=s.qty*px,fee=pr*TSIM.FEE;s.cash+=pr-fee;s.fees+=fee;s.qty=0;s.trades.push({i:s.i,k:"s"})}
+ if(s.qty)simClose(s,1,px,"fin");
  s.done=true;
  const fin=s.cash,pct=(fin/TSIM.CASH-1)*100,bh=(px/s.cs[TSIM.HIST-1].c-1)*100;
  let pk=TSIM.CASH,dd=0;s.eq.forEach(v=>{pk=Math.max(pk,v);dd=Math.max(dd,(pk-v)/pk*100)});
- const buys=s.trades.filter(t=>t.k==="b").length;
- s.res={fin,pct,bh,dd,buys,fees:s.fees};
+ const buys=s.trades.filter(t=>t.k==="b"||t.k==="x").length;
+ const score=Math.max(-100,Math.min(300,pct-.5*Math.max(0,dd-10)));
+ s.res={fin,pct,bh,dd,buys,fees:s.fees,score,nPos:s.nPos||0,nStop:s.nStop||0};
+ if(s.guide){try{localStorage.setItem(TSIM.GUIDE,"1")}catch(e){}}
  if(s.case)caseDone(s);
  else try{const h=JSON.parse(localStorage.getItem(TSIM.KEY)||"[]");h.push({d:parisDay(),k:s.kind,p:+pct.toFixed(2),b:+bh.toFixed(2)});localStorage.setItem(TSIM.KEY,JSON.stringify(h.slice(-30)))}catch(e){}
  if(s.ranked){simRunSave();simSubmit(s)}
@@ -4967,74 +5050,143 @@ function simChart(s,full){
  const end=full?s.cs.length-1:s.i,start=full?0:Math.max(0,end-44),cs=s.cs.slice(start,end+1);
  const lines=[];
  if(s.ma||full){const cl=s.cs.map(x=>x.c),m=sma(cl,10);lines.push({v:m.slice(start,end+1),w:1.1})}
- const marks=s.trades.filter(t=>t.i>=start&&t.i<=end).map(t=>({i:t.i-start,v:t.k==="b"?s.cs[t.i].l:s.cs[t.i].h,k:t.k}));
- return svgOf({cs,from:0,to:0,lines,marks},L("Graphique du simulateur","Simulator chart"));
+ const marks=(s.trades||[]).filter(t=>t.i>=start&&t.i<=end).map(t=>{const up=t.k==="b"||t.k==="c";return{i:t.i-start,v:up?s.cs[t.i].l:s.cs[t.i].h,k:up?"b":"s"}});
+ const hl=[];
+ if(!full&&s.qty){hl.push({v:s.avg,label:L("entrée","entry")});const sp=simStopPx(s),tp=simTpPx(s);if(sp)hl.push({v:sp,label:"stop"});if(tp)hl.push({v:tp,label:L("objectif","target")})}
+ return svgOf({cs,from:0,to:0,lines,marks,hl},L("Graphique du simulateur","Simulator chart"));
+}
+/* courbe du capital (bleu) face à « acheter au début et garder » (orange, pointillés) */
+function simEqSvg(s){
+ const n=s.eq.length;if(n<2)return"";
+ const p0=s.cs[TSIM.HIST-1].c,bh=s.eq.map((_,k)=>TSIM.CASH*s.cs[TSIM.HIST-1+k].c/p0);
+ const all=s.eq.concat(bh),hi=Math.max(...all),lo=Math.min(...all),W=320,H=64,m=6,N=Math.max(n,simN(s)+1);
+ const X=k=>(m+k*(W-2*m)/(N-1)).toFixed(1),Y=v=>(m+(hi-v)/((hi-lo)||1)*(H-2*m)).toFixed(1);
+ const pl=a=>a.map((v,k)=>X(k)+","+Y(v)).join(" ");
+ const y0=Y(TSIM.CASH);
+ return `<div class="simeq"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${L("Courbe de ton capital","Your capital curve")}"><line x1="${m}" x2="${W-m}" y1="${y0}" y2="${y0}" stroke-width="1" stroke-dasharray="2 3" style="stroke:var(--mute)"/><polyline fill="none" stroke-width="1.6" stroke-dasharray="4 3" points="${pl(bh)}" style="stroke:var(--l2)"/><polyline fill="none" stroke-width="2.2" stroke-linejoin="round" points="${pl(s.eq)}" style="stroke:var(--l1)"/></svg><p class="small mute"><span style="color:var(--l1)">━</span> ${L("ton capital","your capital")} · <span style="color:var(--l2)">┅</span> ${L("acheter-garder","buy & hold")}</p></div>`;
 }
 function simHint(s){
  const cl=s.cs.map(x=>x.c),m=sma(cl,10),i=s.i,px=cl[i],slope=m[i]-m[i-3],up=px>m[i]&&slope>0,dn_=px<m[i]&&slope<0;
  let t=up?L("La moyenne mobile monte et le prix est au-dessus : biais haussier. Cela confirme une tendance, mais n’annonce rien.","The moving average rises and price is above it: bullish bias. That confirms a trend but announces nothing."):dn_?L("La moyenne mobile descend et le prix est en dessous : biais baissier. Mieux vaut éviter d’acheter, ou rester très prudent.","The moving average falls and price is below it: bearish bias. Better not to buy, or stay very careful."):L("La moyenne est presque plate et le prix la croise : sans doute un range. Ses signaux sont alors trompeurs.","The average is almost flat and price crosses it: probably a range. Its signals are then misleading.");
- if(s.qty>0){const pl=(simEq(s)/TSIM.CASH-1)*100;if(pl<-5)t+=" "+L("Ton capital recule : fixe-toi une limite de perte à l’avance.","Your capital is falling: set a loss limit in advance.")}
+ if(s.qty){const pl=(simEq(s)/TSIM.CASH-1)*100;if(pl<-5)t+=" "+L("Ton capital recule : fixe-toi une limite de perte à l’avance.","Your capital is falling: set a loss limit in advance.")}
  return t;
 }
 function simLoginCard(){return `<section class="card"><h2>${L("Connecte-toi pour être classé","Sign in to be ranked")}</h2><p class="mute small">${L("La simulation du jour et le classement des investisseurs ont besoin d’un compte : ton résultat est enregistré avec ton pseudo.","The daily simulation and the investor ranking need an account: your result is saved with your nickname.")}</p><div class="act"><button class="btn" data-chlogin="1">${L("Se connecter","Sign in")}</button></div></section>`}
+/* partie guidée : un conseil d'Aros adapté à ce que le joueur vient de faire */
+function simGuide(s){
+ const step=s.i-(TSIM.HIST-1),n=simN(s);
+ if(step===0&&!s.qty)return L("Partie guidée. Regarde d’abord le graphique : le prix monte-t-il, baisse-t-il ou hésite-t-il ? Si tu penses qu’il va monter, choisis 50 % puis « Acheter ». Sinon, « Attendre ».","Guided game. First look at the chart: is price rising, falling or hesitating? If you think it will rise, pick 50% then “Buy”. Otherwise, “Wait”.");
+ if(s.qty&&!s.stop)return L("Tu as une position. Choisis maintenant un stop (par exemple −5 %) : si le prix chute, la position sera vendue toute seule, sans que tu aies à surveiller.","You have a position. Now pick a stop (for example −5%): if price falls, the position is sold on its own, without you watching.");
+ if(s.qty&&s.stop&&!s.tp)return L("Bien ! Tu peux aussi fixer un objectif (+10 %) pour encaisser le gain automatiquement. Ensuite, « Attendre » ou « Attendre ×5 » pour laisser faire.","Good! You can also set a target (+10%) to take the gain automatically. Then “Wait” or “Wait ×5” to let it run.");
+ if(step>=n-4)return L("Dernières bougies : à la fin, ce qui reste ouvert est fermé au dernier prix.","Last candles: at the end, whatever is still open is closed at the last price.");
+ if(!s.qty&&s.exits.length)return L("Position fermée. Tu peux attendre un meilleur moment, ou même « Vendre à découvert » si tu penses que le prix va baisser (tu gagnes quand il baisse).","Position closed. You can wait for a better moment, or even “Short” if you think price will fall (you gain when it falls).");
+ return L("Laisse travailler ton plan : on ne change pas de stop à chaque bougie.","Let your plan work: don’t change your stop every candle.");
+}
 function simIntro(){
  const h=simHist(),n=h.length,best=n?Math.max(...h.map(x=>x.p)):null,avg=n?h.reduce((a,x)=>a+x.p,0)/n:null;
  const st=simRunLoad(),b=CHL.sb.day,me=!P.admin&&b&&b.rows&&b.rows.find(x=>x.is_me);
- const sec=secToMidnight(),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60);
+ const sec=secToMidnight(),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),wk=simWkd(),nd=wk?TSIM.PLAYW:TSIM.PLAY;
+ const nxt=`<p class="mute small">${L(`Prochain scénario dans ${hh} h ${String(mm).padStart(2,"0")} min.`,`Next scenario in ${hh} h ${String(mm).padStart(2,"0")} min.`)}</p>`;
+ const bb=`<div class="act"><button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button>${frBtn("sim").replace("class=\"chip\"","class=\"btn sec\"")}${st&&st.done?`<button class="btn sec" data-simgo="show">${L("Revoir mon bilan","See my review")}</button>`:""}</div>`;
  let rk;
  if(!P.admin&&!CL.user)rk=simLoginCard();
- else if(st&&st.done)rk=`<section class="card"><h2>${L("Simulation du jour","Daily simulation")}</h2><p>${L("Terminée","Done")} : <b style="color:var(${st.res.pct>=0?"--up":"--dn"})">${pctS(st.res.pct)}</b>${me?` · ${L("tu es","you are")} ${me.rk}${EN_()?"":"ᵉ"}`:""}</p><p class="mute small">${L(`Prochain scénario dans ${hh} h ${String(mm).padStart(2,"0")} min.`,`Next scenario in ${hh} h ${String(mm).padStart(2,"0")} min.`)}</p><div class="act"><button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button><button class="btn sec" data-simgo="show">${L("Revoir mon résultat","See my result")}</button></div></section>`;
- else if(me)rk=`<section class="card"><h2>${L("Simulation du jour","Daily simulation")}</h2><p>${L("Déjà classée aujourd’hui","Already ranked today")} : <b style="color:var(${me.score>=0?"--up":"--dn"})">${pctS(+me.score)}</b> · ${L("tu es","you are")} ${me.rk}${EN_()?"":"ᵉ"}</p><p class="mute small">${L(`Prochain scénario dans ${hh} h ${String(mm).padStart(2,"0")} min.`,`Next scenario in ${hh} h ${String(mm).padStart(2,"0")} min.`)}</p><div class="act"><button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button></div></section>`;
- else rk=`<section class="card"><h2>${L("Simulation du jour","Daily simulation")}</h2><p class="small mute">${fmtDay(parisDay(),{weekday:"long",day:"numeric",month:"long"})}</p><p>${L(`Même scénario pour tous les joueurs aujourd’hui, une seule partie classée par jour. Tu pars avec ${eur(TSIM.CASH)} fictifs : le classement compte ton rendement.`,`Same scenario for every player today, one ranked game per day. You start with ${eur(TSIM.CASH)} of play money: the ranking counts your return.`)}</p><div class="chrules"><p><b>${L("Une seule chance.","One shot.")}</b> ${L("Si tu fermes l’appli, tu reprends où tu étais. Pas de rejeu pour améliorer le score.","If you close the app, you resume where you were. No replay to improve the score.")}</p></div><div class="act"><button class="btn" data-simgo="ranked">${L("Lancer la simulation du jour","Start the daily simulation")}</button></div>${P.admin?`<p class="mute small">${L("Mode Admin : essai sans enregistrement.","Admin mode: trial without saving.")}</p>`:""}</section>`;
- return rk+`<section class="card"><h2>${L("Partie libre","Free game")}</h2><p>${L(`Entraîne-toi autant que tu veux, dans un scénario tiré au hasard. À chaque bougie, tu choisis d’acheter, de vendre ou d’attendre. Une partie dure ${TSIM.PLAY} bougies, sans classement.`,`Practise as much as you like, in a randomly drawn scenario. On each candle, you choose to buy, sell or wait. A game lasts ${TSIM.PLAY} candles, no ranking.`)}</p>
- <p class="small mute">${L("Chaque achat ou vente coûte 0,1 % de frais. Pas de vente à découvert dans cette version. Argent fictif et données synthétiques : outil pédagogique, pas un conseil d’investissement, et les vrais marchés sont plus durs.","Each buy or sell costs 0.1% in fees. No short selling in this version. Play money and synthetic data: an educational tool, not investment advice, and real markets are tougher.")}</p>
+ else if(st&&st.done){const sc=st.res.score!=null?st.res.score:st.res.pct;rk=`<section class="card"><h2>${L("Simulation du jour","Daily simulation")}</h2><p>${L("Terminée","Done")} : ${L("score","score")} <b style="color:var(${sc>=0?"--up":"--dn"})">${pctS(sc)}</b> · ${L("rendement","return")} ${pctS(st.res.pct)}${me?` · ${L("tu es","you are")} ${me.rk}${EN_()?"":"ᵉ"}`:""}</p>${nxt}${bb}</section>`}
+ else if(me)rk=`<section class="card"><h2>${L("Simulation du jour","Daily simulation")}</h2><p>${L("Déjà classée aujourd’hui","Already ranked today")} : <b style="color:var(${me.score>=0?"--up":"--dn"})">${pctS(+me.score)}</b> · ${L("tu es","you are")} ${me.rk}${EN_()?"":"ᵉ"}</p>${nxt}${bb}</section>`;
+ else{const live=st&&!st.done;rk=`<section class="card"><h2>${L("Simulation du jour","Daily simulation")}${wk?` <span class="tag">${L("week-end : 60 bougies","weekend: 60 candles")}</span>`:""}</h2><p class="small mute">${fmtDay(parisDay(),{weekday:"long",day:"numeric",month:"long"})}</p><p>${L(`Même scénario pour tous, une seule partie classée par jour, ${nd} bougies. Le nom du scénario reste secret jusqu’à la fin.`,`Same scenario for everyone, one ranked game per day, ${nd} candles. The scenario name stays secret until the end.`)}</p><p class="small">${L("Score classé = rendement − la moitié de ta pire baisse au-delà de 10 %. Gagner en prenant des risques énormes rapporte donc moins que gagner prudemment.","Ranked score = return − half of your worst drop beyond 10%. Winning with huge risks therefore scores less than winning carefully.")}</p><p class="small mute">${L("Le classement du jour s’affiche une fois ta partie jouée.","The day’s ranking shows once you have played.")}</p><div class="act"><button class="btn" data-simgo="${live?"show":"ranked"}">${live?L("Reprendre ma partie","Resume my game"):L("Jouer la simulation du jour","Play the daily simulation")}</button></div></section>`}
+ const gd=(()=>{try{return localStorage.getItem(TSIM.GUIDE)}catch(e){return"1"}})();
+ return rk+`<section class="card"><h2>${L("Partie libre","Free game")}</h2><p>${L("Entraîne-toi autant que tu veux, dans un scénario tiré au hasard, sans classement. À chaque bougie : acheter, vendre (tout ou 50 %), vendre à découvert, ou attendre. Pose un stop et un objectif : ils s’exécutent tout seuls.","Practise as much as you like, in a random scenario, no ranking. On each candle: buy, sell (all or 50%), short, or wait. Set a stop and a target: they run on their own.")}</p>
+ <p class="small mute">${L("Frais de 0,08 % à 0,20 % par ordre, plus élevés quand le marché s’agite. Des annonces surprises peuvent faire sauter le prix (et passer au-delà d’un stop). Argent fictif et données synthétiques : outil pédagogique, pas un conseil d’investissement.","Fees of 0.08% to 0.20% per order, higher when the market is agitated. Surprise news can make price jump (even past a stop). Play money and synthetic data: an educational tool, not investment advice.")}</p>
  ${n?`<div class="chstats"><div><b>${n}</b><span>${L("parties","games")}</span></div><div><b>${pctS(best)}</b><span>${L("meilleure","best")}</span></div><div><b>${pctS(avg)}</b><span>${L("moyenne","average")}</span></div></div>`:""}
- <div class="act"><button class="btn sec" data-simgo="free">${L("Nouvelle partie libre","New free game")}</button></div></section>`;
+ <div class="act"><button class="btn${gd?" sec":""}" data-simgo="guide">🎓 ${L("Partie guidée","Guided game")}</button><button class="btn sec" data-simgo="free">${L("30 bougies","30 candles")}</button><button class="btn sec" data-simgo="free60">${L("60 bougies","60 candles")}</button></div></section>`;
 }
 function simRun(s){
- const px=simPx(s),eq=simEq(s),pl=(eq/TSIM.CASH-1)*100,step=s.i-(TSIM.HIST-1),pv=s.qty*px;
- return `<section class="card"><div class="qhead"><span>${s.case?L(caseOf(s).t[0],caseOf(s).t[1]):s.ranked?L("Simulation du jour","Daily simulation"):L("Partie libre","Free game")} · ${L("Bougie","Candle")} ${step}/${TSIM.PLAY}</span><span style="color:var(${pl>=0?"--up":"--dn"})">${pctS(pl)}</span></div><div class="bar"><i style="width:${Math.round(step/TSIM.PLAY*100)}%"></i></div>
+ const px=simPx(s),eq=simEq(s),pl=(eq/TSIM.CASH-1)*100,n=simN(s),step=s.i-(TSIM.HIST-1),pv=s.qty*px,lg=s.qty>0,sh=s.qty<0;
+ const nw=simNews(s.cs[s.i]);
+ const posPl=s.qty?(lg?(px/s.avg-1):(s.avg/px-1))*100:0,posE=s.qty?Math.abs(s.qty)*Math.abs(px-s.avg)*(posPl>=0?1:-1):0;
+ const room=eq-Math.abs(Math.min(0,s.qty))*px;
+ const chips=(lab,key,arr,fmt)=>`<div class="chseg simo"><span class="lab">${lab}</span>`+arr.map(v=>`<button class="chip${s[key]===v?" on":""}" data-sim${key}="${v}">${v?fmt(v):L("aucun","none")}</button>`).join("")+`</div>`;
+ return `<section class="card"><div class="qhead"><span>${s.case?L(caseOf(s).t[0],caseOf(s).t[1]):s.ranked?L("Simulation du jour","Daily simulation"):s.guide?L("Partie guidée","Guided game"):L("Partie libre","Free game")} · ${L("Bougie","Candle")} ${step}/${n}</span><span style="color:var(${pl>=0?"--up":"--dn"})">${pctS(pl)}</span></div><div class="bar"><i style="width:${Math.round(step/n*100)}%"></i></div>
+ ${nw?`<div class="simnw ${nw.up?"u":"d"}">📰 <b>${L("Annonce","News")} :</b> ${nw.t}</div>`:""}
  ${simChart(s,false)}
- <div class="chstats sim"><div><b>${eur(eq)}</b><span>${L("capital","capital")}</span></div><div><b>${eur(s.cash)}</b><span>${L("en cash","cash")}</span></div><div><b>${eur(pv)}</b><span>${L("investi","invested")}</span></div></div>
+ ${simEqSvg(s)}
+ <div class="chstats sim"><div><b>${eur(eq)}</b><span>${L("capital","capital")}</span></div><div><b>${eur(s.cash)}</b><span>${L("en cash","cash")}</span></div><div><b>${eur(Math.abs(pv))}</b><span>${sh?L("vendu à découvert","short"):L("investi","invested")}</span></div></div>
+ ${s.qty?`<p class="simpos">${lg?L("Position acheteuse","Long position"):L("Vente à découvert","Short position")} · ${L("entrée","entry")} ${eur2(s.avg)} · <b style="color:var(${posPl>=0?"--up":"--dn"})">${posE>=0?"+":"−"}${eur(Math.abs(posE))} (${pctS(posPl)})</b></p>`:""}
  ${s.log?`<p class="small" style="margin:8px 0 0">${s.log}</p>`:`<p class="small mute" style="margin:8px 0 0">${L("Observe le graphique, puis décide.","Look at the chart, then decide.")}</p>`}
- <div class="chseg" style="margin:10px 0 8px"><span class="lab">${L("Part du cash investie :","Share of cash invested:")}</span>${[.25,.5,1].map(f=>`<button class="chip${s.frac===f?" on":""}" data-simfrac="${f}">${f*100} %</button>`).join("")}</div>
- <div class="simbtns"><button class="btn" data-simact="buy" ${s.cash<10?"disabled":""}>${L("Acheter","Buy")}</button><button class="btn sec" data-simact="sell" ${s.qty>0?"":"disabled"}>${L("Vendre tout","Sell all")}</button><button class="btn sec" data-simact="wait">${L("Attendre","Wait")}</button></div>
+ <div class="chseg" style="margin:10px 0 6px"><span class="lab">${L("Taille de l’ordre :","Order size:")}</span>${[.25,.5,1].map(f=>`<button class="chip${s.frac===f?" on":""}" data-simfrac="${f}">${f*100} %</button>`).join("")}</div>
+ ${chips(L("Stop :","Stop:"),"stop",[0,.03,.05,.08],v=>"−"+Math.round(v*100)+" %")}
+ ${chips(L("Objectif :","Target:"),"tp",[0,.05,.1,.15],v=>"+"+Math.round(v*100)+" %")}
+ <div class="simbtns">${sh?`<button class="btn" data-simact="buy">${L("Racheter (fermer)","Buy back (close)")}</button>`:`<button class="btn" data-simact="buy" ${s.cash<10?"disabled":""}>${L("Acheter","Buy")}</button>`}<button class="btn sec" data-simact="sell" ${lg?"":"disabled"}>${L("Vendre tout","Sell all")}</button><button class="btn sec" data-simact="half" ${s.qty?"":"disabled"}>${L("Fermer 50 %","Close 50%")}</button><button class="btn sec" data-simact="short" ${!lg&&room>=10?"":"disabled"}>${L("Vendre à découvert","Short")}</button><button class="btn sec" data-simact="wait">${L("Attendre","Wait")}</button><button class="btn sec" data-simact="wait5">${L("Attendre ×5","Wait ×5")}</button></div>
+ <p class="small mute" style="margin:6px 0 0">${L("Frais de cette bougie","Fees on this candle")} : ${fmtPc(simFee(s))}${s.stop||s.tp?" · "+L("stop et objectif sont calculés depuis ton prix d’entrée","stop and target are measured from your entry price"):""}</p>
  <div class="chseg" style="margin:10px 0 0"><button class="chip${s.ma?" on":""}" data-simma="1">${L("Moyenne mobile (10)","Moving average (10)")}</button><button class="chip${CHL.hint?" on":""}" data-simhint="1">${L("Conseil d’Aros","Aros’s tip")}</button><button class="chip" data-simquit="1">${s.ranked?L("Terminer maintenant","Finish now"):L("Abandonner","Quit")}</button></div>
  ${s.beat?maBlock("think",s.beat,"",{}):""}
+ ${s.guide?maBlock("hello",simGuide(s),"",{}):""}
  ${CHL.hint?maBlock("think",simHint(s),"",{}):""}</section>`;
+}
+/* bilan : chaque décision relue, avec un commentaire */
+function simReview(s){
+ const cl=s.cs.map(x=>x.c),m=sma(cl,10),h0=TSIM.HIST-1,B=k=>k-h0;
+ const ex=(s.exits||[]);
+ let h="";
+ if(!ex.length)h+=`<p>${L("Tu n’as pris aucune position.","You took no position.")} ${s.res.bh>3?L(`Le marché a pourtant pris ${pctS(s.res.bh)} : rester dehors a un coût aussi.`,`Yet the market moved ${pctS(s.res.bh)}: staying out has a cost too.`):s.res.bh<-3?L(`Le marché a perdu ${pctS(s.res.bh)} : rester dehors t’a protégé.`,`The market lost ${pctS(s.res.bh)}: staying out protected you.`):L("Le marché a peu bougé.","The market barely moved.")}</p>`;
+ else{
+  h+=`<ul class="simrev">`+ex.slice(0,8).map(e=>{
+   const sd=e.side>0?L("Achat","Buy"):L("Vente à découvert","Short"),hw={main:"",half:L(" (50 %)"," (50%)"),stop:L(" (stop)"," (stop)"),tp:L(" (objectif)"," (target)"),fin:L(" (fin de partie)"," (end of game)")}[e.how]||"";
+   let c=[];
+   if(e.how==="tp")c.push(L("objectif atteint : le plan a fonctionné","target reached: the plan worked"));
+   if(e.how==="stop"&&e.pct>-12)c.push(L("le stop a limité la perte","the stop limited the loss"));
+   if(e.pct<=-4&&!e.stop)c.push(L("sans stop, la perte a grossi","with no stop, the loss grew"));
+   const i0=e.i0,mm=m[i0],sl=m[i0]!=null&&m[i0-3]!=null?m[i0]-m[i0-3]:0;
+   if(mm!=null&&e.side>0&&cl[i0]<mm&&sl<0)c.push(L("achat contre la tendance (prix sous une moyenne qui baisse)","bought against the trend (price under a falling average)"));
+   if(mm!=null&&e.side<0&&cl[i0]>mm&&sl>0)c.push(L("vente à découvert contre la tendance","short against the trend"));
+   if(e.pct>0&&e.how==="main"&&e.i-i0<=2)c.push(L("gain encaissé très vite","gain taken very quickly"));
+   return `<li><b>${sd}</b> ${L("bougie","candle")} ${B(i0)} ${L("à","at")} ${eur2(e.ent)} → ${L("fermée bougie","closed candle")} ${B(e.i)} ${L("à","at")} ${eur2(e.ex)}${hw} : <b style="color:var(${e.pct>=0?"--up":"--dn"})">${pctS(e.pct)}</b>${c.length?`<br><small>${c.join(" · ")}</small>`:""}</li>`}).join("")+`</ul>`;
+  if(ex.length>8)h+=`<p class="small mute">${L(`… et ${ex.length-8} autres sorties.`,`… and ${ex.length-8} more exits.`)}</p>`;
+ }
+ const pl=cl.slice(h0),lo=Math.min(...pl),hi=Math.max(...pl),il=pl.indexOf(lo),ih=pl.indexOf(hi);
+ h+=`<p class="small">${L(`Point le plus bas : bougie ${il} (${eur2(lo)}). Point le plus haut : bougie ${ih} (${eur2(hi)}).`,`Lowest point: candle ${il} (${eur2(lo)}). Highest point: candle ${ih} (${eur2(hi)}).`)} ${il<ih?L("Le bon plan était d’acheter après le creux et de garder.","The good plan was to buy after the low and hold."):L("Le prix a d’abord monté puis baissé : sortir à temps, ou vendre à découvert après le sommet, payait.","Price first rose then fell: getting out in time, or shorting after the top, paid off.")}</p>`;
+ const nws=s.cs.map((c,i)=>[i,simNews(c)]).filter(x=>x[1]&&x[0]>h0);
+ if(nws.length)h+=`<p class="small">${nws.map(([i,n])=>`📰 ${L("Bougie","Candle")} ${B(i)} : ${n.t} (${n.up?L("le prix a sauté vers le haut","price jumped up"):L("le prix a sauté vers le bas","price jumped down")})`).join("<br>")}</p>`;
+ if(s.res.nPos)h+=`<p class="small">${L(`Positions protégées par un stop : ${s.res.nStop}/${s.res.nPos}.`,`Positions protected by a stop: ${s.res.nStop}/${s.res.nPos}.`)} ${s.res.nStop<s.res.nPos?L("Prends l’habitude de poser le stop dès l’entrée.","Get used to setting the stop right at entry."):L("Belle discipline.","Nice discipline.")}</p>`;
+ return h;
 }
 function simResult(s){
  const r=s.res,K=s.case?{fr:caseOf(s).t[0],en:caseOf(s).t[1],tfr:caseOf(s).lesson[0],ten:caseOf(s).lesson[1]}:SIMK[s.kind],name=L(K.fr,K.en);
- const better=r.pct>=r.bh;
- let t=better&&r.pct>0?L(`Bien joué : ${pctS(r.pct)}, mieux qu’acheter puis ne plus toucher (${pctS(r.bh)}).`,`Well played: ${pctS(r.pct)}, better than buying and never touching it (${pctS(r.bh)}).`):r.pct>0?L(`Tu gagnes ${pctS(r.pct)}, mais acheter dès le début et garder aurait donné ${pctS(r.bh)}.`,`You gain ${pctS(r.pct)}, but buying at the start and holding would have given ${pctS(r.bh)}.`):L(`Résultat ${pctS(r.pct)}, alors que ne rien faire aurait donné 0 % (et acheter-garder ${pctS(r.bh)}).`,`Result ${pctS(r.pct)}, while doing nothing would have given 0% (and buy-and-hold ${pctS(r.bh)}).`);
- if(r.buys>=8)t+=" "+L(`${r.buys} achats : les frais (${eur(r.fees)}) grignotent le résultat.`,`${r.buys} buys: fees (${eur(r.fees)}) eat into the result.`);
- if(r.dd>=12)t+=" "+L(`Ton capital a reculé jusqu’à ${r.dd.toFixed(0)} % depuis son sommet : pense à une limite de perte.`,`Your capital fell up to ${r.dd.toFixed(0)}% from its peak: think about a loss limit.`);
+ const better=r.pct>=r.bh,sc=r.score!=null?r.score:r.pct;
+ let t=better&&r.pct>0?L(`Bien joué : ${pctS(r.pct)}, mieux qu’acheter puis ne plus toucher (${pctS(r.bh)}).`,`Well played: ${pctS(r.pct)}, better than buying and never touching it (${pctS(r.bh)}).`):r.pct>0?L(`Tu gagnes ${pctS(r.pct)}, mais acheter dès le début et garder aurait donné ${pctS(r.bh)}.`,`You gain ${pctS(r.pct)}, but buying at the start and holding would have given ${pctS(r.bh)}.`):L(`Résultat ${pctS(r.pct)}, alors que ne rien faire aurait donné 0 % (et acheter-garder ${pctS(r.bh)}).`,`Result ${pctS(r.pct)}, whereas doing nothing would have given 0% (and buy & hold ${pctS(r.bh)}).`);
+ if(r.buys>=8)t+=" "+L(`${r.buys} ordres d’entrée : les frais (${eur(r.fees)}) grignotent le résultat.`,`${r.buys} entry orders: fees (${eur(r.fees)}) eat into the result.`);
+ if(r.dd>=12)t+=" "+L(`Ton capital a reculé jusqu’à ${r.dd.toFixed(0)} % depuis son sommet : ça coûte des points au score.`,`Your capital fell up to ${r.dd.toFixed(0)}% from its peak: that costs score points.`);
  const mood=r.pct>0&&better?"joy":r.pct<0?"oops":"hello";
- return `<section class="card end"><p class="mute small">${L("Partie terminée","Game over")}</p><div class="big" style="color:var(${r.pct>=0?"--up":"--dn"})">${pctS(r.pct)}</div><p class="vt">${eur(r.fin)}</p>
+ return `<section class="card end"><p class="mute small">${L("Partie terminée","Game over")}</p><div class="big" style="color:var(${r.pct>=0?"--up":"--dn"})">${pctS(r.pct)}</div><p class="vt">${eur(r.fin)}${s.case?"":` · ${L("score","score")} <b>${pctS(sc)}</b>`}</p>
  ${simChart(s,true)}
- <div class="chstats sim"><div><b>${pctS(r.bh)}</b><span>${L("acheter-garder","buy & hold")}</span></div><div><b>−${r.dd.toFixed(0)} %</b><span>${L("pire recul","worst drop")}</span></div><div><b>${r.buys}</b><span>${L("achats","buys")}</span></div></div>
+ ${simEqSvg(s)}
+ <div class="chstats sim"><div><b>${pctS(r.bh)}</b><span>${L("acheter-garder","buy & hold")}</span></div><div><b>−${r.dd.toFixed(0)} %</b><span>${L("pire recul","worst drop")}</span></div><div><b>${eur(r.fees)}</b><span>${L("frais","fees")}</span></div></div>
  ${maBlock(mood,t,"",{big:true})}
- <div class="explain"><p><b>${L("Le scénario était","The scenario was")} : ${name}.</b> ${L(K.tfr,K.ten)}</p><p class="small mute">▲ ${L("achat","buy")} · ▼ ${L("vente","sell")} · ${L("ligne bleue : moyenne mobile (10)","blue line: moving average (10)")}</p></div>
+ <div class="simdec"><h3 style="margin:10px 0 4px">${L("Tes décisions","Your decisions")}</h3>${simReview(s)}</div>
+ ${s.case?"":`<p class="small mute">${L(`Score = rendement ${pctS(r.pct)} − ½ × pire recul au-delà de 10 % (${Math.max(0,r.dd-10).toFixed(1).replace(".",L(",","."))} pts) = ${pctS(sc)}.`,`Score = return ${pctS(r.pct)} − ½ × worst drop beyond 10% (${Math.max(0,r.dd-10).toFixed(1)} pts) = ${pctS(sc)}.`)}</p>`}
+ <div class="explain"><p><b>${L("Le scénario était","The scenario was")} : ${name}.</b> ${L(K.tfr,K.ten)}</p><p class="small mute">▲ ${L("achat ou rachat","buy or buy-back")} · ▼ ${L("vente ou vente à découvert","sell or short")} · ${L("ligne bleue : moyenne mobile (10)","blue line: moving average (10)")}</p></div>
  ${s.ranked?(s.sent==="ok"?`<p class="small mute">✓ ${L("Résultat enregistré dans le classement.","Result saved in the ranking.")}</p>`:s.sent==="err"?`<p class="small" style="color:var(--dn)">${L("Résultat gardé sur ton appareil, mais l’envoi a échoué.","Result kept on your device, but sending failed.")} <button class="chip" data-simretry="1">${L("Réessayer","Retry")}</button></p>`:s.sent==="no"?`<p class="small mute">${L("Essai : rien n’est enregistré.","Trial: nothing is saved.")}</p>`:`<p class="small mute">${L("Envoi du résultat…","Sending result…")}</p>`):""}
  ${s.case&&(s.newB||[]).length?`<p class="small">🏅 ${L("Nouveau badge","New badge")} : ${s.newB.map(id=>{const b=BADGES().find(x=>x.id===id);return b?b.i+" "+b.n:""}).join(", ")}</p>`:""}
- <div class="act">${s.case?`<button class="btn" data-case="${s.case}">${L("Rejouer ce cas","Replay this case")}</button><button class="btn sec" data-simquit="1">${L("Retour aux cas","Back to cases")}</button>`:s.ranked?`<button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button>${frBtn("sim").replace("class=\"chip\"","class=\"btn sec\"")}<button class="btn sec" data-simquit="1">${L("Partie libre","Free game")}</button>`:`<button class="btn" data-simgo="free">${L("Rejouer","Play again")}</button><button class="btn sec" data-simquit="1">${L("Retour","Back")}</button>`}</div></section>`;
+ <div class="act">${s.case?`<button class="btn" data-case="${s.case}">${L("Rejouer ce cas","Replay this case")}</button><button class="btn sec" data-simquit="1">${L("Retour aux cas","Back to cases")}</button>`:s.ranked?`<button class="btn" data-sims="board">${L("Voir le classement","See the ranking")}</button>${frBtn("sim").replace("class=\"chip\"","class=\"btn sec\"")}<button class="btn sec" data-simquit="1">${L("Partie libre","Free game")}</button>`:`<button class="btn" data-simgo="free">${L("Nouvelle partie","New game")}</button><button class="btn sec" data-simquit="1">${L("Retour","Back")}</button>`}</div></section>`;
 }
 function simView(){
- let s=CHL.sim;
+ let s=simFix(CHL.sim);
  if(!s){const r=simRunLoad();if(r&&r.ranked&&!r.done){CHL.sim=r;s=r}}
  return !s?simIntro():s.done?simResult(s):simRun(s);
 }
+/* le classement du jour reste caché tant que le joueur n'a pas joué sa partie (pas d'indice sur le scénario) */
+function simPlayed(){if(P.admin)return true;const r=simRunLoad();if(r&&r.done)return true;const b=CHL.sb.day;return!!(b&&b.rows&&b.rows.some(x=>x.is_me))}
 function simBoard(){
- if(!CL.user)return simLoginCard();
- const per=CHL.sper,b=CHL.sb[per],today=parisDay();
+ if(!CL.user&&!P.admin)return simLoginCard();
+ const per=CHL.sper,b=CHL.sb[per],today=parisDay(),pts=per!=="day";
  let h=`<div class="chseg per" role="group" aria-label="${L("Période","Period")}">`+[["day",L("Jour","Day")],["week",L("Semaine","Week")],["month",L("Mois","Month")]].map(([k,t])=>`<button class="chip${per===k?" on":""}" data-sper="${k}">${t}</button>`).join("")+`</div>`;
  const title=per==="day"?L("Aujourd’hui","Today")+" · "+fmtDay(today,{day:"numeric",month:"long"}):per==="week"?L("Cette semaine","This week")+" · "+L("du ","from ")+fmtDay(mondayOf(today),{day:"numeric",month:"short"}):fmtDay(today,{month:"long",year:"numeric"});
  h+=`<section class="card"><h2>${L("Meilleurs investisseurs","Top investors")}</h2><p class="small mute">${title}</p>`;
- if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
+ if(per==="day"&&!simPlayed()&&b&&!b.err)h+=`<p>🔒 ${L("Joue ta simulation du jour pour découvrir le classement : les scores des autres donneraient des indices sur le scénario.","Play your daily simulation to see the ranking: other players’ scores would give hints about the scenario.")}</p><div class="act"><button class="btn" data-sims="play">${L("Jouer","Play")}</button></div>`;
+ else if(!b)h+=`<p class="mute small">${L("Chargement…","Loading…")}</p>`;
  else if(b.err)h+=`<p class="mute small">${b.err}</p>`;
  else if(!b.rows.length)h+=`<p>${per==="day"?L("Personne n’a encore joué aujourd’hui. Sois le premier !","Nobody has played today yet. Be the first!"):L("Pas encore de score sur cette période.","No score yet for this period.")}</p>`;
- else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk,v=+x.score;return `<div class="brow${x.is_me?" me":""}"><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc" style="color:var(${v>=0?"--up":"--dn"})">${pctS(v)}</span><span class="tm">${per==="day"?"":x.nb_days+" "+L("j","d")}</span></div>`}).join("")+`</div>`;
- h+=`<p class="mute small" style="margin-top:10px">${per==="day"?L("Rendement de la simulation du jour : même scénario pour tous.","Return of the daily simulation: same scenario for everyone."):L("Somme des rendements des simulations du jour sur la période.","Sum of the daily simulation returns over the period.")}</p></section>`;
+ else h+=`<div class="brows">`+b.rows.map(x=>{const medal=["🥇","🥈","🥉"][x.rk-1]||x.rk,v=+x.score;return `<div class="brow${x.is_me?" me":""}"><span class="rk">${medal}</span><span class="nm">${esc(String(x.nick))}${x.is_me?` <em>(${L("toi","you")})</em>`:""}</span><span class="sc" style="color:var(${pts?"--ink":v>=0?"--up":"--dn"})">${pts?ptsS(v):pctS(v)}</span><span class="tm">${per==="day"?"":x.nb_days+" "+L("j","d")}</span></div>`}).join("")+`</div>`;
+ h+=`<p class="mute small" style="margin-top:10px">${per==="day"?L("Score de la simulation du jour (rendement corrigé du risque) : même scénario pour tous.","Daily simulation score (risk-adjusted return): same scenario for everyone."):L("Points de place gagnés chaque jour : 1er = 10 pts, 2ᵉ = 9 pts … 10ᵉ = 1 pt. Ainsi, un seul gros coup de chance ne suffit pas : la régularité paie. Les 3 premiers d’une semaine ou d’un mois terminé gagnent une médaille et des croquettes.","Place points earned each day: 1st = 10 pts, 2nd = 9 pts … 10th = 1 pt. One lucky day is not enough: consistency pays. The top 3 of a finished week or month win a medal and treats.")}</p></section>`;
  return h;
 }
 async function simBLoad(per,force){
@@ -5048,14 +5200,12 @@ async function simBLoad(per,force){
 function simTab(){
  if(tab==="cases"){casesView();return}
  chClear();
- if(!chOpen()){V.innerHTML=`<section class="card"><h2>🔒 ${L("Disponible au niveau 11","Available at level 11")}</h2><p>${L("Le simulateur (argent fictif, scénarios de marché, classement des meilleurs investisseurs) se débloque quand tu atteins le niveau 10.","The simulator (play money, market scenarios, top-investor ranking) unlocks when you reach level 10.")}</p></section>`;return}
+ if(!chOpen()){V.innerHTML=`<section class="card"><h2>🔒 ${L("Disponible au niveau 11","Available at level 11")}</h2><p>${L("Le simulateur (argent fictif, scénarios de marché, classement des meilleurs investisseurs) se débloque quand tu atteins le niveau 11.","The simulator (play money, market scenarios, top-investor ranking) unlocks when you reach level 11.")}</p></section>`;return}
  const subs=[["play",L("Jouer","Play")],["board",L("Classement","Ranking")]];
- const live=CHL.sim&&!CHL.sim.done&&simRunLoad();
  V.innerHTML=`<div class="chseg sub3" role="group" aria-label="${L("Sections du simulateur","Simulator sections")}">`+subs.map(([k,t])=>`<button class="chip${CHL.ssub===k?" on":""}" data-sims="${k}">${t}</button>`).join("")+`</div>`+(CHL.ssub==="board"?simBoard():simView());
  if(CHL.ssub==="board")simBLoad(CHL.sper);
  else{const r=simRunLoad();if(r&&r.done&&!r.sent&&!CHL.ssending&&!P.admin){CHL.sim=CHL.sim||r;simSubmit(r)}if(!CHL.sim&&CL.user)simBLoad("day")}
 }
-
 
 /* ===== Cas d'école : situations de marché recréées (données synthétiques, même scénario pour tous), rejouées bougie par bougie ===== */
 const rg=(f,e)=>(i,p)=>i<f?{d:-.08*(p-100)/100,v:.01}:e(i,p);
@@ -5109,7 +5259,7 @@ function caseCandles(c){
 const caseOf=s=>CASES.find(x=>x.id===s.case);
 function caseStart(id){
  const c=CASES.find(x=>x.id===id);if(!c||c.lv>S.unlocked)return;
- CHL.sim={kind:"case",case:id,cs:caseCandles(c),i:TSIM.HIST-1,cash:TSIM.CASH,qty:0,fees:0,trades:[],eq:[TSIM.CASH],frac:.5,ma:false,done:false,log:"",res:null,beat:L(c.ctx[0],c.ctx[1])};
+ CHL.sim={kind:"case",case:id,cs:caseCandles(c),i:TSIM.HIST-1,cash:TSIM.CASH,qty:0,avg:0,fees:0,trades:[],exits:[],eq:[TSIM.CASH],frac:.5,stop:0,tp:0,op:null,nPos:0,nStop:0,ma:false,done:false,log:"",res:null,beat:L(c.ctx[0],c.ctx[1])};
  CHL.hint=false;tab="cases";
 }
 function caseBeat(s){const c=caseOf(s);const b=c&&c.beats[s.i-(TSIM.HIST-1)];return b?L(b[0],b[1]):null}
@@ -5119,7 +5269,7 @@ function caseDone(s){
 }
 function casesView(){
  const s=CHL.sim;
- if(s&&s.case){V.innerHTML=s.done?simResult(s):simRun(s);return}
+ if(s&&s.case){simFix(s);V.innerHTML=s.done?simResult(s):simRun(s);return}
  let h=`<section class="card"><div class="qhead"><h2 style="margin:0">${L("Cas d’école","Case studies")}</h2><button class="chip" data-tab="play">${L("← Accueil","← Home")}</button></div><p class="small mute">${L("Des situations de marché rejouées bougie par bougie : tu décides, puis tu vois la suite et la leçon. Argent fictif et données recréées : outil pédagogique, jamais un conseil. Chaque cas se débloque avec un niveau.","Market situations replayed candle by candle: you decide, then see what follows and the lesson. Play money and recreated data: a learning tool, never advice. Each case unlocks with a level.")}</p></section>`;
  CASES.forEach(c=>{
   const d=(S.cases||{})[c.id],lock=c.lv>S.unlocked;
@@ -5207,7 +5357,7 @@ document.addEventListener("click",e=>{
  }
  else if(d.case!==undefined){caseStart(d.case);render(true)}
  else if(d.simgo!==undefined){
-  if(d.simgo==="ranked")simStartRanked();else if(d.simgo==="show"){const r=simRunLoad();if(r)CHL.sim=r}else simStart();
+  if(d.simgo==="ranked")simStartRanked();else if(d.simgo==="show"){const r=simRunLoad();if(r)CHL.sim=r}else if(d.simgo==="guide")simStart(null,null,TSIM.PLAY,true);else if(d.simgo==="free60")simStart(null,null,TSIM.PLAYW);else simStart();
   CHL.hint=false;tab="sim";render(false);
  }
  else if(d.sims!==undefined){CHL.ssub=d.sims;tab="sim";render(true)}
@@ -5215,6 +5365,8 @@ document.addEventListener("click",e=>{
  else if(d.simretry!==undefined){const r=simRunLoad();if(r&&r.done){r.sent="";CHL.sim=r;simRunSave();simSubmit(r);simTab()}}
  else if(d.simact!==undefined)simAct(d.simact);
  else if(d.simfrac!==undefined){if(CHL.sim){CHL.sim.frac=+d.simfrac;simTab()}}
+ else if(d.simstop!==undefined){const q=simFix(CHL.sim);if(q){q.stop=+d.simstop;if(q.op&&q.stop>0)q.op.stop=true;simTab()}}
+ else if(d.simtp!==undefined){const q=simFix(CHL.sim);if(q){q.tp=+d.simtp;simTab()}}
  else if(d.simma!==undefined){if(CHL.sim){CHL.sim.ma=!CHL.sim.ma;simTab()}}
  else if(d.simhint!==undefined){CHL.hint=!CHL.hint;simTab()}
  else if(d.simquit!==undefined){const s=CHL.sim;if(s&&s.ranked&&!s.done){simFinish();render(false)}else{CHL.sim=null;CHL.hint=false;simTab()}}
