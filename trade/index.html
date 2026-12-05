@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 217";
+const APP_VERSION="05/12/2026 · 218";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3304,7 +3304,7 @@ function home(){
  const xpl=T<NLEV?(cur>=cap?L(`Tu peux débloquer le niveau ${T+1}.`,`You can unlock level ${T+1}.`):L(`${cur} / ${cap} XP pour débloquer le niveau ${T+1}.`,`${cur} / ${cap} XP to unlock level ${T+1}.`)):`${cur} / ${cap} XP`;
  let h=`<section class="hero2"><div class="h2top"><span class="h2av">${maSvg("hello",{logo:true})}</span><div class="h2t"><div class="h2k">${L("Niveau","Level")} ${T} · ${pT===null?L("à commencer","to start"):L("en cours","in progress")}</div><h2>${lt(T)}</h2></div><div class="h2ring" role="img" aria-label="${pc_} %"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pc_/100*163.36).toFixed(1)} 163.36" transform="rotate(-90 30 30)"/></svg><b>${pc_} %</b></div></div><p class="h2d">${ld(T)} ${xpl}</p><button class="btn h2go" data-play="${T}">${pT===null?L("Commencer","Start"):L("Reprendre","Resume")} · ${SESSION} ${L("questions","questions")}</button><button class="h2ln" data-copen="${T}">${L("Lire le cours du niveau","Read the course for level")} ${T}</button></section>`;
  h+=`<div class="drow"><div class="dcell"><span class="dfl">${FL}</span><div><b>${di.streak} ${L(di.streak>1?"jours":"jour",di.streak>1?"days":"day")}</b><small>${di.streak&&!di.today?L("joue aujourd’hui","play today"):L("de série","streak")}</small></div></div>${(()=>{const n=Math.min(di.n,SESSION),f=n>=SESSION;return `<div class="dcell goal"><div class="gring${f?" full":""}" role="img" aria-label="${n} / ${SESSION}"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="23" cy="23" r="19" fill="none" stroke="${f?"var(--up)":"var(--acc)"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(n/SESSION*119.38).toFixed(1)} 119.38" transform="rotate(-90 23 23)"/></svg><b>${f?"✓":n}</b></div><div><b>${L("Objectif du jour","Today’s goal")}</b><small>${f?L("Atteint, bravo !","Reached, well done!"):L(`${n} / ${SESSION} questions`,`${n} / ${SESSION} questions`)}</small></div></div>`})()}</div>`;
- h+=todayRow()+rvCard()+qdCard()+cfCard()+cardBtn()+wkCard();
+ h+=todayRow()+rvCard()+qdCard()+cfCard()+wkCard();
  h+=maBlock(hm.mood,hm.text,"")+installCard();
  const rowU=n=>{const L_=LEVELS[n],p=pct(S.lv[n]),c=xpIn(n),cp=lvCap(n),done=c>=cp;
   return `<div class="lrow${n===T?" cur":""}"><button class="lmain" data-play="${n}"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</small></span><span class="ltag">${done?L("Terminé","Done"):n===T?L("En cours","Current"):`${c}/${cp} XP`}</span></button><button class="lcou" data-copen="${n}" aria-label="${L("Lire le cours du niveau","Read the course for level")} ${n}" title="${L("Cours","Course")}">${BK}</button></div>`};
@@ -5444,7 +5444,7 @@ function recView(){
  const p=CHL.prof,tr=(p&&p.trophies)||{},o=chOpen(),h=simHist(),n=h.length;
  const medals=["day","week","month"].map(k=>({day:L("Journaliers","Daily"),week:L("Hebdomadaires","Weekly"),month:L("Mensuels","Monthly")}[k]+` : 🥇 ${(tr[k]||{}).gold||0} · 🥈 ${(tr[k]||{}).silver||0} · 🥉 ${(tr[k]||{}).bronze||0}`));
  let html=`<section class="card"><div class="rechd"><div class="recav">${maSvg("joy",{logo:true})}</div><div><h2>${esc(nick)}</h2><p class="small mute">${L("Niveau","Level")} ${U}/${NLEV} · ${S.cr} XP</p></div></div></section>`;
- html+=badgesCard()+rwCard()+wardCard();
+ html+=badgesCard()+cardBtn()+rwCard()+wardCard();
  html+=`<section class="card"><h2>${L("Défi du jour","Daily challenge")}</h2>`;
  if(!o)html+=`<p class="mute small">🔒 ${L("Médailles et série : disponibles au niveau 11.","Medals and streak: available at level 11.")}</p>`;
  else if(!CL.user&&!P.admin)html+=`<p class="mute small">${L("Connecte-toi pour garder tes médailles.","Sign in to keep your medals.")}</p>`;
