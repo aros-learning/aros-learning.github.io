@@ -2702,7 +2702,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 202";
+const APP_VERSION="05/12/2026 · 203";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3084,6 +3084,7 @@ function nextQ(){
  if(G.mode==="chrono"){G.bonus=G.bonusNext||0;G.bonusNext=0;G.xr=chrReadX(q,G.hi);G.qmax=(G.hi?CHR_QH:CHR_Q)+G.xr+G.bonus;G.qt0=Date.now();G.lastMsg=""}
 }
 /* XP : +10 par bonne réponse, une mauvaise réponse retire PENALTY XP ; cost = XP à gagner DANS le niveau précédent pour débloquer ce niveau (l'XP d'un niveau ne compte que pour le suivant, elle n'est pas dépensée) ; chaque niveau ne rapporte au total que lvCap(n) XP */
+const xpFree=()=>S.unlocked>=NLEV&&(P.admin||isPrem()); /* tout débloqué : l'XP ne plafonne plus */
 const PENALTY=7,lvCap=n=>n<NLEV?LEVELS[n+1].cost:LEVELS[NLEV].cost,xpIn=n=>Math.min(lvCap(n),(S.lp&&S.lp[n])||0);
 function answer(i){
  const g=G;if(!g||g.ans!==null||(i!==-1&&!g.cur.opts[i]))return;
@@ -3092,7 +3093,7 @@ function answer(i){
  st.s++;lv.s++;
  S.lp=S.lp||{};
  const cap0=lvCap(q.lv),was0=S.lp[q.lv]||0;g.reached=false;g.maxed=false;
- if(ok){st.ok++;lv.ok++;const gain=Math.max(0,Math.min(q.pts,lvCap(q.lv)-(S.lp[q.lv]||0)));g.delta=gain;g.capped=gain<q.pts;S.cr+=gain;S.earned+=gain;g.earned+=gain;S.lp[q.lv]=(S.lp[q.lv]||0)+gain;g.reached=was0<cap0&&S.lp[q.lv]>=cap0;g.corr++;g.streak++;S.best=Math.max(S.best,g.streak)}
+ if(ok){st.ok++;lv.ok++;const lpG=Math.max(0,Math.min(q.pts,lvCap(q.lv)-(S.lp[q.lv]||0))),gain=xpFree()?q.pts:lpG;g.delta=gain;g.capped=gain<q.pts;S.cr+=gain;S.earned+=gain;g.earned+=gain;S.lp[q.lv]=(S.lp[q.lv]||0)+lpG;g.reached=was0<cap0&&S.lp[q.lv]>=cap0;g.corr++;g.streak++;S.best=Math.max(S.best,g.streak)}
  else{g.maxed=was0>=cap0;const loss=g.maxed?0:Math.min(PENALTY,S.cr);g.delta=-loss;g.capped=false;S.cr-=loss;S.earned-=loss;g.earned-=loss;S.lp[q.lv]=Math.max(0,(S.lp[q.lv]||0)-loss);g.streak=0;(g.miss=g.miss||[]).push({lv:q.lv,key:q.key})}
  g.react=maReact(ok,g.streak);
  if(g.mode==="chrono"){
@@ -3392,7 +3393,7 @@ function prog(){
  let s=0,ok=0;for(const n in S.lv){s+=S.lv[n].s;ok+=S.lv[n].ok}
  const p=s?Math.round(ok/s*100):0,U=Math.min(S.unlocked,NLEV),cap=lvCap(U),cur=xpIn(U),pc_=Math.min(100,Math.round(cur/cap*100)),wk=weakInfo();
  const pm=progMsg(s,p);
- let h=`<section class="card pring"><div class="prg" role="img" aria-label="${L("Niveau","Level")} ${U}, ${pc_} %"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="9"/>${pc_>0?`<circle cx="44" cy="44" r="38" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pc_/100*238.76).toFixed(1)} 238.76" transform="rotate(-90 44 44)"/>`:""}</svg><div><b>${U}</b><small>${L("niveau","level")}</small></div></div><div class="ptx"><h2>${lt(U)}</h2><p class="small mute">${U<NLEV?(cur>=cap?L(`Seuil atteint : tu peux débloquer le niveau ${U+1}.`,`Threshold reached: you can unlock level ${U+1}.`):L(`${cur} / ${cap} XP avant le niveau ${U+1}.`,`${cur} / ${cap} XP before level ${U+1}.`)):`${cur} / ${cap} XP`}<br>${L(`${S.cr} XP au total.`,`${S.cr} XP in total.`)}</p></div></section>`;
+ let h=`<section class="card pring"><div class="prg" role="img" aria-label="${L("Niveau","Level")} ${U}, ${pc_} %"><svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="9"/>${pc_>0?`<circle cx="44" cy="44" r="38" fill="none" stroke="var(--acc)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(pc_/100*238.76).toFixed(1)} 238.76" transform="rotate(-90 44 44)"/>`:""}</svg><div><b>${U}</b><small>${L("niveau","level")}</small></div></div><div class="ptx"><h2>${lt(U)}</h2><p class="small mute">${U<NLEV?(cur>=cap?L(`Seuil atteint : tu peux débloquer le niveau ${U+1}.`,`Threshold reached: you can unlock level ${U+1}.`):L(`${cur} / ${cap} XP avant le niveau ${U+1}.`,`${cur} / ${cap} XP before level ${U+1}.`)):(xpFree()?L("Tout est débloqué : chaque bonne réponse rapporte de l’XP, sans limite.","Everything is unlocked: every correct answer earns XP, with no limit."):`${cur} / ${cap} XP`)}<br>${L(`${S.cr} XP au total.`,`${S.cr} XP in total.`)}</p></div></section>`;
  h+=`<div class="ptiles"><div><b>${s}</b><span>questions</span></div><div><b>${p} %</b><span>${L("réussite","success")}</span></div><div><b>${S.best}</b><span>${L("meilleure série","best streak")}</span></div><div><b>${S.sessions}</b><span>sessions</span></div></div>`;
  if(wk.tot)h+=`<button class="btn h2go pwk" data-play="${wk.lv}">${L(`Réviser mes ${wk.tot} point${wk.tot>1?"s":""} faible${wk.tot>1?"s":""} (niveau ${wk.lv})`,`Review my ${wk.tot} weak spot${wk.tot>1?"s":""} (level ${wk.lv})`)}</button>`;
  h+=maBlock(pm.mood,pm.text);
