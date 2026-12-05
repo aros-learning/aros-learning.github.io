@@ -374,7 +374,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .rapf{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--bg)}.rapf summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.rapl{margin:6px 0;padding-left:20px}
 /* objectifs de la semaine, badges, message */
 .wkc{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.wkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.wkh span{font-weight:700;color:var(--mute);font-size:.85rem}
-.wkr{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;align-items:center;gap:10px;padding:5px 0;font-size:.88rem}.qdn{display:block;margin-top:4px;color:var(--mute);font-size:.78rem}.wkr em{font-style:normal;font-weight:700;text-align:right;color:var(--mute);font-size:.8rem}.wkb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.wkb i{display:block;height:100%;border-radius:99px;background:var(--l2)}.wkb i.d{background:var(--up)}
+.wkr{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;align-items:center;gap:10px;padding:5px 0;font-size:.88rem}.rk2{font-weight:500;opacity:.75;font-size:.85em}.qdn{display:block;margin-top:4px;color:var(--mute);font-size:.78rem}.wkr em{font-style:normal;font-weight:700;text-align:right;color:var(--mute);font-size:.8rem}.wkb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.wkb i{display:block;height:100%;border-radius:99px;background:var(--l2)}.wkb i.d{background:var(--up)}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.bg{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);opacity:.6}.bg.on{opacity:1;background:color-mix(in srgb,var(--sun) 14%,var(--card));border-color:color-mix(in srgb,var(--sun) 55%,var(--line))}.bgi{font-size:1.5rem;line-height:1.2}.bg b{font-size:.88rem}.bg small{color:var(--mute);line-height:1.3;font-size:.76rem}
 @media(max-width:559px){.bgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bg{padding:7px 8px;gap:1px}.bgi{font-size:1.2rem;line-height:1.1}.bg b{font-size:.8rem;line-height:1.2;overflow-wrap:anywhere}.bg small{font-size:.68rem;line-height:1.25;overflow-wrap:anywhere}}
 .bgc h2{margin:0 0 10px}.bgl{margin-bottom:12px;padding:10px 14px}.bgh{display:flex;justify-content:space-between;align-items:center}.bgr{display:flex;gap:8px;flex-wrap:wrap;font-size:1.5rem;margin-top:6px}
@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 213";
+const APP_VERSION="05/12/2026 · 214";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3735,6 +3735,9 @@ function maSvgAros(mood,o){
 
 const AVN={aros:"Aros"};
 const MAN=()=>"Aros";
+/* v214 : rang d'Aros selon le niveau débloqué */
+const MA_RANKS=[["Chaton curieux","Curious kitten"],["Apprenti","Apprentice"],["Observateur","Observer"],["Lecteur de bougies","Candle reader"],["Analyste","Analyst"],["Stratège","Strategist"],["Gardien du risque","Risk keeper"],["Trader confirmé","Seasoned trader"],["Expert","Expert"],["Maître des marchés","Market master"],["Légende","Legend"]];
+const maRank=()=>{const a=MA_RANKS[Math.max(0,Math.min(MA_RANKS.length,(P.admin?NLEV:S.unlocked)||1)-1)];return L(a[0],a[1])};
 function maSvg(mood,o){return maSvgAros(mood,o)}
 
 /* écran de choix du guide (premier lancement, puis réglage dans les paramètres) */
@@ -3765,7 +3768,7 @@ function maBubble(mood){
 function maBlock(mood,text,extra,o){
  o=o||{};MA.say=bzSpeech(text);
  const sp=TTS?`<div class="vbtns"><button class="chip" data-masay="1">${L("Écouter ","Listen to ")+MAN()}</button><button class="chip" data-vstop ${TTSS==="idle"?"hidden":""}>${L("⏹ Couper le son","⏹ Stop")}</button></div>`:"";
- return `<div class="ma${o.big?" lg":""}"><div class="mav">${maBubble(mood)}</div><div class="bub"><div class="who">${MAN()}</div>${extra||""}<p>${bzHtml(text)}</p>${sp}</div></div>`;
+ return `<div class="ma${o.big?" lg":""}"><div class="mav">${maBubble(mood)}</div><div class="bub"><div class="who">${MAN()}<span class="rk2"> · ${maRank()}</span></div>${extra||""}<p>${bzHtml(text)}</p>${sp}</div></div>`;
 }
 
 /* accueil : conseil adapté à la progression */
@@ -3788,7 +3791,21 @@ function homeMsg(){
  for(let n=1;n<=S.unlocked;n++)dashItems(n).forEach(it=>{const t=S.st[it.k];if(t&&t.s>=2&&t.ok/t.s<.6)weak.push({name:it.name,r:t.ok/t.s,s:t.s})});
  weak.sort((a,b)=>a.r-b.r||b.s-a.s);
  const w=weak.slice(0,2).map(x=>"« "+x.name+" »"),tip=w.length?L(` À revoir en priorité : ${w.join(" et ")} (relis leur fiche).`,` Worth reviewing first: ${w.join(" and ")} (reread their sheet).`):"";
+ const lv=homeLive();if(lv)return{mood:lv.mood,text:hi+L("\u00a0! ","! ")+lv.text+" "+m.text+tip};
  return{mood:m.mood,text:hi+L("\u00a0! ","! ")+m.text+tip};
+}
+/* v214 : messages vivants de l'accueil (séries, retour, quêtes) */
+function homeLive(){
+ try{
+  const di=dayInfo(),q=qdRead(),Q=QDS(),nd=Q.filter(x=>(q[x.id]||0)>=x.n).length,left=Q.length-nd;
+  let since=0;if(S.dl&&S.dl.d){const a=S.dl.d.split("-").map(Number),t=new Date();since=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(a[0],a[1]-1,a[2]))/864e5)}
+  if(nd===Q.length)return{mood:"joy",text:L("Quêtes du jour terminées, bravo ! À demain pour les suivantes.","Daily quests done, well played! See you tomorrow for the next ones.")};
+  if(di.today&&[3,7,14,30,60,100].includes(di.streak))return{mood:"joy",text:L(`🔥 ${di.streak} jours de suite ! Je ronronne de fierté.`,`🔥 ${di.streak} days in a row! I am purring with pride.`)};
+  if(S.sessions>0&&since>=3)return{mood:"hello",text:L("Content de te revoir ! Une petite séance pour se remettre en route ?","Good to see you again! A short session to get back in the swing?")};
+  if(nd>0&&left>0)return{mood:"hello",text:L(`Plus que ${left} quête${left>1?"s":""} aujourd’hui pour gagner des croquettes.`,`Only ${left} quest${left>1?"s":""} left today to earn treats.`)};
+  if(!di.today&&di.streak>=2)return{mood:"think",text:L(`Ta série de ${di.streak} jours t’attend : une séance suffit pour la garder.`,`Your ${di.streak}-day streak is waiting: one session keeps it alive.`)};
+ }catch(e){}
+ return null;
 }
 /* réaction à chaque réponse */
 const HUM={
@@ -3801,10 +3818,15 @@ const hum=k=>HUM.aros[k];
 const MA_OK=[["Bien vu !","Well spotted!"],["C’est bien ! Tu as trouvé.","Good! You found it."],["Oui, c’est bien ça !","Yes, that’s it!"],["Exact, c’est bien ça.","Exactly right."],["Tu as le bon œil.","You have a good eye."],["Juste. Lis quand même l’explication.","Correct. Still, read the explanation."]];
 const MA_KO=[["Ce n’est pas grave. Lis l’explication.","Never mind. Read the explanation."],["Raté, mais c’est comme ça qu’on apprend. Lis l’explication.","Missed, but that is how you learn. Read the explanation."],["Pas cette fois. Regarde ce qui distingue les réponses.","Not this time. Look at what sets the answers apart."],["Ça arrive. Retiens la règle : la question reviendra.","It happens. Remember the rule: the question will come back."]];
 function maReact(ok,streak){
+ const hs=(G&&G.hist)||[];let run=0;for(let i=hs.length-2;i>=0&&hs[i];i--)run++;
  if(ok){
+  if(streak>=5&&streak%5===0)return{mood:"joy",text:L(`${streak} d’affilée ! Tu es en feu.`,`${streak} in a row! You are on fire.`)};
+  if(hs.length>=2&&hs[hs.length-2]===false&&rnd()<.5)return{mood:"joy",text:L("Bien rattrapé !","Nicely recovered!")};
   if(streak>=3)return{mood:"joy",text:L(`Série de ${streak} ! Continue comme ça.`,`Streak of ${streak}! Keep it up.`)};
   const pool=rnd()<.4?hum("ok"):MA_OK,a=pool[Math.floor(rnd()*pool.length)];return{mood:"joy",text:L(a[0],a[1])};
  }
+ if(run>=5)return{mood:"oops",text:L(`Dommage, ta série de ${run} s’arrête là. On repart !`,`Too bad, your streak of ${run} ends here. Let’s go again!`)};
+ if(hs.length>=2&&hs[hs.length-2]===false)return{mood:"think",text:L("Deux erreurs d’affilée : respire, relis l’explication, ça va venir.","Two mistakes in a row: breathe, reread the explanation, it will come.")};
  const pool=rnd()<.4?hum("ko"):MA_KO,a=pool[Math.floor(rnd()*pool.length)];return{mood:"oops",text:L(a[0],a[1])};
 }
 
