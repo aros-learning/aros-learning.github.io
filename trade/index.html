@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="06/12/2026 · 229";
+const APP_VERSION="06/12/2026 · 230";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3347,7 +3347,9 @@ function cardStage(c){
  }catch(e){}
  const one=(px,py,d)=>{const X=Math.max(30,Math.min(290,px))-90*AS,Y=py-352*AS;
   let s=maSvg(mood,{body:true,noanim:true,lite:true});
-  if(d)s=s.replace('<g class="head">',`<g class="head" transform="rotate(${d*10} 140 190)">`).replace(/class="(pupil|hl)"/g,`class="$1" transform="translate(${d*3.2} 0)"`);
+  if(d){s=s.replace('<g class="head">',`<g class="head" transform="rotate(${d*5} 140 190)">`).replace(/class="(pupil|hl)"/g,`class="$1" transform="translate(${d*3.2} 0)"`);
+   const i0=s.indexOf('<path class="wht" d="M140 132Q'),i1=s.indexOf('<g class="spk">');
+   if(i0>0&&i1>i0)s=s.slice(0,i0)+`<g transform="translate(${d*13} 0) translate(140 0) scale(.9 1) translate(-140 0)">`+s.slice(i0,i1)+'</g>'+s.slice(i1)}
   return s.replace('<svg class="ar3r"',`<svg class="ar3r" x="${X.toFixed(1)}" y="${Y.toFixed(1)}" width="${(236*AS).toFixed(1)}" height="${(356*AS).toFixed(1)}" overflow="visible"`)};
  let ar=multi?multi.map(m=>one(m[0],m[1],m[2])).join(""):one(sx,sy);
  return `<svg class="cst" viewBox="0 0 320 190" aria-hidden="true"><defs><clipPath id="${u}c"><rect width="320" height="190" rx="14"/></clipPath></defs><g clip-path="url(#${u}c)">${sc.f(u)}${top}</g>${dk?'<g style="filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)">'+ar+'</g>':ar}</svg>`;
