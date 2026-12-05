@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 206";
+const APP_VERSION="05/12/2026 · 207";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -2942,8 +2942,8 @@ const CQI="🍘",CQ_FZ=10,CQ_FZMAX=2,RWK=["defi","c","m","sim","simw","simm"],RW
 const rwO=k=>(S.rw&&S.rw[k])||{};
 const rwSum=()=>{const t={g:0,s:0,b:0,t:0,p:0};RWK.forEach(k=>{const o=rwO(k);t.g+=o.gold||0;t.s+=o.silver||0;t.b+=o.bronze||0;t.t+=o.top10||0;t.p+=o.played||0});return t};
 const rwCalc=rw=>RWK.reduce((a,k)=>{const o=(rw&&rw[k])||{};return a+(o.played||0)+5*(o.gold||0)+3*(o.silver||0)+2*(o.bronze||0)+2*(o.top10||0)+3*(o.perfect||0)+(o.good||0)},0);
-const stkB=()=>{const b=S.ddb||0;return (b>=7?5:0)+(b>=14?10:0)+(b>=30?20:0)};
-function cqSync(){const v=rwCalc(S.rw)+stkB(),o=S.cqE||0;if(v>o){S.cqE=v;return v-o}return 0}
+const lvB=()=>2*Math.max(0,(S.unlocked||1)-1),stkB=()=>{const b=S.ddb||0;return (b>=7?5:0)+(b>=14?10:0)+(b>=30?20:0)};
+function cqSync(){const v=rwCalc(S.rw)+stkB()+lvB(),o=S.cqE||0;if(v>o){S.cqE=v;return v-o}return 0}
 const cqBal=()=>P.admin?1e9:Math.max(0,(S.cqE||0)-cqSpent()),cqTxt=()=>P.admin?"∞":cqBal(),fzStock=()=>Math.max(0,(S.fzB||0)-(S.fzU||0));
 const BADGES=()=>{
  const tq=Object.values(S.lv||{}).reduce((a,t)=>a+((t&&t.s)||0),0),mast=FIGS.filter(f=>{const x=stRate(f.id);return x.ok>=10&&x.r>=.8}).length;
@@ -3167,7 +3167,7 @@ function sayExpl(q,wrong){
 function unlock(n){
  const c=LEVELS[n]&&LEVELS[n].cost;
  if(!c||(n>FREE_MAX&&!isPrem())||n!==S.unlocked+1||xpIn(n-1)<c)return;
- S.unlocked=n;save();render(false);
+ S.unlocked=n;try{if(!P.admin&&cqSync()>0){cqHead();flash("+2 "+CQI+" "+L("croquettes : niveau débloqué","treats: level unlocked"))}}catch(e){}save();render(false);
 }
 
 /* ----- onglet Jouer ----- */
