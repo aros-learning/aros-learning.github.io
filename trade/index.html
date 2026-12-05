@@ -374,7 +374,7 @@ html[data-fs="1"] body{zoom:1.12}html[data-fs="2"] body{zoom:1.25}
 .rapf{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--bg)}.rapf summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}.rapl{margin:6px 0;padding-left:20px}
 /* objectifs de la semaine, badges, message */
 .wkc{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.wkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.wkh span{font-weight:700;color:var(--mute);font-size:.85rem}
-.wkr{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;align-items:center;gap:10px;padding:5px 0;font-size:.88rem}.rk2{font-weight:500;opacity:.75;font-size:.85em}.qdn{display:block;margin-top:4px;color:var(--mute);font-size:.78rem}.wkr em{font-style:normal;font-weight:700;text-align:right;color:var(--mute);font-size:.8rem}.wkb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.wkb i{display:block;height:100%;border-radius:99px;background:var(--l2)}.wkb i.d{background:var(--up)}
+.wkr{display:grid;grid-template-columns:minmax(0,1fr) 84px 38px;align-items:center;gap:10px;padding:5px 0;font-size:.88rem}.cfbig{font-size:2.4rem;line-height:1.2}.rk2{font-weight:500;opacity:.75;font-size:.85em}.qdn{display:block;margin-top:4px;color:var(--mute);font-size:.78rem}.wkr em{font-style:normal;font-weight:700;text-align:right;color:var(--mute);font-size:.8rem}.wkb{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.wkb i{display:block;height:100%;border-radius:99px;background:var(--l2)}.wkb i.d{background:var(--up)}
 .bgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.bg{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);opacity:.6}.bg.on{opacity:1;background:color-mix(in srgb,var(--sun) 14%,var(--card));border-color:color-mix(in srgb,var(--sun) 55%,var(--line))}.bgi{font-size:1.5rem;line-height:1.2}.bg b{font-size:.88rem}.bg small{color:var(--mute);line-height:1.3;font-size:.76rem}
 @media(max-width:559px){.bgs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bg{padding:7px 8px;gap:1px}.bgi{font-size:1.2rem;line-height:1.1}.bg b{font-size:.8rem;line-height:1.2;overflow-wrap:anywhere}.bg small{font-size:.68rem;line-height:1.25;overflow-wrap:anywhere}}
 .bgc h2{margin:0 0 10px}.bgl{margin-bottom:12px;padding:10px 14px}.bgh{display:flex;justify-content:space-between;align-items:center}.bgr{display:flex;gap:8px;flex-wrap:wrap;font-size:1.5rem;margin-top:6px}
@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="05/12/2026 · 214";
+const APP_VERSION="05/12/2026 · 215";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3245,6 +3245,33 @@ function qdCard(){
  const q=qdRead(),Q=QDS(),nd=Q.filter(x=>(q[x.id]||0)>=x.n).length,all=nd>=Q.length;
  return `<section class="wkc"><div class="wkh"><b>${L("Quêtes du jour","Daily quests")}</b><span>${all?L("Toutes faites 🎉","All done 🎉"):nd+"/"+Q.length}</span></div>${Q.map(x=>{const v=Math.min(x.n,q[x.id]||0);return `<div class="wkr"><span class="wkt">${x.t}</span><span class="wkb" role="img" aria-label="${v}/${x.n}"><i class="${v>=x.n?"d":""}" style="width:${Math.round(v/x.n*100)}%"></i></span><em>${v>=x.n?"✓":v+"/"+x.n}</em></div>`}).join("")}<small class="qdn">${L(`+${QD_EACH} ${CQI} par quête, +${QD_BONUS} ${CQI} si les trois sont faites.`,`+${QD_EACH} ${CQI} per quest, +${QD_BONUS} ${CQI} if all three are done.`)}</small></section>`;
 }
+/* ===== Coffre surprise (v215) : un coffre tous les 3 jours de série ===== */
+const CF_STEP=3;
+function cfState(){
+ const st=dayInfo().streak,c=S.cf||{},m=(c.m||0)<=st?(c.m||0):0;
+ return{st,m,ready:st>=CF_STEP&&Math.floor(st/CF_STEP)>Math.floor(m/CF_STEP),left:CF_STEP-(st%CF_STEP)};
+}
+function cfOpen(){
+ try{
+  const c=cfState();if(!c.ready)return;
+  S.cf={n:((S.cf&&S.cf.n)||0)+1,m:c.st};
+  const gifts=WARD.filter(it=>it.cost&&it.cost<=25&&!wardOwned(it)),r=rnd();let msg,ic;
+  if(!P.admin&&gifts.length&&r<.3){const it=gifts[Math.floor(rnd()*gifts.length)];S.wg=S.wg||{};S.wg[it.id]=1;S.wo=S.wo||{};ic=it.i;msg=L(`Un cadeau : ${it.n[0]} ! Retrouve-le dans la garde-robe d’Aros.`,`A gift: ${it.n[1]}! Find it in Aros’s wardrobe.`)}
+  else{const n=3+Math.floor(rnd()*6);S.qn=(S.qn||0)+n;try{cqSync()}catch(e){}ic=CQI;msg=L(`${n} croquettes pour Aros !`,`${n} treats for Aros!`)}
+  save();cqHead();cfShow(ic,msg);
+ }catch(e){}
+}
+function cfShow(ic,msg){
+ try{const o=document.getElementById("cfo");if(o)o.remove()}catch(e){}
+ const m=document.createElement("div");m.id="cfo";m.className="wpv";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");
+ m.innerHTML=`<div class="wpb"><div class="cfbig">🎁</div><b>${L("Coffre surprise !","Surprise chest!")}</b><div class="cfbig">${ic}</div><p class="small">${msg}</p><div class="wpk"><button class="btn" data-cfok="1">${L("Super !","Great!")}</button></div></div>`;
+ document.body.appendChild(m);
+}
+function cfCard(){
+ const c=cfState();
+ if(c.ready)return `<section class="wkc"><div class="wkh"><b>${L("Coffre surprise","Surprise chest")} 🎁</b><span>${L("prêt !","ready!")}</span></div><button class="btn" data-cf="1">${L("Ouvrir le coffre","Open the chest")}</button></section>`;
+ return `<section class="wkc"><div class="wkh"><b>${L("Coffre surprise","Surprise chest")} 🎁</b><span>${c.st%CF_STEP}/${CF_STEP}</span></div><small class="qdn">${c.st>0?L(`Encore ${c.left} jour${c.left>1?"s":""} de série pour le prochain coffre.`,`${c.left} more streak day${c.left>1?"s":""} until the next chest.`):L("Joue plusieurs jours de suite : un coffre tous les 3 jours.","Play on consecutive days: a chest every 3 days.")}</small></section>`;
+}
 function home(){
  gate();
  const U=S.unlocked,hm=homeMsg(),di=dayInfo();
@@ -3254,7 +3281,7 @@ function home(){
  const xpl=T<NLEV?(cur>=cap?L(`Tu peux débloquer le niveau ${T+1}.`,`You can unlock level ${T+1}.`):L(`${cur} / ${cap} XP pour débloquer le niveau ${T+1}.`,`${cur} / ${cap} XP to unlock level ${T+1}.`)):`${cur} / ${cap} XP`;
  let h=`<section class="hero2"><div class="h2top"><span class="h2av">${maSvg("hello",{logo:true})}</span><div class="h2t"><div class="h2k">${L("Niveau","Level")} ${T} · ${pT===null?L("à commencer","to start"):L("en cours","in progress")}</div><h2>${lt(T)}</h2></div><div class="h2ring" role="img" aria-label="${pc_} %"><svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="26" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(pc_/100*163.36).toFixed(1)} 163.36" transform="rotate(-90 30 30)"/></svg><b>${pc_} %</b></div></div><p class="h2d">${ld(T)} ${xpl}</p><button class="btn h2go" data-play="${T}">${pT===null?L("Commencer","Start"):L("Reprendre","Resume")} · ${SESSION} ${L("questions","questions")}</button><button class="h2ln" data-copen="${T}">${L("Lire le cours du niveau","Read the course for level")} ${T}</button></section>`;
  h+=`<div class="drow"><div class="dcell"><span class="dfl">${FL}</span><div><b>${di.streak} ${L(di.streak>1?"jours":"jour",di.streak>1?"days":"day")}</b><small>${di.streak&&!di.today?L("joue aujourd’hui","play today"):L("de série","streak")}</small></div></div>${(()=>{const n=Math.min(di.n,SESSION),f=n>=SESSION;return `<div class="dcell goal"><div class="gring${f?" full":""}" role="img" aria-label="${n} / ${SESSION}"><svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="19" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="23" cy="23" r="19" fill="none" stroke="${f?"var(--up)":"var(--acc)"}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(n/SESSION*119.38).toFixed(1)} 119.38" transform="rotate(-90 23 23)"/></svg><b>${f?"✓":n}</b></div><div><b>${L("Objectif du jour","Today’s goal")}</b><small>${f?L("Atteint, bravo !","Reached, well done!"):L(`${n} / ${SESSION} questions`,`${n} / ${SESSION} questions`)}</small></div></div>`})()}</div>`;
- h+=todayRow()+rvCard()+qdCard()+wkCard();
+ h+=todayRow()+rvCard()+qdCard()+cfCard()+wkCard();
  h+=maBlock(hm.mood,hm.text,"")+installCard();
  const rowU=n=>{const L_=LEVELS[n],p=pct(S.lv[n]),c=xpIn(n),cp=lvCap(n),done=c>=cp;
   return `<div class="lrow${n===T?" cur":""}"><button class="lmain" data-play="${n}"><span class="ldot${done?" done":""}">${done?"✓":n}</span><span class="ltx"><b>${L("Niveau","Level")} ${n} · ${lt(n)}</b><small>${p===null?L("Pas encore joué","Not played yet"):L(`${p} % de réussite (${S.lv[n].ok}/${S.lv[n].s})`,`${p}% correct (${S.lv[n].ok}/${S.lv[n].s})`)}</small></span><span class="ltag">${done?L("Terminé","Done"):n===T?L("En cours","Current"):`${c}/${cp} XP`}</span></button><button class="lcou" data-copen="${n}" aria-label="${L("Lire le cours du niveau","Read the course for level")} ${n}" title="${L("Cours","Course")}">${BK}</button></div>`};
@@ -4155,10 +4182,10 @@ async function cloudPull(){
   const{data,error}=await CL.c.from("progress").select("data,prefs,cert").eq("user_id",CL.user.id).maybeSingle();
   if(error)throw error;
   if(data){
-   const rd=migrateLv(Object.assign(fresh(),data.data||{})),kp={wo:Object.assign({},SB.wo||{}),qd:SB.qd?JSON.parse(JSON.stringify(SB.qd)):null};["cqE","cqS","fzB","fzU","qn"].forEach(k=>{kp[k]=SB[k]||0});
+   const rd=migrateLv(Object.assign(fresh(),data.data||{})),kp={wo:Object.assign({},SB.wo||{}),wg:Object.assign({},SB.wg||{}),cf:Object.assign({},SB.cf||{}),qd:SB.qd?JSON.parse(JSON.stringify(SB.qd)):null};["cqE","cqS","fzB","fzU","qn"].forEach(k=>{kp[k]=SB[k]||0});
    if(rank(rd)>rank(SB)){const keepU=Math.max(SB.unlocked||1,rd.unlocked||1),keepB=Math.max(SB.best||0,rd.best||0);SB=Object.assign(fresh(),rd);SB.unlocked=keepU;SB.best=keepB}
    else{SB.unlocked=Math.max(SB.unlocked||1,rd.unlocked||1);SB.best=Math.max(SB.best||0,rd.best||0)}
-   ["cqE","cqS","fzB","fzU","qn"].forEach(k=>{SB[k]=Math.max(kp[k],rd[k]||0)});SB.qd=qdMerge(kp.qd,SB.qd)||SB.qd;SB.wo=Object.assign({},rd.wo||{},kp.wo);
+   ["cqE","cqS","fzB","fzU","qn"].forEach(k=>{SB[k]=Math.max(kp[k],rd[k]||0)});SB.qd=qdMerge(kp.qd,SB.qd)||SB.qd;SB.wo=Object.assign({},rd.wo||{},kp.wo);SB.wg=Object.assign({},rd.wg||{},kp.wg);SB.cf={n:Math.max(kp.cf.n||0,(rd.cf&&rd.cf.n)||0),m:Math.max(kp.cf.m||0,(rd.cf&&rd.cf.m)||0)};
    SB.course=SB.course&&typeof SB.course==="object"?SB.course:{};SB.lp=SB.lp&&typeof SB.lp==="object"?SB.lp:{};
    if(!P.admin)S=SB;
    const p=data.prefs||{};
@@ -4621,8 +4648,8 @@ const WARD=[
  {id:"qs",slot:"tail",i:"🍭",n:["Manchon rayé","Striped sleeve"],cost:15},
  {id:"qg",slot:"tail",i:"💡",n:["Guirlande lumineuse","Fairy lights"],cost:25},
  {id:"cr",slot:"head",i:"👑",n:["Couronne du Top 10 %","Top 10% crown"],req:()=>rwSum().t>=1,reqT:["Se gagne : finis dans le Top 10 % d’un défi du jour","Earned: finish in the top 10% of a daily challenge"]}];
-const wardOwned=it=>P.admin?true:it.cost?!!(S.wo&&(S.wo[it.id]||(it.grp==="noel"&&S.wo.sn))):!!it.req();
-const cqSpent=()=>CQ_FZ*(S.fzB||0)+(S.wo&&S.wo.sn?60:0)+WARD.reduce((a,it)=>a+(it.cost&&S.wo&&S.wo[it.id]?it.cost:0),0);
+const wardOwned=it=>P.admin?true:it.cost?!!((S.wo&&(S.wo[it.id]||(it.grp==="noel"&&S.wo.sn)))||(S.wg&&S.wg[it.id])):!!it.req();
+const cqSpent=()=>CQ_FZ*(S.fzB||0)+(S.wo&&S.wo.sn?60:0)+WARD.reduce((a,it)=>a+(it.cost&&S.wo&&S.wo[it.id]&&!(S.wg&&S.wg[it.id])?it.cost:0),0);
 const WSVG={
  gl:{f:'<g><circle cx="116" cy="127" r="17" fill="#9AD7FF" fill-opacity=".16" stroke="#10151F" stroke-width="3.4"/><circle cx="164" cy="127" r="17" fill="#9AD7FF" fill-opacity=".16" stroke="#10151F" stroke-width="3.4"/><path d="M133 125Q140 118 147 125" fill="none" stroke="#10151F" stroke-width="3.4" stroke-linecap="round"/><path d="M99.5 122L91 117M180.5 122L189 117" stroke="#10151F" stroke-width="3" stroke-linecap="round"/><path d="M104 118Q108 112 115 112" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/><path d="M152 118Q156 112 163 112" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/></g>'},
  bw:{f:'<g stroke="#8E1B2D" stroke-width="1.8" stroke-linejoin="round"><path d="M140 214L113 201Q108 214 113 227Z" fill="#E5384D"/><path d="M140 214L167 201Q172 214 167 227Z" fill="#E5384D"/><rect x="133" y="206" width="14" height="16" rx="5" fill="#C42A40"/></g><path d="M118 207L132 211M162 207L148 211" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" fill="none"/>'},
@@ -5503,6 +5530,8 @@ document.addEventListener("click",e=>{
  else if(d.chnext!==undefined)chNext();
  else if(d.chlogin!==undefined){if(CL.c){CL.mode="in";CL.modal=true;modalRender()}}
  else if(d.buy==="fz"){cqBuy()}
+ else if(d.cf!==undefined){cfOpen()}
+ else if(d.cfok!==undefined){try{document.getElementById("cfo").remove()}catch(e){}render(false)}
  else if(d.wb){wardPrev(d.wb)}
  else if(d.wbok){const y0=window.scrollY;wardPrevClose();wardBuy(d.wbok);wdGoUp(y0)}
  else if(d.wbno){wardPrevClose()}
