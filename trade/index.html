@@ -2703,7 +2703,7 @@ const save=()=>{if(P.admin){try{localStorage.setItem("bt-adm-wr",JSON.stringify(
 const savePrefs=()=>{try{localStorage.setItem(PKEY,JSON.stringify({lang:P.lang,cb:P.cb,voice:P.voice,av:P.av,rx:P.rx,theme:P.theme}))}catch(e){}try{cloudPush()}catch(e){}};
 /* certains navigateurs (Samsung Internet) assombrissent eux-mêmes les pages claires et abîment les graphiques : on utilise alors directement le thème sombre de l'appli */
 const FORCEDARK=/SamsungBrowser/i.test(navigator.userAgent||"");
-const APP_VERSION="06/12/2026 · 232";
+const APP_VERSION="06/12/2026 · 233";
 const mqDark=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
 function applyTheme(){try{const r=document.documentElement,t=P.theme;if(t==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",t);const eff=t==="auto"?(mqDark&&mqDark.matches?"dark":"light"):t;r.style.colorScheme=eff==="dark"?"dark":"only light";r.classList.toggle("fd",!!(FORCEDARK&&eff==="dark"))}catch(e){}}
 try{if(mqDark&&mqDark.addEventListener)mqDark.addEventListener("change",()=>applyTheme())}catch(e){}
@@ -3273,19 +3273,21 @@ const cardHave1=id=>!!((S.cards&&S.cards[id])||(id.startsWith("c:")&&S.cases&&S.
 const cardAll=()=>cardList().every(c=>c.k==="aros"||c.k==="cq"||cardHave1(c.id));
 /* v232 : carte spéciale « Croquette » = 100 croquettes gagnées ; hors du total 77 et sans effet sur la carte Aros */
 const CQ_CARD=100,cardTot=()=>cardList().filter(c=>c.k!=="cq").length;
-const cardHave=id=>id==="aros"?!!((S.cards&&S.cards.aros)||cardAll()):id==="cq"?(S.cqE||0)>=CQ_CARD:cardHave1(id);
+/* v233 : cardHaveR = possession réelle (tirages, victoires) ; cardHave = affichage, tout débloqué en mode admin */
+const cardHaveR=id=>id==="aros"?!!((S.cards&&S.cards.aros)||cardAll()):id==="cq"?(S.cqE||0)>=CQ_CARD:cardHave1(id);
+const cardHave=id=>!!P.admin||cardHaveR(id);
 /* v224 : carte hyper rare « Aros » = toutes les autres cartes réunies */
 function cardAros(){try{if(!(S.cards&&S.cards.aros)&&cardAll()){S.cards=S.cards||{};S.cards.aros=dkey(0);flash("🐱 "+L("Carte hyper rare : Aros ! Album complet !","Ultra-rare card: Aros! Album complete!"))}}catch(e){}}
 const cardCount=()=>cardList().filter(c=>c.k!=="cq"&&cardHave(c.id)).length;
 /* v222 : question dorée = carte en jeu (15 % de chance, garantie après 8 apparitions sans carte) */
 const CARD_P=.15,CARD_PITY=8;
 function cardRoll(q){
- q.gold=false;const c=cardInfo(q.key);if(!c||cardHave(c.id))return;
+ q.gold=false;const c=cardInfo(q.key);if(!c||cardHaveR(c.id))return;
  S.cpt=S.cpt||{};const n=(S.cpt[c.id]||0)+1;
  if(n>=CARD_PITY||rnd()<CARD_P){q.gold=true;S.cpt[c.id]=0}else S.cpt[c.id]=n;
 }
 function cardWin(key){
- try{const c=cardInfo(key);if(!c||cardHave(c.id))return;
+ try{const c=cardInfo(key);if(!c||cardHaveR(c.id))return;
   S.cards=S.cards||{};S.cards[c.id]=dkey(0);
   flash("🃏 "+L(`Nouvelle carte : ${cardName(c)} (${cardCount()}/${cardTot()})`,`New card: ${cardName(c)} (${cardCount()}/${cardTot()})`));
   cardAros();
